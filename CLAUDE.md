@@ -83,12 +83,12 @@ Use `/add-agency <agency and state>` to research and add or recheck a Road Agenc
 Locked decisions and source rules: `docs/decisions.md` (imported above). Open items: `src/lib/data/roadmap.ts`.
 
 `docs/engineering/` (read when the topic comes up):
-- `architecture.md`: tooling notes (pnpm), theme registration, tables, site structure and sidebars, adapter, redirects, last-updated and CalVer, llms.txt/robots/sitemap, Google Analytics, JSON-LD, repo-root contributor files, deployment.
+- `architecture.md`: tooling notes (pnpm), theme registration, tables, site structure and sidebars, adapter, redirects, last-updated and CalVer, llms.txt/robots/sitemap, Umami analytics (cookieless; how to check it live), JSON-LD, repo-root contributor files, deployment.
 - `components.md`: the domain and layout components (cards, chips, Citation, navbar, share buttons, icons), the Speed & Modal Hierarchy card, GuideDiagram and AuthorPhoto.
 - `homepage.md`: the homepage sections, the permanently dark full-bleed hero, the ink-halftone canvas.
 - `accessibility.md`: the accessibility rule in full, the in-pane axe recipe and its gotchas, qa tools and Lighthouse, the 2026.09.26 audit, skip link, Display settings, text-only pages, the Accessibility Policy.
 - `search-and-text-pages.md`: thumbnails rule in full, markdown copies for AI readers, Pagefind search, the human site map, featured images and thumbnails.
-- `website-audit.md`: the specification.website audit, headers and CSP, consent, head metadata, endpoints, robots policy, 404, performance, schemamap/OKF/AI catalog, Cloudflare settings.
+- `website-audit.md`: the specification.website audit, headers and CSP, no cookies or consent banner, head metadata, endpoints, robots policy, 404, performance, schemamap/OKF/AI catalog, Cloudflare settings.
 - `google-analytics-rollback.md`: how to switch back from Umami to Google Analytics and the cookie banner (removed 2026.12.06), if Kevin ever asks.
 - `known-gaps.md`: deliberately unresolved items; raise them with Kevin rather than deciding.
 - `conventions.md`: working conventions in full.
