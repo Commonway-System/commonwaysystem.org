@@ -54,6 +54,10 @@
     <script type="speculationrules">
       {"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.md"}},{"not":{"href_matches":"/text/*"}},{"not":{"href_matches":"/pagefind/*"}}]},"eagerness":"moderate"}]}
     </script>
+    <!-- Umami analytics, self-hosted and cookieless. data-host-url is required: the
+         script lives under /assets/, so without it the tracker posts to the wrong
+         path. data-domains keeps dev servers and previews from being counted. -->
+    <script defer src="https://analytics.better-the-world.net/assets/app.js" data-website-id="70d3cc92-36b3-4826-b168-88114e3cff2b" data-host-url="https://analytics.better-the-world.net" data-domains="commonwaysystem.org"></script>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">

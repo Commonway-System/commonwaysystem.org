@@ -5,7 +5,6 @@
   import type { Snippet } from 'svelte'
   import { SITE_URL, externalLinkAttrs, isExternalHref, jsonldPath, markdownPath } from '$lib/site.js'
   import options from 'virtual:commonway/options'
-  import { reopenConsent } from '../consent.js'
   import { pageAnchors } from '../layout.js'
   import { patternClassOf, searchSectionOf } from '../search-meta.js'
   import { buildBreadcrumbs } from '../schema/breadcrumbs.js'
@@ -219,9 +218,6 @@
         <a href="/about/privacy-policy/">Privacy Policy</a>
         <a href="/about/ai-policy/">AI Policy</a>
         <a href="/about/accessibility-policy/">Accessibility Policy</a>
-        {#if options.googleAnalyticsId}
-          <button type="button" class="page__legal-btn" onclick={reopenConsent}>Cookie settings</button>
-        {/if}
       </nav>
     </div>
   </div>
@@ -276,24 +272,5 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.35rem 1.25rem;
-  }
-
-  /* "Cookie settings" reopens the consent banner, so it's a real button,
-     dressed like the footer links beside it. */
-  .page__legal-btn {
-    padding: 0;
-    border: 0;
-    background: none;
-    font: inherit;
-    color: var(--cw-link);
-    text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--cw-link) 40%, transparent);
-    text-underline-offset: 0.15em;
-    cursor: pointer;
-  }
-
-  .page__legal-btn:hover {
-    color: var(--cw-link-hover);
-    text-decoration-color: currentColor;
   }
 </style>

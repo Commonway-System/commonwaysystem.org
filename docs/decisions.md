@@ -37,6 +37,10 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - A Pattern viewer's NACTO and Complete Streets rungs start from the Baseline street and change only what that source says for the pattern (first used on Industrial Collector). (2026-10-21)
 - On Industrial Collector, every bike lane without parking beside it runs next to the sidewalk, behind the planting strip, on the NACTO and Complete Streets rungs too: next to the travel lanes is too close on a truck street. Two-way bike lanes are offered on those rungs as well, rated highly discouraged. (2026-10-21)
 
+## Privacy and analytics
+
+- Analytics are self-hosted, cookieless Umami plus Cloudflare Web Analytics. Google Analytics and the cookie banner were removed; nothing on the publication sets cookies. Anything that would set a cookie or track across sites needs Kevin's say-so first. To reverse: `docs/engineering/google-analytics-rollback.md`. (2026-12-06)
+
 ## Components and structure
 
 - "Layered guidance across sources" is a standing component (`GuidanceTable`): five default columns in order (Commonway System, Federal / State, NACTO, Complete Streets, Dutch / Sustainable Safety), free-form rows per pattern, expandable cells, placed directly before Design notes on every Local, Collector, Arterial and Intersections & Crossings pattern page.

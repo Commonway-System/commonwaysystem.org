@@ -2,16 +2,16 @@
 title: Privacy Policy
 description: What data Commonway System collects, why, and how it's used.
 date: 2026-08-29
-llms: Explains what data the Commonway System website collects through Google Analytics, GitHub, and Netlify hosting logs, and what choices visitors have.
+llms: Explains what data the Commonway System website collects through its cookieless Umami and Cloudflare analytics, GitHub, and Netlify hosting logs, and what choices visitors have.
 ---
 
-**Effective date:** August 29, 2026 · **Last revised:** October 14, 2026 (Media card channel icons are now hosted by the publication, so those cards no longer contact Google)
+**Effective date:** August 29, 2026 · **Last revised:** December 6, 2026 (Google Analytics replaced by cookieless, self-hosted Umami analytics; the cookie notice is gone because nothing on the publication sets cookies)
 
 Commonway System doesn't run accounts, doesn't sell anything, and doesn't collect information directly from visitors beyond what's described below. This page covers the third-party services the publication relies on, and the ordinary logging that comes from being hosted on the web at all.
 
 ## What we use
 
-**Google Analytics, only if you accept.** With your consent, we use Google Analytics to understand how the publication is used: which pages get visited, how people arrive at the publication, and general device and browser information. This is aggregate usage data, not information tied to your name or identity. Until you choose Accept in the cookie notice, Google Analytics isn't loaded at all and nothing is sent to Google. See [Google's own privacy policy](https://policies.google.com/privacy) for how Google processes this data.
+**Umami analytics, without cookies.** To see which pages get read and how people find the publication, we use Umami, open-source analytics that we host ourselves on Google Cloud in the United States (South Carolina), behind Cloudflare. It sets no cookies and stores nothing on your device. For each visit it records the page address, the site you came from, your browser, operating system, device type, screen size and language, and a country, region and city looked up from your IP address. Your IP address itself isn't stored: Umami turns it, together with browser details, into an anonymous visitor code that changes every month, so a visit can't be tied to you or followed from one month to the next. We see only totals. This data isn't shared, sold or used for advertising. The statistics are kept until we delete them, and the analytics server's nightly backups are kept for 30 days.
 
 **GitHub.** The publication's content and code are maintained in a public GitHub repository. If you open an issue, submit a pull request, or otherwise interact with the repository, GitHub collects and publicly displays your GitHub username and activity, the way it does for any public repository. We don't control that data ourselves; see [GitHub's Privacy Statement](https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement) for how GitHub handles it.
 
@@ -27,11 +27,9 @@ We don't run ads, don't sell or share data with advertisers, and don't have any 
 
 ## Cookies
 
-The publication sets no cookies of its own. Google Analytics is the only thing that can set cookies here, and only after you choose **Accept** in the cookie notice shown on your first visit. If you choose **Decline**, or don't choose, Google Analytics isn't loaded. Reading the publication works exactly the same either way.
+The publication sets no cookies, and nothing on it does: Umami and Cloudflare Web Analytics both work without them. That's why there's no cookie notice. If your browser sends a [Global Privacy Control](https://globalprivacycontrol.org/) signal, it's honored by default, since nothing here sells or shares your data or follows you across sites.
 
-If your browser sends a [Global Privacy Control](https://globalprivacycontrol.org/) signal, the publication treats it as Decline unless you opt in yourself. You can change your choice at any time with **Cookie settings** at the bottom of every page; if you withdraw consent, the Google Analytics cookies already set are deleted.
-
-Your choice, and your Display settings, are remembered in your browser's local storage, not in a cookie, and never leave your device.
+Your Display settings, light or dark color scheme and Pattern viewer drawing style are remembered in your browser's local storage, not in a cookie, and never leave your device.
 
 ## Children's privacy
 
@@ -43,7 +41,7 @@ Nearly every pattern page in the guidebook cites external sources: government ma
 
 ## Your choices
 
-You can decline analytics in the cookie notice or under **Cookie settings** at the bottom of any page, turn on Global Privacy Control in your browser, use [Google's Analytics Opt-out Browser Add-on](https://tools.google.com/dlpage/gaoptout), or use browser extensions that block analytics scripts. None of this affects your ability to use the publication.
+The publication's analytics use no cookies and can't identify you, so there's nothing to switch off here. If you'd rather not be counted at all, browser extensions that block analytics scripts work on the publication too, and none of this affects your ability to use it.
 
 ## Changes to this policy
 

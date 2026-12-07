@@ -17,8 +17,6 @@ html {
   /* Keeps anchored headings AND keyboard-focused elements clear of the sticky
      navbar (WCAG 2.4.11); the <=1180px override below adds the TocMobile bar. */
   scroll-padding-top: calc(var(--cw-navbar-height) + 1rem);
-  /* Set by CookieBanner.svelte while it covers the bottom of the viewport. */
-  scroll-padding-bottom: var(--cw-consent-height, 0px);
   scrollbar-gutter: stable;
   color-scheme: light;
 }
@@ -35,7 +33,6 @@ body {
   font-size: var(--cw-text-base);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  padding-bottom: var(--cw-consent-height, 0px);
 }
 
 /* Balanced headings (no lone last word) and fewer orphans in body text.
@@ -1515,7 +1512,6 @@ html[data-font='opendyslexic'] {
   .pic,
   .ric,
   .mc,
-  .consent,
   .cw-table-wrap {
     outline: 1px solid CanvasText;
     outline-offset: -1px;

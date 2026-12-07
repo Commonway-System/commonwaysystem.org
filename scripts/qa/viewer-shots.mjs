@@ -41,7 +41,6 @@ for (const key of pages) for (const w of widths) {
   p.on('console', m => { if (['warn', 'warning', 'error'].includes(m.type())) logs.add(`${key}@${w} ${m.type()}: ${m.text().slice(0, 200)}`) })
   p.on('pageerror', e => logs.add(`${key}@${w} pageerror: ${e.message.slice(0, 200)}`))
   await p.evaluateOnNewDocument((simple) => {
-    localStorage.setItem('commonway-cookie-consent', 'denied')
     if (simple) localStorage.setItem('commonway-display-settings', JSON.stringify(simple === 'hc' ? { contrast: 'high' } : { simplifiedView: true }))
   }, opt.simple || '')
   await p.goto(B + PAGES[key], { waitUntil: 'networkidle0', timeout: 90000 })

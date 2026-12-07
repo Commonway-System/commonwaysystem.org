@@ -10,8 +10,6 @@
   import { buildOrganization, buildWebSite } from '../schema/organization.js'
   import '../styles/base.css'
   import Backdrop from './Backdrop.svelte'
-  import CookieBanner from './CookieBanner.svelte'
-  import GoogleAnalytics from './GoogleAnalytics.svelte'
   import JsonLd from './JsonLd.svelte'
   import MediaFilters from './MediaFilters.svelte'
   import Navbar from './Navbar.svelte'
@@ -142,8 +140,6 @@
 <svelte:window onkeydown={onKeydown} />
 
 <a class="skip-link" href="#main-content" onclick={skipToMain}>Skip to main content</a>
-<CookieBanner />
-<GoogleAnalytics />
 <JsonLd schemas={siteSchemas} />
 <Navbar />
 <PointerHalo />

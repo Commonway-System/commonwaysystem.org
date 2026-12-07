@@ -33,6 +33,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    date: "2026.12.06",
+    changes: [
+      { type: "improved", area: "site",
+        summary: "Page counts now come from Umami, open-source analytics the publication hosts itself, which uses no cookies and stores nothing on a reader's device.",
+        details: "It records page views only, with no names, accounts or anything else that identifies a reader. Cloudflare Web Analytics, also cookieless, stays on." },
+      { type: "removed", area: "site",
+        summary: "Google Analytics is gone, and with it the cookie notice and the Cookie settings link in the footer, since nothing on the publication sets cookies any more." },
+      { type: "improved", area: "content",
+        summary: "The Privacy Policy describes Umami: what it records, where it is hosted, how long the statistics are kept, and that it uses no cookies." },
+      { type: "improved", area: "site",
+        summary: "The Website audit's privacy rows are updated for cookieless analytics, and the Content Security Policy now names the Umami server in place of Google's." },
+    ],
+  },
+  {
     date: "2026.11.11",
     changes: [
       { type: "new", area: "site",

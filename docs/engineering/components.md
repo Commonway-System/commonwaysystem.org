@@ -16,7 +16,7 @@ Big feature areas have their own notes: the Pattern viewer (`.claude/rules/patte
 - **`PageNav`**: previous and next links, from sidebar order.
 - **`ShareButtons`**: the "Share:" row in the footer: plain share-intent links (X, Facebook, LinkedIn, Reddit, Bluesky, email) and copy-link. No share SDKs (they would set third-party cookies). Its root is a `<span>` because it sits inside a `<p>`.
 - **`Icon`**: inline SVG icons used by most shell components. `filled` draws brand marks (Facebook, LinkedIn, Reddit, Bluesky) as solid shapes; paths use `fill-rule="evenodd"` so the Reddit mark's eyes show as holes.
-- **`JsonLd`**, **`GoogleAnalytics`**, **`CookieBanner`**: structured data, consent-gated analytics, the cookie banner. See `architecture.md` and `website-audit.md`.
+- **`JsonLd`**: structured data. See `architecture.md`.
 - **Search**: `SearchButton`, `SearchDialog` (in `GlobalLayout`), `SearchPanel` (in the dialog and on `/search/`). **`SiteMap`**: `/about/sitemap/`.
 - **Reader settings**: `DisplaySettings` (navbar popover) and `DisplaySettingsPanel` (its contents, also mounted in the drawer, so every radio name and id carries `$props.id()`), `PointerHalo`, `ReadingRuler`, `ThemeToggle`.
 

@@ -43,14 +43,14 @@ The publication is a [SveltePress](https://sveltepress.site/) site (SvelteKit pl
 
 ## Layouts
 
-**`GlobalLayout.svelte`** renders the navbar, sidebar, skip link, search dialog, cookie banner, Google Analytics, the pointer halo and reading ruler, sitewide JSON-LD (`Organization`, `WebSite`), and the three-column shell (sidebar, content, outline). Two routes change the shell: the homepage (`isHome`, `.shell--full`: one full-width column, no sidebar or outline) and `/media/` (`isMedia`, `.shell--media`: no sidebar, and the filter panel takes the outline's column). It also starts outline tracking, view transitions and the table scroll hints.
+**`GlobalLayout.svelte`** renders the navbar, sidebar, skip link, search dialog, the pointer halo and reading ruler, sitewide JSON-LD (`Organization`, `WebSite`), and the three-column shell (sidebar, content, outline). Two routes change the shell: the homepage (`isHome`, `.shell--full`: one full-width column, no sidebar or outline) and `/media/` (`isMedia`, `.shell--media`: no sidebar, and the filter panel takes the outline's column). It also starts outline tracking, view transitions and the table scroll hints.
 
 **`PageLayout.svelte`** wraps every `+page.md` in `<main id="main-content">` and renders:
 
 - the head: title, description, canonical, robots, Open Graph and Twitter tags (default card `static/og/commonway-system-card.png` when there's no `image:`), alternate links to the page's `.md` and `.jsonld` copies, and the per-page JSON-LD;
 - `PageHeader` (eyebrow, h1, and on Pattern and Retrofit pages the ID and status), unless `hideTitle: true` (only the homepage); `TocMobile` below 1180px, except on the homepage;
 - the page content in `.cw-content` (46rem, or 88rem with `wide: true`, used by the homepage and `/media/`);
-- the footer: edit link, "Last updated", text-only link, `ShareButtons`, `PageNav`, and the legal row (copyright, policies, Site Map, Report a Problem, Cookie settings);
+- the footer: edit link, "Last updated", text-only link, `ShareButtons`, `PageNav`, and the legal row (copyright, policies, Site Map, Report a Problem);
 - search markers for Pagefind (`data-pagefind-body`, filters, the Pattern ID), and the page's accent color (`data-accent`, from `page-header.ts`).
 
 Frontmatter fields it reads: `title`, `description`, `date`, `llms`, `image`, `patternId`, `status`, `hideTitle`, `wide`, `utility` (noindex, no search entry, no text or markdown copy, left out of the sitemap and `llms.txt`; only `/search/` uses it).
@@ -87,7 +87,7 @@ There is no server at runtime:
 
 ## Analytics and structured data
 
-- **Google Analytics** (`GoogleAnalytics.svelte`, ID in `vite.config.ts`) loads only in production builds and only after the reader accepts cookies (`consent.ts`, `CookieBanner.svelte`; Global Privacy Control counts as Decline). Never write a literal `<script` substring inside a Svelte `<script>` block: the compiler misreads it, so the tag text is built from pieces. Cloudflare Web Analytics is injected at the edge, not from this repo.
+- **Umami** (self-hosted, cookieless) replaced Google Analytics on 2026.12.06. The tracker is a plain `<script defer>` in `src/app.html` (never inject it with `{@html}`: such scripts don't run). Host `https://analytics.better-the-world.net` (Kevin's server, Google Cloud us-east1 behind Cloudflare), script `/assets/app.js`, collect endpoint `/api/hello`. `data-host-url` is required (without it the tracker posts to `/assets/api/hello` and fails on CORS); `data-domains="commonwaysystem.org"` keeps dev servers, previews and local builds from being counted. The website id lives only in that tag. Umami counts client-side navigations by itself; the site sends no custom events. If one is added, call `window.umami?.track(name, data)` and never put personal data in it. No cookies, so no consent banner. Switching back to Google Analytics: `google-analytics-rollback.md`. Cloudflare Web Analytics is injected at the edge, not from this repo.
 - **JSON-LD** is built from functions in `src/lib/theme/schema/` (typed with `schema-dts`) and rendered by `JsonLd.svelte`. Sitewide (`GlobalLayout`): `Organization` and `WebSite`. Per page (`PageLayout`): `BreadcrumbList` (sidebar group headers with no page of their own are skipped), plus `TechArticle` for Guide, Reference, Pattern and Retrofit pages (Pattern and Retrofit pages carry `identifier` from `patternId` and `about` a `DefinedTerm`), `CollectionPage`/`ItemList` for the Pattern and Retrofit indexes, `AboutPage`/`WebPage` for About, `Blog`/`BlogPosting` for the blog. `datePublished` is frontmatter `date`, `dateModified` is git's. `buildAuthorPerson()` in `organization.ts` is the one shared `Person` for Kevin Young: the Organization's `founder`, and the second `author` (after the Organization) on every article.
 
 ## Repo-root contributor files

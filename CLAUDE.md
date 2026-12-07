@@ -89,6 +89,7 @@ Locked decisions and source rules: `docs/decisions.md` (imported above). Open it
 - `accessibility.md`: the accessibility rule in full, the in-pane axe recipe and its gotchas, qa tools and Lighthouse, the 2026.09.26 audit, skip link, Display settings, text-only pages, the Accessibility Policy.
 - `search-and-text-pages.md`: thumbnails rule in full, markdown copies for AI readers, Pagefind search, the human site map, featured images and thumbnails.
 - `website-audit.md`: the specification.website audit, headers and CSP, consent, head metadata, endpoints, robots policy, 404, performance, schemamap/OKF/AI catalog, Cloudflare settings.
+- `google-analytics-rollback.md`: how to switch back from Umami to Google Analytics and the cookie banner (removed 2026.12.06), if Kevin ever asks.
 - `known-gaps.md`: deliberately unresolved items; raise them with Kevin rather than deciding.
 - `conventions.md`: working conventions in full.
 - `history.md`: dated session notes and past ticket lessons, including the old Roadmap sync note.

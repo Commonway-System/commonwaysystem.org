@@ -28,7 +28,6 @@ const theme = commonwayTheme({
     'https://github.com/Commonway-System/commonwaysystem.org/edit/main/src/routes/:route',
   footerNote:
     'Commonway System Guidebook \u00b7 A Pattern Language for Roads and Streets',
-  googleAnalyticsId: 'G-VCDS38HY87',
   // Manual sidebar, keyed by route prefix, same shape as SveltePress's
   // default theme. Replace this placeholder structure with the real
   // Functional Classification / Street Typology tree as it firms up.

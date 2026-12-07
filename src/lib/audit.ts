@@ -23,7 +23,7 @@ export interface AuditItem {
   note: string
 }
 
-export const AUDIT_DATE = '2026-10-14'
+export const AUDIT_DATE = '2026-12-06'
 export const CHECKLIST_URL = 'https://specification.website/checklist/'
 
 type Row = [string, Tier, Status, string]
@@ -80,7 +80,7 @@ const sections: Record<string, Row[]> = {
     ['Form labels', R, 'pass', 'The search box, Media filters and every Display setting have visible, programmatically tied labels.'],
     ['Keyboard navigation', R, 'partial', 'Every control is a real link, button or input in a logical order, menus and dialogs close with Escape, and search has Ctrl/Cmd+K. A full keyboard-only walkthrough by a person has not been done yet.'],
     ['Visible focus indicators', R, 'pass', 'A teal focus ring on every interactive element (well above 3:1 on both themes), plus an optional thicker yellow ring in Display settings.'],
-    ['Focus not obscured', C, 'pass', 'scroll-padding keeps focused elements clear of the sticky navbar, the phone "On this page" bar and the cookie notice.'],
+    ['Focus not obscured', C, 'pass', 'scroll-padding keeps focused elements clear of the sticky navbar and the phone "On this page" bar.'],
     ['Skip links', R, 'pass', '"Skip to main content" is the first focusable element on every page and moves focus into <main>.'],
     ['The inert attribute', C, 'pass', 'The search dialog is a modal <dialog>, which makes the rest of the page inert. On phones, the page behind the open menu drawer is marked inert.'],
     ['Semantic HTML and landmarks', R, 'pass', 'header, labelled nav and aside regions, main and footer navigation on every page.'],
@@ -108,20 +108,20 @@ const sections: Record<string, Row[]> = {
     ['HTTPS and TLS', R, 'pass', 'Live: TLS through Cloudflare (Full strict to Netlify), and every http:// address redirects to https://.'],
     ['HSTS (Strict-Transport-Security)', R, 'pass', 'max-age=31536000 with includeSubDomains (includeSubDomains added in this release). Not on the browser preload list.'],
     ['Mixed content and upgrade-insecure-requests', C, 'pass', 'Pages load nothing over http://, and the Content Security Policy includes upgrade-insecure-requests.'],
-    ['Content Security Policy (CSP)', C, 'partial', 'A CSP limits scripts, images and connections to the publication itself plus two named outside sources (Google Analytics after consent and Cloudflare\'s Web Analytics beacon), with frame-ancestors, object-src \'none\' and base-uri. It still allows inline scripts, which the static framework output needs.'],
+    ['Content Security Policy (CSP)', C, 'partial', 'A CSP limits scripts, images and connections to the publication itself plus two named outside sources (the self-hosted Umami analytics server and Cloudflare\'s Web Analytics beacon), with frame-ancestors, object-src \'none\' and base-uri. It still allows inline scripts, which the static framework output needs.'],
     ['Reporting API (Reporting-Endpoints)', C, 'fail', 'No reporting endpoint. Cloudflare adds its own network-error reporting, which reports to Cloudflare, not to the publication.'],
     ['/.well-known/security.txt', C, 'pass', 'Published with an email contact, the Report a Problem page, an expiry date and a canonical address. The expiry (2027-10-01) needs renewing each year.'],
     ['X-Content-Type-Options: nosniff', R, 'pass', 'Sent on every response.'],
     ['Clickjacking protection (frame-ancestors / X-Frame-Options)', R, 'pass', 'CSP frame-ancestors \'self\' and X-Frame-Options: SAMEORIGIN.'],
     ['Fetch Metadata request headers', C, 'na', 'A static publication with no server code to read them.'],
-    ['Cross-origin isolation (COOP / COEP / CORP)', C, 'pass', 'Cross-Origin-Opener-Policy and Cross-Origin-Resource-Policy are same-origin, and Cross-Origin-Embedder-Policy is credentialless, so pages are cross-origin isolated. Checked on a local build with the real headers: search, every image and Google Analytics after Accept still load. The Cloudflare beacon is added at the edge, so it can only be confirmed live.'],
+    ['Cross-origin isolation (COOP / COEP / CORP)', C, 'pass', 'Cross-Origin-Opener-Policy and Cross-Origin-Resource-Policy are same-origin, and Cross-Origin-Embedder-Policy is credentialless, so pages are cross-origin isolated. Checked on a local build with the real headers: search, every image and the Umami analytics script still load. The Cloudflare beacon is added at the edge, so it can only be confirmed live.'],
     ['Referrer-Policy', C, 'pass', 'strict-origin-when-cross-origin.'],
     ['Permissions-Policy', C, 'pass', 'Camera, microphone, location, payment, USB, motion sensors and ad-interest features are all off.'],
-    ['Subresource Integrity (SRI)', C, 'na', 'No third-party script or stylesheet tags in the HTML. Google Analytics is added by script only after consent, and Google changes that file without notice, so it can\'t be pinned with a hash.'],
+    ['Subresource Integrity (SRI)', C, 'pass', 'The only outside script tag is the Umami analytics tracker, served from the publication\'s own self-hosted analytics server, not a third party\'s. No other third-party scripts or stylesheets in the HTML.'],
     ['Digest Fields (Content-Digest, Repr-Digest and Unencoded-Digest)', O, 'fail', 'Not used.'],
     ['Trusted Types', C, 'fail', 'Not enforced.'],
     ['X-XSS-Protection', A, 'pass', 'Not sent.'],
-    ['Cookie attributes: Secure, HttpOnly, SameSite', R, 'pass', 'The publication sets no cookies of its own. Google Analytics sets its cookies only after consent, with SameSite=Lax and Secure, and they are deleted if consent is withdrawn. Settings live in the browser\'s local storage.'],
+    ['Cookie attributes: Secure, HttpOnly, SameSite', R, 'pass', 'The publication sets no cookies, and Umami analytics is cookieless. Settings live in the browser\'s local storage.'],
     ['Clear-Site-Data', O, 'na', 'No accounts, so no sign-out.'],
     ['DNS CAA records', C, 'pass', 'Live since 2026.10.14: CAA records limit certificates to the authorities Cloudflare uses (Let\'s Encrypt, Google Trust Services, SSL.com, Sectigo, DigiCert), for the domain and wildcards. Let\'s Encrypt also covers Netlify\'s certificate behind Cloudflare.'],
     ['DNSSEC', O, 'pass', 'Live since 2026.10.14: the zone is signed by Cloudflare and the DS record is published at the .org registry, so validating resolvers return authenticated answers (the ad flag).'],
@@ -133,7 +133,7 @@ const sections: Record<string, Row[]> = {
     ['/.well-known/openid-configuration', O, 'na', 'Not an identity provider.'],
     ['/.well-known/oauth-authorization-server', O, 'na', 'Not an OAuth server.'],
     ['/.well-known/oauth-protected-resource', O, 'na', 'No protected API.'],
-    ['/.well-known/gpc.json', O, 'pass', 'Published, and the cookie notice treats a Global Privacy Control signal as Decline.'],
+    ['/.well-known/gpc.json', O, 'pass', 'Published. Nothing on the publication sets cookies or tracks readers across sites, so a Global Privacy Control signal is honored by default.'],
     ['/.well-known/api-catalog', C, 'pass', 'A linkset listing the sitemap, the Blog feed, the llms files, the Agent Skills index, the AI Catalog, the OKF bundle and the schemamap. The publication has no APIs of its own.'],
     ['/.well-known/webfinger', O, 'na', 'Not a federated service.'],
     ['/.well-known/apple-app-site-association', O, 'na', 'No iOS app.'],
@@ -195,12 +195,12 @@ const sections: Record<string, Row[]> = {
   ],
   'Privacy': [
     ['Privacy policy', R, 'pass', 'The Privacy Policy is linked from every page\'s footer and names every service involved.'],
-    ['Cookie consent', R, 'pass', 'Google Analytics loads only after a reader chooses Accept. Accept and Decline look the same, nothing is pre-selected, and the footer\'s "Cookie settings" reopens the choice.'],
-    ['Global Privacy Control (GPC)', C, 'pass', 'A GPC signal counts as Decline unless the reader opts in from Cookie settings.'],
-    ['Third-party scripts and privacy', C, 'partial', 'Google Analytics loads only after consent. Cloudflare adds its cookieless Web Analytics beacon to every page. Fonts, channel icons and preview images are all hosted by the publication itself. Both outside services are named in the Privacy Policy.'],
+    ['Cookie consent', R, 'pass', 'No consent banner needed: the publication sets no cookies. Google Analytics was replaced by cookieless, self-hosted Umami on December 6, 2026.'],
+    ['Global Privacy Control (GPC)', C, 'pass', 'Honored by default: nothing on the publication sets cookies or tracks readers across sites.'],
+    ['Third-party scripts and privacy', C, 'pass', 'Umami analytics (self-hosted, cookieless) and Cloudflare\'s cookieless Web Analytics beacon, both named in the Privacy Policy and the CSP. Fonts, channel icons and preview images are all hosted by the publication itself. No ads or tracking pixels.'],
     ['Storage Access API', O, 'na', 'No embedded cross-site content that needs cookies.'],
-    ['Privacy-respecting analytics', C, 'pass', 'Cloudflare Web Analytics gives cookieless, aggregate page counts for every visitor; Google Analytics, which uses cookies, runs only for readers who accept it.'],
-    ['Data minimisation', C, 'pass', 'No accounts, forms or tracking beyond consented analytics. Search runs in the browser and sends nothing anywhere. Settings stay in the reader\'s browser.'],
+    ['Privacy-respecting analytics', C, 'pass', 'Cloudflare Web Analytics and self-hosted Umami, both cookieless and aggregate; Google Analytics removed.'],
+    ['Data minimisation', C, 'pass', 'No accounts, forms or cookies. Analytics record aggregate page views only, with no personal data. Search runs in the browser and sends nothing anywhere. Settings stay in the reader\'s browser.'],
   ],
   'Resilience': [
     ['Custom error pages (404, 500)', R, 'pass', 'A custom "Page not found" page with the normal navigation, a search link and links to every section, served with a real 404 status. It needs JavaScript to show its content; without it the navigation still appears.'],

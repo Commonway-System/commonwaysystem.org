@@ -14,7 +14,6 @@ const BASE = process.env.QA_BASE ?? 'http://127.0.0.1:5180'
 const only = process.argv[2] // optional: run one group
 const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' })
 const p = await b.newPage()
-await p.evaluateOnNewDocument(() => { try { localStorage.setItem('commonway-cookie-consent', 'denied') } catch {} })
 const logs = []
 p.on('console', m => { if (['warn', 'warning', 'error'].includes(m.type())) logs.push(`[${m.type()}] ${m.text().slice(0, 200)}`) })
 p.on('pageerror', e => logs.push(`[pageerror] ${e.message.slice(0, 200)}`))
