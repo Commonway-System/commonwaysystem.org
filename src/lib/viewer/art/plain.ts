@@ -49,6 +49,10 @@ export function plainVehicle(variant: VehicleVariant): string {
   return `<g transform="scale(${k})"><path class="g" d="M -2.3 -3.4 L -1.8 -4.9 H 1.8 L 2.3 -3.4 Z"/><rect class="g" x="-3" y="-3.4" width="6" height="2.5" rx="0.5"/><rect class="g-solid" x="-2.7" y="-0.95" width="0.9" height="0.95" rx="0.2"/><rect class="g-solid" x="1.8" y="-0.95" width="0.9" height="0.95" rx="0.2"/></g>`
 }
 
+/** Outdoor dining: a table between two chairs. */
+export const plainDining = (): string =>
+  '<path class="g-line" d="M0 0 V-2.4 M-2.5 0 V-2.8 M-2.5 -1.5 H-1.5 V0 M2.5 0 V-2.8 M2.5 -1.5 H1.5 V0"/><rect class="g" x="-1.05" y="-2.6" width="2.1" height="0.25"/>'
+
 export function plainItem(type: ItemType, toward: 1 | -1): string {
   switch (type) {
     case 'tree': return '<rect class="g" x="-0.4" y="-8" width="0.8" height="8"/><circle class="g-canopy" cx="0" cy="-13.2" r="5.5"/>'

@@ -486,6 +486,8 @@ Tiers follow the site's three labels.
 
 ## 11. Decisions for Kevin
 
+**All settled December 26, 2026; the list below is kept as asked.** 3: keep the name and explain; 2 lanes normal, up to 4 (transit or turn lanes, general lanes only by serious documented exception); 6 to 8 lanes means Boulevard or Arterial Transit. 4: yes. 5: yes. 6: yes. 7: at tight downtown corners, a protected intersection with a signal, not a roundabout or mini-roundabout. 8: left as is. 9: both rows added. 10: yes, labeled. 11: yes. 12: Kennisbank figures dropped, GOW30 allowed from Amersfoort's copy. 13: yes. The rules are in `docs/decisions.md`.
+
 1. **DONE, December 26, 2026:** NACTO's page is read. It describes a 6 to 8 lane arterial.
 2. **DECIDED, December 26, 2026:** 20 mph.
 3. **NACTO's type is a six- to eight-lane arterial. What changes?** Options: keep the name and explain, rename (the ID stays), or move the wide version to Arterials. Recommend: keep the name and explain, and cite NACTO's Downtown 2-Way Street as the match.

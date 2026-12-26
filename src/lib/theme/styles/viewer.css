@@ -499,6 +499,7 @@ html[data-contrast='high'][data-art] .pvx-sky { background: var(--cw-paper-raise
 
 /* Strip surfaces in the Top down view: the same paint as the slice under
    the cross-section (green bike lanes, red transit lanes, planted strips). */
+.pvx .s-frontage-zone,
 .pvx .s-sidewalk { fill: var(--pvx-p-concrete); }
 .pvx .s-dw { fill: var(--pvx-p-dw); }
 .pvx .s-furnishing { fill: var(--pvx-p-grass); }

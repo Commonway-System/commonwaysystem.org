@@ -428,7 +428,7 @@ Tiers: L legal or standard, E evidence, P precedent.
 
 ## 11. Decisions for Kevin
 
-**First: may the CROW Kennisbank material [S17] be used, and does the answer also cover the CROW handbook on Amersfoort's site [S8]?** No recommendation; this is a rights question. S8 matters more here: the 6.50 m and 7.00 m carriageways, the 6,000 and 10,000 vehicle limits, and in-lane stops as the starting point all come from it.
+**Answered December 26, 2026: Kennisbank [S17] no; the GOW30 guide on Amersfoort's site [S8] yes** (`docs/decisions.md`). The question as asked: may the CROW Kennisbank material [S17] be used, and does the answer also cover the CROW handbook on Amersfoort's site [S8]?** No recommendation; this is a rights question. S8 matters more here: the 6.50 m and 7.00 m carriageways, the 6,000 and 10,000 vehicle limits, and in-lane stops as the starting point all come from it.
 
 1. **Lane width: 11 ft here, against 10 ft on Default?** Recommend yes. NACTO allows 11 ft on bus routes [D3], but its 2025 guide says 10 ft still supports buses at 35 mph or less [S66]. The case for 11 ft rests on agency standards and the bus crash study [S2], so cite those first.
 2. **Buses in mixed traffic by default, bus lanes the exception?** Recommend yes.

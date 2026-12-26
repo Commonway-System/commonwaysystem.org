@@ -5,11 +5,11 @@
 // street by spacing land where the data puts them. Pixels, with objects
 // placed in feet at the street's own scale.
 
-import { barrierRuns, blocksDriveway, crossing, drivewaySpan, isBrick, markingOf, onCrosswalk, onWalkway, parkingBarred, sideStrips, STALL_LENGTH, surfaceOf, WARNING_DEPTH } from '../geometry'
-import type { FrontageType, ItemType, Segment, StreetFeature } from '../types'
+import { BAY_CAR_WIDTH, barrierRuns, bayAt, blocksDriveway, crossing, drivewaySpan, isBrick, isRaisedBuffer, markingOf, onCrosswalk, onWalkway, parkingBarred, roadAfter, sideStrips, STALL_LENGTH, surfaceOf } from '../geometry'
+import type { BayUse, CurbBay, FrontageType, ItemType, Segment, StreetFeature } from '../types'
 import type { Ids } from './core'
 import { artScale, brickJoints, makeStamps, onBikePaint, overlay, patternDefs, place, r2, rect, rng, seedOf } from './core'
-import { barrierTop, bikeLaneSymbol, laneArrow, sharrow, streetItemTop } from './items'
+import { accessibleSymbol, barrierTop, bayWord, bikeLaneSymbol, crosswalkRamp, diners, DINING_STEP, diningTop, laneArrow, RAMP_LENGTH, sharrow, streetItemTop } from './items'
 import { crownRadius, shrubTop } from './nature'
 import type { CyclistVariant, PedestrianVariant } from './people'
 import { cyclistTop, PEDESTRIAN_WIDTH, pedestrianTop } from './people'
@@ -126,6 +126,22 @@ export function drivewaysBeside(features: StreetFeature[], segments: Segment[], 
   })
 }
 
+/** The words painted in a bay (an accessible one gets the symbol, a parking one its stall marks). */
+export const BAY_WORDS: Partial<Record<BayUse, string>> = { 'loading': 'LOADING', 'drop-off': 'DROP-OFF' }
+
+/**
+ * Where a bay's vehicle and its marking go, in feet along the street: the
+ * vehicle at the near end and the marking in what's left, or, in a bay
+ * widened for an access aisle, side by side at the middle.
+ */
+export function bayLayout(bay: CurbBay, vehicle: VehicleVariant, width: number): { vehicle: number, mark: [number, number], aisle: boolean } {
+  const [d0, d1] = [bay.at - bay.length / 2, bay.at + bay.length / 2]
+  if (width > BAY_CAR_WIDTH + 2)
+    return { vehicle: bay.at, mark: [d0, d1], aisle: true }
+  const len = VEHICLE_LENGTH[vehicle]
+  return { vehicle: d0 + 0.7 + len / 2, mark: [d0 + len + 1.4, d1], aisle: false }
+}
+
 export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { left: FrontageType, right: FrontageType }, features: StreetFeature[], seed: number, segments: Segment[] = cols.map(c => c.s)): string {
   const L = b.h / b.S
   const a0 = b.at - L / 2
@@ -194,7 +210,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
           s += rect(x, Y(a), 1, b.S, 'p-joint')
       }
     }
-    else if (t === 'sidewalk' && surfaceOf(c.s) === 'concrete') {
+    else if ((t === 'sidewalk' || t === 'frontage-zone') && surfaceOf(c.s) === 'concrete') {
       const first = Math.floor(a0 / 5) * 5
       for (let a = first, k = 0; a < a0 + L; a += 5, k++) {
         if (Math.abs(Math.round(a / 5)) % 2)
@@ -227,7 +243,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
         }
       }
     }
-    else if (t === 'buffer' && !c.items.some(i => i.type === 'barrier')) {
+    else if (t === 'buffer' && !isRaisedBuffer(c.s) && !c.items.some(i => i.type === 'barrier')) {
       // A painted buffer: chevrons between its two edge stripes (drawn
       // with the markings below, centered `sm` inside each edge), ending on
       // them; none across a driveway opening.
@@ -239,6 +255,15 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
         s += `<path class="mkl" d="M${r2(c.x0 + sm)} ${r2(Y(a) + w - sm)} L${r2(c.x1 - sm)} ${r2(Y(a) + sm)}" stroke-width="${r2(Math.max(1, 0.33 * b.S))}" style="stroke:var(--pvx-p-white)"/>`
       }
     }
+  }
+
+  // A detectable edge: rows of low domes a foot or a cane can feel.
+  for (const c of cols) {
+    if (c.s.variant !== 'detectable-edge')
+      continue
+    const w = c.x1 - c.x0
+    for (const k of w > 6 ? [0.3, 0.7] : [0.5])
+      s += `<path d="M${r2(c.x0 + w * k)} ${r2(b.y + 2)}V${r2(y1)}" stroke-dasharray="0 ${r2(Math.max(0.5 * b.S, 4))}" stroke-width="${r2(Math.max(1.6, 0.25 * b.S))}" style="fill:none;stroke:var(--pvx-ink-soft);stroke-linecap:round"/>`
   }
 
   // A brick parking lane or buffer is plain asphalt across a driveway opening on its side.
@@ -313,11 +338,17 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     // Every buffer has a white stripe down each side, just inside its edge.
     // A driveway opening breaks the painted lines of a parking lane or buffer on its side.
     const gaps = [...(a.type === 'parking' || a.type === 'buffer' ? openings(idx(cols[i])) : []), ...(c.type === 'parking' || c.type === 'buffer' ? openings(idx(cols[i + 1])) : [])]
-    if (a.type === 'buffer' || c.type === 'buffer') {
+    if (isRaisedBuffer(a) || isRaisedBuffer(c)) {
+      // Paved at sidewalk level: no paint.
+    }
+    else if (a.type === 'buffer' || c.type === 'buffer') {
       if (a.type === 'buffer')
         s += broken(x - mw, 'p-white', gaps, true)
       if (c.type === 'buffer')
         s += broken(x + mw, 'p-white', gaps, true)
+    }
+    else if (lane(a.type) && lane(c.type) && a.marking === 'none' && c.marking === 'none') {
+      // A roadway with no center line.
     }
     else if (lane(a.type) && lane(c.type)) {
       if (a.type === 'turn-lane' || c.type === 'turn-lane')
@@ -390,6 +421,29 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     }
   }
 
+  // Curb bays: past a bay's ends the strip is planted at sidewalk height, or
+  // an open curb lane with a painted line across each end of the bay.
+  for (const c of cols) {
+    if (!c.s.bays?.length)
+      continue
+    const w = c.x1 - c.x0
+    const after = roadAfter(segments, idx(c))
+    const ends = c.s.bays.map(bay => [bay.at - bay.length / 2, bay.at + bay.length / 2]).filter(([d0, d1]) => d1 > a0 && d0 < a0 + L)
+    if (c.s.betweenBays === 'street') {
+      for (const d of ends.flat())
+        s += `<path class="mkl" d="M${r2(c.x0)} ${r2(Y(d))}H${r2(c.x1)}" stroke-width="${r2(mw)}" style="stroke:var(--pvx-p-white)"/>`
+      continue
+    }
+    for (const [d0, d1] of ends) {
+      for (const [p, q] of [[a0, d0], [d1, a0 + L]]) {
+        if (q - p < 0.1)
+          continue
+        s += rect(c.x0, Y(p), w, (q - p) * b.S, 'p-grass') + speckles(c.x0, c.x1, Y(p), Y(q), b.S, seedOf(c.s.id, 'fill', p === a0 ? 0 : 1)) + planted(ids, c.x0, Y(p), w, (q - p) * b.S)
+        s += rect(after ? c.x1 - curbW : c.x0, Y(p), curbW, (q - p) * b.S, 'p-curb', 'class="o"') + rect(c.x0, p === a0 ? Y(q) - curbW : Y(p), w, curbW, 'p-curb', 'class="o"')
+      }
+    }
+  }
+
   // Parking stalls: a white T at each stall line, laid in white bricks on
   // the edge nearest the travel lane (inside the mountable curb, if any).
   cols.forEach((c, i) => {
@@ -410,7 +464,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     const barX = streetLeft ? c.x0 + inset : c.x1 - inset - tb
     const stemX = streetLeft ? barX + tb : barX - 2.5 * b.S
     for (let a = Math.floor(a0 / STALL_LENGTH) * STALL_LENGTH; a <= a0 + L + 2; a += STALL_LENGTH) {
-      if (parkingBarred(features, segments, idx(c), a - 2, a + 2))
+      if (parkingBarred(features, segments, idx(c), a - 2, a + 2) || (c.s.bays?.length && bayAt(c.s, a)?.use !== 'parking'))
         continue
       for (const [x, y, w, h] of [[barX, Y(a - 2), tb, 4 * b.S], [stemX, Y(a) - tb / 2, 2.5 * b.S, tb]])
         s += `<rect class="mk-fill-white" x="${r2(x)}" y="${r2(y)}" width="${r2(w)}" height="${r2(h)}"/>` + (bricks && isBrick(c.s) ? rect(x, y, w, h, bricks.fill) : '')
@@ -432,6 +486,17 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     if (!crossed.length)
       continue
     crossings.push([f.at - len / 2 - 1, f.at + len / 2 + 1])
+    if (f.type === 'raised-crosswalk') {
+      // The raised table, level with the sidewalk, and a ramp up to it at each side of every lane.
+      for (const i of crossed) {
+        const [c0, cw] = [cols[i].x0, cols[i].x1 - cols[i].x0]
+        s += rect(c0 - curbW, Y(f.at - len / 2), cw + 2 * curbW, len * b.S, surface(cols[i].s))
+        if (LANES.has(cols[i].s.type)) {
+          s += place(c0 + cw / 2, Y(f.at - len / 2 - RAMP_LENGTH / 2), b.S, crosswalkRamp(cw / b.S))
+            + place(c0 + cw / 2, Y(f.at + len / 2 + RAMP_LENGTH / 2), b.S, `<g transform="rotate(180)">${crosswalkRamp(cw / b.S)}</g>`)
+        }
+      }
+    }
     const xa = cols[crossed[0]].x0
     const xb = cols[crossed.at(-1)!].x1
     for (let x = xa + b.S; x < xb - b.S; x += 4 * b.S) {
@@ -444,9 +509,9 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     }
     // Detectable warnings: yellow truncated domes, 2 ft deep, at each edge
     // where the crosswalk leaves a walkable strip.
-    for (const { i, edge } of warnings) {
+    for (const { i, edge, depth } of warnings) {
       const c = cols[i]
-      const d = Math.min(WARNING_DEPTH * b.S, c.x1 - c.x0)
+      const d = Math.min(depth * b.S, c.x1 - c.x0)
       const x0 = edge === 'end' ? c.x1 - d : c.x0
       s += `<rect class="s-dw" x="${r2(x0)}" y="${r2(Y(f.at - len / 2))}" width="${r2(d)}" height="${r2(len * b.S)}"/>`
       const step = Math.max(0.5 * b.S, 4)
@@ -465,6 +530,14 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
   for (const c of cols) {
     const list = c.s.items ?? []
     const t2 = c.s.type
+    // Outdoor dining: a table every DINING_STEP ft, some seats taken.
+    if (t2 === 'frontage-zone' && c.s.variant === 'dining') {
+      const sd = seedOf(c.s.id, 'dining')
+      for (let n = Math.ceil((a0 - 3) / DINING_STEP); n * DINING_STEP < a0 + L + 3; n++) {
+        const who = diners(sd, n)
+        itemsMarkup += place((c.x0 + c.x1) / 2, Y(n * DINING_STEP), b.S, stamps.use(`${c.s.id}|dining|${who}`, () => diningTop(sd, who)))
+      }
+    }
     for (const it of c.items) {
       const spec = list.find(i => i.type === it.type)
       const toward = it.x < (b.left + b.right) / 2 ? 1 : -1
@@ -485,7 +558,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
       }
       // Nothing stands on a crosswalk's walkway or a driveway apron, and no
       // tree within the clear-view distance beside a driveway.
-      const keep = (a: number) => !(t2 === 'furnishing' && onWalkway(features, a)) && !drivewaysBeside(features, segments, idx(c)).some(({ f }) => {
+      const keep = (a: number) => !((t2 === 'furnishing' || (t2 === 'buffer' && step)) && onWalkway(features, a)) && !drivewaysBeside(features, segments, idx(c)).some(({ f }) => {
         const [d0, d1] = drivewaySpan(f)
         return (t2 === 'furnishing' && a >= d0 - APRON_FLARE && a <= d1 + APRON_FLARE) || (it.type === 'tree' && blocksDriveway([f], segments, idx(c), a))
       })
@@ -499,6 +572,8 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
 
   // People and vehicles, kept out from under the crowns where they can be.
   let users = ''
+  // Words and symbols painted in curb bays go over the crowns: they have to be read.
+  let bayMarks = ''
   const blocked = (cx: number) => crowns.map(k => crownSpan(cx, k.x, k.along, k.R, b.S)).filter((v): v is [number, number] => v !== null)
   // The first spot (seeded order) where a `len`-foot object fits clear of crowns and other things.
   const findSpot = (cx: number, len: number, taken: [number, number][], key: string, partial = false, throughCrossings = false): number | null => {
@@ -536,7 +611,21 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     }
     else if (u?.kind === 'vehicle') {
       const len = VEHICLE_LENGTH[u.variant]
-      if (VEHICLE_WIDTH[u.variant] * b.S <= c.x1 - c.x0 + 2 * b.S) {
+      const bay = c.s.bays?.length ? bayAt(c.s, b.at) : undefined
+      if (bay) {
+        const spot = bayLayout(bay, u.variant, (c.x1 - c.x0) / b.S)
+        const after = roadAfter(segments, idx(c))
+        const vx = spot.aisle ? (after ? c.x1 - (BAY_CAR_WIDTH * b.S) / 2 : c.x0 + (BAY_CAR_WIDTH * b.S) / 2) : cx
+        users += place(vx, Y(spot.vehicle), b.S, vehicleTop(u.variant, seedOf(c.s.id, 'car'), u.toward))
+        // The marking, in the part of the bay the slice shows.
+        const [m0, m1] = [Math.max(spot.mark[0], a0 + 0.5), Math.min(spot.mark[1], a0 + L) - 0.5]
+        const word = BAY_WORDS[bay.use]
+        if (bay.use === 'accessible' && (spot.aisle || m1 - m0 > 4.6))
+          bayMarks += place(spot.aisle ? (after ? c.x0 : c.x1) + ((after ? 1 : -1) * (c.x1 - c.x0 - BAY_CAR_WIDTH * b.S)) / 2 : cx, spot.aisle ? Y(bay.at) : Y((m0 + m1) / 2), b.S, accessibleSymbol())
+        else if (word && m1 - m0 > 5)
+          bayMarks += place(cx, Y((m0 + m1) / 2), b.S, bayWord(word, Math.min(3, (m1 - m0) / (word.length * 0.72 + 0.7)), true))
+      }
+      else if (VEHICLE_WIDTH[u.variant] * b.S <= c.x1 - c.x0 + 2 * b.S) {
         // A car in a marked parking lane sits in the stall nearest the cut.
         const stall = Math.round((b.at - STALL_LENGTH / 2) / STALL_LENGTH) * STALL_LENGTH + STALL_LENGTH / 2
         const a = t === 'parking' && markingOf(c.s) === 'stalls'
@@ -547,7 +636,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
           users += place(cx, Y(a), b.S, vehicleTop(u.variant, seedOf(c.s.id, 'car'), u.toward))
         }
       }
-      if (LANES.has(t)) {
+      if (LANES.has(t) && c.s.marking !== 'none') {
         // A shared lane gets its sharrow; any other lane, a direction arrow.
         const shared = markingOf(c.s) === 'sharrow'
         const a = findSpot(cx, shared ? 10 : 7, taken, `${c.s.id}|arrow`)
@@ -593,7 +682,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
   }
 
   // Vehicles and people first, so crowns pass over them; the slice stays drawn in Simplified view (it is already a plan diagram).
-  const art = `<g class="art art--slice">${stamps.defs()}${users}${itemsMarkup}</g>`
+  const art = `<g class="art art--slice">${stamps.defs()}${users}${itemsMarkup}${bayMarks}</g>`
   return `<defs><clipPath id="${clip}"><rect x="0" y="${r2(b.y)}" width="${r2(b.w)}" height="${r2(b.h)}"/></clipPath></defs>${patternDefs(ids)}<g clip-path="url(#${clip})">${s}${art}</g>`
     + `<rect x="0.5" y="${r2(b.y)}" width="${r2(b.w - 1)}" height="${r2(b.h)}" style="fill:none;stroke:var(--pvx-cut-line);stroke-width:1"/>`
 }

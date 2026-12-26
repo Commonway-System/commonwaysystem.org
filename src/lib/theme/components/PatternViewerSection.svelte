@@ -1,8 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import type { CyclistVariant, Measure, PedestrianVariant, SceneBox, SceneColumn, SliceColumn, VehicleVariant } from '$lib/viewer/art'
-  import { artScale, CROSSING_POOL, CROSSING_WIDTH, cyclist, fillOf, frontage, groundCut, isRaisedSegment, surfaceY, laneVehicle, makeIds, measureText, measureWith, PEDESTRIAN_POOL, PEDESTRIAN_WIDTH, pedestrian, pedestrianSide, place, plainCyclist, plainItem, plainPedestrian, plainPedestrianSide, plainVehicle, rng, seedOf, sky, slice, streetItem, vehicle } from '$lib/viewer/art'
-  import { crossing, drivewaysAt, isBrick, onCrosswalk, parkingBarred, spread, WARNING_DEPTH, widthsAt } from '$lib/viewer/geometry'
+  import { artScale, CROSSING_POOL, CROSSING_WIDTH, cyclist, dining, fillOf, frontage, groundCut, isRaisedSegment, surfaceY, laneVehicle, makeIds, measureText, measureWith, PEDESTRIAN_POOL, PEDESTRIAN_WIDTH, pedestrian, pedestrianSide, place, plainCyclist, plainDining, plainItem, plainPedestrian, plainPedestrianSide, plainVehicle, rng, seedOf, sky, slice, streetItem, vehicle } from '$lib/viewer/art'
+  import { BAY_CAR_WIDTH, BAY_LABELS, bayAt, crossing, drivewaysAt, isBrick, isSqueezed, isWalkable, onCrosswalk, parkingBarred, resolveBays, roadAfter, spread, widthsAt } from '$lib/viewer/geometry'
   import { layoutAnnotations } from '$lib/viewer/section-layout'
   import { formatLength } from '$lib/viewer/state'
   import type { RendererProps, Segment } from '$lib/viewer/types'
@@ -53,7 +53,7 @@
     }
   })
 
-  const config = $derived(entry.config?.kind === 'street' ? entry.config : undefined)
+  const config = $derived(entry.config?.kind === 'street' ? resolveBays(entry.config) : undefined)
   const section = $derived(config?.sections?.find(s => s.id === cut) ?? config?.sections?.[0])
 
   // Which segments each callout number points at.
@@ -82,15 +82,29 @@
     // Cut through a driveway, a planting strip on its side is the driveway
     // apron, and a buffer there loses its posts and barrier.
     const onDrive = (i: number) => drivewaysAt(config.features, config.segments, i, section?.at ?? -1).length > 0
+    // On a raised crosswalk the lanes come up to the sidewalk's height.
+    const onRaised = onCrosswalk(config.features?.filter(f => f.type === 'raised-crosswalk'), section?.at ?? -1)
+    // A strip of curb bays is named for the bay at the cut; a planting strip
+    // squeezed by a wider bay there stands empty.
+    const here = (s: Segment, wd: number): Segment => {
+      if (onRaised && !isWalkable(s))
+        s = { ...s, level: 'sidewalk' }
+      if (s.bays?.length) {
+        const bay = bayAt(s, section?.at ?? -1)
+        const [label, shortLabel] = bay ? BAY_LABELS[bay.use] : ['Curb lane', 'Curb lane']
+        return { ...s, label, shortLabel, vehicle: s.vehicle ?? (bay?.use === 'loading' ? 'truck' : undefined) }
+      }
+      return isSqueezed(s, wd) ? { ...s, items: [] } : s
+    }
     const segs = config.segments.map((s, i) => ({
       s: onWalk
-        ? s.type === 'furnishing' ? { ...s, type: 'sidewalk' as const, items: [], label: 'Walkway' } : s.type === 'buffer' ? { ...s, items: (s.items ?? []).filter(it => it.type !== 'barrier') } : s
+        ? s.type === 'furnishing' ? { ...s, type: 'sidewalk' as const, items: [], label: 'Walkway', shortLabel: undefined } : s.type === 'buffer' ? { ...s, items: (s.items ?? []).filter(it => it.type !== 'barrier' && !(it.type === 'bollard' && it.spacing)) } : s
         : onDrive(i)
           ? s.type === 'furnishing' ? { ...s, variant: 'apron', items: [], label: 'Driveway apron', shortLabel: 'Apron' } : s.type === 'buffer' ? { ...s, items: [], ...(isBrick(s) ? { surface: 'asphalt' as const } : {}) } : s.type === 'parking' && isBrick(s) ? { ...s, surface: 'asphalt' as const } : s
           : s,
       src: s,
       wd: widths[i],
-    })).filter(x => x.wd > 0.05)
+    })).filter(x => x.wd > 0.05).map(x => ({ ...x, s: here(x.s, x.wd) }))
     const total = segs.reduce((a, x) => a + x.wd, 0)
     const front = { left: config.frontage?.left ?? 'lawn', right: config.frontage?.right ?? 'lawn' } as const
     const frontW = (kind: string) => kind === 'buildings' ? Math.max(16, Math.min(width * 0.08, 90)) : Math.max(12, Math.min(width * 0.05, 64))
@@ -253,9 +267,9 @@
     for (const f of config?.features ?? []) {
       if (!onCrosswalk([f], section?.at ?? -1))
         continue
-      for (const { i, edge } of crossing(f, cols.map((c, n) => ({ i: n, s: c.s }))).warnings) {
+      for (const { i, edge, depth } of crossing(f, cols.map((c, n) => ({ i: n, s: c.s }))).warnings) {
         const c = cols[i]
-        const d = Math.min(WARNING_DEPTH * L.scale, c.x1 - c.x0)
+        const d = Math.min(depth * L.scale, c.x1 - c.x0)
         const t = Math.max(1.5, 0.12 * L.scale)
         const y = surfaceY(c, b)
         scene += `<rect x="${(edge === 'end' ? c.x1 - d : c.x0).toFixed(2)}" y="${(y - t).toFixed(2)}" width="${d.toFixed(2)}" height="${t.toFixed(2)}" style="fill:var(--pvx-p-dw)"/>`
@@ -270,7 +284,8 @@
       objects += place(x, y, gs, art)
       plain += place(x, y, gs, simple)
     }
-    let wheelchairPlaced = false
+    // A wheelchair user beside the car in an accessible space is that drawing's one.
+    let wheelchairPlaced = cols.some(c => c.wd > BAY_CAR_WIDTH + 2 && bayAt(c.src, section?.at ?? -1)?.use === 'accessible')
     let crossingWheelchair = false
     // Who's on each strip, so the slice below shows the same people and vehicles.
     const sliceCols: SliceColumn[] = []
@@ -287,7 +302,7 @@
     }
     cols.forEach((c, i) => {
       const t = c.s.type
-      const sc: SliceColumn = { s: c.src, x0: c.x0, x1: c.x1, items: itemXs({ ...c, s: c.src }, L.scale) }
+      const sc: SliceColumn = { s: c.src, x0: c.x0, x1: c.x1, items: isSqueezed(c.src, c.wd) ? [] : itemXs({ ...c, s: c.src }, L.scale) }
       sliceCols.push(sc)
       // Items first, so people and vehicles stand in front of trees and poles.
       // A walkway (a planting strip cut at a crosswalk) stands empty in front view.
@@ -295,7 +310,11 @@
         const toward = it.x < roadMid ? 1 : -1
         put(it.x, c.y, streetItem(ids, it.type, seedOf(c.s.id, it.type), toward), plainItem(it.type, toward))
       }
-      if (t === 'sidewalk') {
+      if (t === 'frontage-zone') {
+        if (c.s.variant === 'dining')
+          put(c.cx, c.y, dining(seedOf(c.s.id, 'dining')), plainDining())
+      }
+      else if (t === 'sidewalk') {
         // A walkway cut at a crosswalk: the people on it are crossing the
         // street, so they're drawn from the side, heading toward the road.
         const crossing = c.s !== c.src
@@ -324,12 +343,21 @@
         // No one parks on a crosswalk, or across a driveway and the stretch
         // kept clear beside it: the lane is drawn empty there.
       }
+      else if (c.src.bays?.length && !bayAt(c.src, section?.at ?? -1)) {
+        // Between two bays on an open curb lane: nobody parks.
+      }
       else if (t === 'travel-lane' || t === 'turn-lane' || t === 'parking' || t === 'transit-lane') {
         const seed = seedOf(c.s.id, 'car')
         const v: VehicleVariant = c.s.vehicle ?? (t === 'transit-lane' ? 'bus' : laneVehicle(seed))
         const toward = t === 'parking' ? laneDir(i) : c.s.direction !== 'outbound'
         sc.users = { kind: 'vehicle', variant: v, toward }
-        put(c.cx, c.y, vehicle(v, seed, toward), plainVehicle(v))
+        // In a bay wider than a car, it parks on the travel lane's side and
+        // the rest is the access aisle, with a wheelchair user on it.
+        const aisle = c.src.bays?.length && c.wd > BAY_CAR_WIDTH + 2 && config ? (roadAfter(config.segments, config.segments.indexOf(c.src)) ? 1 : -1) : 0
+        const cx = aisle ? (aisle > 0 ? c.x1 : c.x0) - (aisle * BAY_CAR_WIDTH * L.scale) / 2 : c.cx
+        put(cx, c.y, vehicle(v, seed, toward), plainVehicle(v))
+        if (aisle && bayAt(c.src, section?.at ?? -1)?.use === 'accessible')
+          put((aisle > 0 ? c.x0 : c.x1) + (aisle * (c.wd - BAY_CAR_WIDTH) * L.scale) / 2, c.y, pedestrian('wheelchair', seedOf(c.s.id, 'aisle')), plainPedestrian('wheelchair'))
       }
       else if (t === 'bike-lane' || t === 'protected-bike-lane') {
         const seed = seedOf(c.s.id, 'bike')

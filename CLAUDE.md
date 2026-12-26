@@ -74,7 +74,7 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress: Collector guidance tables and drawings
 
-Five Collector patterns are researched and waiting to be built, **starting with Downtown Thoroughfare**. Read `docs/engineering/collector-buildout.md` first: status, steps, open decisions, viewer gaps, and corrections waiting on live pages. The research is in `docs/review/collectors/`.
+Four Collector patterns are researched and waiting to be built, **starting with Collector Transit** (Downtown Thoroughfare is done). Read `docs/engineering/collector-buildout.md` first, from "Collector Transit: start here": status, steps, open decisions, what worked last time, viewer gaps, and corrections waiting on live pages. The research is in `docs/review/collectors/`.
 
 ## The `guide-page` skill
 

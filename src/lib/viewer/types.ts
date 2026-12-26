@@ -80,6 +80,8 @@ export const CONFIG_COMPACT_LABELS: Record<ConfigId, string> = {
 
 export type SegmentType =
   | 'sidewalk'
+  /** At sidewalk level between a building and the walking zone; `variant: 'dining'` puts outdoor tables on it. */
+  | 'frontage-zone'
   | 'furnishing'
   | 'curb'
   | 'parking'
@@ -135,7 +137,9 @@ export type Surface = 'asphalt' | 'green' | 'red' | 'concrete' | 'pavers' | 'bri
  * an arrow; nothing else is marked. 'sharrow' is the shared lane marking for
  * a travel lane bicycles share with cars (a bicycle boulevard). 'stalls' is
  * for a parking lane: a white T at each stall line (STALL_LENGTH apart), on
- * the edge nearest the travel lane.
+ * the edge nearest the travel lane. 'none' set on two neighboring travel
+ * lanes also leaves out the line between them and their arrows (a Dutch
+ * roadway with no center line).
  */
 export type Marking = 'bike-symbol' | 'sharrow' | 'stalls' | 'none'
 
@@ -165,13 +169,33 @@ export type PersonVariant = 'walker' | 'walker-dress' | 'adult-child' | 'wheelch
  */
 export type LaneVehicle = 'sedan' | 'suv' | 'bus' | 'truck'
 
+/** What a curb bay is for. */
+export type BayUse = 'loading' | 'accessible' | 'drop-off' | 'parking'
+
+/**
+ * One bay in a parking lane. A loading bay gets a box truck and the painted
+ * word, an accessible one a parked car and the wheelchair symbol, a drop-off
+ * bay a car and the word, a parking bay a white T at each stall line.
+ */
+export interface CurbBay {
+  use: BayUse
+  /** Middle of the bay, feet along the street. */
+  at: number
+  /** Feet along the street at the bay's full width. */
+  length: number
+}
+
 export interface Segment {
   /** Stable within a pattern's data file: the "what changed" comparison matches segments by id. */
   id: string
   type: SegmentType
   /** Feet. */
   width: number
-  /** Free-form refinement of the type ("painted", "raised", "flex-post"). */
+  /**
+   * Free-form refinement of the type ("painted", "raised", "flex-post"). Two are drawn:
+   * 'dining' on a frontage zone, and 'detectable-edge' on a curb strip (a narrow
+   * strip a foot or a cane can feel, between walking and riding).
+   */
   variant?: string
   direction?: Direction
   items?: SegmentItem[]
@@ -192,6 +216,15 @@ export interface Segment {
   people?: PersonVariant[]
   /** Lanes: the vehicle drawn in the cross-section and its slice. */
   vehicle?: LaneVehicle
+  /**
+   * Parking lanes only: the strip is a bay only over these stretches, and
+   * planted at sidewalk height everywhere else, like a curb extension (so a
+   * street with bays needs no curb extension override at its crosswalk). A
+   * shape override over the same stretch can still widen a bay.
+   */
+  bays?: CurbBay[]
+  /** With `bays`: what lies between them. 'street' leaves the curb lane open at its own level, with the bays only painted. */
+  betweenBays?: 'planting' | 'street'
 }
 
 // ---------------------------------------------------------------------------
@@ -249,7 +282,8 @@ export interface StreetFeature {
 // ---------------------------------------------------------------------------
 // Layer 3: features that change the street's shape over a stretch
 
-export type OverrideType = 'curb-extension' | 'pinch-point' | 'chicane' | 'turn-pocket' | 'median-break' | 'median-start'
+/** 'wide-bay' widens a curb bay (an accessible space). 'curb-bay' is made by resolveBays() from a strip's `bays`; don't write it by hand. */
+export type OverrideType = 'curb-extension' | 'pinch-point' | 'chicane' | 'turn-pocket' | 'median-break' | 'median-start' | 'wide-bay' | 'curb-bay'
 
 export interface ShapeOverride {
   id: string

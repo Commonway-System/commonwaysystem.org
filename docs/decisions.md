@@ -37,6 +37,11 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - A Pattern viewer's NACTO and Complete Streets rungs start from the Baseline street and change only what that source says for the pattern (first used on Industrial Collector). (2026-10-21)
 - On Industrial Collector, every bike lane without parking beside it runs next to the sidewalk, behind the planting strip, on the NACTO and Complete Streets rungs too: next to the travel lanes is too close on a truck street. Two-way bike lanes are offered on those rungs as well, rated highly discouraged. (2026-10-21)
 - Downtown Thoroughfare is 20 mph, not the Collector default of 30: NACTO's *City Limits* (2020) puts two-lane downtown two-way streets at 20. (2026-12-26)
+- Downtown Thoroughfare has two lanes as the normal street and never more than four. The third and fourth lanes should be transit or turn lanes; general traffic lanes there need a serious documented exception. A street that truly needs 6 to 8 lanes is not a Collector: the page points to Boulevard or Arterial Transit. The name stays, and the page says NACTO's street of the same name is a 6 to 8 lane arterial. (2026-12-26)
+- Downtown Thoroughfare volume: 6,000 vehicles a day is the normal ceiling, 6,000 to 9,000 needs a documented reason and stronger crossings, and above 9,000 the through traffic is cut or moved, or the street is planned as an Arterial. (2026-12-26)
+- Downtown Thoroughfare curb: no general parking by default. Bus stops, accessible spaces, drop-off and loading come first; short-stay parking is discouraged, and highly discouraged on both sides. (2026-12-26)
+- Roundabouts stay the default, with one named exception: at tight downtown corners on a Downtown Thoroughfare, where a roundabout or mini-roundabout is impractical, use a protected intersection with a signal: a walk phase every cycle, short cycles, a head start for people walking and biking, and no turn on red. (2026-12-26)
+- Two-way is the default on a Downtown Thoroughfare, for access and slower traffic; the page says plainly that crash studies don't show it is safer than one-way. (2026-12-26)
 - Two-way paths are allowed in two cases, as exceptions to the one-way bike lane rule: a path in its own right of way (Bike Highway, Multi-Use Trail), and a path beside a rural road outside towns, with planned crossings at both ends. Beside a street with driveways, a bike highway switches to one-way lanes on each side. (2026-12-26)
 
 ## Privacy and analytics
@@ -69,7 +74,8 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - Advocacy sources are cited for what they argue, not as evidence.
 - Recheck a Related Media item's endorsement status (Aligned or Context-only) whenever its page is substantially re-researched. A media item belongs on the page it supports most; propose untagging off-topic items rather than leaving them.
 - No vendor-produced media in the Gallery: skip videos, podcasts and articles whose point is to sell a product (for example a tree-soil manufacturer's own videos). A university, agency, journal or independent-creator item on the same topic is fine. (2026-10-22)
-- CROW: don't open or scrape CROW's own sites (crow.nl, the Kennisbank), whose notice bars AI training use and opts out of text and data mining. Take Dutch figures from documents that governments and other publishers are allowed to share. (2026-12-26)
+- CROW: don't open or scrape CROW's own sites (crow.nl, the Kennisbank), whose notice bars AI training use and opts out of text and data mining. Take Dutch figures from documents that governments and other publishers are allowed to share. (2026-12-26) Confirmed by name: CROW's GOW30 guide (May 2023), from the city of Amersfoort's site. (2026-12-26)
+- City street design guides may fill the Complete Streets column of a guidance table, each labeled as a city guide, because the coalition itself publishes no dimensions. (2026-12-26)
 - Never get past a bot wall (Cloudflare checks and the like). Use another source, or ask Kevin for the page text.
 
 ## Open items

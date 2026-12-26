@@ -119,6 +119,8 @@ The Stockholm Declaration, agreed at the 2020 global ministerial conference on r
 
 CS holds Collectors to 30 mph. It allows 35 mph only where bike facilities have rigid, crash-protective separation, such as a concrete barrier or permanent curb, not flexible posts.
 
+One Collector pattern sits lower. A [Downtown Thoroughfare](/patterns/collectors/downtown-thoroughfare/) runs at 20 mph, because so many people walk and cross there.
+
 - Seattle's street design manual prefers curb medians where speeds are expected to exceed 30 mph, treats flexible delineators as temporary, and calls for permanent separation where volumes and speeds are higher.<Citation index={17} />
 - FHWA's separated bike lane guide treats delineator posts and rigid barriers as different options, chosen partly by traffic speed, and notes the posts' durability problems.<Citation index={18} />
 - Dutch practice draws the line at the same speed: distributor roads at this speed class call for physical separation between cars and bikes.<Citation index={19} />

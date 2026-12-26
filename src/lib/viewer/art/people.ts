@@ -258,6 +258,22 @@ export function pedestrianSide(variant: PedestrianVariant, seed: number, towardR
   return towardRight ? s : `<g transform="scale(-1 1)">${s}</g>`
 }
 
+/** A person sitting on a chair seat 1.5 ft up, seen from the side and facing +x (`towardRight`) or -x: at a café table. */
+export function seatedSide(seed: number, towardRight: boolean): string {
+  const o = look(seed)
+  const c = o.tone
+  let s = limb([[-0.1, -1.75], [0.85, -1.75], [0.95, -0.25]], c, 0.36) + ellipse(1.08, -0.12, 0.24, 0.11, c)
+  s += path('M-0.32 -3.75 Q-0.48 -3.65 -0.42 -3.3 L-0.36 -1.6 L0.26 -1.6 L0.34 -3.2 Q0.36 -3.7 0.14 -3.75 Z', c)
+  s += limb([[0, -3.5], [0.4, -2.75], [1.0, -2.65]], c, 0.22)
+  s += headSide(o, -4.3)
+  return towardRight ? s : `<g transform="scale(-1 1)">${s}</g>`
+}
+
+/** The same person from above, facing +x (`towardRight`) or -x. */
+export function seatedTop(seed: number, towardRight: boolean): string {
+  return `<g transform="rotate(${towardRight ? -90 : 90})">${personTopBody(look(seed).tone)}</g>`
+}
+
 /** Shoulders and head from above; the head carries a thin ring so it reads against the shoulders. */
 function personTopBody(tone: string): string {
   return ellipse(0.35, 0.35, 0.85, 0.45, 'shadow') + ellipse(0, 0, 0.8, 0.4, tone, PO)

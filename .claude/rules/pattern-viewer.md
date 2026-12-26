@@ -9,7 +9,7 @@ paths:
 
 # Pattern viewer
 
-**Next up (2026.12.26):** drawings for five Collectors, which need new strip types (path, verge, ditch, café zone, boarding island). See `docs/engineering/collector-buildout.md`.
+**Next up (2026.12.26):** drawings for four Collectors, which need new strip types (path, verge, ditch, boarding island). See `docs/engineering/collector-buildout.md`.
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
@@ -95,3 +95,15 @@ The viewer has three drawing styles, chosen by the reader in the Drawing control
 **Adding a drawn object now means:** token paints only, then check all three styles in both themes.
 
 **Contrast and limits (2026.11.11).** Zone band text on fill, light / dark, computed from the tokens (Muted, Ink, Print): Pedestrian 9.40 / 6.41, 16.70 / 14.51, 12.54 / 15.28; Bicycle 8.28 / 5.96, 13.63 / 9.02, 5.57 / 5.57; Transit 8.65 / 6.19, 11.66 / 9.40, 4.78 / 8.20; Vehicle 6.83 / 5.43, 13.98 / 11.53, 7.30 / 6.31. In Print, paper-colored paint on the teal bike lane was 2.86:1 light and 2.36:1 dark, so paint on a green bike lane goes through `onBikePaint()` / `ON_BIKE_STYLE` (core.ts): a wrapper that re-points `--pvx-p-white` and `--pvx-p-yellow` at `--pvx-on-bike-white` / `-yellow`, which only Print sets apart (dark ink 4.38:1 light, dark paper 5.89:1 dark). Used for the bike symbol and arrow, a two-way lane's center dots and a conflict marking's edge dots, in the slice and the Top down tab; the conflict dots are drawn again in plain paint over each asphalt gap. Any new paint on a bike lane must use it. Forced colors was looked at once per style in Chrome's emulation (light, dark, and the mismatched case): text, dimension lines and the outlined zone band stay readable. Not checked: a real Windows high-contrast session, a screen reader, real touch devices, Text size with the new control, and drawings nobody places yet (bus, cargo and child cyclists, benches, shelters). Drawing weight fell: Collector Default's cross-section went from about 12.4 KB to 9.2 KB gzip (dev measurement).
+
+## Downtown street parts (2026.12.26, first used on `col-dth-07.ts`)
+
+- **`frontage-zone` strip:** sidewalk level, plain paving. `variant: 'dining'` draws tables and chairs, some seats taken (`dining()`, `diningTop()`, `plainDining()`; one every `DINING_STEP`, 7 ft, typical).
+- **Curb bays:** `bays: { use, at, length }[]` on a `parking` strip, `use` being `loading`, `accessible`, `drop-off` or `parking`. `resolveBays()` (`geometry.ts`) runs first in both renderers and splits the strip into the bays and a `<id>-fill` planting strip between them, using generated `curb-bay` overrides, so the rest of the code sees ordinary strips. Don't add a curb extension override to such a strip: the planting is already there. `betweenBays: 'street'` keeps an open curb lane instead, with painted bays; there a curb extension override works as usual.
+- **Widening a bay** (a 13 ft accessible space) is an ordinary override of type `wide-bay` over the same stretch that also narrows the strips it takes from; give it a `taper` (4 ft matches `BAY_TAPER`). Over `BAY_CAR_WIDTH + 2` wide, the car parks on the lane side and the rest is the access aisle. A planting strip squeezed under 60% (`isSqueezed()`) loses its trees and lights.
+- **`detectable-edge`** variant of a `curb` strip: rows of low domes. A detectable warning on a strip narrower than 2 ft carries on to the strip behind it (`CrossingWarning.depth`).
+- **A buffer at `level: 'sidewalk'`** is plain paving: no stripes or chevrons, and walkable at a crosswalk.
+- **`raised-crosswalk`** is now drawn: lanes at sidewalk height in a section cut on it (so no curb-to-curb row), a table with ramps and white triangles from above. The ramp length is typical.
+- **`marking: 'none'` on two neighboring travel lanes** leaves out the center line and arrows (Dutch roadway).
+- Stamped art can't use the `.o` outline class; `diningTop()` strokes with `--pvx-crown-top` instead.
+- Known quirk, not changed: in a slice cut at a crosswalk, a person can stand on the planting beside the walkway (also on Default and Industrial Collector).

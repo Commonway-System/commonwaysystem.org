@@ -4,7 +4,7 @@
 // and passes them in; objects standing in the scene are placed in feet with
 // place() at the glyph scale.
 
-import { isBrick, levelOf, surfaceOf } from '../geometry'
+import { isBrick, isRaisedBuffer, levelOf, surfaceOf } from '../geometry'
 import type { FrontageType, Segment } from '../types'
 import type { Ids } from './core'
 import { ellipse, fillOf, overlay, patternDefs, place, r2, rect, rng, seedOf } from './core'
@@ -205,8 +205,13 @@ export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox): string {
       s += rect(c.x0, y, w, asphaltT, surfacePaint(c.s))
       slabLine(c.x0, c.x1, y + asphaltT)
     }
-    // Every buffer shows its two white edge stripes in section.
-    if (c.s.type === 'buffer') {
+    // A detectable edge: low domes along the surface.
+    if (c.s.variant === 'detectable-edge') {
+      for (let k = 0; k < 3; k++)
+        s += ellipse(c.x0 + ((k + 0.5) * w) / 3, y, w / 9, Math.max(0.12 * b.S, 1.2), 'curb', 'class="o"')
+    }
+    // Every painted buffer shows its two white edge stripes in section.
+    if (c.s.type === 'buffer' && !isRaisedBuffer(c.s)) {
       const lw = Math.max(2, 0.33 * b.S)
       s += rect(c.x0 + 1, y - 0.5, lw, 1.5, 'cut-mark') + rect(c.x1 - 1 - lw, y - 0.5, lw, 1.5, 'cut-mark')
     }
@@ -321,8 +326,8 @@ export function frontage(ids: Ids, kind: FrontageType, side: 'left' | 'right', b
     s += rect(a, top - 0.6 * b.gs, w, 0.6 * b.gs, 'bldg-trim')
     // The awning reaches over the sidewalk, past the clip, so it's added after.
     let awning = ''
-    if (next?.type === 'sidewalk') {
-      const reach = Math.min(3.5, next.width * 0.6) * b.S
+    if (next?.type === 'sidewalk' || next?.type === 'frontage-zone') {
+      const reach = (next.type === 'sidewalk' ? Math.min(3.5, next.width * 0.6) : 3.5) * b.S
       const ay = top - 9 * b.gs
       awning = `<path d="M${r2(face)} ${r2(ay - 1.6 * b.gs)} L${r2(face + dir * reach)} ${r2(ay)} L${r2(face + dir * reach)} ${r2(ay + 0.6 * b.gs)} L${r2(face)} ${r2(ay + 0.6 * b.gs)} Z" class="o" style="fill:var(--pvx-awning)"/>`
     }

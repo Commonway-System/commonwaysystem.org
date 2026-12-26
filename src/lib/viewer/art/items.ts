@@ -12,6 +12,7 @@ import type { ItemType } from '../types'
 import type { Ids } from './core'
 import { ellipse, facing, limb, path, r2, rect } from './core'
 import { shrub, shrubTop, tree, treeTop } from './nature'
+import { seatedSide, seatedTop } from './people'
 
 /** Drafting ink outlines shapes that carry this class. */
 const O = 'class="o"'
@@ -137,6 +138,49 @@ export function curbStopTop(): string {
   return rect(-3, -0.25, 6, 0.5, 'furn-curb', O) + rect(-3, 0.25, 6, 0.1, 'shadow')
 }
 
+// Outdoor dining on a frontage zone: a small table with a chair either side,
+// across the strip, 5.2 ft wide in all. One chair is taken, one is empty.
+
+/** Tables along the street, one every this many feet (typical). */
+export const DINING_STEP = 7
+
+/** A café chair from the side, facing +x: seat 1.5 ft up, back to 2.8 ft. */
+function chair(towardRight: boolean): string {
+  const s = limb([[-0.55, 0], [-0.5, -1.5], [-0.65, -2.8]], METAL, 0.11) + limb([[0.45, 0], [0.4, -1.5]], METAL, 0.11)
+    + rect(-0.6, -1.6, 1.1, 0.16, WOOD, 'rx="0.05"')
+  return towardRight ? s : `<g transform="scale(-1 1)">${s}</g>`
+}
+
+const at = (x: number, inner: string, y = 0) => `<g transform="translate(${r2(x)} ${r2(y)})">${inner}</g>`
+
+export function dining(seed: number): string {
+  const left = seed % 2 === 0
+  return ellipse(0, 0, 2.6, 0.12, 'shadow') + at(-1.95, chair(true)) + at(1.95, chair(false))
+    + at(left ? -1.95 : 1.95, seatedSide(seed, left))
+    + limb([[0, -0.05], [0, -2.4]], METAL, 0.14) + limb([[-0.55, -0.05], [0.55, -0.05]], METAL, 0.12)
+    + rect(-1.05, -2.5, 2.1, 0.16, WOOD, 'rx="0.05"')
+    + rect(-0.35, -2.85, 0.24, 0.35, 'furn-concrete', `rx="0.05" ${O}`) + rect(0.3, -2.8, 0.24, 0.3, 'furn-concrete', `rx="0.05" ${O}`)
+}
+
+/** From above: `seated` people are on the left chair, the right one, both or neither. */
+export function diningTop(seed: number, seated: 'left' | 'right' | 'both' | 'none'): string {
+  // Stamped with <use>, where class selectors don't reach: outlines come from tokens.
+  const line = 'stroke:var(--pvx-crown-top);stroke-width:var(--pvx-crown-top-w);vector-effect:non-scaling-stroke'
+  const seat = (x: number) => `<rect x="${r2(x - 0.65)}" y="-0.65" width="1.3" height="1.3" rx="0.2" style="fill:var(--pvx-furn-slat);${line}"/>` + rect(x < 0 ? x - 0.75 : x + 0.6, -0.65, 0.15, 1.3, METAL)
+  let s = ellipse(0.25, 0.25, 1.1, 1.1, 'shadow') + seat(-1.95) + seat(1.95)
+  s += `<circle cx="0" cy="0" r="1.1" style="fill:var(--pvx-furn-curb);${line}"/>`
+  if (seated === 'left' || seated === 'both')
+    s += at(-1.85, seatedTop(seed, true))
+  if (seated === 'right' || seated === 'both')
+    s += at(1.85, seatedTop(seed + 1, false))
+  return s
+}
+
+/** Who sits at the table at a spot along the street: seeded, the same in every view. */
+export function diners(seed: number, n: number): 'left' | 'right' | 'both' | 'none' {
+  return (['left', 'none', 'both', 'right'] as const)[(seed + n) % 4]
+}
+
 /**
  * Any street item in front view. `toward` is +1 when the street is to the
  * item's right (a light's arm, a shelter's open side), -1 when to its left.
@@ -201,6 +245,42 @@ export function bikeLaneSymbol(towardReader: boolean): string {
 export function sharrow(towardReader: boolean): string {
   const chev = (y: number) => `<path d="M-1.4 ${r2(y + 1.1)} L0 ${r2(y)} L1.4 ${r2(y + 1.1)} L1.4 ${r2(y + 1.8)} L0 ${r2(y + 0.7)} L-1.4 ${r2(y + 1.8)} Z" style="fill:var(--pvx-p-white)"/>`
   return facing(!towardReader, `<g transform="translate(0 2.3) scale(1 2.3)">${bicycle(0.2)}</g>${chev(-4.6)}${chev(-2.7)}`)
+}
+
+// Words and symbols painted in a curb bay sit on a dark plate, so they read
+// on brick as well as on asphalt in every drawing style. Drawn upright for
+// the reader; centered on the origin, in feet.
+
+/** A word painted along the street, `h` ft tall; `turned` reads up the page (the slice, where the street runs up and down). */
+export function bayWord(word: string, h: number, turned: boolean): string {
+  const w = bayWordLength(word, h)
+  const s = rect(-w / 2, -h * 0.72, w, h * 1.44, 'p-asphalt', `rx="${r2(h * 0.15)}" ${O}`)
+    + `<text x="0" y="${r2(h * 0.36)}" text-anchor="middle" font-size="${r2(h)}" font-weight="700" textLength="${r2(w - h * 0.7)}" lengthAdjust="spacingAndGlyphs" style="fill:var(--pvx-p-white)">${word}</text>`
+  return turned ? `<g transform="rotate(-90)">${s}</g>` : s
+}
+
+/** Length of a painted word on its plate, ft. */
+export const bayWordLength = (word: string, h: number): number => h * (word.length * 0.72 + 0.7)
+
+/** The wheelchair symbol of an accessible space on its plate, 4.4 ft square. */
+export function accessibleSymbol(): string {
+  const st = 'style="fill:none;stroke:var(--pvx-p-white);stroke-width:0.32;stroke-linecap:round;stroke-linejoin:round"'
+  return rect(-2.2, -2.2, 4.4, 4.4, 'p-asphalt', `rx="0.3" ${O}`)
+    + `<circle cx="-0.25" cy="-1.45" r="0.34" style="fill:var(--pvx-p-white)"/>`
+    + `<path d="M-0.25 -0.85 L-0.15 0.3 H0.8 L1.2 1.35 L1.5 1.25 M-0.2 -0.35 H0.7" ${st}/><path d="M-0.6 -0.2 A1.1 1.1 0 1 0 0.85 0.95" ${st}/>`
+}
+
+/** One ramp of a raised crosswalk across a lane `w` ft wide: its two ends, and white triangles pointing up it (+y is uphill). */
+export const RAMP_LENGTH = 6
+export function crosswalkRamp(w: number): string {
+  const h = RAMP_LENGTH / 2
+  const n = Math.max(1, Math.round(w / 5))
+  let d = ''
+  for (let i = 0; i < n; i++) {
+    const x = -w / 2 + ((i + 0.5) * w) / n
+    d += `M${r2(x - 0.9)} ${r2(-h + 0.8)} H${r2(x + 0.9)} L${r2(x)} ${r2(h - 0.8)} Z `
+  }
+  return rect(-w / 2, -h, w, 2 * h, 'shadow') + rect(-w / 2, -h, w, 0.25, 'p-curb') + `<path d="${d.trim()}" style="fill:var(--pvx-p-white)"/>`
 }
 
 /** A straight-ahead lane arrow, `len` feet long. */

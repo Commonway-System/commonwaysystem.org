@@ -12,6 +12,7 @@ import type { Segment, SegmentType, Units } from './types'
 /** Short names, used when a strip is too narrow for its full name. */
 const SHORT: Record<SegmentType, string> = {
   'sidewalk': 'Walk',
+  'frontage-zone': 'Frontage',
   'furnishing': 'Planting',
   'curb': 'Curb',
   'parking': 'Parking',
@@ -30,6 +31,7 @@ export type Zone = 'ped' | 'bike' | 'transit' | 'car' | 'sep'
 /** Who each strip is for. Separators (buffers, medians) are hatched in their neighbors' colors. */
 const ZONE: Record<SegmentType, Zone> = {
   'sidewalk': 'ped',
+  'frontage-zone': 'ped',
   'furnishing': 'ped',
   'curb': 'ped',
   'parking': 'car',

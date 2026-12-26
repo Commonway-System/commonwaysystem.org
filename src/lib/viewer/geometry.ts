@@ -3,10 +3,11 @@
 // "what changed" comparison. Pure functions, no DOM, so they run during
 // prerendering too.
 import { formatLength } from './state.js'
-import type { Change, ConfigEntry, FeatureType, ItemType, Level, Marking, Segment, SegmentType, ShapeOverride, StreetConfig, StreetFeature, Surface, Units } from './types.js'
+import type { BayUse, Change, ConfigEntry, CurbBay, FeatureType, ItemType, Level, Marking, Segment, SegmentType, ShapeOverride, StreetConfig, StreetFeature, Surface, Units } from './types.js'
 
 export const SEGMENT_LABELS: Record<SegmentType, string> = {
   'sidewalk': 'Sidewalk',
+  'frontage-zone': 'Frontage zone',
   'furnishing': 'Furnishing strip',
   'curb': 'Curb',
   'parking': 'Parking lane',
@@ -56,6 +57,16 @@ export const OVERRIDE_LABELS: Record<ShapeOverride['type'], string> = {
   'turn-pocket': 'Turn pocket',
   'median-break': 'Median break',
   'median-start': 'Median',
+  'wide-bay': 'Wider bay',
+  'curb-bay': 'Curb bay',
+}
+
+/** A curb bay's name, and its short name for narrow strips. */
+export const BAY_LABELS: Record<BayUse, [string, string]> = {
+  'loading': ['Loading bay', 'Loading'],
+  'accessible': ['Accessible space', 'Accessible'],
+  'drop-off': ['Drop-off bay', 'Drop-off'],
+  'parking': ['Parking bay', 'Parking'],
 }
 
 /** A strip's surface: its own `surface`, or the default for its type. */
@@ -66,7 +77,7 @@ export function surfaceOf(s: Segment): Surface {
     return 'green'
   if (s.type === 'transit-lane')
     return 'red'
-  if (s.type === 'sidewalk' || s.type === 'curb')
+  if (s.type === 'sidewalk' || s.type === 'frontage-zone' || s.type === 'curb')
     return 'concrete'
   return 'asphalt'
 }
@@ -84,31 +95,44 @@ const MARKING_WORDS: Record<Marking, string> = { 'bike-symbol': 'bike lane marki
 /** Length of one parallel parking stall, ft (where a parking lane's marking is 'stalls'). */
 export const STALL_LENGTH = 22
 
+/** A buffer at sidewalk level (between a sidewalk-level bike lane and the curb): paved, with no painted stripes or chevrons. */
+export const isRaisedBuffer = (s: Segment): boolean => s.type === 'buffer' && levelOf(s) === 'sidewalk'
+
 /** Strips people walk on: a crosswalk paints no stripes there. */
 export function isWalkable(s: Segment): boolean {
-  return s.type === 'sidewalk' || s.type === 'furnishing' || s.type === 'curb' || s.type === 'median'
+  return s.type === 'sidewalk' || s.type === 'frontage-zone' || s.type === 'furnishing' || s.type === 'curb' || s.type === 'median' || isRaisedBuffer(s)
 }
 
 /** Detectable warning surfaces are 24 inches deep in the direction of travel (PROWAG R305.1.4). */
 export const WARNING_DEPTH = 2
+
+/** A detectable warning on strip i, at its start or end edge, `depth` ft deep (never deeper than the strip). */
+export interface CrossingWarning { i: number, edge: 'start' | 'end', depth: number }
 
 /**
  * How a crosswalk meets the strips it crosses, given the strips actually
  * there (in order, by index into the street's segments). Its stripes mark
  * every strip a vehicle or bicycle uses, at any height, and skip the strips
  * people walk on. With detectable warnings, each walkable strip gets one at
- * every edge where the crosswalk leaves it for a crossed strip.
+ * every edge where the crosswalk leaves it for a crossed strip; on a strip
+ * narrower than the warning's depth, the rest goes on the strip behind it.
  */
-export function crossing(f: StreetFeature, shown: { i: number, s: Segment }[]): { crossed: number[], warnings: { i: number, edge: 'start' | 'end' }[] } {
+export function crossing(f: StreetFeature, shown: { i: number, s: Segment }[]): { crossed: number[], warnings: CrossingWarning[] } {
   const crossed = shown.filter(x => f.across?.length ? f.across.includes(x.s.id) : !isWalkable(x.s)).map(x => x.i)
-  const warnings: { i: number, edge: 'start' | 'end' }[] = []
+  const warnings: CrossingWarning[] = []
+  const warn = (n: number, edge: 'start' | 'end') => {
+    for (let k = n, left = WARNING_DEPTH; left > 0.05 && shown[k] && isWalkable(shown[k].s); k += edge === 'end' ? -1 : 1) {
+      warnings.push({ i: shown[k].i, edge, depth: left })
+      left -= shown[k].s.width || left
+    }
+  }
   if (f.detectableWarnings) {
     for (let n = 0; n < shown.length - 1; n++) {
       const [a, b] = [shown[n], shown[n + 1]]
       if (isWalkable(a.s) && crossed.includes(b.i))
-        warnings.push({ i: a.i, edge: 'end' })
+        warn(n, 'end')
       if (crossed.includes(a.i) && isWalkable(b.s))
-        warnings.push({ i: b.i, edge: 'start' })
+        warn(n + 1, 'start')
     }
   }
   return { crossed, warnings }
@@ -230,14 +254,77 @@ export function barrierRuns(features: StreetFeature[] | undefined, from: number,
 export const isBrick = (s: Segment): boolean => surfaceOf(s) === 'brick' || surfaceOf(s) === 'brick-red'
 
 export function segmentLabel(s: Segment): string {
-  return s.label ?? SEGMENT_LABELS[s.type]
+  if (s.label)
+    return s.label
+  if (s.bays?.length)
+    return baysLabel(s.bays)
+  return s.type === 'frontage-zone' && s.variant === 'dining' ? 'Outdoor dining' : SEGMENT_LABELS[s.type]
 }
+
+/** "Loading and accessible bays", from what the bays are for. */
+function baysLabel(bays: CurbBay[]): string {
+  const uses = [...new Set(bays.map(b => b.use))]
+  if (bays.length === 1)
+    return BAY_LABELS[uses[0]][0]
+  const text = uses.length > 1 ? `${uses.slice(0, -1).join(', ')} and ${uses.at(-1)}` : uses[0]
+  return `${text[0].toUpperCase()}${text.slice(1)} bays`
+}
+
+// ---------------------------------------------------------------------------
+// Curb bays
+
+/** Feet over which a bay between planted stretches narrows to nothing, past each end of its full width. */
+export const BAY_TAPER = 4
+
+/** The bay (if any) that covers a spot along the street. */
+export const bayAt = (s: Segment, at: number): CurbBay | undefined =>
+  s.type === 'parking' ? s.bays?.find(b => at >= b.at - b.length / 2 && at <= b.at + b.length / 2) : undefined
+
+/** Whether the travel lanes lie after strip i (at a higher index), so its curb side is the lower one. */
+export const roadAfter = (segments: Segment[], i: number): boolean => sideStrips(segments, 'left').includes(i)
+
+/**
+ * The street with each planted strip of curb bays split in two, so the
+ * renderers can draw it like any other shape change: the bays' own strip,
+ * and a planting strip (`<id>-fill`) on its curb side that takes its place
+ * between them. A street with no such bays comes back as it is.
+ */
+export function resolveBays(config: StreetConfig): StreetConfig {
+  const split = (s: Segment) => s.type === 'parking' && !!s.bays?.length && s.betweenBays !== 'street'
+  if (!config.segments.some(split))
+    return config
+  const made: ShapeOverride[] = []
+  const segments = config.segments.flatMap((s, i) => {
+    if (!split(s))
+      return [s]
+    const fill: Segment = { id: `${s.id}-fill`, type: 'furnishing', width: s.width, label: 'Curb extension', shortLabel: 'Planting' }
+    const bays = s.bays!.map(b => [b.at - b.length / 2, b.at + b.length / 2]).sort((a, b) => a[0] - b[0])
+    let from = -1e4
+    for (const [n, [b0, b1]] of [...bays, [1e4, 1e4]].entries()) {
+      made.push({ id: `${s.id}-gap${n}`, type: 'curb-bay', from, to: b0 - BAY_TAPER, taper: BAY_TAPER, widths: { [s.id]: 0 } })
+      if (n < bays.length)
+        made.push({ id: `${s.id}-bay${n}`, type: 'curb-bay', from: b0, to: b1, taper: BAY_TAPER, widths: { [fill.id]: 0 } })
+      from = b1 + BAY_TAPER
+    }
+    return roadAfter(config.segments, i) ? [fill, s] : [s, fill]
+  })
+  return { ...config, segments, overrides: [...made, ...(config.overrides ?? [])] }
+}
+
+/**
+ * Whether a shape override squeezes a planting strip here to under 60% of
+ * its width (an accessible space widened into it): nothing stands on it.
+ */
+export const isSqueezed = (s: Segment, width: number): boolean => s.type === 'furnishing' && width > 0.05 && width < s.width * 0.6
+
+/** Width of a parked vehicle's own part of a bay, ft; anything wider is the access aisle on the curb side. */
+export const BAY_CAR_WIDTH = 8
 
 /** A strip's surface height: its own `level`, or the default for its type. */
 export function levelOf(s: Segment): Level {
   if (s.level)
     return s.level
-  if (s.type === 'sidewalk' || s.type === 'furnishing' || s.type === 'median' || s.type === 'curb' || s.variant === 'raised' || s.variant === 'cycle-track')
+  if (s.type === 'sidewalk' || s.type === 'frontage-zone' || s.type === 'furnishing' || s.type === 'median' || s.type === 'curb' || s.variant === 'raised' || s.variant === 'cycle-track')
     return 'sidewalk'
   return 'road'
 }
@@ -325,11 +412,19 @@ export function diffStreets(current: StreetConfig, previous: StreetConfig, units
       continue
     }
     const parts: string[] = []
-    if (old.type !== seg.type || segmentLabel(old) !== segmentLabel(seg))
-      parts.push(`now a ${segmentLabel(seg).toLowerCase()}`)
+    // Outdoor dining and curb bays say what's new on the strip, in their own words.
+    const dining = seg.type === 'frontage-zone' && old.type === seg.type && (old.variant ?? '') !== (seg.variant ?? '')
+    if (dining)
+      parts.push(seg.variant === 'dining' ? 'adds outdoor dining tables' : 'drops the outdoor dining tables')
+    else if (old.type !== seg.type || segmentLabel(old) !== segmentLabel(seg))
+      parts.push(`now ${(seg.bays?.length ?? 0) > 1 && !seg.label ? '' : /^[aeiou]/i.test(segmentLabel(seg)) && seg.bays ? 'an ' : 'a '}${segmentLabel(seg).toLowerCase()}`)
+    else if (JSON.stringify(old.bays) !== JSON.stringify(seg.bays))
+      parts.push('bays moved or resized')
+    if (seg.bays && old.type === seg.type && (old.bays ? old.betweenBays ?? 'planting' : 'street') !== (seg.betweenBays ?? 'planting'))
+      parts.push(seg.betweenBays === 'street' ? 'open curb lane between the bays' : 'planted between the bays')
     if (old.width !== seg.width)
       parts.push(`${len(old.width)} to ${len(seg.width)}`)
-    if ((old.variant ?? '') !== (seg.variant ?? '') && seg.variant)
+    if (!dining && (old.variant ?? '') !== (seg.variant ?? '') && seg.variant)
       parts.push(`now ${seg.variant.replace(/-/g, ' ')}`)
     // Paint and markings, compared as drawn (a type change already says enough).
     if (old.type === seg.type && surfaceOf(old) !== surfaceOf(seg))
@@ -399,7 +494,7 @@ export function diffStreets(current: StreetConfig, previous: StreetConfig, units
  * the match moved. Travel modes weigh least, so when a bike lane and a
  * planting strip swap, the bike lane is the one reported as moved.
  */
-const STAY_WEIGHT: Partial<Record<SegmentType, number>> = { 'sidewalk': 4, 'travel-lane': 4, 'turn-lane': 4, 'transit-lane': 4, 'median': 3, 'furnishing': 2, 'buffer': 2, 'curb': 2, 'parking': 1.5 }
+const STAY_WEIGHT: Partial<Record<SegmentType, number>> = { 'sidewalk': 4, 'frontage-zone': 3, 'travel-lane': 4, 'turn-lane': 4, 'transit-lane': 4, 'median': 3, 'furnishing': 2, 'buffer': 2, 'curb': 2, 'parking': 1.5 }
 
 function movedIds(current: Segment[], previous: Segment[]): Set<string> {
   const prevIds = new Set(previous.map(s => s.id))

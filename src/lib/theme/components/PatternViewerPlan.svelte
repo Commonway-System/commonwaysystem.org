@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { APRON_FLARE, artScale, barrierTop, bikeLaneSymbol, brickJoints, CONFLICT_DASH, CONFLICT_GAP, drivewaysBeside, fillOf, laneArrow, makeIds, ON_BIKE_STYLE, onBikePaint, makeStamps, patternDefs, seedOf, sharrow, streetItemTop } from '$lib/viewer/art'
-  import { barrierRuns, blocksDriveway, surfaceOf, breakpoints, crossing, drivewaySpan, FEATURE_LABELS, isBrick, isRaised, levelOf, onWalkway, parkingBarred, WARNING_DEPTH, STALL_LENGTH, markingOf, OVERRIDE_LABELS, segmentLabel, spread, widthsAt } from '$lib/viewer/geometry'
+  import { accessibleSymbol, APRON_FLARE, artScale, barrierTop, BAY_WORDS, bayLayout, bayWord, bayWordLength, bikeLaneSymbol, brickJoints, CONFLICT_DASH, CONFLICT_GAP, crosswalkRamp, diners, DINING_STEP, diningTop, drivewaysBeside, fillOf, laneArrow, makeIds, ON_BIKE_STYLE, onBikePaint, makeStamps, patternDefs, RAMP_LENGTH, seedOf, sharrow, streetItemTop, vehicleTop } from '$lib/viewer/art'
+  import { BAY_CAR_WIDTH, BAY_LABELS, barrierRuns, bayAt, blocksDriveway, surfaceOf, breakpoints, crossing, drivewaySpan, FEATURE_LABELS, isBrick, isRaised, isRaisedBuffer, isSqueezed, levelOf, onWalkway, parkingBarred, resolveBays, roadAfter, STALL_LENGTH, markingOf, OVERRIDE_LABELS, segmentLabel, spread, widthsAt } from '$lib/viewer/geometry'
   import { formatLength } from '$lib/viewer/state'
   import type { RendererProps, Segment, StreetConfig, StreetFeature } from '$lib/viewer/types'
 
@@ -37,7 +37,7 @@
     return () => ro.disconnect()
   })
 
-  const config = $derived(entry.config?.kind === 'street' ? entry.config : undefined)
+  const config = $derived(entry.config?.kind === 'street' ? resolveBays(entry.config) : undefined)
   const badgeForSeg = $derived(new Map(changes.flatMap(c => c.segments.map(id => [id, c.n] as const))))
   const badgeForMark = $derived(new Map(changes.flatMap(c => c.marks.map(id => [id, c.n] as const))))
 
@@ -63,13 +63,16 @@
     // when they wouldn't fit side by side.
     const markTexts = [
       ...(config.features ?? []).map(f => ({ id: f.id, at: f.at, text: f.label ?? FEATURE_LABELS[f.type] })),
-      ...(config.overrides ?? []).map(o => ({ id: o.id, at: (o.from + o.to) / 2, text: o.label ?? OVERRIDE_LABELS[o.type] })),
+      ...config.segments.flatMap(s => (s.bays ?? []).map((b, k) => ({ id: `${s.id}-${k}`, at: b.at, text: BAY_LABELS[b.use][0] }))),
+      ...(config.overrides ?? []).filter(o => o.type !== 'curb-bay' && o.type !== 'wide-bay').map(o => ({ id: o.id, at: (o.from + o.to) / 2, text: o.label ?? OVERRIDE_LABELS[o.type] })),
     ].sort((a, b) => a.at - b.at)
     const markW = Math.max(0, ...markTexts.map(mk => mk.text.length * (font - 0.5) * 0.56)) + 10
     const twoRows = markTexts.length * markW > w - 2 * m
     const markRows = annotations.labels && markTexts.length ? (twoRows ? 2 : 1) : 0
     const topPad = 8 + markRows * (font + 6) + (markRows ? 6 : 0) + (changes.some(c => c.marks.length) ? 22 : 0)
     const sections = config.sections ?? []
+    // Cut labels go on two rows where neighbors would run into each other.
+    const cutRow = (gapPx: (a: number, b: number) => number) => sections.some((sec, k) => k > 0 && gapPx(sections[k - 1].at, sec.at) < ((sec.label.length + sections[k - 1].label.length) / 2) * (font - 1) * 0.5 + 6)
     const bottomPad = 8 + (sections.length ? font + 8 : 0) + (annotations.dimensions ? font + 14 : 0)
 
     const probe = breakpoints(config, config.length ?? 1000)
@@ -87,7 +90,8 @@
       const needed = Math.max(
         80,
         ...(config.features ?? []).map(f => f.at + (f.length ?? defaultLength(f)) / 2 + 30),
-        ...(config.overrides ?? []).map(o => o.to + (o.taper ?? 0) + 30),
+        ...config.segments.flatMap(s => (s.bays ?? []).map(b => b.at + b.length / 2 + 10)),
+        ...(config.overrides ?? []).filter(o => o.type !== 'curb-bay').map(o => o.to + (o.taper ?? 0) + 30),
         ...(config.sections ?? []).map(sec => sec.at + 30),
       )
       scale = availH / maxTotal
@@ -101,6 +105,7 @@
         scale = availW / length
       }
     }
+    const cutRows = cutRow((a, b) => (b - a) * scale)
     const x0 = m + leftPad
     const streetH = maxTotal * scale
     const y0 = topPad + (availH - streetH) / 2
@@ -184,6 +189,9 @@
       // buffer on its side; a buffer's stripes turn dashed across it.
       const gaps = [...(s.type === 'parking' || s.type === 'buffer' ? openings(i) : []), ...(next.type === 'parking' || next.type === 'buffer' ? openings(j) : [])]
       const dashed = `${2 * scale} ${2 * scale}`
+      // A buffer paved at sidewalk level has no paint, only its edges.
+      if (isRaisedBuffer(s) || isRaisedBuffer(next))
+        return [{ d: edge, cls: levelOf(s) !== levelOf(next) ? 'curb-line' : 'edge', dash: '' }]
       // Every buffer has a white stripe down each side, just inside its edge.
       if (s.type === 'buffer' || next.type === 'buffer') {
         const stripe = (d: number) => gaps.length
@@ -197,6 +205,9 @@
       }
       if (levelOf(s) !== levelOf(next))
         return [{ d: edge, cls: 'curb-line', dash: '' }]
+      // A roadway with no center line.
+      if (LANES.has(s.type) && LANES.has(next.type) && s.marking === 'none' && next.marking === 'none')
+        return []
       if (LANES.has(s.type) && LANES.has(next.type)) {
         if (s.type === 'turn-lane' || next.type === 'turn-lane')
           return [{ d: edge, cls: 'mk-yellow', dash: '' }]
@@ -215,6 +226,12 @@
     for (const b of bands) {
       if (isBike(b.s.type) && b.s.direction === 'both')
         markings.push({ d: xs.map((x, k) => `${k ? 'L' : 'M'} ${X(x)} ${(at[k][b.i].top + at[k][b.i].bottom) / 2}`).join(' '), cls: 'mk-yellow', dash: `${2 * scale} ${4 * scale}`, style: surfaceOf(b.s) === 'green' ? ON_BIKE_STYLE : undefined })
+    }
+
+    // A detectable edge: a row of low domes a foot or a cane can feel.
+    for (const b of bands) {
+      if (b.s.variant === 'detectable-edge')
+        markings.push({ d: xs.map((x, k) => `${k ? 'L' : 'M'} ${X(x)} ${(at[k][b.i].top + at[k][b.i].bottom) / 2}`).join(' '), cls: 'edge', dash: '1.5 2' })
     }
 
     // A crosswalk paves every planting strip it crosses (a curb extension's,
@@ -275,7 +292,7 @@
       const out = []
       for (let ft = STALL_LENGTH; ft < length; ft += STALL_LENGTH) {
         const band = bandAt(b.i, ft)
-        if (band.bottom - band.top < b.s.width * scale * 0.95 || parkingBarred(config.features, config.segments, b.i, ft - 2, ft + 2))
+        if (band.bottom - band.top < b.s.width * scale * 0.95 || parkingBarred(config.features, config.segments, b.i, ft - 2, ft + 2) || (b.s.bays?.length && bayAt(b.s, ft)?.use !== 'parking'))
           continue
         const edgeY = streetTop ? band.top + 1.2 * scale : band.bottom - 1.2 * scale - tb
         const stemY = streetTop ? edgeY + tb : edgeY - 2.5 * scale
@@ -290,7 +307,7 @@
       : 0
     const firstArrow = Math.max(30, (labelChars * font * 0.56 + 40) / scale)
     const arrowStep = Math.min(80, Math.max(30, length - firstArrow - 10))
-    const arrows = bands.filter(b => ARROWED.has(b.s.type)).flatMap((b) => {
+    const arrows = bands.filter(b => ARROWED.has(b.s.type) && !(LANES.has(b.s.type) && b.s.marking === 'none')).flatMap((b) => {
       const out = []
       for (let ft = firstArrow; ft < length - 10; ft += arrowStep) {
         const band = bandAt(b.i, ft)
@@ -314,10 +331,10 @@
         for (let ft = first; ft <= length; ft += it.spacing ?? Number.POSITIVE_INFINITY) {
           const band = bandAt(b.i, ft)
           const bw = (band.bottom - band.top) / scale
-          if (bw < 0.5)
+          if (bw < 0.5 || isSqueezed(b.s, bw))
             continue
           // Nothing stands on a crosswalk's walkway or a driveway apron, and no tree within the clear-view distance beside a driveway.
-          if (b.s.type === 'furnishing' && onWalkway(config.features, ft))
+          if ((b.s.type === 'furnishing' || (b.s.type === 'buffer' && it.spacing)) && onWalkway(config.features, ft))
             continue
           if (drivewaysBeside(features, config.segments, b.i).some(({ f }) => (b.s.type === 'furnishing' && ft >= drivewaySpan(f)[0] - APRON_FLARE && ft <= drivewaySpan(f)[1] + APRON_FLARE) || (it.type === 'tree' && blocksDriveway([f], config.segments, b.i, ft))))
             continue
@@ -358,6 +375,41 @@
       const strip = it.key.slice(0, it.key.lastIndexOf('-'))
       art += turn(it.x, it.y, stamps.use(`${strip}|${toward}`, () => streetItemTop(ids, it.type, seedOf(strip), toward)))
     }
+    // Outdoor dining: a table every DINING_STEP ft, some seats taken.
+    for (const b of bands.filter(b => b.s.type === 'frontage-zone' && b.s.variant === 'dining')) {
+      const sd = seedOf(b.s.id, 'dining')
+      for (let n = 1; n * DINING_STEP < length; n++) {
+        const band = bandAt(b.i, n * DINING_STEP)
+        const who = diners(sd, n)
+        art += turn(X(n * DINING_STEP), (band.top + band.bottom) / 2, stamps.use(`${b.s.id}|dining|${who}`, () => diningTop(sd, who)))
+      }
+    }
+    // Curb bays: a truck or car in each, and the painted word or symbol
+    // beside it, upright for the reader. Painted ends on an open curb lane.
+    const bayLines: { key: string, d: string }[] = []
+    for (const b of bands) {
+      for (const bay of b.s.bays ?? []) {
+        const band = bandAt(b.i, bay.at)
+        const wd = (band.bottom - band.top) / scale
+        const after = roadAfter(config.segments, b.i)
+        if (b.s.betweenBays === 'street')
+          bayLines.push(...[bay.at - bay.length / 2, bay.at + bay.length / 2].map(d => ({ key: `${b.s.id}-${d}`, d: `M ${X(d)} ${bandAt(b.i, d).top} V ${bandAt(b.i, d).bottom}` })))
+        if (bay.use === 'parking')
+          continue
+        const kind = bay.use === 'loading' ? 'truck' as const : 'sedan' as const
+        const spot = bayLayout(bay, kind, wd)
+        const mid = (band.top + band.bottom) / 2
+        const carY = spot.aisle ? (after ? band.bottom - (BAY_CAR_WIDTH * scale) / 2 : band.top + (BAY_CAR_WIDTH * scale) / 2) : mid
+        const flat = (x: number, y: number, inner: string) => `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${scale.toFixed(3)})">${inner}</g>`
+        art += turn(X(spot.vehicle), carY, vehicleTop(kind, seedOf(b.s.id, 'car'), after))
+        const [m0, m1] = spot.mark
+        const word = BAY_WORDS[bay.use]
+        if (bay.use === 'accessible' && (spot.aisle || m1 - m0 > 4.6))
+          art += flat(X(spot.aisle ? bay.at : (m0 + m1) / 2), spot.aisle ? (after ? band.top + ((wd - BAY_CAR_WIDTH) * scale) / 2 : band.bottom - ((wd - BAY_CAR_WIDTH) * scale) / 2) : mid, accessibleSymbol())
+        else if (word)
+          art += flat(X((m0 + m1) / 2), mid, bayWord(word, Math.min(4.2, (m1 - m0 - 1) / bayWordLength(word, 1)), false))
+      }
+    }
     // Bike lanes: the bike lane symbol with its arrow ahead (art "toward the
     // reader" becomes leftward here, which is the inbound direction).
     // A shared travel lane gets a sharrow where its arrow would be.
@@ -384,7 +436,7 @@
     art = stamps.defs() + art
     const bricks = config.segments.some(isBrick) ? brickJoints(ids, Math.max(scale, 3), true) : undefined
     // Sidewalk score joints every 5 ft.
-    const joints = bands.filter(b => b.s.type === 'sidewalk').flatMap((b) => {
+    const joints = bands.filter(b => b.s.type === 'sidewalk' || b.s.type === 'frontage-zone').flatMap((b) => {
       const out = []
       for (let ft = 5; ft < length; ft += 5) {
         const band = bandAt(b.i, ft)
@@ -413,17 +465,23 @@
               bars.push({ y: y0, h: y1 - y0 })
           }
         }
-        const depth = WARNING_DEPTH * scale
-        const dws = warnings.map(({ i, edge }) => {
+        const dws = warnings.map(({ i, edge, depth: deep }) => {
+          const depth = deep * scale
           const b = bandAt(i, f.at)
           return { y: edge === 'end' ? b.bottom - depth : b.top, h: Math.min(depth, b.bottom - b.top) }
         })
-        return { f, top, bottom, x: X(f.at), len, bars, dws }
+        // A raised crosswalk: each strip's own surface level with the sidewalk, and ramps on the travel lanes.
+        const tables = f.type === 'raised-crosswalk' ? crossed.map(i => ({ s: config.segments[i], ...bandAt(i, f.at) })) : []
+        const ramps = tables.filter(t => LANES.has(t.s.type)).map((t) => {
+          const [y, wd] = [(t.top + t.bottom) / 2, (t.bottom - t.top) / scale]
+          return turn(X(f.at) + len / 2 + (RAMP_LENGTH / 2) * scale, y, crosswalkRamp(wd)) + turn(X(f.at) - len / 2 - (RAMP_LENGTH / 2) * scale, y, `<g transform="rotate(180)">${crosswalkRamp(wd)}</g>`)
+        }).join('')
+        return { f, top, bottom, x: X(f.at), len, bars, dws, tables, ramps }
       }
       const [a, b] = spanOf(config, f)
-      return { f, top: bandAt(a, f.at).top, bottom: bandAt(b, f.at).bottom, x: X(f.at), len, bars: [], dws: [] }
+      return { f, top: bandAt(a, f.at).top, bottom: bandAt(b, f.at).bottom, x: X(f.at), len, bars: [], dws: [], tables: [], ramps: '' }
     })
-    const overrides = (config.overrides ?? []).map(o => ({ o, x: X((o.from + o.to) / 2), x0: X(o.from), x1: X(o.to) }))
+    const overrides = (config.overrides ?? []).filter(o => o.type !== 'curb-bay').map(o => ({ o, x: X((o.from + o.to) / 2), x0: X(o.from), x1: X(o.to) }))
 
     const marks = markTexts.map((mk, k) => ({ ...mk, x: X(mk.at), row: twoRows ? k % 2 : 0 }))
     const markX = spread(marks.map(mk => mk.x), twoRows ? markW / 2 : markW, m + markW / 2, w - m - markW / 2)
@@ -436,7 +494,10 @@
     const markBadges = marked.map((mk, k) => ({ ...mk, bx: markBadgeX[k], n: badgeForMark.get(mk.id)! }))
 
     const segBadges = bands.filter(b => badgeForSeg.has(b.s.id))
-    const badgeY = spread(segBadges.map(b => (b.base.top + b.base.bottom) / 2), 21, streetTop + 4, streetBottom - 4)
+    // Many callouts on a narrow drawing need more height than the street has: let them run
+    // past it, above and below, in the empty left margin, rather than overlap.
+    const badgeOver = Math.max(0, ((segBadges.length - 1) * 21 - (streetBottom - streetTop - 8)) / 2)
+    const badgeY = spread(segBadges.map(b => (b.base.top + b.base.bottom) / 2), 21, streetTop + 4 - badgeOver, streetBottom - 4 + badgeOver)
 
     // A scale bar with a round number.
     const target = 100 / scale
@@ -445,7 +506,7 @@
 
     /** Whether a stretch of strip i overlaps a driveway opening on its side. */
     const inOpening = (idx: number, a: number, b2: number) => openings(idx).some(([d0, d1]) => b2 >= d0 && a <= d1)
-    return { pat, patDefs, m, font, scale, length, X, x0, inOpening, bricks, walks, aprons, conflicts, openingLines, openingAsphalt, stalls, markRows, markBadges, bands, markings, arrows: arrows.filter(a => a.marking !== 'sharrow' && (a.dir === 'both' ? !(a.bike && a.marking === 'bike-symbol') : !a.bike)), feats, overrides, marks, markX, segBadges, badgeY, streetTop, streetBottom, sections, barFt, art, joints }
+    return { cutRows, pat, patDefs, m, font, scale, length, X, x0, inOpening, bricks, walks, aprons, conflicts, openingLines, bayLines, openingAsphalt, stalls, markRows, markBadges, bands, markings, arrows: arrows.filter(a => a.marking !== 'sharrow' && (a.dir === 'both' ? !(a.bike && a.marking === 'bike-symbol') : !a.bike)), feats, overrides, marks, markX, segBadges, badgeY, streetTop, streetBottom, sections, barFt, art, joints }
   })
 
   function defaultLength(f: StreetFeature): number {
@@ -468,7 +529,9 @@
   }
 
   function bandLabel(s: Segment) {
-    return [annotations.labels ? segmentLabel(s) : '', annotations.dimensions ? formatLength(s.width, units) : ''].filter(Boolean).join(' · ')
+    // The bays have names of their own above the street, so the strip they're painted on gets a short one.
+    const name = s.bays?.length && s.betweenBays === 'street' ? 'Curb lane' : segmentLabel(s)
+    return [annotations.labels ? name : '', annotations.dimensions ? formatLength(s.width, units) : ''].filter(Boolean).join(' · ')
   }
 </script>
 
@@ -497,7 +560,7 @@
           {#if P.bricks && isBrick(b.s)}
             <polygon points={b.points} style="fill:{P.bricks.fill}" />
           {/if}
-          {#if b.s.type === 'buffer' && !(b.s.items ?? []).some(i => i.type === 'barrier')}
+          {#if b.s.type === 'buffer' && !isRaisedBuffer(b.s) && !(b.s.items ?? []).some(i => i.type === 'barrier')}
             {#each Array.from({ length: Math.ceil(P.length / 8) }) as _, k (k)}
               {@const xx = P.X(k * 8)}
               <!-- Ends on the edge stripes, 1.6 px inside each edge; none where the buffer narrows (a curb extension) -->
@@ -519,6 +582,9 @@
         {/each}
         {#each P.openingLines as ol (ol.key)}
           <path class="mk-white" stroke-width="1.5" d={ol.d} />
+        {/each}
+        {#each P.bayLines as bl (bl.key)}
+          <path class="mk-white" stroke-width="1.5" d={bl.d} />
         {/each}
         {#each P.conflicts as cf (cf.key)}
           {#each cf.gaps as g, k (k)}
@@ -570,7 +636,10 @@
           {@const f = ft.f}
           {#if f.type === 'crosswalk' || f.type === 'raised-crosswalk'}
             {#if f.type === 'raised-crosswalk'}
-              <rect class="s-sidewalk" x={ft.x - ft.len / 2 - 3 * P.scale} y={ft.top} width={ft.len + 6 * P.scale} height={ft.bottom - ft.top} opacity="0.55" />
+              {#each ft.tables as tb (tb.s.id)}
+                <rect class="s-{tb.s.type}{tb.s.surface ? ` sf-${tb.s.surface}` : ''}" x={ft.x - ft.len / 2} y={tb.top - 1.5} width={ft.len} height={tb.bottom - tb.top + 3} />
+              {/each}
+              <g aria-hidden="true">{@html ft.ramps}</g>
             {/if}
             {#each ft.bars as bar, k (k)}
               <rect class="mk-fill-white" x={ft.x - ft.len / 2} y={bar.y} width={ft.len} height={bar.h} />
@@ -611,10 +680,10 @@
       <path class="edge" d="M {P.x0} {P.streetTop} H {P.x0 + P.length * P.scale} M {P.x0} {P.streetBottom} H {P.x0 + P.length * P.scale}" />
 
       <!-- Cut lines matching the cross-section's "Cut at" choice -->
-      {#each P.sections as sec (sec.id)}
+      {#each P.sections as sec, k (sec.id)}
         {@const sx = P.X(sec.at)}
         <path class="cutline" d="M {sx} {P.streetTop - 6} V {P.streetBottom + 6}" opacity={sec.id === (cut ?? P.sections[0]?.id) ? 1 : 0.45} />
-        <text class="t" x={sx} y={P.streetBottom + 8 + P.font} text-anchor="middle" font-size={P.font - 1}>{sec.label}</text>
+        <text class="t" x={sx} y={P.streetBottom + 8 + P.font + (P.cutRows && k % 2 ? P.font + 3 : 0)} text-anchor="middle" font-size={P.font - 1}>{sec.label}</text>
       {/each}
 
       <!-- Strip labels where a band is tall enough to hold one -->
