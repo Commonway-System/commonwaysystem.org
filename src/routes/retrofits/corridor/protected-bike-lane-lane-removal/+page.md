@@ -24,7 +24,7 @@ Where narrowing lanes alone doesn't recover enough width for a genuine protected
 
 <div class="cw-links">
 
-- [Bike Highway / Greenway](/patterns/collectors/bike-highway-greenway/) <IdPill id="COL-BHG-04" />
+- [Bike Highway](/patterns/collectors/bike-highway/) <IdPill id="COL-BHG-04" />
 - [Default (No Parking, No Direct Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> with [Protected Bike Lane / Cycle Track](/patterns/elements/protected-bike-lane-cycle-track/) <IdPill id="ELM-PBL-37" />
 
 </div>

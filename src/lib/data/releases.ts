@@ -33,6 +33,19 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    date: "2026.12.26",
+    changes: [
+      { type: "improved", area: "content",
+        summary: "Bike Highway / Greenway is now called Bike Highway, so it no longer shares a word with Multi-Use Trail / Greenway.",
+        details: "Its ID, COL-BHG-04, is unchanged, and the old address redirects to the new one." },
+      { type: "improved", area: "content",
+        summary: "Bike Highway and Multi-Use Trail / Greenway now say plainly how they differ: one is a through-route where people biking come first, the other a trail where walking and biking have equal priority." },
+      { type: "note", area: "site",
+        summary: "What was checked for these changes: no accessibility violations in automated scans, and not yet a screen reader.",
+        details: "Axe (WCAG 2.0 to 2.2 Level A and AA plus best practice) found no violations on the 12 pages this change touches, in light and dark at 1280 and 375 px. The reworded sections were also looked at by eye." },
+    ],
+  },
+  {
     date: "2026.12.06",
     changes: [
       { type: "improved", area: "site",

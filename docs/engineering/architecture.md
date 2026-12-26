@@ -78,7 +78,7 @@ The section labels in `llms.txt` come from `SECTION_LABELS` in `src/routes/llms.
 There is no server at runtime:
 
 - A new `+server.ts` needs `export const prerender = true`, and an entry in `prerender.entries` if nothing links to it.
-- **Redirects** go in `static/_redirects` (Netlify's format, `/old/ /new/ 301`); delete the retired route folder rather than leaving a stub. Neither `pnpm run dev` nor `pnpm run preview` reads that file; the only local check is that the rule reaches `build/_redirects`. One rule exists today: the retired Commercial Arterial page to Stroad.
+- **Redirects** go in `static/_redirects` (Netlify's format, `/old/ /new/ 301`); delete the retired route folder rather than leaving a stub. Neither `pnpm run dev` nor `pnpm run preview` reads that file; the only local check is that the rule reaches `build/_redirects`. Two rules exist today: the retired Commercial Arterial page to Stroad, and the old Bike Highway / Greenway address to Bike Highway.
 - **Response headers** (CSP and the rest) live in `static/_headers`. Any new third-party host must be added to the CSP. Details: `website-audit.md`.
 
 ## After the Vite build

@@ -63,7 +63,7 @@ Collectors link local streets to the arterial network, carrying more through tra
   <PatternIndexCard href="/patterns/collectors/default/" id="COL-DEF-01" title="Default (Standard Collector)" classification="collector" />
   <PatternIndexCard href="/patterns/collectors/rural-collector/" id="COL-FTM-02" title="Rural Collector / Farm-to-Market Road" classification="collector" />
   <PatternIndexCard href="/patterns/collectors/industrial-collector/" id="COL-IND-03" title="Industrial Collector" classification="collector" />
-  <PatternIndexCard href="/patterns/collectors/bike-highway-greenway/" id="COL-BHG-04" title="Bike Highway / Greenway" classification="collector" />
+  <PatternIndexCard href="/patterns/collectors/bike-highway/" id="COL-BHG-04" title="Bike Highway" classification="collector" />
   <PatternIndexCard href="/patterns/collectors/collector-transit/" id="COL-CTR-05" title="Collector Transit" classification="collector" />
   <PatternIndexCard href="/patterns/collectors/multi-use-trail-greenway/" id="COL-MUT-06" title="Multi-Use Trail / Greenway" classification="collector" />
   <PatternIndexCard href="/patterns/collectors/downtown-thoroughfare/" id="COL-DTH-07" title="Downtown Thoroughfare" classification="collector" status="situational" />

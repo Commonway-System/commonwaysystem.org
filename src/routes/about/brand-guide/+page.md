@@ -382,7 +382,7 @@ Five named layout variations:
 - **Local / Collector.** Signs and description run side by side, as in the first example above.
 - **Arterial.** Signs stack above the description instead, as in the second example above, needed once a pattern can carry more than two signs at once (up to five, one per density tier).
 - **Speed-only** ([Stroad](/patterns/arterials/stroad/)). Section A's signs with no Section B pill row at all, since Stroad is an explicit Avoid pattern with no ranked hierarchy to show.
-- **Modal-Hierarchy-only** (patterns that exclude automobiles entirely, [Shared-Use Path](/patterns/local-streets/shared-use-path/) and [Bike Highway / Greenway](/patterns/collectors/bike-highway-greenway/) among them). Section B with no Section A at all, since Design Speed & Speed Limits has nothing to say about a street with no cars on it.
+- **Modal-Hierarchy-only** (patterns that exclude automobiles entirely, [Shared-Use Path](/patterns/local-streets/shared-use-path/) and [Bike Highway](/patterns/collectors/bike-highway/) among them). Section B with no Section A at all, since Design Speed & Speed Limits has nothing to say about a street with no cars on it.
 - **Time-conditional** ([Festival Street](/patterns/local-streets/festival-street/), [School Street](/patterns/local-streets/school-street/)). Two labeled pill rows inside one Section B, since each pattern's modal hierarchy changes by time of day.
 
 ### Modal hierarchy pills

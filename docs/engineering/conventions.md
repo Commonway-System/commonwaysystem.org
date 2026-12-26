@@ -25,7 +25,7 @@ How work on the Commonway System gets done, as of 2026.10.22. CLAUDE.md carries 
 - **Verify UI changes in a real browser** before calling them done: light and dark, and at least one narrow width (the theme changes at 1180, 940 and 560/480px). `pnpm run check` misses illegible badges, colors that vanish in dark mode and stray characters in visible text. When the Browser pane can't reach localhost, a throwaway puppeteer-core script (recipe in `history.md`) screenshots and measures instead.
 - **Compute contrast** with the WCAG formula rather than judging by eye.
 - **Verify before redoing.** When Kevin (or anyone) says something is missing or wrong, check the current files and the browser first. Once, six patterns reported "forgotten" from the Pattern Index were already there.
-- **Links:** report 403s, timeouts and dead links as findings; never swap a link silently. Curl 403s from NACTO, AASHTO, SWOV and highways.dot.gov are bot walls; confirm in the Browser pane. A real 404 there is the signal.
+- **Links:** report 403s, timeouts and dead links as findings; never swap a link silently. Curl 403s from NACTO, AASHTO, SWOV and highways.dot.gov are bot walls; confirm in the Browser pane, or for NACTO in Kevin's Chrome (Claude in Chrome), where its pages opened with no check on 2026.12.26. A real 404 there is the signal.
 - **Fix genuine bugs and contrast failures directly; flag judgment calls.** When a fix uncovers an adjacent problem, fix it if it's clearly a bug, otherwise add it to the report (and to `known-gaps.md` if it stays open).
 - **Say in the final report what was checked and what wasn't.**
 

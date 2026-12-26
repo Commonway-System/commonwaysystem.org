@@ -5,7 +5,7 @@ patternId: LOC-BBG-12
 status: recommended
 date: 2026-08-29
 image: /patterns/loc-bbg-12-bicycle-boulevard-neighborhood-greenway.png
-llms: A Local street typology using traffic calming and diversion to discourage through car traffic while prioritizing bicycle through-movement in the shared roadway, distinguished from Bike Highway/Greenway's full physical separation.
+llms: A Local street typology using traffic calming and diversion to discourage through car traffic while prioritizing bicycle through-movement in the shared roadway, distinguished from Bike Highway's full physical separation.
 ---
 
 <script>
@@ -42,7 +42,7 @@ An override justified because shared-street bicycle priority is this Typology's 
 
 ## Design notes
 
-Traffic calming and diverters discourage through car traffic while retaining local access, the reverse of a Collector-scale Bike Highway / Greenway's full physical separation. NACTO's guidance sets the design threshold where the treatment works: daily motor vehicle volume at or below 3,000 and a 95th-percentile speed at or below 25 mph, with heavier calming needed above those figures.<Citation index={1} />
+Traffic calming and diverters discourage through car traffic while retaining local access, the reverse of a Collector-scale Bike Highway's full physical separation. NACTO's guidance sets the design threshold where the treatment works: daily motor vehicle volume at or below 3,000 and a 95th-percentile speed at or below 25 mph, with heavier calming needed above those figures.<Citation index={1} />
 
 A comparison of Berkeley's bicycle boulevards to their parallel arterials found bicyclist collision rates two to eight times lower on the boulevards.<Citation index={2} />
 
@@ -50,7 +50,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 
 ## Related patterns
 
-[Bike Highway / Greenway](/patterns/collectors/bike-highway-greenway/) <IdPill id="COL-BHG-04" /> — the Collector-scale pattern this one is explicitly distinguished from on that page: physical separation there, a shared, calmed roadway here.
+[Bike Highway](/patterns/collectors/bike-highway/) <IdPill id="COL-BHG-04" /> — the Collector-scale pattern this one is explicitly distinguished from on that page: physical separation there, a shared, calmed roadway here.
 
 [Continuous Sidewalk / Raised Junction](/patterns/intersections/continuous-sidewalk/) <IdPill id="INT-CSJ-06" /> — the Local-to-Collector intersection default, explicitly named alongside this pattern on that page as thinning in Suburban for the same grid-connectivity reason.
 

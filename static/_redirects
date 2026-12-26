@@ -5,3 +5,7 @@
 # redirect() helper only works from a server load function). ART-CAR-07 is
 # retired and not reassigned; see CLAUDE.md and the release changelog.
 /patterns/arterials/commercial-arterial/ /patterns/arterials/stroad/ 301
+
+# Bike Highway / Greenway (COL-BHG-04) became Bike Highway on 2026.12.26; the
+# ID did not change.
+/patterns/collectors/bike-highway-greenway/ /patterns/collectors/bike-highway/ 301

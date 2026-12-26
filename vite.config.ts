@@ -233,8 +233,8 @@ const theme = commonwayTheme({
             to: '/patterns/collectors/industrial-collector/',
           },
           {
-            title: 'Bike Highway / Greenway',
-            to: '/patterns/collectors/bike-highway-greenway/',
+            title: 'Bike Highway',
+            to: '/patterns/collectors/bike-highway/',
           },
           {
             title: 'Collector Transit',

@@ -36,6 +36,8 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - Industrial Collector driveways: the sidewalk and bike lane continue at their own level across every driveway with a green conflict marking; no view-blocking planting or furniture within 15 ft of a driveway edge; protected intersection geometry at busy truck driveways (MassDOT, FHWA). (2026-10-21)
 - A Pattern viewer's NACTO and Complete Streets rungs start from the Baseline street and change only what that source says for the pattern (first used on Industrial Collector). (2026-10-21)
 - On Industrial Collector, every bike lane without parking beside it runs next to the sidewalk, behind the planting strip, on the NACTO and Complete Streets rungs too: next to the travel lanes is too close on a truck street. Two-way bike lanes are offered on those rungs as well, rated highly discouraged. (2026-10-21)
+- Downtown Thoroughfare is 20 mph, not the Collector default of 30: NACTO's *City Limits* (2020) puts two-lane downtown two-way streets at 20. (2026-12-26)
+- Two-way paths are allowed in two cases, as exceptions to the one-way bike lane rule: a path in its own right of way (Bike Highway, Multi-Use Trail), and a path beside a rural road outside towns, with planned crossings at both ends. Beside a street with driveways, a bike highway switches to one-way lanes on each side. (2026-12-26)
 
 ## Privacy and analytics
 
@@ -47,6 +49,7 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - Guide sections: Core Concepts (transportation fundamentals: Ecosystem, Design Speed, Induced Demand, Hoofdnet/Plusnet), Using the System (how to read and find patterns and retrofits), Make It Happen. Hoofdnet/Plusnet is something the system draws on, not part of it. (2026-10-15)
 - Start Here (`/guide/`) is the front door to the whole publication, not just the Guide.
 - Descriptive patterns show no status badge, on purpose.
+- Bike Highway (COL-BHG-04, formerly "Bike Highway / Greenway") and Multi-Use Trail / Greenway (COL-MUT-06) are told apart by role, priority and design speed, not by whether walkers have their own path. Bike Highway: a through-route, bikes first, about 20 mph. Multi-Use Trail: a destination, walking and biking equal, about 15 mph. (2026-12-26)
 - Pattern IDs are permanent. One recorded exception: ART-PKY-07, after an index renumbering.
 
 ## Road Agency Directory
@@ -66,6 +69,7 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - Advocacy sources are cited for what they argue, not as evidence.
 - Recheck a Related Media item's endorsement status (Aligned or Context-only) whenever its page is substantially re-researched. A media item belongs on the page it supports most; propose untagging off-topic items rather than leaving them.
 - No vendor-produced media in the Gallery: skip videos, podcasts and articles whose point is to sell a product (for example a tree-soil manufacturer's own videos). A university, agency, journal or independent-creator item on the same topic is fine. (2026-10-22)
+- CROW: don't open or scrape CROW's own sites (crow.nl, the Kennisbank), whose notice bars AI training use and opts out of text and data mining. Take Dutch figures from documents that governments and other publishers are allowed to share. (2026-12-26)
 - Never get past a bot wall (Cloudflare checks and the like). Use another source, or ask Kevin for the page text.
 
 ## Open items

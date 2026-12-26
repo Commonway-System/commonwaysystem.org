@@ -55,7 +55,7 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 - Don't commit or push until Kevin asks. He often answers "Not yet" and keeps adding work; keep it uncommitted and add each piece to the same day's changelog entry.
 - Verify UI changes in a real browser (light, dark, a narrow width) before calling them done; `check` won't catch visual problems.
 - Verify a claim (a spec's, a spoken one, or your own memory) against the current files or sources before acting on it.
-- Links: report 403s, timeouts and dead links as findings; never swap a link silently. Curl 403s from NACTO, AASHTO, SWOV and highways.dot.gov are bot walls; confirm in the Browser pane. Never get past a bot check.
+- Links: report 403s, timeouts and dead links as findings; never swap a link silently. Curl 403s from NACTO, AASHTO, SWOV and highways.dot.gov are bot walls; confirm in the Browser pane, or for NACTO in Kevin's Chrome (Claude in Chrome), where its pages opened with no check on 2026.12.26. Never get past a bot check.
 - Fix genuine bugs and contrast failures directly; flag content and design judgment calls to Kevin.
 - After drafting content from any written instructions, re-read the rendered page for sentences addressed to Claude rather than to a reader (leaked meta-notes).
 - Work now arrives as direct requests or through `/guide-page`, not as tickets from a separate chat. Past ticket lessons are in `docs/engineering/history.md`.
@@ -71,6 +71,10 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 - **Static-site constraints:** `adapter-static`, `strict: true`, everything prerenders; no server at runtime. A new `+server.ts` needs `export const prerender = true` and, if nothing links to it, an entry in `prerender.entries` under `svelteKitOptions` in `vite.config.ts` (SvelteKit 3 has no `svelte.config.js`). Redirects go in `static/_redirects` (only testable once deployed). New third-party hosts must be added to the CSP in `static/_headers`. "Last updated" and the navbar version come from git at build time.
 - **Every page gets a text-only copy (`/text/...`), a markdown copy (`<route>.md`), JSON-LD and a search entry automatically**, generated from the rendered HTML after the build; none of these exist under `pnpm run dev`. Data rendered as one page's list (Media items, road agencies) is not indexed from that page: it needs its own Pagefind records in `scripts/build-search-index.mjs` and a branch in `schema/page.ts` (checklist: `docs/engineering/search-and-text-pages.md`, "four places").
 - Deployment: Cloudflare (DNS, SSL Full strict) in front of Netlify (`netlify.toml`, Node 24); repo `github.com/Commonway-System/commonwaysystem.org`, branch `main`.
+
+## Work in progress: Collector guidance tables and drawings
+
+Five Collector patterns are researched and waiting to be built, **starting with Downtown Thoroughfare**. Read `docs/engineering/collector-buildout.md` first: status, steps, open decisions, viewer gaps, and corrections waiting on live pages. The research is in `docs/review/collectors/`.
 
 ## The `guide-page` skill
 
@@ -90,6 +94,7 @@ Locked decisions and source rules: `docs/decisions.md` (imported above). Open it
 - `search-and-text-pages.md`: thumbnails rule in full, markdown copies for AI readers, Pagefind search, the human site map, featured images and thumbnails.
 - `website-audit.md`: the specification.website audit, headers and CSP, no cookies or consent banner, head metadata, endpoints, robots policy, 404, performance, schemamap/OKF/AI catalog, Cloudflare settings.
 - `google-analytics-rollback.md`: how to switch back from Umami to Google Analytics and the cookie banner (removed 2026.12.06), if Kevin ever asks.
+- `collector-buildout.md`: the handoff for the remaining Collector guidance tables and Pattern viewers (remove when done).
 - `known-gaps.md`: deliberately unresolved items; raise them with Kevin rather than deciding.
 - `conventions.md`: working conventions in full.
 - `history.md`: dated session notes and past ticket lessons, including the old Roadmap sync note.

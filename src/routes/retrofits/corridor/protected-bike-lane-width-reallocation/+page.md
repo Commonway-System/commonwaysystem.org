@@ -24,7 +24,7 @@ This is the lightest-touch of the three protected bike lane retrofits. AASHTO's 
 
 <div class="cw-links">
 
-- [Bike Highway / Greenway](/patterns/collectors/bike-highway-greenway/) <IdPill id="COL-BHG-04" />
+- [Bike Highway](/patterns/collectors/bike-highway/) <IdPill id="COL-BHG-04" />
 - [Default (Standard Collector)](/patterns/collectors/default/) <IdPill id="COL-DEF-01" /> with [Protected Bike Lane / Cycle Track](/patterns/elements/protected-bike-lane-cycle-track/) <IdPill id="ELM-PBL-37" />
 
 </div>

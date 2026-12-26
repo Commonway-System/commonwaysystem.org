@@ -66,7 +66,7 @@ Six tiers run from Undeveloped to Core, describing how much housing and activity
 
 ## The Speed & Modal Hierarchy card
 
-Every Local, Collector, and Arterial pattern that allows automobiles carries a second card, split into two parts: Section A, Design Speed & Speed Limit, and Section B, Modal Hierarchy. A handful of patterns exclude automobiles entirely, Shared-Use Path and Bike Highway / Greenway among them, and show Section B on its own, with no speed section at all, since [Design Speed & Speed Limits](/guide/design-speed/) has nothing to say about a street with no cars on it.
+Every Local, Collector, and Arterial pattern that allows automobiles carries a second card, split into two parts: Section A, Design Speed & Speed Limit, and Section B, Modal Hierarchy. A handful of patterns exclude automobiles entirely, Shared-Use Path and Bike Highway among them, and show Section B on its own, with no speed section at all, since [Design Speed & Speed Limits](/guide/design-speed/) has nothing to say about a street with no cars on it.
 
 <ExampleCard>
 <SpeedModalHierarchyCard>

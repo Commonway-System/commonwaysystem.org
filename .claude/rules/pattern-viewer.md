@@ -9,6 +9,8 @@ paths:
 
 # Pattern viewer
 
+**Next up (2026.12.26):** drawings for five Collectors, which need new strip types (path, verge, ditch, café zone, boarding island). See `docs/engineering/collector-buildout.md`.
+
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
 ## Pattern viewer (2026.10.16, all six build steps done)

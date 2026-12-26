@@ -52,7 +52,7 @@ llms: "Home page for the Commonway System Guidebook, a cross-referenced pattern 
     { href: '/patterns/local-streets/school-street/', id: 'LOC-SCH-11', title: 'School Street', classification: 'local' },
     { href: '/patterns/network/grid/', id: 'NET-GRD-01', title: 'Grid', classification: 'network' },
     { href: '/patterns/corridors/rural-to-town-gateway/', id: 'CDR-RTG-02', title: 'Rural-to-Town Gateway', classification: 'corridor' },
-    { href: '/patterns/collectors/bike-highway-greenway/', id: 'COL-BHG-04', title: 'Bike Highway / Greenway', classification: 'collector' },
+    { href: '/patterns/collectors/bike-highway/', id: 'COL-BHG-04', title: 'Bike Highway', classification: 'collector' },
     { href: '/patterns/elements/modal-filter-point-closure/', id: 'ELM-MFP-44', title: 'Modal Filter / Point Closure', classification: 'element' },
     { href: '/patterns/local-streets/main-street/', id: 'LOC-MST-05', title: 'Main Street', classification: 'local' },
     { href: '/patterns/local-streets/cul-de-sac/', id: 'LOC-CDS-03', title: 'Cul-de-sac', classification: 'local', status: 'situational' },
