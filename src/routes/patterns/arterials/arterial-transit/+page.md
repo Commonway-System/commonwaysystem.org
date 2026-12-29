@@ -60,6 +60,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 <div class="cw-links">
 
 - [Transit priority lane retrofit](/retrofits/corridor/transit-priority-lane-retrofit/) <IdPill id="RFT-CDR-06" />
+- [Freeway removal](/retrofits/network/freeway-removal/) <IdPill id="RFT-NET-05" /> (where a city freeway comes out)
 
 </div>
 

@@ -2,7 +2,7 @@
 title: "Bollard"
 description: "A short, sturdy vertical post installed to block or control vehicle access to a specific area, protect pedestrians or infrastructure from vehicle intrusion, or delineate a boundary, ranging from fixed to removable or retractable designs."
 patternId: ELM-BOL-25
-status: recommended
+status: situational
 date: 2026-08-31
 llms: "A short, sturdy vertical post installed to block or control vehicle access to a specific area, protect pedestrians or infrastructure from vehicle intrusion, or delineate a boundary, ranging from fixed to removable or retractable designs."
 ---
@@ -41,5 +41,5 @@ Where a full barrier or curb is not warranted but vehicle access still needs to 
 
 ## References
 
-1. <span id="ref-1"></span><EvidenceChip tier="legal" /> [U.S. Access Board, Public Right-of-Way Accessibility Guidelines (PROWAG), 2023 final rule (adopted into DOT's ADA regulations effective January 17, 2025); 2010 ADA Standards for Accessible Design, Section 403.5.](https://www.access-board.gov/prowag/technical.html)
+1. <span id="ref-1"></span><EvidenceChip tier="legal" /> [U.S. Access Board, Public Right-of-Way Accessibility Guidelines (PROWAG), 2023 (U.S. Access Board guideline; law today for transit stops and federal property, not yet for ordinary streets); 2010 ADA Standards for Accessible Design, Section 403.5.](https://www.access-board.gov/prowag/technical.html)
 2. <span id="ref-2"></span><EvidenceChip tier="legal" /> [ASTM International, ASTM F2656/F2656M, standard test method for vehicle crash testing of perimeter barriers.](https://www.astm.org/Standards/F2656.htm)

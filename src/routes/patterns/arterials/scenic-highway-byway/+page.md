@@ -33,8 +33,8 @@ Suburban is an edge case. Compact, Urban, and Core are unlikely pairings.
 Follows the Arterial density-tiered baseline for its typical Undeveloped/Rural context.
 
 </SpeedLimitSection>
-<ModalHierarchySection classification="arterial" rows={[{ tiers: ['vehicle', 'bicycle', 'pedestrian', 'transit', 'freight'] }]}>
-Whether Freight should be excluded outright rather than simply ranked last is an open call.
+<ModalHierarchySection classification="arterial" rows={[{ label: 'On the road:', tiers: ['vehicle', 'bicycle', 'pedestrian', 'transit', 'freight'] }, { label: 'At overlooks and in villages:', tiers: ['pedestrian', 'bicycle', 'transit', 'vehicle', 'freight'] }]}>
+Between stops, the road is for driving through the landscape. At overlooks and in villages, people get out and walk, so walking and biking come first.
 
 </ModalHierarchySection>
 

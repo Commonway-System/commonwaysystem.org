@@ -22,7 +22,7 @@ Where modal filtering works point by point, a superblock works by treatment area
 
 ## Where this leads: Target patterns
 
-As with modal filtering, this doesn't necessarily produce a different destination pattern, it applies *within* an existing network's topology rather than replacing it. A superblock applied within a [Grid](/patterns/network/grid/) <IdPill id="NET-GRD-01" /> leaves it a Grid. Interior streets within the superblock typically become [Living Street / Woonerf](/patterns/local-streets/living-street-woonerf/) <IdPill id="LOC-LSW-06" /> or [Pedestrian-only Street / Plaza](/patterns/local-streets/pedestrian-plaza/) <IdPill id="LOC-PED-09" />, while perimeter streets retain or gain through-traffic capacity.
+As with modal filtering, this doesn't necessarily produce a different destination pattern, it applies *within* an existing network's topology rather than replacing it. A superblock applied within a [Grid](/patterns/network/grid/) <IdPill id="NET-GRD-01" /> leaves it a Grid. Interior streets within the superblock typically become [Living Street / Woonerf](/patterns/local-streets/living-street-woonerf/) <IdPill id="LOC-LSW-06" /> or [Pedestrian Street](/patterns/local-streets/pedestrian-plaza/) <IdPill id="LOC-PED-09" />, while perimeter streets retain or gain through-traffic capacity.
 
 <div class="cw-facts">
 <div class="cw-fact">

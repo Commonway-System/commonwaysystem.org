@@ -99,7 +99,11 @@ for (const file of findPages(buildDir)) {
     }
   }
 
-  const status = doc.querySelector('.page-head .status-badge')?.text.replace(/\s+/g, ' ').trim()
+  // A pattern has one status, or two labeled ratings (StatusRatings), joined
+  // here as "Recommended between cities; Situational / Discouraged in cities…".
+  const clean = el => el?.text.replace(/\s+/g, ' ').trim()
+  const ratings = doc.querySelectorAll('.page-head .status-ratings__one').map(clean)
+  const status = ratings.length ? ratings.join('; ') : clean(doc.querySelector('.page-head .status-badge'))
   pages.push({ route, title, description, nodes, modified: page.dateModified, id: page.identifier, sources, status })
 }
 

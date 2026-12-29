@@ -19,9 +19,9 @@ An at-grade intersection design in which minor-road through and left-turn moveme
 
 <div class="cw-context">
 
-<span class="cw-context__label">Typical at:</span> <DensityChip tier="Rural" /> <DensityChip tier="Suburban" />
+<span class="cw-context__label">Typical at:</span> <DensityChip tier="Rural" />
 
-Compact is an edge case. Urban and Core are unlikely pairings.
+Suburban is an edge case, where few people walk. Compact, Urban, and Core are unlikely pairings.
 
 </div>
 

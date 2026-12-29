@@ -19,15 +19,15 @@ A marked, and typically signalized or raised, pedestrian crossing placed mid-blo
 
 <div class="cw-context">
 
-<span class="cw-context__label">Typical at:</span> <DensityChip tier="Compact" /> <DensityChip tier="Urban" /> <DensityChip tier="Core" />
+<span class="cw-context__label">Typical at:</span> <DensityChip tier="Suburban" /> <DensityChip tier="Compact" /> <DensityChip tier="Urban" /> <DensityChip tier="Core" />
 
-Suburban is an edge case. Undeveloped and Rural are unlikely pairings.
+Undeveloped and Rural are unlikely pairings.
 
 </div>
 
 ## Design notes
 
-Midblock crossings supplement, rather than replace, intersection-level crossing treatment. They concentrate at higher density, where longer blocks and denser pedestrian destinations make a corner-only crossing pattern insufficient on its own.<Citation index={1} />
+Midblock crossings supplement, rather than replace, intersection-level crossing treatment. They matter wherever people want to cross and the nearest safe crossing is a real detour: on busy blocks in dense places, and on long suburban blocks near stops, shops, schools, and parks. On a busy multi-lane road, a painted crosswalk alone isn't enough.<Citation index={1} />
 
 ## Related patterns
 

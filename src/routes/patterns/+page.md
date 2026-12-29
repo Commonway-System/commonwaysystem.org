@@ -45,10 +45,10 @@ Local streets have many access points and short trips, so keeping speeds under 2
   <PatternIndexCard href="/patterns/local-streets/cul-de-sac/" id="LOC-CDS-03" title="Cul-de-sac" classification="local" status="situational" />
   <PatternIndexCard href="/patterns/local-streets/frontage-service-road/" id="LOC-FSR-04" title="Frontage / Service Road" classification="local" />
   <PatternIndexCard href="/patterns/local-streets/main-street/" id="LOC-MST-05" title="Main Street" classification="local" />
-  <PatternIndexCard href="/patterns/local-streets/living-street-woonerf/" id="LOC-LSW-06" title="Living Street / Woonerf" classification="local" />
+  <PatternIndexCard href="/patterns/local-streets/living-street-woonerf/" id="LOC-LSW-06" title="Living Street / Woonerf" classification="local" ratings={[{ status: 'recommended', where: 'on quiet home streets' }, { status: 'situational', where: 'on busy shopping streets' }]} />
   <PatternIndexCard href="/patterns/local-streets/yield-street/" id="LOC-YLD-07" title="Yield Street" classification="local" />
-  <PatternIndexCard href="/patterns/local-streets/festival-street/" id="LOC-FES-08" title="Festival Street" classification="local" />
-  <PatternIndexCard href="/patterns/local-streets/pedestrian-plaza/" id="LOC-PED-09" title="Pedestrian-only Street / Plaza" classification="local" status="situational" />
+  <PatternIndexCard href="/patterns/local-streets/festival-street/" id="LOC-FES-08" title="Festival Street" classification="local" status="situational" />
+  <PatternIndexCard href="/patterns/local-streets/pedestrian-plaza/" id="LOC-PED-09" title="Pedestrian Street" classification="local" status="situational" />
   <PatternIndexCard href="/patterns/local-streets/local-transit/" id="LOC-LTR-10" title="Local Transit" classification="local" />
   <PatternIndexCard href="/patterns/local-streets/school-street/" id="LOC-SCH-11" title="School Street" classification="local" />
   <PatternIndexCard href="/patterns/local-streets/bicycle-boulevard/" id="LOC-BBG-12" title="Bicycle Boulevard / Neighborhood Greenway" classification="local" />
@@ -88,19 +88,19 @@ Arterials move higher volumes of through traffic over longer distances, so the c
 Freeways sit outside the Commonway System's detailed design scope entirely. They're listed here for completeness, not because the system sets rules for them: no modal hierarchy, no speed regulation.
 
 <div class="pattern-index-grid">
-  <PatternIndexCard href="/patterns/freeways/default/" id="FRE-DEF-01" title="Default (Freeway)" classification="freeway" />
-  <PatternIndexCard href="/patterns/freeways/expressway/" id="FRE-EXP-02" title="Expressway" classification="freeway" />
-  <PatternIndexCard href="/patterns/freeways/beltway-ring-road/" id="FRE-BLT-03" title="Beltway / Ring Road" classification="freeway" />
+  <PatternIndexCard href="/patterns/freeways/default/" id="FRE-DEF-01" title="Default (Freeway)" classification="freeway" ratings={[{ status: 'recommended', where: 'between cities' }, { status: 'situational', where: 'in cities and built-up areas' }]} />
+  <PatternIndexCard href="/patterns/freeways/expressway/" id="FRE-EXP-02" title="Expressway" classification="freeway" ratings={[{ status: 'recommended', where: 'between cities' }, { status: 'situational', where: 'in cities and built-up areas' }]} />
+  <PatternIndexCard href="/patterns/freeways/beltway-ring-road/" id="FRE-BLT-03" title="Beltway / Ring Road" classification="freeway" ratings={[{ status: 'recommended', where: 'between cities' }, { status: 'situational', where: 'in cities and built-up areas' }]} />
   <PatternIndexCard href="/patterns/freeways/freeway-transit/" id="FRE-FTR-04" title="Freeway-scale Transit (Commuter / Heavy Rail)" classification="freeway" />
 </div>
 
 ## Intersections and crossings
 
-Intersections aren't tied to one Functional Classification, since any two street types can meet at a corner. The default is a roundabout wherever a Collector-or-larger street is involved, stepping up to a turbo-roundabout at busy Arterial-to-Arterial junctions. Signals are a documented last resort, and a continuous sidewalk is the default where a Local street meets a Collector.
+Intersections aren't tied to one Functional Classification, since any two street types can meet at a corner. The default is a roundabout where two Collector-or-larger streets meet, stepping up to a turbo-roundabout at busy Arterial-to-Arterial junctions. Signals are a documented last resort, and where a quiet Local street meets a Collector, the default is a continuous sidewalk.
 
 <div class="pattern-index-grid">
   <PatternIndexCard href="/patterns/intersections/roundabout/" id="INT-RAB-01" title="Roundabout (Single/Multi-Lane)" classification="intersections" />
-  <PatternIndexCard href="/patterns/intersections/turbo-roundabout/" id="INT-TRB-02" title="Turbo-Roundabout" classification="intersections" />
+  <PatternIndexCard href="/patterns/intersections/turbo-roundabout/" id="INT-TRB-02" title="Turbo-Roundabout" classification="intersections" status="situational" />
   <PatternIndexCard href="/patterns/intersections/signal/" id="INT-SIG-03" title="Signal" classification="intersections" status="situational" />
   <PatternIndexCard href="/patterns/intersections/all-way-stop/" id="INT-AWS-04" title="All-Way Stop" classification="intersections" status="situational" />
   <PatternIndexCard href="/patterns/intersections/stop-yield/" id="INT-SYD-05" title="Stop / Yield (Two-Way)" classification="intersections" status="situational" />
@@ -129,7 +129,7 @@ Facility patterns describe something that attaches to a segment or intersection 
   <PatternIndexCard href="/patterns/facilities/surface-parking-lot/" id="FAC-SPL-04" title="Surface Parking Lot" classification="facility" status="situational" />
   <PatternIndexCard href="/patterns/facilities/parking-garage-structure/" id="FAC-PGS-05" title="Parking Garage / Structure" classification="facility" status="situational" />
   <PatternIndexCard href="/patterns/facilities/park-and-ride/" id="FAC-PNR-06" title="Park-and-Ride" classification="facility" status="situational" />
-  <PatternIndexCard href="/patterns/facilities/plaza-parklet/" id="FAC-PLZ-07" title="Plaza / Parklet" classification="facility" />
+  <PatternIndexCard href="/patterns/facilities/plaza-parklet/" id="FAC-PLZ-07" title="Plaza / Parklet" classification="facility" ratings={[{ status: 'recommended', where: 'for plazas' }, { status: 'situational', where: 'for parklets' }]} />
   <PatternIndexCard href="/patterns/facilities/bike-parking-corral/" id="FAC-BPC-08" title="Bike Parking Corral" classification="facility" />
   <PatternIndexCard href="/patterns/facilities/bike-share-station/" id="FAC-BSS-09" title="Bike-Share Station" classification="facility" status="situational" />
   <PatternIndexCard href="/patterns/facilities/secure-bike-parking-bike-station/" id="FAC-SBP-10" title="Secure Bike Parking / Bike Station" classification="facility" status="situational" />
@@ -151,20 +151,20 @@ Element patterns describe the physical components a segment, intersection, or fa
   <PatternIndexCard href="/patterns/elements/pedestrian-safety-island-refuge/" id="ELM-PSI-09" title="Pedestrian Safety Island / Refuge" classification="element" />
   <PatternIndexCard href="/patterns/elements/detectable-warning-surface/" id="ELM-DWS-10" title="Detectable Warning Surface" classification="element" />
   <PatternIndexCard href="/patterns/elements/regulatory-sign/" id="ELM-RGS-11" title="Regulatory Sign" classification="element" />
-  <PatternIndexCard href="/patterns/elements/warning-sign/" id="ELM-WNS-12" title="Warning Sign" classification="element" />
+  <PatternIndexCard href="/patterns/elements/warning-sign/" id="ELM-WNS-12" title="Warning Sign" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/guide-sign/" id="ELM-GDS-13" title="Guide Sign" classification="element" />
   <PatternIndexCard href="/patterns/elements/traffic-signal/" id="ELM-TFS-14" title="Traffic Signal" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/pedestrian-signal/" id="ELM-PDS-15" title="Pedestrian Signal" classification="element" />
   <PatternIndexCard href="/patterns/elements/bicycle-signal/" id="ELM-BCS-16" title="Bicycle Signal" classification="element" status="situational" />
-  <PatternIndexCard href="/patterns/elements/rrfb/" id="ELM-RRF-17" title="RRFB" classification="element" />
+  <PatternIndexCard href="/patterns/elements/rrfb/" id="ELM-RRF-17" title="RRFB" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/pedestrian-hybrid-beacon/" id="ELM-PHB-18" title="Pedestrian Hybrid Beacon" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/bioswale/" id="ELM-BIO-19" title="Bioswale" classification="element" />
-  <PatternIndexCard href="/patterns/elements/flow-through-planter/" id="ELM-FTP-20" title="Flow-Through Planter" classification="element" status="situational" />
+  <PatternIndexCard href="/patterns/elements/flow-through-planter/" id="ELM-FTP-20" title="Stormwater Planter" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/pervious-strip/" id="ELM-PVS-21" title="Pervious Strip" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/pervious-pavement/" id="ELM-PVP-22" title="Pervious Pavement" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/traffic-barrier/" id="ELM-TRB-23" title="Traffic Barrier" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/crash-cushion-end-terminal/" id="ELM-CCT-24" title="Crash Cushion / End Terminal" classification="element" />
-  <PatternIndexCard href="/patterns/elements/bollard/" id="ELM-BOL-25" title="Bollard" classification="element" />
+  <PatternIndexCard href="/patterns/elements/bollard/" id="ELM-BOL-25" title="Bollard" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/street-light/" id="ELM-STL-26" title="Street Light" classification="element" />
   <PatternIndexCard href="/patterns/elements/pedestrian-scale-lighting/" id="ELM-PSL-27" title="Pedestrian-scale Lighting" classification="element" />
   <PatternIndexCard href="/patterns/elements/street-tree/" id="ELM-STT-28" title="Street Tree" classification="element" />
@@ -174,16 +174,16 @@ Element patterns describe the physical components a segment, intersection, or fa
   <PatternIndexCard href="/patterns/elements/trash-recycling-receptacle/" id="ELM-TRR-32" title="Trash / Recycling Receptacle" classification="element" />
   <PatternIndexCard href="/patterns/elements/drinking-fountain/" id="ELM-DRF-33" title="Drinking Fountain" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/conventional-bike-lane/" id="ELM-CBL-34" title="Conventional Bike Lane" classification="element" status="situational" />
-  <PatternIndexCard href="/patterns/elements/buffered-bike-lane/" id="ELM-BBL-35" title="Buffered Bike Lane" classification="element" />
+  <PatternIndexCard href="/patterns/elements/buffered-bike-lane/" id="ELM-BBL-35" title="Buffered Bike Lane" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/advisory-bike-lane/" id="ELM-ABL-36" title="Advisory Bike Lane" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/protected-bike-lane-cycle-track/" id="ELM-PBL-37" title="Protected Bike Lane / Cycle Track" classification="element" />
   <PatternIndexCard href="/patterns/elements/green-pavement-conflict-marking/" id="ELM-GPM-38" title="Green Pavement / Conflict Marking" classification="element" />
   <PatternIndexCard href="/patterns/elements/sharrow/" id="ELM-SHR-39" title="Sharrow" classification="element" status="avoid" />
   <PatternIndexCard href="/patterns/elements/bike-parking-rack/" id="ELM-BPR-40" title="Bike Parking / Rack" classification="element" />
   <PatternIndexCard href="/patterns/elements/transit-boarding-island/" id="ELM-TBI-41" title="Transit Boarding Island" classification="element" />
-  <PatternIndexCard href="/patterns/elements/bike-box/" id="ELM-BKB-42" title="Bike Box" classification="element" />
-  <PatternIndexCard href="/patterns/elements/two-stage-turn-queue-box/" id="ELM-TSQ-43" title="Two-Stage Turn Queue Box" classification="element" />
+  <PatternIndexCard href="/patterns/elements/bike-box/" id="ELM-BKB-42" title="Bike Box" classification="element" status="situational" />
+  <PatternIndexCard href="/patterns/elements/two-stage-turn-queue-box/" id="ELM-TSQ-43" title="Two-Stage Turn Queue Box" classification="element" status="situational" />
   <PatternIndexCard href="/patterns/elements/modal-filter-point-closure/" id="ELM-MFP-44" title="Modal Filter / Point Closure" classification="element" />
-  <PatternIndexCard href="/patterns/elements/median-island/" id="ELM-MDI-45" title="Median Island" classification="element" />
-  <PatternIndexCard href="/patterns/elements/neighborhood-traffic-circle-mini-roundabout/" id="ELM-NTC-46" title="Neighborhood Traffic Circle / Mini-Roundabout" classification="element" />
+  <PatternIndexCard href="/patterns/elements/median-island/" id="ELM-MDI-45" title="Median Island" classification="element" ratings={[{ status: 'recommended', where: 'to control turns' }, { status: 'situational', where: 'to slow local traffic' }]} />
+  <PatternIndexCard href="/patterns/elements/neighborhood-traffic-circle-mini-roundabout/" id="ELM-NTC-46" title="Neighborhood Traffic Circle / Mini-Roundabout" classification="element" ratings={[{ status: 'recommended', where: 'for mini-roundabouts' }, { status: 'situational', where: 'for traffic circles' }]} />
 </div>

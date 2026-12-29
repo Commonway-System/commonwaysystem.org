@@ -22,6 +22,7 @@ Network strategies change how an area functions as a whole, typically by restric
   <RetrofitIndexCard href="/retrofits/network/superblock-retrofit/" id="RFT-NET-02" title="Superblock retrofit" scale="network" />
   <RetrofitIndexCard href="/retrofits/network/barrier-crossing-network-reconnection-retrofit/" id="RFT-NET-03" title="Barrier-crossing / network reconnection retrofit" scale="network" />
   <RetrofitIndexCard href="/retrofits/network/freeway-cap/" id="RFT-NET-04" title="Freeway cap" scale="network" />
+  <RetrofitIndexCard href="/retrofits/network/freeway-removal/" id="RFT-NET-05" title="Freeway removal" scale="network" />
 </div>
 
 ## Corridor level strategies

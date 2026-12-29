@@ -2,7 +2,11 @@
 title: Beltway / Ring Road
 description: A Freeway Typology circling a city or metro area rather than passing through its core. Out of the Commonway System's detailed design scope.
 patternId: FRE-BLT-03
-status: recommended
+ratings:
+  - status: recommended
+    where: between cities
+  - status: situational
+    where: in cities and built-up areas
 date: 2026-08-29
 llms: A Freeway street typology circling a city or metro area rather than passing through its core. Out of the Commonway System's detailed design scope.
 ---

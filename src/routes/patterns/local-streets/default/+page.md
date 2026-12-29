@@ -22,9 +22,9 @@ The baseline Local street. No special access pattern, event use, or dedicated mo
 
 <div class="cw-context">
 
-<span class="cw-context__label">Typical at:</span> <DensityChip tier="Suburban" /> <DensityChip tier="Compact" /> <DensityChip tier="Urban" /> <DensityChip tier="Core" />
+<span class="cw-context__label">Typical at:</span> <DensityChip tier="Suburban" /> <DensityChip tier="Compact" /> <DensityChip tier="Urban" />
 
-Rural is an edge case, not the norm. Farm and rural-residential contexts more often produce a [Rural Collector / Farm-to-Market Road](/patterns/collectors/rural-collector/) pattern instead, since a genuinely Local-scale street needs enough nearby development to serve. Undeveloped contexts are unlikely to carry a Local street at all, for the same reason.
+Core is an edge case. Rural is too. Farm and rural-residential contexts more often produce a [Rural Collector / Farm-to-Market Road](/patterns/collectors/rural-collector/) pattern instead, since a genuinely Local-scale street needs enough nearby development to serve. Undeveloped contexts are unlikely to carry a Local street at all, for the same reason.
 
 </div>
 
@@ -36,7 +36,7 @@ Rural is an edge case, not the norm. Farm and rural-residential contexts more of
 
 </SpeedLimitSection>
 <ModalHierarchySection classification="local" rows={[{ tiers: ['pedestrian', 'bicycle', 'transit', 'vehicle', 'freight'] }]}>
-Modal hierarchy follows the Local base order without an override. This order follows directly from Local's access-priority role in the Functional Classification system, not from a judgment call specific to this Typology. A named Typology only reorders it when the Typology's whole purpose is a specific mode, for example <a href="/patterns/local-streets/alley/">Alley</a> (Vehicle and Freight first, since the entire point is service and driveway access) or <a href="/patterns/local-streets/bicycle-boulevard/">Bicycle Boulevard / Neighborhood Greenway</a> (Bicycle first, since shared-street bicycle priority is the entire point).
+Modal hierarchy follows the Local base order without an override. This order follows directly from Local's access-priority role in the Functional Classification system, not from a judgment call specific to this Typology. A named Typology only reorders it when the Typology's whole purpose is a specific mode, for example <a href="/patterns/local-streets/alley/">Alley</a> (Freight moves up to second, behind Pedestrian, since the entire point is service access) or <a href="/patterns/local-streets/bicycle-boulevard/">Bicycle Boulevard / Neighborhood Greenway</a> (Bicycle first, since shared-street bicycle priority is the entire point).
 
 </ModalHierarchySection>
 
@@ -52,13 +52,13 @@ This entry is the reference point, not one option among equals. Reading the othe
 - **Land-use departures:** [Main Street](/patterns/local-streets/main-street/)
 - **Traffic-model departures:** [Living Street / Woonerf](/patterns/local-streets/living-street-woonerf/), [Yield Street](/patterns/local-streets/yield-street/)
 - **Temporary or event-based departures:** [Festival Street](/patterns/local-streets/festival-street/), [School Street](/patterns/local-streets/school-street/)
-- **Full-time single-mode departures:** [Pedestrian-only Street / Plaza](/patterns/local-streets/pedestrian-plaza/), [Local Transit](/patterns/local-streets/local-transit/), [Bicycle Boulevard / Neighborhood Greenway](/patterns/local-streets/bicycle-boulevard/)
+- **Full-time single-mode departures:** [Pedestrian Street](/patterns/local-streets/pedestrian-plaza/), [Local Transit](/patterns/local-streets/local-transit/), [Bicycle Boulevard / Neighborhood Greenway](/patterns/local-streets/bicycle-boulevard/)
 
 </div>
 
 ## Where a Local street meets a bigger street
 
-The default intersection treatment where this pattern meets a Collector is a [Continuous Sidewalk / Raised Junction](/patterns/intersections/continuous-sidewalk/): the sidewalk and bike path stay uninterrupted, and the roadway ramps up to meet them rather than the reverse.
+Where this pattern meets a Collector, the default is a [Continuous Sidewalk / Raised Junction](/patterns/intersections/continuous-sidewalk/): the sidewalk and bike path stay uninterrupted, and the roadway ramps up to meet them rather than the reverse. That holds up to about 1,000 vehicles a day; on a busier Local street, use a raised crossing that still looks like road.
 
 ## Design notes
 
@@ -70,7 +70,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 
 <div class="cw-links">
 
-- [Continuous Sidewalk / Raised Junction](/patterns/intersections/continuous-sidewalk/) <IdPill id="INT-CSJ-06" /> (this pattern's own default intersection treatment where it meets a Collector)
+- [Continuous Sidewalk / Raised Junction](/patterns/intersections/continuous-sidewalk/) <IdPill id="INT-CSJ-06" /> (the default where a quiet Local street meets a Collector)
 - [Default (Standard Collector)](/patterns/collectors/default/) <IdPill id="COL-DEF-01" /> (the equivalent baseline one Functional Classification up)
 
 </div>

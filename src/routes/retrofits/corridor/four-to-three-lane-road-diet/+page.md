@@ -31,6 +31,8 @@ This is the classic road diet. A road built with more through capacity than its 
 
 </div>
 
+**On an Arterial, the center turn lane is step one.** The finished street has a raised median instead. At 33 Florida sites, replacing center turn lanes with raised medians went with 47% fewer crashes.<Citation index={5} /> A town can restripe now and build the median later.
+
 <div class="cw-facts">
 <div class="cw-fact">
 
@@ -79,3 +81,4 @@ Usually a city or county public works or transportation department decision, oft
 2. <span id="ref-2"></span><EvidenceChip tier="evidence" /> [Federal Highway Administration, Highway Safety Information System, "Evaluation of Lane Reduction 'Road Diet' Measures and Their Effects on Crashes and Injuries," 2010.](https://highways.dot.gov/research/publications/safety/hsis/FHWA-HRT-10-053)
 3. <span id="ref-3"></span><EvidenceChip tier="precedent" /> [NACTO Urban Street Design Guide, "Neighborhood Main Street."](https://nacto.org/publication/urban-street-design-guide/streets/neighborhood-main-street/)
 4. <span id="ref-4"></span><EvidenceChip tier="legal" /> [Federal Highway Administration, *Road Diet Informational Guide*, FHWA-SA-14-028, November 2014. Section 4.1.4 (lane widths of 10 to 12 ft typically used; center two-way left-turn lane typically 10 to 16 ft; one-way bike lane typically 5 ft) and Section 1.2.1 (the 1979 Billings, Montana installation on a 40 ft roadway).](https://highways.dot.gov/sites/fhwa.dot.gov/files/2022-06/rdig.pdf)
+5. <span id="ref-5"></span><EvidenceChip tier="evidence" /> [CMF Clearinghouse, CMF 7771, "Convert a TWLTL to a raised median," from M. Abdel-Aty et al., *Validation and Application of Highway Safety Manual (Part D) in Florida*, 2014 (Clearinghouse entry read, not the study).](https://cmfclearinghouse.fhwa.dot.gov/detail.php?facid=7771)

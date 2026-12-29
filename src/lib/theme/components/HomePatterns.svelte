@@ -12,6 +12,7 @@
     title: string
     classification: Classification
     status?: 'situational' | 'avoid' | 'descriptive'
+    ratings?: { status: 'recommended' | 'situational' | 'avoid' | 'descriptive', where: string }[]
   }
 
   interface Props {
@@ -84,7 +85,7 @@
     <ul class="hp__shelf" bind:this={shelf} onscroll={update} tabindex="0" aria-label="Featured patterns, scrolls sideways">
       {#each featured as p (p.href)}
         <li class="hp__item">
-          <PatternIndexCard href={p.href} id={p.id} title={p.title} classification={p.classification} status={p.status} showNumber={false} />
+          <PatternIndexCard href={p.href} id={p.id} title={p.title} classification={p.classification} status={p.status} ratings={p.ratings} showNumber={false} />
         </li>
       {/each}
     </ul>

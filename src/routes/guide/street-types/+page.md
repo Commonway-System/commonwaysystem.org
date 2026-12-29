@@ -60,7 +60,7 @@ Most of the names below aren't invented for this guidebook. Many trace to establ
 | [Living Street/Woonerf](/patterns/local-streets/living-street-woonerf/)<Citation index={5} /> | A street where people walking and biking always have the right of way, and cars are guests, not the priority.    |
 | [Yield Street](/patterns/local-streets/yield-street/)<Citation index={6} />                   | A low-traffic street with no dedicated travel lanes; whoever's already there has the right of way.               |
 | [Festival Street](/patterns/local-streets/festival-street/)                                   | A street that closes to cars for markets or events, and behaves like a normal local street the rest of the time. |
-| [Pedestrian-only Street/Plaza](/patterns/local-streets/pedestrian-plaza/)                     | Closed to vehicles entirely, built just for walking and sometimes biking.                                        |
+| [Pedestrian Street](/patterns/local-streets/pedestrian-plaza/)                     | Closed to vehicles entirely, built just for walking and sometimes biking.                                        |
 | [Local Transit](/patterns/local-streets/local-transit/)                                       | A street built around a neighborhood bus or streetcar route.                                                     |
 | [Bicycle Boulevard/Neighborhood Greenway](/patterns/local-streets/bicycle-boulevard/)         | A quiet residential street specifically designed to prioritize bikes over car traffic.                           |
 | [School Street](/patterns/local-streets/school-street/)                                       | A street that closes to car traffic during drop-off and pickup to keep kids safe.                                |

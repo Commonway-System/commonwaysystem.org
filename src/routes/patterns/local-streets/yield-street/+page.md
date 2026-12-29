@@ -20,9 +20,9 @@ A Local street narrow enough that two vehicles cannot pass without one yielding,
 
 <div class="cw-context">
 
-<span class="cw-context__label">Typical at:</span> <DensityChip tier="Suburban" /> <DensityChip tier="Compact" />
+<span class="cw-context__label">Typical at:</span> <DensityChip tier="Suburban" /> <DensityChip tier="Compact" /> <DensityChip tier="Urban" />
 
-Rural and Urban are edge cases. Undeveloped and Core are unlikely pairings, since local street volumes at Core density typically exceed what yield control can handle safely.
+Urban fits where traffic stays at or below 1,000 vehicles a day and no more than 60% of the parking is full. Rural is an edge case. Undeveloped and Core are unlikely pairings, since local street volumes at Core density typically exceed what yield control can handle safely.
 
 </div>
 
@@ -33,8 +33,8 @@ Rural and Urban are edge cases. Undeveloped and Core are unlikely pairings, sinc
 Follows the Local default: 20 mph hard maximum, no exceptions.
 
 </SpeedLimitSection>
-<ModalHierarchySection classification="local" rows={[{ tiers: ['pedestrian', 'bicycle', 'vehicle', 'transit', 'freight'] }]}>
-Marked as needing confirmation rather than fully locked.
+<ModalHierarchySection classification="local" rows={[{ tiers: ['pedestrian', 'bicycle', 'transit', 'vehicle', 'freight'] }]}>
+Follows the normal Local order.
 
 </ModalHierarchySection>
 
@@ -42,7 +42,7 @@ Marked as needing confirmation rather than fully locked.
 
 ## Design notes
 
-This pattern only functions where traffic volume is genuinely low. It thins out toward Urban and Core, where local street volumes typically outgrow what a shared, yield-controlled width can safely absorb.<Citation index={1} />
+This pattern only functions where traffic volume is genuinely low. It is rare at Core density, where local street volumes typically outgrow what a shared, yield-controlled width can safely absorb.<Citation index={1} />
 
 On a bridge, or where it passes under a rail viaduct, this pattern carries through unchanged: its sidewalks, bike lanes, separation and speed continue across the structure. See [Streets on Bridges](/guide/streets-on-bridges/).
 

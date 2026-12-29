@@ -19,9 +19,9 @@ The baseline Arterial: a through-movement road that never mixes on-street parkin
 
 <div class="cw-context">
 
-<span class="cw-context__label">Typical at:</span> <DensityChip tier="Rural" /> <DensityChip tier="Suburban" /> <DensityChip tier="Compact" /> <DensityChip tier="Urban" /> <DensityChip tier="Core" />
+<span class="cw-context__label">Typical at:</span> <DensityChip tier="Rural" /> <DensityChip tier="Suburban" /> <DensityChip tier="Compact" /> <DensityChip tier="Urban" />
 
-Undeveloped is an edge case.
+Undeveloped and Core are edge cases.
 
 </div>
 
@@ -65,6 +65,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 - [Protected bike lane retrofit via lane removal](/retrofits/corridor/protected-bike-lane-lane-removal/) <IdPill id="RFT-CDR-08" />
 - [Bridge deck reallocation](/retrofits/corridor/bridge-deck-reallocation/) <IdPill id="RFT-CDR-12" />
 - [Bridge replacement cross-section](/retrofits/corridor/bridge-replacement-cross-section/) <IdPill id="RFT-CDR-13" /> (where this street crosses a bridge)
+- [Freeway removal](/retrofits/network/freeway-removal/) <IdPill id="RFT-NET-05" /> (where a city freeway comes out)
 
 </div>
 

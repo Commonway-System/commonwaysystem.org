@@ -51,7 +51,7 @@ See [Scale Hierarchy](/guide/scale-hierarchy/) for what each of the nine Scale p
 
 ## Status badges
 
-Every pattern carries a status, shown as a small badge next to the ID in the header at the top of its page.
+Most patterns carry one status, shown as a small badge next to the ID in the header at the top of its page.
 
 <div class="cw-tiles">
 
@@ -61,6 +61,8 @@ Every pattern carries a status, shown as a small badge next to the ID in the hea
 - **Descriptive** uses a cool slate-blue, meaning the pattern documents an existing condition rather than weighing a design choice, such as [Organic / Irregular](/patterns/network/organic-irregular/) <IdPill id="NET-ORG-04" />.
 
 </div>
+
+A few patterns carry two badges, each with a short label, because the answer depends on where or how they're used. A [Freeway](/patterns/freeways/default/) <IdPill id="FRE-DEF-01" /> is Recommended between cities and Situational / Discouraged in cities and built-up areas.
 
 ## How this connects to the rest of the guidebook
 

@@ -34,7 +34,7 @@ Follows the Local default: 20 mph hard maximum, no exceptions, even where this r
 
 </SpeedLimitSection>
 <ModalHierarchySection classification="local" rows={[{ tiers: ['pedestrian', 'bicycle', 'transit', 'vehicle', 'freight'] }]}>
-Follows the Local base order. Flagged for confirmation rather than fully locked.
+Follows the normal Local order.
 
 </ModalHierarchySection>
 

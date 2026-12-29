@@ -2,7 +2,11 @@
 title: "Plaza / Parklet"
 description: "A public gathering space reclaimed from roadway or parking space, ranging from a single parking-space-sized parklet to a full intersection-corner plaza."
 patternId: FAC-PLZ-07
-status: recommended
+ratings:
+  - status: recommended
+    where: for plazas
+  - status: situational
+    where: for parklets
 date: 2026-08-31
 llms: "A public gathering space reclaimed from roadway or parking space, ranging from a single parking-space-sized parklet to a full intersection-corner plaza."
 ---

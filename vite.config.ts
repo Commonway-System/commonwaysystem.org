@@ -195,7 +195,7 @@ const theme = commonwayTheme({
             to: '/patterns/local-streets/festival-street/',
           },
           {
-            title: 'Pedestrian-only Street / Plaza',
+            title: 'Pedestrian Street',
             to: '/patterns/local-streets/pedestrian-plaza/',
           },
           {
@@ -453,7 +453,7 @@ const theme = commonwayTheme({
           },
           { title: 'Bioswale', to: '/patterns/elements/bioswale/' },
           {
-            title: 'Flow-Through Planter',
+            title: 'Stormwater Planter',
             to: '/patterns/elements/flow-through-planter/',
           },
           { title: 'Pervious Strip', to: '/patterns/elements/pervious-strip/' },
@@ -558,6 +558,7 @@ const theme = commonwayTheme({
             to: '/retrofits/network/barrier-crossing-network-reconnection-retrofit/',
           },
           { title: 'Freeway cap', to: '/retrofits/network/freeway-cap/' },
+          { title: 'Freeway removal', to: '/retrofits/network/freeway-removal/' },
         ],
       },
       {

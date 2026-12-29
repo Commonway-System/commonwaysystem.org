@@ -2,7 +2,7 @@
 title: Turbo-Roundabout
 description: A higher-capacity roundabout variant reserved for the highest-volume Arterial-to-Arterial junctions.
 patternId: INT-TRB-02
-status: recommended
+status: situational
 date: 2026-08-29
 image: /patterns/int-trb-02-turbo-roundabout.png
 llms: A higher-capacity roundabout variant, using spiral lane markings to guide traffic, reserved for the highest-volume Arterial-to-Arterial junctions.
@@ -20,9 +20,9 @@ A roundabout variant using spiral lane markings and raised lane dividers to guid
 
 <div class="cw-context">
 
-<span class="cw-context__label">Typical at:</span> <DensityChip tier="Compact" /> <DensityChip tier="Urban" />
+<span class="cw-context__label">Typical at:</span> <DensityChip tier="Suburban" />
 
-Suburban and Core are edge cases. Undeveloped and Rural are unlikely pairings.
+Rural, Compact, and Urban are edge cases. Undeveloped and Core are unlikely pairings.
 
 </div>
 

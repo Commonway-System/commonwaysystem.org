@@ -1,11 +1,11 @@
 ---
 title: Alley
-description: A narrow Local Typology carrying service and driveway access, with vehicle and freight movement prioritized over through pedestrian and bicycle traffic.
+description: A narrow Local Typology carrying service and driveway access, where people walking come first and service vehicles always have access.
 patternId: LOC-ALY-02
 status: recommended
 date: 2026-08-29
 image: /patterns/loc-aly-02-alley.png
-llms: A narrow Local street typology for service and driveway access, where vehicle and freight movement outrank pedestrian and bicycle through-traffic.
+llms: A narrow Local street typology for service and driveway access, where people walking come first, service vehicles second, and service access is guaranteed.
 ---
 
 <script>
@@ -33,8 +33,8 @@ Suburban is an edge case. Undeveloped and Rural contexts are unlikely to carry a
 Follows the Local default: 20 mph hard maximum, no exceptions.
 
 </SpeedLimitSection>
-<ModalHierarchySection classification="local" rows={[{ tiers: ['vehicle', 'freight', 'pedestrian', 'bicycle', 'transit'] }]}>
-Alley inverts the Local base order. The override is justified because the Typology's stated purpose is service and driveway access, not through movement, one of the closed set of triggers that permits a departure from the base order.<Citation index={1} />
+<ModalHierarchySection classification="local" rows={[{ tiers: ['pedestrian', 'freight', 'bicycle', 'vehicle', 'transit'] }]}>
+People walking come first, as on every Local street. Service vehicles come second, ahead of their usual last place, because service access is what an alley is for, and that access is guaranteed. NACTO treats alleys as places that can be shared, walking only, or low-speed bike links, and keeps truck access where vehicles are allowed.<Citation index={1} />
 
 </ModalHierarchySection>
 
@@ -42,7 +42,7 @@ Alley inverts the Local base order. The override is justified because the Typolo
 
 ## Design notes
 
-Because an alley is not a through-route for people walking or biking, its narrow width and service function do not conflict with the 20 mph Local speed cap. The override applies to mode priority, not to the speed rule.
+Moving service vehicles up the order doesn't raise their speed. Trucks and cars still share a narrow space with people walking, and go slowly enough to do it safely.
 
 On a bridge, or where it passes under a rail viaduct, this pattern carries through unchanged: its sidewalks, bike lanes, separation and speed continue across the structure. See [Streets on Bridges](/guide/streets-on-bridges/).
 
@@ -50,7 +50,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 
 <div class="cw-links">
 
-- [Default (Standard Local Street)](/patterns/local-streets/default/) <IdPill id="LOC-DEF-01" /> (the base modal order this pattern inverts)
+- [Default (Standard Local Street)](/patterns/local-streets/default/) <IdPill id="LOC-DEF-01" /> (the normal Local order, which this pattern changes by moving service vehicles up to second)
 - [Curb Cut / Driveway Apron](/patterns/elements/curb-cut-driveway-apron/) <IdPill id="ELM-CCA-04" /> (the Element governing the driveway access this Typology exists to serve)
 
 </div>

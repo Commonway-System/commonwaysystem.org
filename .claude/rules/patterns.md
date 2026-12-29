@@ -9,6 +9,8 @@ paths:
 
 # Pattern pages
 
+**Research first (2026.12.29):** every pattern outside the Collectors has notes in `docs/review/patterns/notes/<PATTERN-ID>.md`. Read them, and that page's lines in `docs/review/patterns/live-page-problems.md`, before editing the page. Handoff: `docs/engineering/pattern-research.md`.
+
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
 ## Architecture (continued)

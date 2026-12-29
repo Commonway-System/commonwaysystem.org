@@ -11,7 +11,7 @@ llms: A Freeway-scale transit typology, commuter or heavy rail, the one Freeway-
   import { Citation, DensityChip, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Grade-separated commuter or heavy rail, moving passenger volume at Freeway scale without the limited-access roadway itself.<Citation index={1} />
+Commuter or heavy rail that moves people at Freeway scale without the freeway. Heavy rail is fully separated from streets; commuter rail may cross them at street level.<Citation index={1} />
 
 <PatternViewer image={fm.image} title={fm.title} classification="freeway" />
 

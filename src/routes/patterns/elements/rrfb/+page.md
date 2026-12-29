@@ -2,7 +2,7 @@
 title: "RRFB"
 description: "A Rectangular Rapid Flashing Beacon, a pedestrian- or cyclist-activated warning device using bright, irregularly-flashing LED lights mounted near a crosswalk sign to increase driver yielding at an uncontrolled crossing."
 patternId: ELM-RRF-17
-status: recommended
+status: situational
 date: 2026-08-31
 llms: "A Rectangular Rapid Flashing Beacon, a pedestrian- or cyclist-activated warning device using bright, irregularly-flashing LED lights mounted near a crosswalk sign to increase driver yielding at an uncontrolled crossing."
 ---

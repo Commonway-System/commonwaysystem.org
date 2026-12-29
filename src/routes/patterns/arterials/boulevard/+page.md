@@ -62,6 +62,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 <div class="cw-links">
 
 - [Five-plus lane reallocation](/retrofits/corridor/five-plus-lane-reallocation/) <IdPill id="RFT-CDR-02" />
+- [Freeway removal](/retrofits/network/freeway-removal/) <IdPill id="RFT-NET-05" /> (where a city freeway comes out)
 
 </div>
 

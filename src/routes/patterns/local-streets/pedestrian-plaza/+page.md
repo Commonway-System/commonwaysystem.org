@@ -1,5 +1,5 @@
 ---
-title: Pedestrian-only Street / Plaza
+title: Pedestrian Street
 description: A Local Typology, Situational status, excluding vehicle traffic entirely in favor of pedestrians and, where permitted, bicycles.
 patternId: LOC-PED-09
 status: situational
@@ -20,14 +20,14 @@ A Local street or plaza space that excludes vehicle traffic permanently, not on 
 
 <div class="cw-context">
 
-<span class="cw-context__label">Typical at:</span> <DensityChip tier="Urban" /> <DensityChip tier="Core" />
+<span class="cw-context__label">Typical at:</span> <DensityChip tier="Compact" /> <DensityChip tier="Urban" /> <DensityChip tier="Core" />
 
-Compact is an edge case. Undeveloped, Rural, and Suburban are unlikely pairings.
+Compact fits mainly in college and visitor towns. Undeveloped, Rural, and Suburban are unlikely pairings.
 
 </div>
 
 :::warning
-Pedestrian-only Street / Plaza carries Situational status. Full vehicle exclusion is only realistic where surrounding land use and network connectivity can absorb the displaced access, which concentrates this pattern at Urban and Core density.
+Pedestrian Street carries Situational status. Full vehicle exclusion is only realistic where surrounding land use and network connectivity can absorb the displaced access, which concentrates this pattern at Urban and Core density, and in Compact college and visitor towns.
 :::
 
 ## Modal hierarchy

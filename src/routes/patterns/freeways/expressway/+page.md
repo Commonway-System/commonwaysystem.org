@@ -2,7 +2,11 @@
 title: Expressway
 description: A Freeway Typology with partial access control, sitting between a full Freeway and an Arterial. Out of the Commonway System's detailed design scope.
 patternId: FRE-EXP-02
-status: recommended
+ratings:
+  - status: recommended
+    where: between cities
+  - status: situational
+    where: in cities and built-up areas
 date: 2026-08-29
 llms: A Freeway street typology with partial access control, between a full Freeway and an Arterial in character. Out of the Commonway System's detailed design scope.
 ---

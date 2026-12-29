@@ -66,7 +66,7 @@ llms: A Collector street typology serving vehicle and freight movement through l
           { tier: { label: 'Below 45 mph', body: ['No dedicated sidewalk required at this Typology\'s stated density tiers (Undeveloped, Rural). The paved shoulder is the fallback if pedestrian presence exists, which is defensible given negligible pedestrian demand.'] } },
           { tier: { label: '45 mph and above', body: ['Sharing a shoulder stops being defensible. A pedestrian\'s risk of death reaches 50% at 42 mph, 75% at 50 mph, and 90% at 58 mph, according to federal crash data analyzed for the AAA Foundation for Traffic Safety.', { cite: 9 }, ' That is outcome data, not a design opinion. Provide the same separated facility the bicycle row calls for: one separated path serves both, so pedestrian and bicycle accommodation are one problem at this speed tier, not two.'] } },
         ] },
-        { summary: 'PROWAG applies only if provided.', content: ['PROWAG applies only if a pedestrian facility is actually provided, and one typically is not at this density and demand.'] },
+        { summary: 'PROWAG covers only walkways that are provided.', content: ['PROWAG (U.S. Access Board guideline, 2023; law today for transit stops and federal property, not yet for ordinary streets) covers a pedestrian facility only if one is actually provided, and one typically is not at this density and demand.'] },
         na('Scoped to urban streets.'),
         unspec,
         { summary: 'Open gap.', content: [{ note: 'Not independently sourced for the pedestrian-specific case. Left as an open gap rather than extending the bicycle row\'s source.' }] },

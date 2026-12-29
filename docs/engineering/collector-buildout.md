@@ -4,6 +4,8 @@ The handoff for finishing the seven Collector patterns. Research was done on 202
 
 **Git:** the 2026.12.26 work (Bike Highway rename and redirect, research notes, the Downtown Thoroughfare build, docs) is committed locally on `main` and was not pushed. Check `git log origin/main..HEAD`. The 2026.12.26 changelog entry has to move to the publish date.
 
+**Shared decisions:** the wider pattern research (`pattern-research.md`) raises questions that also cover Collectors. Check D18, D33 and D142 in `docs/review/patterns/decisions-for-kevin.md` before building Collector Transit.
+
 ## Status
 
 | Pattern | Page | Guidance table | Viewer drawings | Research notes |
@@ -45,6 +47,8 @@ In `docs/decisions.md`, dated 2026-12-26: Downtown Thoroughfare is 20 mph; two-w
 
 ## Collector Transit: start here
 
+**Kevin's intent (2026-12-29):** the page shows what a Collector looks like when it has transit. It is not a step on an upgrade ladder. Any bus or volume number is secondary guidance (`docs/decisions.md`).
+
 The page today is a stub: no table, no drawings, one reference that doesn't support its sentence (section 8 of the notes). Open decisions, from section 11 of its notes, with the notes' recommendations:
 
 - **The first question is already answered:** no Kennisbank figures ([S17]); CROW's GOW30 guide ([S8]) is allowed from Amersfoort's copy.
@@ -85,6 +89,7 @@ Two CROW-written documents hosted elsewhere carry much of the Dutch column: the 
 
 ## Corrections waiting on live pages (not made; Kevin to approve)
 
+- **DONE 2026.12.29 (sentence reworded, Clearinghouse entry added as a source).** **Downtown Thoroughfare, before it is published (page committed, not pushed as of 2026.12.29):** the "Oregon credits ... 47% fewer crashes" sentence. Oregon's manual takes the number from CMF Clearinghouse 5234, a study of signalized corridors in Shanghai. Reword it.
 - **Industrial Collector, lane width, NACTO cell:** says NACTO's 10 ft advice doesn't apply because truck *volumes* exceed the threshold. The threshold is speed (35 mph or less) and the page is 30 mph. Keep 12 ft on the freight sources and rewrite the reason.
 - **Industrial Collector, Dutch cell:** one-way cycle track of 2.00 m looks outdated: CROW raised its minimum from 2.00 to 2.30 m. That was read on CROW's own site before the decision, so find a permitted source first.
 - **Rural Collector:** misquotes FHWA's path threshold (it is "6,000 or 7,000" a day); also the 4 ft shoulder, 2+1 advice and mini-roundabout scope.

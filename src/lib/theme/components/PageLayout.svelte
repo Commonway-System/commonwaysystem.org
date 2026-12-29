@@ -179,7 +179,7 @@
          markup renders the h1 itself, inside a custom section like Hero,
          instead of as a bare heading floating above the content. -->
     {#if fm.title && !fm.hideTitle}
-      <PageHeader title={fm.title} {eyebrow} patternId={fm.patternId} status={fm.status} />
+      <PageHeader title={fm.title} {eyebrow} patternId={fm.patternId} status={fm.status} ratings={fm.ratings} />
     {/if}
     {@render children?.()}
 

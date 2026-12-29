@@ -39,4 +39,4 @@ Public drinking water access supports comfort and public health, particularly in
 
 ## References
 
-1. <span id="ref-1"></span><EvidenceChip tier="legal" /> [PROWAG, Section R212, referencing ADA/ABA Accessibility Guidelines Sections 602.1-602.6 (36 CFR Part 1191, Appendix D). Binding accessible-height and knee-clearance requirements.](https://www.access-board.gov/prowag/technical.html)
+1. <span id="ref-1"></span><EvidenceChip tier="legal" /> [PROWAG, Section R212, referencing ADA/ABA Accessibility Guidelines Sections 602.1-602.6 (36 CFR Part 1191, Appendix D). Accessible-height and knee-clearance requirements (PROWAG is a U.S. Access Board guideline, 2023; law today for transit stops and federal property, not yet for ordinary streets).](https://www.access-board.gov/prowag/technical.html)

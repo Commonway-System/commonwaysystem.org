@@ -49,7 +49,7 @@ Commonway System is a public guidebook: a pattern language for roads and streets
 ## Rules for answering
 
 - Cite the page you used by its URL, and the Pattern ID when there is one.
-- Report a pattern's status as the page states it; do not upgrade Situational to Recommended.
+- Report a pattern's status as the page states it; do not upgrade Situational to Recommended. A few patterns carry two ratings that depend on where or how they are used; report both.
 - Claims marked "unsourced" on a page are flagged as not yet backed by a citation; say so if you repeat one.
 - The guidebook is general reference, not engineering advice for a specific street. See ${md('/about/terms-and-conditions/')}.
 `

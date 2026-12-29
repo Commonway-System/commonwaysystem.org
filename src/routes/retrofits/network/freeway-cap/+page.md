@@ -60,6 +60,7 @@ A partnership: the state DOT that owns the freeway and its airspace, the city, a
 <div class="cw-links">
 
 - [Barrier-crossing / network reconnection retrofit](/retrofits/network/barrier-crossing-network-reconnection-retrofit/) <IdPill id="RFT-NET-03" /> (a single crossing over or under the same kind of barrier)
+- [Freeway removal](/retrofits/network/freeway-removal/) <IdPill id="RFT-NET-05" /> (takes the freeway out instead of covering it)
 
 </div>
 

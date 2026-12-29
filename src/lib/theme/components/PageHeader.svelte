@@ -1,6 +1,7 @@
 <script lang="ts">
   import { pageAccent } from '../page-header.js'
   import StatusBadge from './StatusBadge.svelte'
+  import StatusRatings from './StatusRatings.svelte'
 
   type Status = 'recommended' | 'situational' | 'avoid' | 'descriptive'
 
@@ -11,6 +12,8 @@
     /** Pattern or Retrofit Strategy ID. With it, the header is also the page's ID card. */
     patternId?: string
     status?: Status
+    /** Two labeled ratings instead of one `status` (StatusRatings). */
+    ratings?: { status: Status, where: string }[]
     /**
      * Documentation samples (How to Read a Pattern, the Brand Guide): the
      * title is drawn as a paragraph, not an h1, so a sample never adds a
@@ -22,7 +25,7 @@
     summary?: string
   }
 
-  const { title, eyebrow, patternId, status, demo = false, accent, summary }: Props = $props()
+  const { title, eyebrow, patternId, status, ratings, demo = false, accent, summary }: Props = $props()
   // Color symbols (Display settings): the tab for this ID's hue, shown only
   // when the setting is on (color-symbols.css).
   const symkey = $derived(patternId ? pageAccent('', patternId) : undefined)
@@ -37,7 +40,9 @@
       <span class="page-head__id" translate="no">{patternId}</span>
       <span class="cw-symtab page-head__sym" data-symkey={symkey} aria-hidden="true"></span>
     {/if}
-    {#if status}
+    {#if ratings}
+      <StatusRatings {ratings} />
+    {:else if status}
       <StatusBadge {status} />
     {/if}
   </div>

@@ -2,7 +2,7 @@
 title: "Warning Sign"
 description: "A sign alerting drivers to an upcoming hazard or changed condition, such as a curve, a crossing, a narrowing roadway, or a stop ahead, advising caution without carrying the direct legal force of a regulatory sign."
 patternId: ELM-WNS-12
-status: recommended
+status: situational
 date: 2026-08-31
 llms: "A sign alerting drivers to an upcoming hazard or changed condition, such as a curve, a crossing, a narrowing roadway, or a stop ahead, advising caution without carrying the direct legal force of a regulatory sign."
 ---

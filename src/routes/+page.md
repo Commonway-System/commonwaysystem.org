@@ -45,7 +45,7 @@ llms: "Home page for the Commonway System Guidebook, a cross-referenced pattern 
   const compareTo = { data: stroad, config: 'commonway', id: 'ART-BLV-02', status: 'recommended', title: 'Multiway Boulevard', text: 'Through traffic in the center lanes; parking, driveways, and slow local traffic in side lanes behind tree-lined medians.', href: '/patterns/arterials/boulevard/' }
 
   const featured = [
-    { href: '/patterns/local-streets/living-street-woonerf/', id: 'LOC-LSW-06', title: 'Living Street / Woonerf', classification: 'local' },
+    { href: '/patterns/local-streets/living-street-woonerf/', id: 'LOC-LSW-06', title: 'Living Street / Woonerf', classification: 'local', ratings: [{ status: 'recommended', where: 'on quiet home streets' }, { status: 'situational', where: 'on busy shopping streets' }] },
     { href: '/patterns/intersections/roundabout/', id: 'INT-RAB-01', title: 'Roundabout (Single / Multi-Lane)', classification: 'intersections' },
     { href: '/patterns/local-streets/bicycle-boulevard/', id: 'LOC-BBG-12', title: 'Bicycle Boulevard / Neighborhood Greenway', classification: 'local' },
     { href: '/patterns/intersections/protected-intersection/', id: 'INT-PRI-11', title: 'Protected Intersection', classification: 'intersections' },

@@ -60,6 +60,7 @@ Varies significantly by barrier type. A local street reconnection is often a cit
 <div class="cw-links">
 
 - [Freeway cap](/retrofits/network/freeway-cap/) <IdPill id="RFT-NET-04" /> (reconnects across a whole stretch of sunken freeway)
+- [Freeway removal](/retrofits/network/freeway-removal/) <IdPill id="RFT-NET-05" /> (removes the barrier itself)
 - [Bridge replacement cross-section](/retrofits/corridor/bridge-replacement-cross-section/) <IdPill id="RFT-CDR-13" /> (adds walking and biking space to an existing crossing when it is rebuilt)
 
 </div>

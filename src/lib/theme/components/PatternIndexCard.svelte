@@ -2,6 +2,7 @@
   import { page } from '$app/state'
   import { thumbUrl } from '$lib/thumbs.js'
   import StatusBadge from './StatusBadge.svelte'
+  import StatusRatings from './StatusRatings.svelte'
 
   type Classification = 'network' | 'corridor' | 'local' | 'collector' | 'arterial' | 'freeway' | 'intersections' | 'facility' | 'element'
   type Status = 'situational' | 'avoid' | 'descriptive'
@@ -20,6 +21,8 @@
      * any other classification now.
      */
     status?: Status
+    /** Two labeled ratings instead of one `status`; same values as the page's `ratings:` frontmatter. */
+    ratings?: { status: Status | 'recommended', where: string }[]
     /**
      * Override for the card's illustration. Normally OMIT this: the image
      * comes from the target page's own `image:` frontmatter (looked up by
@@ -33,7 +36,7 @@
     showNumber?: boolean
   }
 
-  const { href, id, title, classification, status, image, showNumber = true }: Props = $props()
+  const { href, id, title, classification, status, ratings, image, showNumber = true }: Props = $props()
 
   const source = $derived(image ?? (page.data.pageImages?.[href] as string | undefined))
   // The 480px copy (pnpm run thumbs); placeholder when the page has no image.
@@ -70,7 +73,9 @@
     <h3 class="pic__title">{title}</h3>
     <div class="pic__meta">
       <code class="pic__id" translate="no">{id}</code>
-      {#if status}
+      {#if ratings}
+        <StatusRatings {ratings} />
+      {:else if status}
         <StatusBadge {status} />
       {/if}
     </div>

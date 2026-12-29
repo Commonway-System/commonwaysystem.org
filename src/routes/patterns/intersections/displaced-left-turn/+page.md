@@ -19,9 +19,9 @@ An intersection where the left-turn lane is shifted to the opposing side of onco
 
 <div class="cw-context">
 
-<span class="cw-context__label">Typical at:</span> <DensityChip tier="Suburban" /> <DensityChip tier="Compact" /> <DensityChip tier="Urban" />
+<span class="cw-context__label">Typical at:</span> <DensityChip tier="Suburban" />
 
-Rural is an unlikely pairing. Core is an edge case.
+All other tiers are unlikely pairings.
 
 </div>
 

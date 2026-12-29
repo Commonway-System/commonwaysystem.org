@@ -2,7 +2,11 @@
 title: Default (Freeway)
 description: The baseline Freeway typology, a limited-access road, intentionally out of the Commonway System's detailed design scope.
 patternId: FRE-DEF-01
-status: recommended
+ratings:
+  - status: recommended
+    where: between cities
+  - status: situational
+    where: in cities and built-up areas
 date: 2026-08-29
 llms: The baseline Freeway typology, a limited-access road, listed for completeness but intentionally out of the Commonway System's detailed design scope.
 ---
@@ -35,6 +39,15 @@ Freeway entries are listed in the Commonway System for completeness and cross-re
 
 - [Grade-Separated Interchange](/patterns/intersections/grade-separated-interchange/) <IdPill id="INT-GSI-10" /> (the Intersection pattern governing where this pattern's design guidance resumes)
 - [Default (No Parking, No Direct Property Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> (the Arterial pattern a Freeway interchange typically connects into)
+
+</div>
+
+## Retrofitting a freeway inside a city
+
+<div class="cw-links">
+
+- [Freeway removal](/retrofits/network/freeway-removal/) <IdPill id="RFT-NET-05" /> (takes it out and puts back streets)
+- [Freeway cap](/retrofits/network/freeway-cap/) <IdPill id="RFT-NET-04" /> (builds over a sunken freeway that stays)
 
 </div>
 

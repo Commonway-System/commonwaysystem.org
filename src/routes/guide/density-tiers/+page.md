@@ -61,7 +61,11 @@ There's no separate tier for a small town. A small town's Main Street often read
 
 ## How this connects to the rest of the guidebook
 
-Every Street Typology page in the guidebook lists which density tiers it's typical for, using the same six tiers and codes described here. A pattern marked typical at Suburban, Compact, and Urban is telling you it shows up as the normal choice in those contexts; a tier marked as an edge case means it happens but isn't the norm; a tier marked unlikely means the pairing rarely occurs in practice. See the [Street Typology Pattern Index](/patterns/) for the full list.
+Every Street Typology page in the guidebook lists which density tiers it's typical for, using the same six tiers and codes described here. A pattern marked typical at Suburban, Compact, and Urban is telling you it shows up as the normal choice in those contexts; a tier marked as an edge case means it happens but isn't the norm; a tier marked unlikely means the pairing rarely occurs in practice.
+
+Where no source sets these ratings, they are the Commonway System's own judgment, not a published standard. Federal rules usually choose a treatment by traffic, speed, and sight lines rather than by density, so check those on your own street too.
+
+See the [Street Typology Pattern Index](/patterns/) for the full list.
 
 ## References
 
