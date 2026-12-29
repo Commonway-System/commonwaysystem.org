@@ -4,7 +4,7 @@ The handoff for finishing the seven Collector patterns. Research was done on 202
 
 **Git:** the 2026.12.26 work (Bike Highway rename and redirect, research notes, the Downtown Thoroughfare build, docs) is committed locally on `main` and was not pushed. Check `git log origin/main..HEAD`. The 2026.12.26 changelog entry has to move to the publish date.
 
-**Shared decisions:** the wider pattern research (`pattern-research.md`) raises questions that also cover Collectors. Check D18, D33 and D142 in `docs/review/patterns/decisions-for-kevin.md` before building Collector Transit.
+**Shared decisions:** all 161 pattern decisions were locked on 2026.12.29, and several also cover Collectors. Before building, read them in `docs/decisions.md`: the bike lane beside a boarding island (D18), bus thresholds (D33), bike lane protection (D135) and boarding island width (D142). They override older proposals in this file and in the Collector research.
 
 ## Status
 

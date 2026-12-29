@@ -72,11 +72,13 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 - **Every page gets a text-only copy (`/text/...`), a markdown copy (`<route>.md`), JSON-LD and a search entry automatically**, generated from the rendered HTML after the build; none of these exist under `pnpm run dev`. Data rendered as one page's list (Media items, road agencies) is not indexed from that page: it needs its own Pagefind records in `scripts/build-search-index.mjs` and a branch in `schema/page.ts` (checklist: `docs/engineering/search-and-text-pages.md`, "four places").
 - Deployment: Cloudflare (DNS, SSL Full strict) in front of Netlify (`netlify.toml`, Node 24); repo `github.com/Commonway-System/commonwaysystem.org`, branch `main`.
 
-## Work in progress: Collector build-out and pattern decisions
+## Work in progress
 
-Four Collector patterns are researched and waiting to be built, **starting with Collector Transit** (Downtown Thoroughfare is done). Read `docs/engineering/collector-buildout.md` first, from "Collector Transit: start here": status, steps, open decisions, what worked last time, viewer gaps, and corrections waiting on live pages. The research is in `docs/review/collectors/`.
+**Next task (set by Kevin 2026.12.29): fix the wrong or outdated facts on live pattern pages.** The checklist, with steps, page paths and line numbers, is `docs/review/patterns/live-page-problems.md`. Background and what comes after: `docs/engineering/pattern-research.md`.
 
-**The other 105 patterns are researched too** (2026.12.29), and all 161 decisions are locked; most of their pages still need rewriting to match. Read `docs/engineering/pattern-research.md` first: where the notes are, Kevin's 161 decisions (all locked), live page errors to fix, and next steps. Before working on any of these pattern pages, read its notes in `docs/review/patterns/notes/<PATTERN-ID>.md`, and recheck a figure at its source before publishing it.
+**Collector build-out, also waiting:** four Collector patterns are researched and waiting to be built, **starting with Collector Transit** (Downtown Thoroughfare is done). Read `docs/engineering/collector-buildout.md` first, from "Collector Transit: start here": status, steps, open decisions, what worked last time, viewer gaps, and corrections waiting on live pages. The research is in `docs/review/collectors/`.
+
+**The other 105 patterns are researched too** (2026.12.29), and all 161 decisions are locked; most of their pages still need rewriting to match. Read `docs/engineering/pattern-research.md` first: where the notes are, Kevin's 161 decisions (all locked), the live page fixes, and next steps. Before working on any of these pattern pages, read its notes in `docs/review/patterns/notes/<PATTERN-ID>.md`, and recheck a figure at its source before publishing it.
 
 ## The `guide-page` skill
 
@@ -97,7 +99,7 @@ Locked decisions and source rules: `docs/decisions.md` (imported above). Open it
 - `website-audit.md`: the specification.website audit, headers and CSP, no cookies or consent banner, head metadata, endpoints, robots policy, 404, performance, schemamap/OKF/AI catalog, Cloudflare settings.
 - `google-analytics-rollback.md`: how to switch back from Umami to Google Analytics and the cookie banner (removed 2026.12.06), if Kevin ever asks.
 - `collector-buildout.md`: the handoff for the remaining Collector guidance tables and Pattern viewers (remove when done).
-- `pattern-research.md`: the handoff for the researched patterns outside the Collectors: files, open decisions, next steps.
+- `pattern-research.md`: the handoff for the researched patterns outside the Collectors: files, next steps, what to recheck.
 - `known-gaps.md`: deliberately unresolved items; raise them with Kevin rather than deciding.
 - `conventions.md`: working conventions in full.
 - `history.md`: dated session notes and past ticket lessons, including the old Roadmap sync note.
