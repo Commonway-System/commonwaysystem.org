@@ -5,7 +5,7 @@
 // street by spacing land where the data puts them. Pixels, with objects
 // placed in feet at the street's own scale.
 
-import { BAY_CAR_WIDTH, barrierRuns, bayAt, blocksDriveway, crossing, drivewaySpan, isBrick, isRaisedBuffer, markingOf, onCrosswalk, onWalkway, parkingBarred, roadAfter, sideStrips, STALL_LENGTH, surfaceOf } from '../geometry'
+import { BAY_CAR_WIDTH, barrierRuns, bayAt, blocksDriveway, crossing, crosswalkReaches, drivewaySpan, isBrick, isRaisedBuffer, markingOf, onCrosswalk, onWalkway, parkingBarred, roadAfter, sideStrips, STALL_LENGTH, surfaceOf } from '../geometry'
 import type { BayUse, CurbBay, FrontageType, ItemType, Segment, StreetFeature } from '../types'
 import type { Ids } from './core'
 import { artScale, brickJoints, makeStamps, onBikePaint, overlay, patternDefs, place, r2, rect, rng, seedOf } from './core'
@@ -233,7 +233,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
       // A crosswalk paves a planting strip it crosses: the walkway to the sidewalk.
       if (t === 'furnishing') {
         for (const f of features) {
-          if (f.type !== 'crosswalk' && f.type !== 'raised-crosswalk')
+          if ((f.type !== 'crosswalk' && f.type !== 'raised-crosswalk') || !crosswalkReaches(f, segments, idx(c)))
             continue
           const half = (f.length ?? 10) / 2
           const ya = Math.max(b.y, Y(f.at - half))
@@ -640,7 +640,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
       }
       else if (u.rider) {
         // A wide shared lane: a rider toward the reader in the left half, a
-        // car the other way in the right, each with its sharrow if there's room.
+        // car the other way in the right, with a sharrow (if the lane has them) where there's room.
         const q = (c.x1 - c.x0) / 4
         const car = findSpot(cx + q, len, crossings, `${c.s.id}|veh`, true)
         const bike = findSpot(cx - q, 6.5, [], `${c.s.id}|rider`, false, true)
@@ -648,7 +648,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
           users += place(cx + q, Y(car), b.S, vehicleTop(u.variant, seedOf(c.s.id, 'car'), u.toward))
         if (bike !== null)
           users += place(cx - q, Y(bike), b.S, cyclistTop(seedOf(c.s.id, 'rider'), true, u.rider))
-        const mark = findSpot(cx - q, 9.5, bike === null ? [] : [[bike - 3.25, bike + 3.25]], `${c.s.id}|arrow`)
+        const mark = markingOf(c.s) !== 'sharrow' ? null : findSpot(cx - q, 9.5, bike === null ? [] : [[bike - 3.25, bike + 3.25]], `${c.s.id}|arrow`)
         if (mark !== null)
           users += place(cx - q, Y(mark), b.S, sharrow(true))
         continue

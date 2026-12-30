@@ -9,14 +9,20 @@ paths:
 
 # Pattern viewer
 
-**What is left to draw (2026.12.30),** by the viewer work each group needs. Take widths from the live page and `docs/decisions.md`; section 4 of the research notes is older and sometimes overruled (Default Arterial's median).
-- Boarding island or platform: Collector Transit (`docs/engineering/collector-buildout.md`), Arterial Transit.
+**What is left to draw (2026.12.30; plan and method in `docs/engineering/viewer-buildout.md`),** by the viewer work each group needs. Take widths from the live page and `docs/decisions.md`; section 4 of the research notes is older and sometimes overruled (Default Arterial's median).
+- Center or side platform, or a boarding island (now drawn, see below): Collector Transit (`docs/engineering/collector-buildout.md`), Arterial Transit.
 - Shared surface, people in the roadway, event stalls, open and closed states: Living Street, Alley, Festival Street, Pedestrian Street, School Street.
 - Path, verge, ditch, rumble strip, a road crossing the path: Shared-Use Path, Bike Highway, Multi-Use Trail, Rural Collector, Scenic Highway, Parkway.
 - Turning circle: Cul-de-sac.
 - More research first (no sourced lane, shoulder or median widths): Default Freeway, Beltway, Expressway, and the freeway around Freeway-scale Transit.
 
-**Added with the seven streets drawn on 2026.12.30:** a two-way `travel-lane` with `marking: 'sharrow'`, 16 ft or wider, shows a rider and a car (zone band "Bicycle and vehicle"); a `parking` strip with `marking: 'none'` has no painted lines, and its `bays` of use `parking` draw the parked cars in the top-down view (Yield Street); sharrows sit at least 100 ft apart. A `median` or `furnishing` strip is always drawn as grass, whatever its `surface`: for a paved strip at sidewalk level use a `buffer` with `level: 'sidewalk'` (the drivable edge on Boulevard and Frontage Road). Signals and beacons show in the top-down view only as posts. `arterialSide()` in `art-def-01.ts` is shared by One-Way Street and Frontage Road.
+**The five versions of those seven streets** come from `docs/review/patterns/viewer-inputs/` (one file per version, plus `BRIEF.md` and `BUILD.md`, with questions for Kevin at the end of each). Use the same method for the next street: a state standard for the baseline, a city guide for Complete Streets, a published Dutch drawing, and where nothing matches, the closest related street, named as a substitute in the description. A rung can carry its own `label` and `shortLabel` ("Danish" on One-Way Street).
+
+**Drivable edge for fire trucks:** `drivableEdge(id, laneWidth)` in `art-def-01.ts` makes the paved strip that brings a one-lane roadway to 14 ft clear. Name it in the crosswalk's `across`, so nobody is shown waiting on it.
+
+**Boarding island:** drawn on Default Arterial as a zero-wide `sidewalk` strip that an override opens, with two small `raised-crosswalk` features whose `across` names only the bike lane. A crosswalk with `across` paves only the planting strip next to the strips it names, and small crossings inside an override's stretch get no label of their own. Don't use the `bus-stop` feature: it paints a white block across the road in the top-down view.
+
+**Added with the seven streets drawn on 2026.12.30:** a two-way `travel-lane` with `marking: 'sharrow'` or `variant: 'bike-street'` (a Dutch bicycle street, no sharrows), 13 ft or wider, shows a rider and a car (zone band "Bicycle and vehicle"); a `parking` strip with `marking: 'none'` has no painted lines, and its `bays` of use `parking` draw the parked cars in the top-down view, labeled "Parked cars" and "Curb space" (Yield Street); sharrows sit at least 100 ft apart. A `median` or `furnishing` strip is always drawn as grass, whatever its `surface`: for a paved strip at sidewalk level use a `buffer` with `level: 'sidewalk'` (the drivable edge on Boulevard and Frontage Road). Signals and beacons show in the top-down view only as posts. `arterialSide()` in `art-def-01.ts` is shared by One-Way Street and Frontage Road.
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
@@ -81,7 +87,7 @@ The cross-section and both top-down views are drawn in an illustrated style appr
 
 ## Drawing styles (2026.11.11)
 
-Screenshots for review: `node scripts/qa/viewer-shots.mjs --out=<scratch dir> --pages=col,park,cross,colplan` takes `.pv__stage` in every style and theme (page keys and options in its header).
+A page key can carry settings: `--pages='art:config=dutch,artplan:config=nacto&lanes=two'`. Screenshots for review: `node scripts/qa/viewer-shots.mjs --out=<scratch dir> --pages=col,park,cross,colplan` takes `.pv__stage` in every style and theme (page keys and options in its header).
 
 The viewer has three drawing styles, chosen by the reader in the Drawing controls (radio buttons Muted, Ink, Print, next to Units): **Muted render** (default; quiet full color, gray silhouette people, plain vehicles, one soft crown per tree, every surface its own color), **Drafting ink** (ink line on paper, solid cut ground, hatched tree pits, outlined trees and vehicles, solid ink people; teal kept only for bike lanes) and **Two-ink print** (`#005f52` and `#00a896` on paper, halftone dots like the homepage hero). Surfaces that differ by hue in Muted differ by hatch, stipple or line in Ink and by pattern density in Print.
 

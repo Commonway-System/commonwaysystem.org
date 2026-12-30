@@ -5,7 +5,7 @@
 // measure, so the prerendered drawing and the browser agree.
 
 import type { Measure } from './art/text'
-import { segmentLabel } from './geometry'
+import { isSharedLane, segmentLabel } from './geometry'
 import { formatLength } from './state'
 import type { Segment, SegmentType, Units } from './types'
 
@@ -249,7 +249,7 @@ export function layoutAnnotations(o: AnnotationInput): AnnotationLayout {
         return
       }
       // A lane bikes and cars share, one each way in one strip, says so.
-      const shared = r.zone === 'car' && o.cols.some(c => c.x0 >= r.x0 && c.x1 <= r.x1 && c.s.marking === 'sharrow' && c.s.direction === 'both')
+      const shared = r.zone === 'car' && o.cols.some(c => c.x0 >= r.x0 && c.x1 <= r.x1 && isSharedLane(c.s))
       const [full, short] = shared ? ['BICYCLE AND VEHICLE', 'SHARED'] : ZONE_TEXT[r.zone]
       const st = { size: font, weight: 700 as const, tracking: 0.12 }
       const room = r.x1 - r.x0 - 6

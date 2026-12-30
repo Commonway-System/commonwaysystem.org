@@ -17,9 +17,9 @@ llms: A Local street with a bus route on it, where the roadway, stops and slowin
       label: 'Speed',
       cells: [
         { summary: '20 mph, designed and posted.', content: ['20 mph, designed and posted, the same as any Local street.'] },
-        { summary: 'No federal figure found.', content: [{ note: 'No federal or state speed for a local bus street was found.' }] },
+        { summary: 'No bus figure. Texas local streets: 25 to 30 mph.', content: [{ note: 'No federal or state speed for a local bus street was found.' }, ' Texas designs ordinary urban local streets, not bus streets, for 25 to 30 mph.', { cite: 20 }] },
         { summary: 'Low to moderate, no number.', content: ['Neighborhood transit streets run at low to moderate speeds.', { cite: 1 }, ' No number is given.'] },
-        { summary: 'City guide: 20 mph.', content: ['City guide, Minneapolis: 20 mph design speed on neighborhood streets, a few of which carry buses.', { cite: 2 }] },
+        { summary: 'City guide: 20 to 25 mph.', content: ['City guide, Minneapolis: 20 mph design speed on Urban Neighborhood streets, a few of which carry buses,', { cite: 2 }, ' and 25 mph on Urban Neighborhood Connectors, the type that often does.', { cite: 22 }] },
         { summary: '30 km/h (19 mph).', content: ['30 km/h (19 mph) on access streets, some of which are important bus routes.', { cite: 3 }] },
       ],
     },
@@ -27,10 +27,10 @@ llms: A Local street with a bus route on it, where the roadway, stops and slowin
       label: 'Roadway width, curb to curb',
       cells: [
         { summary: '22 ft, no center line.', content: ['22 ft, with no center line and any parking in bays outside it.'] },
-        { summary: 'Local streets: 8 to 10 ft lanes.', content: ['FHWA lists 8 to 10 ft lanes as typical of Local streets.', { cite: 4 }, ' It has no separate figure for bus routes.'] },
+        { summary: 'Local streets: 8 to 10 ft lanes.', content: ['FHWA lists 8 to 10 ft lanes as typical of Local streets.', { cite: 4 }, ' It has no separate figure for bus routes. Texas draws two 11 ft lanes and 9 ft of curb parking on an ordinary urban local street.', { cite: 20 }] },
         { summary: '10 ft lanes; 11 ft on bus routes.', content: ['10 ft lanes, with one 11 ft lane each way on bus routes.', { cite: 5 }] },
-        { summary: 'City guides: 20 to 22 ft.', content: ['City guide, Minneapolis: 18 to 20 ft without parking, widened by about 2 ft for regular buses.', { cite: 6 }, ' City guide, Edinburgh: 6.5 m (21.3 ft) on a 20 mph network, or 6.0 m (19.7 ft) with fewer than 8 buses an hour.', { cite: 7 }] },
-        { summary: '6.50 m (21.3 ft).', content: ['6.50 m (21.3 ft) on an access street where buses need it.', { cite: 3 }, ' A Dutch transit authority asks for the same so two buses can pass.', { cite: 8 }] },
+        { summary: 'City guides: 20 to 22 ft.', content: ['City guide, Minneapolis: on Urban Neighborhood streets, 18 to 20 ft without parking, widened by about 2 ft for regular buses.', { cite: 6 }, ' On Urban Neighborhood Connectors, 10 ft lanes, with parking on one side in its figure.', { cite: 22 }, ' City guide, Edinburgh: 6.5 m (21.3 ft) on a 20 mph network, or 6.0 m (19.7 ft) with fewer than 8 buses an hour.', { cite: 7 }] },
+        { summary: '6.50 m (21.3 ft) on important routes; one town allows 6.00 m.', content: ['6.50 m (21.3 ft) on an access street where buses need it.', { cite: 3 }, ' A Dutch transit authority asks for the same so two buses can pass.', { cite: 8 }, ' A town example, Lochem: 6.00 m (19.7 ft) at least on a residential street with a bus route, with 2.00 m (6.6 ft) sidewalks.', { cite: 23 }] },
       ],
     },
     {
@@ -39,7 +39,7 @@ llms: A Local street with a bus route on it, where the roadway, stops and slowin
         { summary: 'Up to 2,000 vehicles a day.', content: ['Up to 2,000 vehicles a day. Above that, or above 8 buses an hour in both directions together, look at the street as a ', { href: '/patterns/collectors/collector-transit/', label: 'Collector Transit' }, '.'] },
         { summary: 'Local streets: 80 to 700 a day in cities.', content: ['80 to 700 vehicles a day is typical of urban Local streets. FHWA uses this to classify roads, not as a limit.', { cite: 4 }] },
         { summary: 'Shared transit street: 1,000 to 1,500 a day.', content: ['For a different type, a one-way street shared by buses and people walking: about 1,000 to 1,500 vehicles a day, with 10 to 12 buses an hour starting to spoil the space.', { cite: 9 }] },
-        { summary: 'City guide: under 1,500 a day.', content: ['City guide, Minneapolis: neighborhood streets typically carry fewer than 1,500 vehicles a day, and very few have buses.', { cite: 6 }] },
+        { summary: 'City guide: under 5,000 a day.', content: ['City guide, Minneapolis: Urban Neighborhood streets typically carry fewer than 1,500 vehicles a day, and very few have buses.', { cite: 6 }, ' Urban Neighborhood Connectors, which often do, typically carry 1,500 to 5,000.', { cite: 22 }] },
         { summary: 'No figure found.', content: [{ note: 'No Dutch traffic or bus limit for access streets was found.' }] },
       ],
     },
@@ -58,7 +58,7 @@ llms: A Local street with a bus route on it, where the roadway, stops and slowin
       cells: [
         { summary: 'In the lane, at the curb.', content: ['The bus stops in the travel lane, at the curb. Where there are parking bays, the sidewalk is built out to meet it. An 8 by 5 ft clear space is kept at the front door.'] },
         { summary: 'Clear space of 8 by 5 ft at each accessible door.', content: ['A level space 8 ft deep from the curb and 5 ft along it, at each accessible door.', { cite: 13 }, ' This part is law today.'] },
-        { summary: 'In-lane stops; built-out curbs.', content: ['Stops in the lane, with built-out curbs or islands and nearly level boarding.', { cite: 1 }, ' At stop signs, the near side of the corner works.', { cite: 14 }] },
+        { summary: 'In-lane stops; built-out curbs.', content: ['Stops in the lane, with built-out curbs or islands and nearly level boarding.', { cite: 1 }, ' A boarding bulb builds the sidewalk out across the parking lane.', { cite: 21 }, ' The far side of a crossing is preferred.', { cite: 17 }, ' At stop signs, the near side of the corner works.', { cite: 14 }] },
         { summary: 'City guide: 8 by 5 ft, plus 6 ft along the stop.', content: ['City guide, Minneapolis: the same 8 by 5 ft space, and preferably 6 ft clear behind the curb along the whole stop.', { cite: 15 }] },
         { summary: 'City example: in the lane, platform 2.5 m (8.2 ft) wide.', content: ['A city example, Utrecht: a platform 30 m (98 ft) long, 2.5 m (8.2 ft) wide with a shelter, and 18 cm (7.1 in) high.', { cite: 16 }] },
       ],
@@ -68,7 +68,7 @@ llms: A Local street with a bus route on it, where the roadway, stops and slowin
       cells: [
         { summary: 'Before it: 59 or 20 ft. Just past it: 20 or 98 ft.', content: ['Before the crossing: 59 ft back where cars can pass the stopped bus. 20 ft where a median blocks passing. 10 ft where the stop is just past a corner with a stop sign. Just past any other crossing: build a refuge island and stop at least 20 ft past it, or 98 ft where an island will not fit.'] },
         { summary: 'No figure found.', content: [{ note: 'No federal distance was found in the accessibility guidelines or sign manual.' }] },
-        { summary: '10 ft clear.', content: ['10 ft clear of the crosswalk or curb return.', { cite: 17 }, ' At stop signs, passing in the opposing lane is banned.', { cite: 14 }] },
+        { summary: '10 ft in the lane; 15 ft for a pull-out.', content: ['10 ft clear of the crosswalk or curb return for a stop in the lane.', { cite: 17 }, ' 15 ft back for a pull-out stop before a crossing.', { cite: 14 }, ' At stop signs, passing in the opposing lane is banned.', { cite: 14 }] },
         { summary: 'Transit agency guide: 18 m (59 ft); 6 m (20 ft) with a median.', content: ['Transit agency guide, British Columbia: at least 18 m (59 ft) before the crossing, or 6 m (20 ft) where a median stops cars from passing. Just past a crossing: 98 ft, or 20 ft with a refuge island.', { cite: 12 }] },
         { summary: 'Not researched.', content: [{ note: 'No Dutch distance was found in the sources read.' }] },
       ],
@@ -198,3 +198,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 17. <span id="ref-17"></span><EvidenceChip tier="precedent" /> [NACTO, *Transit Street Design Guide* (2016), "Platform Length: In-Lane Stops."](https://nacto.org/publication/transit-street-design-guide/stations-stops/stop-design-factors/platform-length-in-lane-stops/)
 18. <span id="ref-18"></span><EvidenceChip tier="precedent" /> [City of Minneapolis, *Street Design Guide*, "In-Lane Bus Stops" (city guide).](https://sdg.minneapolismn.gov/design-guidance-roadways-lane-bus-stops.html)
 19. <span id="ref-19"></span><EvidenceChip tier="precedent" /> [NACTO, *Transit Street Design Guide* (2016), "From Stops to Stations."](https://nacto.org/publication/transit-street-design-guide/transit-system-strategies/network-strategies/from-stops-to-stations/)
+20. <span id="ref-20"></span><EvidenceChip tier="legal" /> [Texas Department of Transportation, *Roadway Design Manual*, Section 5.1 and Table 5-1, urban local streets.](https://www.txdot.gov/manuals/des/rdw/chapter-5--local-roads--4r-/5-1-design-considerations.html)
+21. <span id="ref-21"></span><EvidenceChip tier="precedent" /> [NACTO, *Transit Street Design Guide* (2016), "Boarding Bulb Stop."](https://nacto.org/publication/transit-street-design-guide/stations-stops/stop-configurations/boarding-bulb-stop/)
+22. <span id="ref-22"></span><EvidenceChip tier="precedent" /> [City of Minneapolis, *Street Design Guide*, "Urban Neighborhood Connector" (city guide).](https://sdg.minneapolismn.gov/street-types-urban-neighborhood-connector.html)
+23. <span id="ref-23"></span><EvidenceChip tier="precedent" /> [Gemeente Lochem, *Dwarsprofielen*, Koedijk project, page 1, undated (in Dutch).](https://lochem.nl/fileadmin/internet-doc/Wonen-Leven-Vervoer/Verkeer-vervoertuigen-en-wegen/koedijk/Koedijk_-_CROW_dwarsprofielen.pdf)

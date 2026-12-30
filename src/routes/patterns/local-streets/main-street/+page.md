@@ -38,9 +38,9 @@ llms: A two-lane, 20 mph shopping street in a town or neighborhood center, where
       cells: [
         { summary: 'Two lanes, 20 ft curb to curb; 22 ft with buses.', content: ['One lane each way, 20 ft curb to curb, with parking in bays outside it. 22 ft where a bus route runs.'] },
         { summary: 'FHWA guide: two lanes of 10 to 11 ft.', content: ['FHWA\'s small-town guide: two through lanes of 10 to 11 ft.', { cite: 2 }, ' New Jersey and Pennsylvania: 10 to 12 ft, and preferably no more than two lanes.', { cite: 3 }] },
-        { summary: '10 ft lanes.', content: ['10 ft lanes suit urban streets. One 11 ft lane each way on truck and bus routes, and nothing wider.', { cite: 8 }] },
-        { summary: 'City guide: one 10 ft lane each way.', content: ['City guide, Minneapolis: generally one lane each way, 10 ft wide. One 11 ft lane each way may be considered where buses or heavy trucks are frequent.', { cite: 4 }] },
-        { summary: '5.80 m (19 ft); 6.50 m (21.3 ft) with buses.', content: ['5.80 m (19.0 ft) for the whole roadway of an access street, and 6.50 m (21.3 ft) where buses need it.', { cite: 5 }] },
+        { summary: '10 ft lanes.', content: ['10 ft lanes suit urban streets. One 11 ft lane each way on truck and bus routes, and nothing wider.', { cite: 8 }, ' Its Neighborhood Main Street drawing has 64 ft of roadway in a 94 ft right of way.', { cite: 15 }] },
+        { summary: 'City guide: one 10 ft lane each way.', content: ['City guide, Minneapolis: generally one lane each way, 10 ft wide. One 11 ft lane each way may be considered where buses or heavy trucks are frequent. Its figure for the type draws 11 ft lanes in an 80 ft right of way.', { cite: 4 }] },
+        { summary: '5.80 m (19 ft); 6.50 m (21.3 ft) with buses.', content: ['5.80 m (19.0 ft) for the whole roadway of an access street, and 6.50 m (21.3 ft) where buses need it.', { cite: 5 }, ' A built village street with shops, Dorpsstraat in Oud Gastel, has a 5.00 m (16.4 ft) brick roadway.', { cite: 23 }] },
       ],
     },
     {
@@ -49,7 +49,7 @@ llms: A two-lane, 20 mph shopping street in a town or neighborhood center, where
         { summary: 'Shared up to 2,000; protected lanes above.', content: ['Bikes share the roadway up to 2,000 vehicles a day. From 2,000 to 6,000, a 7 ft one-way protected bike lane on each side is required. A parallel bike route does not replace it.'] },
         { summary: 'FHWA guide: bike lanes of 5 to 6 ft at least.', content: ['FHWA\'s small-town guide: a bike facility at least 5 to 6 ft wide.', { cite: 2 }, ' New Jersey and Pennsylvania: a 14 ft lane is considered on a bike route without a bike lane.', { cite: 3 }, { note: ' The 14 ft lane runs against the narrow roadway used here.' }] },
         { summary: 'Shared up to 2,000; protected above 6,000.', content: ['Sharing is workable up to 2,000 vehicles a day at 20 mph or less. Protected lanes are the only all-ages choice above 6,000 a day, above 25 mph, or where curb demand is high.', { cite: 9 }] },
-        { summary: 'City guide: protected lanes at sidewalk level.', content: ['City guide, Minneapolis: protected bike lanes at sidewalk level when a commercial street on the bike network is rebuilt.', { cite: 4 }] },
+        { summary: 'City guide: protected lanes at sidewalk level.', content: ['City guide, Minneapolis: protected bike lanes at sidewalk level when a commercial street on the bike network is rebuilt. Its figure draws them 5 ft wide.', { cite: 4 }] },
         { summary: 'Shared when quiet; bike lanes when busier.', content: ['No bike lanes on a 30 km/h access street. Bike lanes or an existing separate track on the busier type.', { cite: 5 }] },
       ],
     },
@@ -57,10 +57,10 @@ llms: A two-lane, 20 mph shopping street in a town or neighborhood center, where
       label: 'Clear walking space',
       cells: [
         { summary: '8 ft at least, 10 ft preferred, on both sides.', content: ['8 ft at least and 10 ft preferred on each side, free of trees, poles and tables. Café seating goes outside it.'] },
-        { summary: '4 ft floor. FHWA guide: 6 ft at least.', content: ['4 ft is the federal accessibility floor.', { cite: 10 }, ' FHWA\'s small-town guide gives 6 ft as the least for a main street.', { cite: 2 }, ' The New Jersey and Pennsylvania guide gives 6 to 14 ft for main streets.', { cite: 3 }] },
+        { summary: '4 ft floor. FHWA guide: 6 ft at least.', content: ['4 ft is the federal accessibility floor.', { cite: 10 }, ' FHWA\'s small-town guide gives 6 ft as the least for a main street.', { cite: 2 }, ' The New Jersey and Pennsylvania guide gives 6 to 14 ft for main streets, with a 4 to 6 ft strip for trees and lights and 2 ft beside the buildings.', { cite: 3 }] },
         { summary: '8 to 12 ft.', content: ['8 to 12 ft in downtown and commercial areas.', { cite: 11 }] },
-        { summary: 'City guides: 8 ft.', content: ['City guide, Portland: 8 ft on its main streets, enough for three people side by side.', { cite: 12 }, ' City guide, Boston: 8 ft preferred and 5 ft at least on neighborhood main streets.', { cite: 13 }] },
-        { summary: 'City example: 2.0 m (6.6 ft).', content: ['A city example, Maastricht: 2.0 m (6.6 ft) as the citywide standard. It is not a figure for shopping streets.', { cite: 14 }] },
+        { summary: 'City guides: 8 ft.', content: ['City guide, Portland: 8 ft on its main streets, enough for three people side by side.', { cite: 12 }, ' City guide, Boston: 8 ft preferred and 5 ft at least on neighborhood main streets.', { cite: 13 }, ' City guide, Minneapolis: 11 ft sidewalks in its figure, at least 2 ft of that along the buildings.', { cite: 4 }] },
+        { summary: 'City example: 2.0 m (6.6 ft).', content: ['A city example, Maastricht: 2.0 m (6.6 ft) as the citywide standard. It is not a figure for shopping streets.', { cite: 14 }, ' Dorpsstraat in Oud Gastel has sidewalks of 1.58 m (5.2 ft) and 3.04 m (10.0 ft).', { cite: 23 }] },
       ],
     },
     {
@@ -79,7 +79,7 @@ llms: A two-lane, 20 mph shopping street in a town or neighborhood center, where
         { summary: 'Parallel, short-stay, in 8 ft bays.', content: ['Parallel, short-stay, in 8 ft bays on one or both sides up to 2,000 vehicles a day. None by default above that. Back-in angled is discouraged and nose-in angled is highly discouraged.'] },
         { summary: 'State guide: parallel or angled, both sides.', content: ['Parallel bays of 7 to 8 ft or angled bays of 13 to 19 ft, on both sides in traditional business districts.', { cite: 3 }, ' Where parking is marked or metered, federal guidelines call for 1 accessible space in every 25, up to 100 spaces.', { cite: 10 }] },
         { summary: '7 to 9 ft parking lanes.', content: ['Parking lanes of 7 to 9 ft in general,', { cite: 8 }, ' and loading zones near the corners.', { cite: 15 }] },
-        { summary: 'City guide: 8 ft.', content: ['City guide, Minneapolis: 8 ft, for parking or for loading, drop-off, bike corrals and cafés.', { cite: 4 }] },
+        { summary: 'City guide: 8 ft.', content: ['City guide, Minneapolis: 8 ft, for parking or for loading, drop-off, bike corrals and cafés.', { cite: 4 }, ' City guide, Denver: most commercial loading zones are about 40 ft long.', { cite: 24 }] },
         { summary: 'Off the roadway: parallel or back-in angled.', content: ['On the busier 30 km/h type, no parking on the roadway. Beside it, parallel or back-in angled parking is preferred over nose-in or square-on.', { cite: 5 }] },
       ],
     },
@@ -220,3 +220,5 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 20. <span id="ref-20"></span><EvidenceChip tier="legal" /> [MUTCD 11th Edition with Revision 1 (FHWA, December 2025), Section 9B.10, "Back-In Parking Sign."](https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/mutcd11theditionr1hl.pdf)
 21. <span id="ref-21"></span><EvidenceChip tier="evidence" /> [J. Volker and S. Handy, "Economic impacts on local businesses of investments in bicycle and pedestrian infrastructure: a review of the evidence," *Transport Reviews* 41(4) (2021), pages 401 to 431.](https://doi.org/10.1080/01441647.2021.1912849) Only the abstract was read.
 22. <span id="ref-22"></span><EvidenceChip tier="evidence" /> [Portland State University, Bennett Midland and PeopleForBikes, *Economic Impacts of Street Improvements*, summary report, page 2.](https://www.minneapolismn.gov/media/-www-content-assets/documents/Economic-Impacts-of-Street-Improvements---Summary-report.pdf) PeopleForBikes is a bicycling group.
+23. <span id="ref-23"></span><EvidenceChip tier="precedent" /> [Gemeente Halderberge, drawing 20045110-VH-6, Dorpsstraat and Julianastraat, Oud Gastel, final version June 28, 2021, sheet 6, cross-section G (in Dutch).](https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2021-72030/currentItem)
+24. <span id="ref-24"></span><EvidenceChip tier="precedent" /> [City and County of Denver, Department of Transportation and Infrastructure, commercial loading design considerations, page 28 (city guide).](https://denvergov.org/files/assets/public/v/2/doti/documents/programsservices/parking/commercial-loading-design-considerations.pdf)

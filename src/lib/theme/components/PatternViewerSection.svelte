@@ -2,7 +2,7 @@
   import { onMount } from 'svelte'
   import type { CyclistVariant, Measure, PedestrianVariant, SceneBox, SceneColumn, SliceColumn, VehicleVariant } from '$lib/viewer/art'
   import { artScale, CROSSING_POOL, CROSSING_WIDTH, cyclist, dining, fillOf, frontage, groundCut, isRaisedSegment, surfaceY, laneVehicle, makeIds, measureText, measureWith, PEDESTRIAN_POOL, PEDESTRIAN_WIDTH, pedestrian, pedestrianSide, place, plainCyclist, plainDining, plainItem, plainPedestrian, plainPedestrianSide, plainVehicle, rng, seedOf, sky, slice, streetItem, vehicle } from '$lib/viewer/art'
-  import { BAY_CAR_WIDTH, BAY_LABELS, bayAt, crossing, drivewaysAt, isBrick, isSqueezed, isWalkable, onCrosswalk, parkingBarred, resolveBays, roadAfter, spread, widthsAt } from '$lib/viewer/geometry'
+  import { BAY_CAR_WIDTH, bayAt, bayLabel, crossing, drivewaysAt, isBrick, isSharedLane, isSqueezed, isWalkable, onCrosswalk, openCurbLabel, parkingBarred, resolveBays, roadAfter, spread, widthsAt } from '$lib/viewer/geometry'
   import { layoutAnnotations } from '$lib/viewer/section-layout'
   import { formatLength } from '$lib/viewer/state'
   import type { RendererProps, Segment } from '$lib/viewer/types'
@@ -91,7 +91,7 @@
         s = { ...s, level: 'sidewalk' }
       if (s.bays?.length) {
         const bay = bayAt(s, section?.at ?? -1)
-        const [label, shortLabel] = bay ? BAY_LABELS[bay.use] : ['Curb lane', 'Curb lane']
+        const [label, shortLabel] = bay ? bayLabel(s, bay.use) : [openCurbLabel(s), openCurbLabel(s)]
         return { ...s, label, shortLabel, vehicle: s.vehicle ?? (bay?.use === 'loading' ? 'truck' : undefined) }
       }
       return isSqueezed(s, wd) ? { ...s, items: [] } : s
@@ -351,7 +351,7 @@
         const v: VehicleVariant = c.s.vehicle ?? (t === 'transit-lane' ? 'bus' : laneVehicle(seed))
         // A two-way shared lane shows who it's for: a rider coming toward the
         // reader in the left half, a car going away in the right.
-        const rider = c.s.marking === 'sharrow' && c.s.direction === 'both' && c.wd >= 16 ? cyclistFor(seedOf(c.s.id, 'rider'), c.wd / 2) : undefined
+        const rider = isSharedLane(c.s) && c.wd >= 13 ? cyclistFor(seedOf(c.s.id, 'rider'), c.wd / 2) : undefined
         if (rider) {
           const q = (c.x1 - c.x0) / 4
           sc.users = { kind: 'vehicle', variant: v, toward: false, rider }
@@ -487,7 +487,7 @@
               <pattern id="{uid}-hz{i}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <rect class="zp zone--{r.right ?? r.left ?? 'car'}" width="7" height="7" />
                 <!-- Same zone on both sides (a median between lanes): stripe it with a neutral. -->
-                <rect class="zp zone--{r.left === r.right || !r.left ? 'sep' : r.left}" width="3.5" height="7" />
+                <rect class="zp zone--{r.left === r.right || !r.left || !r.right ? 'sep' : r.left}" width="3.5" height="7" />
               </pattern>
             {/if}
           {/each}

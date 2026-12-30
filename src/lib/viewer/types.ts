@@ -192,9 +192,10 @@ export interface Segment {
   /** Feet. */
   width: number
   /**
-   * Free-form refinement of the type ("painted", "raised", "flex-post"). Two are drawn:
+   * Free-form refinement of the type ("painted", "raised", "flex-post"). Three are drawn:
    * 'dining' on a frontage zone, and 'detectable-edge' on a curb strip (a narrow
-   * strip a foot or a cane can feel, between walking and riding).
+   * strip a foot or a cane can feel, between walking and riding), and 'bike-street' on a
+   * two-way travel lane with no sharrows that is still meant for bikes first.
    */
   variant?: string
   direction?: Direction

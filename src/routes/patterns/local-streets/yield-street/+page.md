@@ -20,7 +20,7 @@ llms: A quiet two-way street with parking on both sides and one shared lane betw
         { summary: 'State guide: 28 ft with parking on both sides.', content: ['Oregon: 28 ft with parking on both sides, or 24 ft with parking on one.', { cite: 2 }, ' FHWA, for small towns: 12 to 20 ft for the shared travel area. At 15 ft or less, cars need places to pull over.', { cite: 3 }] },
         { summary: '24 to 28 ft with parking on both sides.', content: ['24 to 28 ft with parking on both sides, and as little as 16 ft with parking on one.', { cite: 1 }] },
         { summary: 'City guides: 25 to 26 ft.', content: ['City guides. Seattle: 25 ft, as two 7 ft parking lanes and an 11 ft lane.', { cite: 4 }, ' Portland: 26 ft with two parking lanes, in lower-density zones.', { cite: 5 }] },
-        { summary: 'Not specified.', content: ['The Dutch sources read describe no street of this type. Their ideal shared roadway is 5.80 m (19 ft), wide enough for two trucks to pass at walking pace.', { cite: 6 }] },
+        { summary: 'No such type; closest is 3.50 to 5.00 m.', content: ['The Dutch sources read describe no street of this type. Their ideal shared roadway is 5.80 m (19 ft), wide enough for two trucks to pass at walking pace.', { cite: 6 }, ' The closest street found is Utrecht\'s standard residential street, with parking on one side: a shared roadway of 3.50 to 5.00 m (11.5 to 16.4 ft).', { cite: 14 }, ' The town of Aalsmeer puts a slowing feature about every 75 m (246 ft) on 30 km/h streets, 100 m (328 ft) at most.', { cite: 15 }] },
       ],
     },
     {
@@ -30,7 +30,7 @@ llms: A quiet two-way street with parking on both sides and one shared lane betw
         { summary: 'State guide: under 1,000.', content: ['Oregon: under 1,000 a day, a 12 to 14 ft clear lane is enough if there are frequent places to pull over.', { cite: 2 }] },
         { summary: 'Not specified.', content: ['Asks for low expected speeds and gives no volume.', { cite: 1 }] },
         { summary: 'City guide: low to medium.', content: ['City guide, Seattle: low to medium volume, without a number.', { cite: 4 }] },
-        { summary: 'Not researched.', content: [{ note: 'No Dutch figure for this street type was found.' }] },
+        { summary: 'No number.', content: ['Utrecht says its 3.50 m (11.5 ft) roadway suits light traffic, without a number.', { cite: 14 }] },
       ],
     },
     {
@@ -40,17 +40,17 @@ llms: A quiet two-way street with parking on both sides and one shared lane betw
         { summary: 'State guide: curb parking not the main supply.', content: ['Oregon: provide enough other parking that the curb is not the main supply, so gaps stay open.', { cite: 2 }] },
         { summary: '40 to 60% full or less, staggered.', content: ['Best where 40 to 60% or less of the curb is in use and homes have plenty of parking of their own. Staggered parking works better.', { cite: 1 }] },
         { summary: 'City guide: on site or off alleys.', content: ['City guide, Seattle: parking on site or reached from alleys, noting that curb demand may be high.', { cite: 4 }] },
-        { summary: 'Not researched.', content: [{ note: 'No Dutch figure for this street type was found.' }] },
+        { summary: 'One side, in the closest match.', content: ['Utrecht\'s closest street has parallel parking on one side only, 2.00 m (6.6 ft) wide.', { cite: 14 }] },
       ],
     },
     {
       label: 'Passing gaps',
       cells: [
-        { summary: '20 ft clear, at least every 300 ft.', content: ['A gap with 20 ft clear at least every 300 ft, planned and marked rather than left to chance.'] },
+        { summary: '20 ft clear, at least every 300 ft.', content: ['A gap with 20 ft clear at least every 300 ft, planned and marked rather than left to chance. Make it about 40 ft long. The length is borrowed: Queensland asks for a gap of two parking spaces, 12 m (39 ft), on a two-way street with parking on one side,', { cite: 16 }, ' and IPWEAQ sets passing places at 10 m (33 ft) at least.', { cite: 17 }] },
         { summary: 'Every 200 to 300 ft.', content: ['FHWA, for small towns: pull-outs every 200 to 300 ft where the travel area is 15 ft or narrower, and openings 16 to 20 ft wide for fire trucks at the same spacing.', { cite: 3 }, ' Oregon: driveways usually leave enough gaps.', { cite: 2 }] },
         { summary: 'Not specified.', content: ['Recommends staggered parking, without a spacing for gaps.', { cite: 1 }] },
         { summary: 'Not specified.', content: ['City guide, Seattle: no gap spacing on its page for this street type.', { cite: 4 }] },
-        { summary: 'Not researched.', content: [{ note: 'No Dutch figure for this street type was found.' }] },
+        { summary: 'Not specified.', content: ['The Utrecht and Aalsmeer pages read give no gap spacing or length.', { cite: 14 }, { cite: 15 }] },
       ],
     },
     {
@@ -70,7 +70,7 @@ llms: A quiet two-way street with parking on both sides and one shared lane betw
         { summary: 'None needed; a two-way sign if confusing.', content: ['FHWA, for small towns: no markings are needed and no center line should be drawn. A two-way traffic sign (W6-3) helps if there is confusion.', { cite: 3 }] },
         { summary: 'Few signs; mark two-way where new.', content: ['Minimal signs and striping. Sign two-way travel at transitions or where the street is new.', { cite: 1 }] },
         { summary: 'Not specified.', content: ['City guide, Seattle: no signs or markings on its page for this street type.', { cite: 4 }] },
-        { summary: 'Not researched.', content: [{ note: 'No Dutch guidance for this street type was found.' }] },
+        { summary: 'No center line, in the closest match.', content: ['Utrecht\'s closest street is drawn with no center line.', { cite: 14 }, { note: ' No Dutch guidance for yield streets as a type was found.' }] },
       ],
     },
   ]
@@ -183,3 +183,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern's sidewalks a
 11. <span id="ref-11"></span><EvidenceChip tier="evidence" /> [J. Daisa and J. Peers, "Narrow Residential Streets: Do They Really Slow Down Speeds?," pages 2 to 5, from the city of Golden Valley, Minnesota.](https://www.goldenvalleymn.gov/DocumentCenter/View/507/Narrow-Residential-Streets-Do-They-Really-Slow-Down-Speeds-PDF)
 12. <span id="ref-12"></span><EvidenceChip tier="evidence" /> [I. York et al., *The Manual for Streets: Evidence and Research*, TRL Report 661 (2007), Table 5.1 (PDF page 20) and summary.](https://assets.publishing.service.gov.uk/media/5a79e60ced915d6b1deb426a/manualforstreetsevidence.pdf)
 13. <span id="ref-13"></span><EvidenceChip tier="evidence" /> [I. Roberts et al., "Effect of environmental factors on risk of injury of child pedestrians by motor vehicles: a case-control study," *BMJ* 310 (1995), pages 91 to 94.](https://pmc.ncbi.nlm.nih.gov/articles/PMC2548498) Only the abstract was read.
+14. <span id="ref-14"></span><EvidenceChip tier="precedent" /> [Gemeente Utrecht, *Handboek Openbare Ruimte* (2023 file), PDF page 123, standard residential street (in Dutch).](https://www.utrecht.nl/templates/hor/HandboekOpenbareRuimteHOR20231128.pdf)
+15. <span id="ref-15"></span><EvidenceChip tier="precedent" /> [Gemeente Aalsmeer, *LIOR 2024*, PDF page 64, speed measures on 30 km/h streets (in Dutch).](https://www.aalsmeer.nl/sites/aalsmeer/files/2024-12/LIOR%20Aalsmeer%202024.pdf)
+16. <span id="ref-16"></span><EvidenceChip tier="precedent" /> [Economic Development Queensland, Practice Note 11, "Parking analysis plans," page 2.](https://www.edq.qld.gov.au/wp-content/uploads/2025/11/practice-note-11-parking-analysis.pdf)
+17. <span id="ref-17"></span><EvidenceChip tier="precedent" /> [IPWEAQ, *Street Design Manual: Walkable Neighbourhoods* (2020), page 102.](https://dsdmipprd.blob.core.windows.net/general/street-design-manual.pdf)

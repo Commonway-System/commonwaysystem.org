@@ -17,7 +17,7 @@ All 105 patterns outside the seven Collectors were researched, decided (D1 to D1
 
 1. **Yield Street picture,** waiting on Kevin: `docs/review/patterns/yield-street-picture.md` has the description and the steps once he saves it.
 2. **References listed but never cited in the text:** five-plus lanes ref 2, parking lane ref 2, four-to-three refs 3 and 4 (Retrofits), Collector Default ref 31, Industrial Collector ref 34. Cite or remove; ask Kevin.
-3. **Pattern viewer drawings** outside the Collectors: Default Local, Boulevard, Stroad, the road diet, and since 2026.12.30 Default Arterial, One-Way Street, Main Street, Yield Street, Bicycle Boulevard, Local Transit and Frontage Road. The rest are listed by what they need in `.claude/rules/pattern-viewer.md`, "What is left to draw".
+3. **Pattern viewer drawings** outside the Collectors: Default Local, Boulevard, Stroad, the road diet, and since 2026.12.30 Default Arterial, One-Way Street, Main Street, Yield Street, Bicycle Boulevard, Local Transit and Frontage Road (those seven with all five versions; research in `docs/review/patterns/viewer-inputs/`). The rest are listed by what they need in `.claude/rules/pattern-viewer.md`, "What is left to draw".
 4. **Never tested by hand:** screen reader, and Largest text, high contrast and Simplified view by eye.
 
 ## Not confirmed at the original source

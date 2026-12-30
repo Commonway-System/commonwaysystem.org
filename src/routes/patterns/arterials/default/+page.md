@@ -38,8 +38,8 @@ llms: The baseline Arterial, a street that carries through traffic, with one lan
         { summary: '10 ft to 35 mph, 11 ft at 40 to 45, 12 ft at 50 to 55.', content: ['10 ft at 30 to 35 mph, 11 ft at 40 to 45, 12 ft at 50 to 55. At 30 to 35 mph the outer lane is 11 ft on bus and truck routes and where winters are snowy.'] },
         { summary: 'Florida: the same steps. FHWA: 10 to 12 ft.', content: ['Florida\'s minimums follow the same steps in most places: 10, 11 and 12 ft. It asks for 11 ft on freight routes, and 12 ft on most undivided two-lane roads.', { cite: 5 }, ' FHWA\'s typical range is 10 to 12 ft on minor arterials and 11 to 12 ft on principal ones.', { cite: 6 }] },
         { summary: '10 ft; one 11 ft lane each way for buses and trucks.', content: ['10 ft in urban areas, with one 11 ft lane each way on truck and transit routes. Lanes over 11 ft should not be used.', { cite: 7 }, ' This is guidance for cities, so it doesn\'t speak to a 55 mph rural road.'] },
-        { summary: 'City guide: 10 to 11 ft.', content: ['City guide, Minneapolis: 10 to 11 ft on its largest streets, depending on context.', { cite: 8 }] },
-        { summary: '11.5 ft.', content: ['3.5 m (11.5 ft) each way on a 50 km/h (31 mph) distributor.', { cite: 1 }] },
+        { summary: 'City guides: 10 to 11 ft.', content: ['City guide, Minneapolis: 10 to 11 ft on its largest streets, depending on context.', { cite: 8 }, ' City guide, Raleigh: 11 ft on its four-lane divided avenue.', { cite: 35 }] },
+        { summary: '9.8 to 11.5 ft.', content: ['3.5 m (11.5 ft) each way on a 50 km/h (31 mph) distributor.', { cite: 1 }, ' Utrecht\'s Langerakbaan draws 3.00 m (9.8 ft) lanes.', { cite: 34 }] },
       ],
     },
     {
@@ -48,8 +48,8 @@ llms: The baseline Arterial, a street that carries through traffic, with one lan
         { summary: 'Raised, the whole way. 10 ft wide, more at 40 mph and up.', content: ['A raised median along the whole street. At 35 mph or less it is 10 ft wide, 8 ft at the least. At 40 mph or more it is 22 ft where there is room, which is Florida\'s figure,', { cite: 5 }, ' and never under 10 ft. Where people cross, the refuge is at least 8 ft wide, and the median widens at a turn pocket so the refuge stays whole. The 10 ft figure is the Commonway System\'s own. A center turn lane is only a temporary step in a retrofit.'] },
         { summary: 'Florida: raised at 45 mph and up. 15.5 or 22 ft wide.', content: ['Florida requires a raised or restrictive median on divided roads at 45 mph or more. Widths are 15.5 ft at 25 to 35 mph in most urban places, and 22 ft at 40 to 45 mph.', { cite: 5 }, ' Texas says to consider one above 20,000 vehicles a day where many drivers turn between intersections.', { cite: 4 }] },
         { summary: 'Refuge islands 6 ft wide, 8 to 10 preferred.', content: ['Refuge islands at least 6 ft wide, 8 to 10 ft preferred, recommended where people cross three lanes in one direction.', { cite: 22 }] },
-        { summary: 'City guide: planted, 6 ft or wider.', content: ['City guide, Minneapolis: planted medians encouraged on its largest streets,', { cite: 8 }, ' 6 ft or wider, and over 8 ft at main bike crossings.', { cite: 27 }] },
-        { summary: 'At least 4.9 ft, not drivable.', content: ['A strip at least 1.5 m (4.9 ft) wide that can\'t be driven over, between the two directions.', { cite: 1 }] },
+        { summary: 'City guide: planted, 6 ft or wider.', content: ['City guide, Minneapolis: planted medians encouraged on its largest streets,', { cite: 8 }, ' 6 ft or wider, and over 8 ft at main bike crossings.', { cite: 27 }, ' City guide, Raleigh: 17 ft, gutters included, on its four-lane divided avenue.', { cite: 35 }] },
+        { summary: 'At least 4.9 ft, not drivable.', content: ['A strip at least 1.5 m (4.9 ft) wide that can\'t be driven over, between the two directions.', { cite: 1 }, ' Utrecht\'s Langerakbaan has a paved median 3.00 m (9.8 ft) wide.', { cite: 34 }] },
       ],
     },
     {
@@ -76,10 +76,10 @@ llms: The baseline Arterial, a street that carries through traffic, with one lan
       label: 'Bike lanes',
       cells: [
         { summary: '7 ft one-way protected lane on each side.', content: ['A 7 ft one-way ', { href: '/patterns/elements/protected-bike-lane-cycle-track/', label: 'protected bike lane' }, ' on each side, next to the sidewalk. A two-way path is allowed beside a rural road outside towns, and in town beside a road with no driveways and few cross streets.'] },
-        { summary: '7 ft preferred, 5 ft minimum.', content: ['FHWA\'s separated bike lane guide: 7 ft preferred, 5 ft at the least.', { cite: 17 }] },
-        { summary: 'Protected above 25 mph or 6,000 vehicles a day.', content: ['A protected lane is the only choice for all ages above 25 mph, above 6,000 vehicles a day, or with more than one lane each way.', { cite: 15 }] },
-        { summary: 'City guide: a trail.', content: ['City guide, Minneapolis: a trail, where the street is on its all-ages bike network.', { cite: 8 }] },
-        { summary: 'Separate bike path.', content: ['A bike path separated from the roadway.', { cite: 1 }] },
+        { summary: 'Florida: 7 ft painted buffered lane.', content: ['Florida: a bike lane on a new road is 7 ft with its painted buffer.', { cite: 33 }, ' For a separated lane, FHWA prefers 7 ft, with 5 ft at the least.', { cite: 17 }] },
+        { summary: 'Protected above 25 mph or 6,000 vehicles a day.', content: ['A protected lane is the only choice for all ages above 25 mph, above 6,000 vehicles a day, or with more than one lane each way.', { cite: 15 }, ' Preferred lane width 6 to 9 ft.', { cite: 36 }] },
+        { summary: 'City guides: a trail, or a raised lane.', content: ['City guide, Minneapolis: a trail, where the street is on its all-ages bike network.', { cite: 8 }, ' City guide, Raleigh: a 5 ft raised bike lane on each side.', { cite: 35 }] },
+        { summary: 'Separate bike path.', content: ['A bike path separated from the roadway.', { cite: 1 }, ' Utrecht\'s Langerakbaan has a 2.10 m (6.9 ft) one-way path on each side.', { cite: 34 }] },
       ],
     },
     {
@@ -176,6 +176,14 @@ On an existing Arterial, in this order:
 
 Close a driveway once the property has another way in. Owners often have a legal right of access, so check state rules first. In Florida, for example, the state can revoke a permit when an engineering study shows the driveway causes a safety problem.<Citation index={12} />
 
+### Fire trucks
+
+With one lane each way, a stopped car can block a fire truck, because there is a curb on both sides. So the one-lane street gets a paved edge beside the median, 3 to 4 ft wide, with a low sloped curb a truck can drive onto. It looks different from the lane, so drivers don't treat it as extra width.
+
+- **Lane and edge together give 14 ft clear.** San Francisco uses that figure for the calm side lanes of a boulevard.<Citation index={37} /> Using it on an Arterial is the Commonway System's own choice.
+- **It is tight.** The stopped car usually has to pull over as far as it can to let the truck by.
+- **The fire department has to agree in writing.** Where local code asks for 20 ft clear, as the model fire code does,<Citation index={38} /> build 20.
+
 ### Side streets
 
 Fewer places for cars to turn means fewer places to crash. So streets open to cars meet an Arterial at least 660 ft apart at 45 mph or less, and 1,320 ft above that. Those are Florida's figures for its strictest class of arterial.<Citation index={12} /> The streets in between still meet it, for walking and biking only, so people on foot keep a direct route.
@@ -204,7 +212,7 @@ An Arterial with ordinary buses is still this pattern. It becomes [Arterial Tran
 
 - **Stop in the lane**, just past the intersection. NACTO generally prefers this where there are transit lanes,<Citation index={30} /> and Utrecht builds local stops without bus bays as its default.<Citation index={31} /> With one lane each way, a line of cars behind the bus can back up into the crosswalk, so the stop sits far enough past it.<Citation index={30} />
 - **Have a safe crossing at every stop.** Three-quarters of the 60 US corridors with the most concentrated pedestrian deaths were on bus routes.<Citation index={32} />
-- **Pass the bike lane behind the stop**, with a [Transit Boarding Island](/patterns/elements/transit-boarding-island/) <IdPill id="ELM-TBI-41" />.
+- **Pass the bike lane behind the stop**, with a [Transit Boarding Island](/patterns/elements/transit-boarding-island/) <IdPill id="ELM-TBI-41" />. In an Urban place, the 10 ft island takes the 6 ft planted strip, 2 ft from the bike lane and 2 ft from the median. The median narrows from 10 to 8 ft beside the stop, then widens again.
 - **Have a seat, and often a shelter.** See [Transit Shelter](/patterns/facilities/transit-shelter/) <IdPill id="FAC-TSH-01" />.
 
 ### Intersections
@@ -247,7 +255,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 2. <span id="ref-2"></span><EvidenceChip tier="legal" /> [FHWA, *Self-Enforcing Roadways: A Guidance Report*, FHWA-HRT-17-098: two-lane rural highways posted at 35 mph or more.](https://www.fhwa.dot.gov/publications/research/safety/17098/17098.pdf)
 3. <span id="ref-3"></span><EvidenceChip tier="evidence" /> [Gluck, J., Levinson, H. S., and Stover, V., *Impacts of Access Management Techniques*, NCHRP Report 420 (1999).](http://onlinepubs.trb.org/onlinepubs/nchrp/nchrp_rpt_420.pdf) Read only as reported by Texas DOT.
 4. <span id="ref-4"></span><EvidenceChip tier="legal" /> [Texas DOT, *Access Management Manual*, "Effects on Safety," Table 1-1.](https://www.txdot.gov/manuals/des/acm/chapter-1--access-management-general/section-2--the-benefits-of-access-management/effects-on-safety.html)
-5. <span id="ref-5"></span><EvidenceChip tier="legal" /> [Florida DOT, *Design Manual*, Chapter 210, "Arterials and Collectors" (January 2026): Tables 210.2.1 and 210.3.1, Sections 210.2.3 and 210.3.1.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm210arterialscollectors.pdf)
+5. <span id="ref-5"></span><EvidenceChip tier="legal" /> [Florida DOT, *Design Manual*, Chapter 210, "Arterials and Collectors" (January 2026): Tables 210.2.1, 210.3.1 and 210.7.1, Sections 210.2.3 and 210.3.1.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm210arterialscollectors.pdf)
 6. <span id="ref-6"></span><EvidenceChip tier="legal" /> [FHWA, *Highway Functional Classification: Concepts, Criteria and Procedures* (2023), Section 3.1.3 and Table 3-5.](https://www.fhwa.dot.gov/planning/processes/statewide/related/hwy-functional-classification-2023.pdf)
 7. <span id="ref-7"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Street Design Guide*, "Lane Width."](https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/)
 8. <span id="ref-8"></span><EvidenceChip tier="precedent" /> [City of Minneapolis, *Street Design Guide*, "Mixed Use Regional Connector" (city guide).](https://sdg.minneapolismn.gov/street-types-mixed-use-regional-connector.html)
@@ -275,3 +283,9 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 30. <span id="ref-30"></span><EvidenceChip tier="precedent" /> [NACTO, *Transit Street Design Guide*, "Stop Placement & Intersection Configuration."](https://nacto.org/publication/transit-street-design-guide/stations-stops/stop-design-factors/stop-placement-intersection-configuration/)
 31. <span id="ref-31"></span><EvidenceChip tier="precedent" /> [City of Utrecht (Netherlands), *Handboek Openbare Ruimte*, PDF page 36, in Dutch.](https://www.utrecht.nl/templates/hor/HandboekOpenbareRuimteHOR20231128.pdf)
 32. <span id="ref-32"></span><EvidenceChip tier="evidence" /> [Schneider, R. J., et al., "United States Fatal Pedestrian Crash Hot Spot Locations and Characteristics," *Journal of Transport and Land Use* 14(1) (2021), page 14.](https://www.jtlu.org/index.php/jtlu/article/view/1825)
+33. <span id="ref-33"></span><EvidenceChip tier="legal" /> [Florida DOT, *Design Manual*, Chapter 223, "Bicycle Facilities" (January 2026), Section 223.2.1.1, page 3.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm223bikes.pdf)
+34. <span id="ref-34"></span><EvidenceChip tier="precedent" /> [City of Utrecht (Netherlands), *Handboek Openbare Ruimte* (2023 file), PDF page 134, Langerakbaan cross-section, in Dutch.](https://www.utrecht.nl/templates/hor/HandboekOpenbareRuimteHOR20231128.pdf)
+35. <span id="ref-35"></span><EvidenceChip tier="precedent" /> [City of Raleigh, Unified Development Ordinance, Section 8.5.6, "Avenue 4-Lane, Divided" (city code).](https://udo.raleighnc.gov/sec-856-major-streets)
+36. <span id="ref-36"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Bikeway Design Guide* (2025), "Designing Protected Bike Lanes."](https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/)
+37. <span id="ref-37"></span><EvidenceChip tier="precedent" /> [City of San Francisco, *Better Streets Plan*, "Multi-way Boulevards" (city guide, archived).](https://sfbetterstreets.org/design-guidelines/street-types/multi-way-boulevards/)
+38. <span id="ref-38"></span><EvidenceChip tier="legal" /> [2021 Seattle Fire Code, Appendix D, page D-1, which reprints the model International Fire Code's note on its 20 ft minimum.](https://seattle.gov/documents/Departments/SDCI/Codes/SeattleFireCode/2021SFCAppendixD.pdf) The model code's own Section 503 was not read.

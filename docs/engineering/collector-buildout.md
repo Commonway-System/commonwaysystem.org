@@ -6,6 +6,8 @@ The handoff for finishing the seven Collector patterns. Research was done on 202
 
 **Shared decisions:** all 161 pattern decisions were locked on 2026.12.29, and several also cover Collectors. Before building, read them in `docs/decisions.md`: the bike lane beside a boarding island (D18), bus thresholds (D33), bike lane protection (D135) and boarding island width (D142). They override older proposals in this file and in the Collector research.
 
+**Since 2026.12.30** the four remaining patterns are part of the wider job in `viewer-buildout.md`, which has the method and the order. This file keeps what is specific to Collectors.
+
 ## Status
 
 | Pattern | Page | Guidance table | Viewer drawings | Research notes |

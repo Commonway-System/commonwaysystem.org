@@ -52,6 +52,8 @@ const PAGES = {
   rftplan: '/retrofits/corridor/four-to-three-lane-road-diet/?view=plan',
   home: '/',
 }
+// A key may carry extra settings: --pages='art:config=dutch,artplan:config=nacto&lanes=two'
+const pathOf = key => { const [k, q] = key.split(/:(.*)/s); const u = PAGES[k]; return q ? u + (u.includes('?') ? '&' : '?') + q : u }
 const pages = (opt.pages || 'col').split(',')
 const styles = (opt.styles || 'muted,ink,print').split(',')
 const themes = (opt.themes || 'light,dark').split(',')
@@ -69,7 +71,7 @@ for (const key of pages) for (const w of widths) {
   await p.evaluateOnNewDocument((simple) => {
     if (simple) localStorage.setItem('commonway-display-settings', JSON.stringify(simple === 'hc' ? { contrast: 'high' } : { simplifiedView: true }))
   }, opt.simple || '')
-  await p.goto(B + PAGES[key], { waitUntil: 'networkidle0', timeout: 90000 })
+  await p.goto(B + pathOf(key), { waitUntil: 'networkidle0', timeout: 90000 })
   await new Promise(r => setTimeout(r, 1200))
   const sel = key === 'home' ? (opt.homesel || '.pvx') : '.pv__stage'
   for (const style of styles) for (const theme of themes) {
@@ -87,7 +89,7 @@ for (const key of pages) for (const w of widths) {
     const el = (await p.$$(sel))[0]
     if (!el) { console.log('no element', key); continue }
     await el.scrollIntoView()
-    const f = `${out}/${key}-${w}-${style}-${theme}${opt.simple ? '-simple' : ''}.png`
+    const f = `${out}/${key.replace(/[^\w-]+/g, '_')}-${w}-${style}-${theme}${opt.simple ? '-simple' : ''}.png`
     await el.screenshot({ path: f })
   }
   await p.close()

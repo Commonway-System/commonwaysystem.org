@@ -69,6 +69,19 @@ export const BAY_LABELS: Record<BayUse, [string, string]> = {
   'parking': ['Parking bay', 'Parking'],
 }
 
+/** A bay's name in its own strip: curb space with no painted stalls (a yield street) just has parked cars. */
+export function bayLabel(s: Segment, use: BayUse): [string, string] {
+  return use === 'parking' && s.marking === 'none' ? ['Parked cars', 'Parked'] : BAY_LABELS[use]
+}
+
+/** The strip's own name between its bays, where it stays open at street level. */
+export const openCurbLabel = (s: Segment) => s.marking === 'none' ? 'Curb space' : 'Curb lane'
+
+/** A lane bikes and cars share both ways: sharrows, or the 'bike-street' variant (a Dutch bicycle street, which has none). */
+export function isSharedLane(s: Segment): boolean {
+  return s.type === 'travel-lane' && s.direction === 'both' && (s.marking === 'sharrow' || s.variant === 'bike-street')
+}
+
 /** A strip's surface: its own `surface`, or the default for its type. */
 export function surfaceOf(s: Segment): Surface {
   if (s.surface)
@@ -129,13 +142,21 @@ export function crossing(f: StreetFeature, shown: { i: number, s: Segment }[]): 
   if (f.detectableWarnings) {
     for (let n = 0; n < shown.length - 1; n++) {
       const [a, b] = [shown[n], shown[n + 1]]
-      if (isWalkable(a.s) && crossed.includes(b.i))
+      if (isWalkable(a.s) && !crossed.includes(a.i) && crossed.includes(b.i))
         warn(n, 'end')
-      if (crossed.includes(a.i) && isWalkable(b.s))
+      if (crossed.includes(a.i) && isWalkable(b.s) && !crossed.includes(b.i))
         warn(n + 1, 'start')
     }
   }
   return { crossed, warnings }
+}
+
+/** Whether a crosswalk reaches strip i: anywhere for one across the whole street, else only the strips it names and the one on each side. */
+export function crosswalkReaches(f: StreetFeature, segments: Segment[], i: number): boolean {
+  if (!f.across?.length)
+    return true
+  const own = f.across.map(id => segments.findIndex(s => s.id === id)).filter(k => k >= 0)
+  return i >= Math.min(...own) - 1 && i <= Math.max(...own) + 1
 }
 
 /**

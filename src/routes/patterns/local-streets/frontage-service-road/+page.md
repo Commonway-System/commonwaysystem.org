@@ -29,15 +29,15 @@ llms: A calm 20 mph access lane beside a faster road, so homes and shops are rea
         { summary: 'One-way, with the traffic beside it.', content: ['One-way, in the direction of the traffic beside it. Two-way only in sparse rural places.'] },
         { summary: 'State example: one-way; two-way only in rural areas.', content: ['Texas: new ones are one-way unless approved. Two-way fits only rural areas with little development, few connecting roads and more than 2 miles between places to cross.', { cite: 1 }] },
         { summary: 'Not specified.', content: ['Its boulevard page sets no direction.', { cite: 2 }] },
-        { summary: 'Not researched.', content: [{ note: 'No city rule on direction was rechecked.' }] },
+        { summary: 'City guide drawing: one-way.', content: ['City guide, Raleigh: its multi-way boulevard drawing shows the side lane one-way.', { cite: 19 }] },
         { summary: 'Not specified.', content: ['The Dutch guide read sets no direction for parallel roads.', { cite: 4 }] },
       ],
     },
     {
       label: 'Biking',
       cells: [
-        { summary: 'Both ways, sharing the lane.', content: ['Both ways, sharing the 20 mph lane, with signs and markings where bikes run against the cars.'] },
-        { summary: 'Not specified.', content: ['Texas: its frontage road section gives no bike design for a calm one.', { cite: 1 }] },
+        { summary: 'Both ways. Share the lane; protected if busy.', content: ['Both ways. Up to 1,000 vehicles a day, and where drivers really go 20 mph, bikes going against the cars share the lane, with signs at every corner and driveway. A busier or faster road gives them a 7 ft protected lane.'] },
+        { summary: 'Not specified.', content: ['Texas: its frontage road section gives no bike design for a calm one.', { cite: 1 }, ' The federal manual covers riding against one-way traffic only in a marked or separated bike lane.', { cite: 24 }] },
         { summary: 'Shared only when slow and quiet.', content: ['Bikes share a lane only at 20 mph or less and about 500 to 2,000 vehicles a day.', { cite: 5 }] },
         { summary: 'Not researched.', content: [{ note: 'No city rule for biking in side lanes was rechecked.' }] },
         { summary: 'A parallel road is one place for bikes.', content: ['Beside a 50 km/h (31 mph) road, a parallel road is one of the places for people biking.', { cite: 4 }] },
@@ -71,6 +71,16 @@ llms: A calm 20 mph access lane beside a faster road, so homes and shops are rea
         { summary: 'Not specified.', content: ['No driveway rule for side lanes.', { cite: 2 }] },
         { summary: 'Not researched.', content: [{ note: 'No city rule for side lanes was rechecked.' }] },
         { summary: 'Allowed on access streets.', content: ['Driveways are allowed on access streets.', { cite: 4 }] },
+      ],
+    },
+    {
+      label: 'Widths in the drawing',
+      cells: [
+        { summary: '8 ft sidewalk, 10 ft lane, 4 ft drivable edge, 6 ft planting.', content: ['An 8 ft sidewalk, for an Urban place. One 10 ft lane and a 4 ft edge fire trucks can drive onto, then a 6 ft planted strip. Together they make the 10 ft side median San Francisco prefers.', { cite: 3 }] },
+        { summary: 'State examples: 11 ft lane, 26 ft apart.', content: ['Texas collector values: an 11 ft lane and a 6 ft sidewalk in a 15 ft border,', { cite: 11 }, ' with 10 ft curb parking.', { cite: 12 }, ' California: at least 26 ft from the frontage lane to the main road\'s lanes.', { cite: 13 }] },
+        { summary: 'No frontage road widths; general parts.', content: ['No widths for the side lanes.', { cite: 2 }, ' Its general urban figures: 10 ft lanes and 7 to 9 ft parking.', { cite: 14 }] },
+        { summary: 'City guide: 11 ft lane, 11 ft median.', content: ['City guide, Raleigh, a multi-way boulevard: 10 ft sidewalk, 6 ft planting, 8.5 ft parking, 11 ft side lane and 11 ft side median.', { cite: 19 }] },
+        { summary: 'One two-way example: 16.4 ft.', content: ['Beside the N226 at Maarsbergen: a 1.50 m (4.9 ft) sidewalk and a two-way brick road 5.00 m (16.4 ft) wide.', { cite: 20 }, ' Utrecht asks for at least 3.00 m (9.8 ft) for a green strip with trees.', { cite: 21 }] },
       ],
     },
   ]
@@ -119,9 +129,22 @@ Because it is one-way for cars, it can look like a place to speed. The [Default]
 ### Direction
 
 - **Cars** go one way, the same way as the traffic beside them. Two-way is only for sparse rural places.
-- **Bikes** go both ways, so nobody has to cross the big road to ride back. Drivers at each corner and driveway need signs and markings telling them to look both ways.
+- **Bikes** go both ways, so nobody has to cross the big road to ride back. [Riding against the cars](#riding-against-the-cars) says how.
 
 In Texas, making four two-way frontage roads one-way went with 57% fewer injury crashes between intersections, compared with similar roads.<Citation index={10} /> Those were fast roads beside freeways, so the size of the drop may not carry over to a 20 mph lane.
+
+### Riding against the cars
+
+Which design to use depends on how busy and how fast the road is:
+
+- **Up to 1,000 vehicles a day, with drivers really going 20 mph:** people share the lane. Signs at every corner and driveway tell drivers that bikes come from both directions.
+- **Busier or faster:** a 7 ft protected lane for riding against the cars, on the side away from the parked cars. Never a painted one.
+
+Sharing the lane this way is not a standard US design. The federal manual describes riding against one-way traffic only in a marked or separated lane,<Citation index={24} /> so it needs state and city approval. The UK's national guidance allows it with signs alone on quiet, slow streets, and says it has worked even on narrow streets with parked cars.<Citation index={23} /> The 1,000 is the Commonway System's own choice.
+
+### The sidewalk
+
+This is the Arterial's sidewalk on the side with the buildings, so it follows the [Arterial](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> widths, kept clear of trees, poles and tables: 6 ft in Suburban and Compact places, 8 ft in Urban, and 10 ft in Core, or 12 ft where crowded.
 
 ### The corner
 
@@ -163,3 +186,17 @@ On a bridge, or where it passes under a rail viaduct, this pattern's sidewalks, 
 8. <span id="ref-8"></span><EvidenceChip tier="precedent" /> [Gemeente Utrecht, *Handboek Openbare Ruimte* (2023 file), PDF page 47, emergency routes (in Dutch).](https://www.utrecht.nl/templates/hor/HandboekOpenbareRuimteHOR20231128.pdf)
 9. <span id="ref-9"></span><EvidenceChip tier="legal" /> [Texas DOT, *Access Management Manual*, Table 2-1, "Frontage Roads."](https://www.txdot.gov/manuals/des/acm/chapter-2--access-management-standards/section-3--number--location--and-spacing-of-access/frontage-roads.html)
 10. <span id="ref-10"></span><EvidenceChip tier="evidence" /> [Texas Transportation Institute, *Safety and Economic Impacts of Converting Two-Way Frontage Roads to One-Way*, report 0-5856-1, Table 4-2.](https://library.ctr.utexas.edu/hostedPDFs/tti/0-5856-1.pdf)
+11. <span id="ref-11"></span><EvidenceChip tier="legal" /> [Texas DOT, *Roadway Design Manual*, Section 6.1.2, "Target Design Values."](https://www.txdot.gov/manuals/des/rdw/chapter-6--collectors--4r-/6-1-design-considerations/6-1-2-target-design-values.html)
+12. <span id="ref-12"></span><EvidenceChip tier="legal" /> [Texas DOT, *Roadway Design Manual*, Section 4.10, "Cross Sectional Elements."](https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-10-cross-sectional-elements.html)
+13. <span id="ref-13"></span><EvidenceChip tier="legal" /> [Caltrans, *Highway Design Manual*, Chapter 300 (July 2020), Topic 310, "Frontage Roads."](https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp0300-a11y.pdf)
+14. <span id="ref-14"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Street Design Guide*, "Lane Width."](https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/)
+15. <span id="ref-15"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Street Design Guide*, "Sidewalk Design."](https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-design/)
+16. <span id="ref-16"></span><EvidenceChip tier="legal" /> [Florida DOT, *Design Manual*, Chapter 210, "Arterials and Collectors" (January 2026): Tables 210.2.1, 210.3.1 and 210.7.1.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm210arterialscollectors.pdf)
+17. <span id="ref-17"></span><EvidenceChip tier="legal" /> [Florida DOT, *Design Manual*, Chapter 222, "Pedestrian Facilities" (January 2026), Table 222.2.1.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm222peds.pdf)
+18. <span id="ref-18"></span><EvidenceChip tier="legal" /> [Florida DOT, *Design Manual*, Chapter 223, "Bicycle Facilities" (January 2026), Section 223.2.1.1, page 3.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm223bikes.pdf)
+19. <span id="ref-19"></span><EvidenceChip tier="precedent" /> [City of Raleigh, Unified Development Ordinance, Section 8.5.6, "Multi-Way Boulevard, Parallel Parking" (city code).](https://udo.raleighnc.gov/sec-856-major-streets)
+20. <span id="ref-20"></span><EvidenceChip tier="precedent" /> [ProRail and Provincie Utrecht, *Spoorkruising Maarsbergen*, cross-sections of the N226 (February 2024), profile A-A, in Dutch.](https://www.provincie-utrecht.nl/sites/default/files/2024-07/DO%20Dwarsprofiel%20t.b.v.%20VVA%20dd.%2003-06-24.pdf)
+21. <span id="ref-21"></span><EvidenceChip tier="precedent" /> [Gemeente Utrecht, *Handboek Openbare Ruimte* (2023 file), PDF page 39, green strips (in Dutch).](https://www.utrecht.nl/templates/hor/HandboekOpenbareRuimteHOR20231128.pdf)
+22. <span id="ref-22"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Bikeway Design Guide* (2025), "Designing Protected Bike Lanes."](https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/)
+23. <span id="ref-23"></span><EvidenceChip tier="precedent" /> [UK Department for Transport, *Cycle Infrastructure Design*, LTN 1/20 (July 2020), Sections 6.4.21 to 6.4.23 and 7.3.4 to 7.3.5.](https://assets.publishing.service.gov.uk/media/5ffa1f96d3bf7f65d9e35825/cycle-infrastructure-design-ltn-1-20.pdf)
+24. <span id="ref-24"></span><EvidenceChip tier="legal" /> [FHWA, *Manual on Uniform Traffic Control Devices*, 11th Edition (December 2023), Section 9E.08, "Counter-Flow Bicycle Lanes," pages 1098 to 1101.](https://mutcd.fhwa.dot.gov/pdfs/11th_Edition/part9.pdf)

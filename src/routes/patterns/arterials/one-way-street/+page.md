@@ -5,7 +5,7 @@ patternId: ART-OWS-06
 status: situational
 date: 2026-08-29
 image: /patterns/art-ows-06-one-way-street.png
-llms: An Arterial where cars travel in one direction only, usually paired with a nearby street that carries the other direction. Speed is 30 mph in Compact places and 25 mph in Urban and Core places, with two general traffic lanes at most and a protected bike lane on each side, one running against the cars.
+llms: An Arterial where cars travel in one direction only, usually paired with a nearby street that carries the other direction. Speed is 30 mph in Compact places and 25 mph in Urban and Core places, or 20 on the busiest, with two general traffic lanes at most and a protected bike lane on each side, one running against the cars.
 ---
 
 <script>
@@ -26,9 +26,9 @@ llms: An Arterial where cars travel in one direction only, usually paired with a
     {
       label: 'Speed',
       cells: [
-        { summary: '30 mph Compact; 25 mph Urban and Core.', content: ['30 mph in Compact places and 25 mph in Urban and Core places.'] },
+        { summary: '30 mph Compact; 25 mph Urban and Core, 20 on the busiest.', content: ['30 mph in Compact places and 25 mph in Urban and Core places. 20 mph on the busiest Urban and Core streets.'] },
         { summary: 'No number; warns of speeding.', content: ['No number. FHWA warns against creating a speeding problem when a street becomes one-way, and says slowing features or a redesign may be needed.', { cite: 1 }] },
-        { summary: '25 mph on multi-lane downtown streets.', content: ['25 mph for multi-lane downtown streets, one-way and two-way.', { cite: 4 }] },
+        { summary: '25 mph on multi-lane downtown streets; 20 where busy.', content: ['25 mph for multi-lane downtown streets, one-way and two-way.', { cite: 4 }, ' Its method for setting limits street by street gives very active places 25 mph only where people and cars rarely cross paths, and 20 mph elsewhere.', { cite: 26 }] },
         { summary: 'City guide: 25 mph.', content: ['City guide, Minneapolis: a 25 mph design speed for downtown streets.', { cite: 3 }] },
         { summary: 'Not specified for one-way streets.', content: ['CROW\'s guide to 30 km/h (19 mph) distributor roads doesn\'t cover one-way streets.', { cite: 5 }] },
       ],
@@ -47,10 +47,10 @@ llms: An Arterial where cars travel in one direction only, usually paired with a
       label: 'Lane width',
       cells: [
         { summary: '10 ft; 11 ft outer lane for buses and trucks.', content: ['10 ft, with 11 ft for the outer lane on bus and truck routes and where winters are snowy, as on ', { href: '/patterns/arterials/default/', label: 'Default' }, '. Spare width goes to the bike lanes or sidewalks, never to one extra-wide lane.'] },
-        { summary: '10 to 12 ft; 11 to 12 on bigger arterials.', content: ['Typical widths are 10 to 12 ft on minor arterials and 11 to 12 ft on other principal arterials.', { cite: 6 }] },
+        { summary: '10 to 12 ft; 11 to 12 on bigger arterials.', content: ['Typical widths are 10 to 12 ft on minor arterials and 11 to 12 ft on other principal arterials.', { cite: 6 }, ' Oregon DOT uses 11 ft downtown on state highways, with a 7 ft separated bike lane, 2 ft buffer and 8 ft sidewalk.', { cite: 22 }] },
         { summary: '10 ft; one 11 ft lane for buses or trucks.', content: ['10 ft in urban areas, with one 11 ft lane per direction on bus or truck routes. Lanes over 11 ft should not be used.', { cite: 7 }] },
         { summary: 'City guide: 10 ft, sometimes one of 11.', content: ['City guide, Minneapolis: 10 ft, with one 11 ft lane considered where buses or heavy trucks are frequent.', { cite: 3 }] },
-        { summary: 'Not specified for one-way streets.', content: ['CROW\'s guide to 30 km/h distributor roads doesn\'t cover one-way streets.', { cite: 5 }] },
+        { summary: 'Copenhagen, Denmark: 10.5 ft.', content: ['No Dutch width was found. Copenhagen, Denmark: one 3.2 m (10.5 ft) lane on Gothersgade, measured from the city\'s approved drawing.', { cite: 23 }] },
       ],
     },
     {
@@ -59,8 +59,8 @@ llms: An Arterial where cars travel in one direction only, usually paired with a
         { summary: 'One protected lane each side, one against the cars.', content: ['A 7 ft one-way protected bike lane on each side. One of them runs against the cars. A two-way lane on one side is discouraged.'] },
         { summary: 'Allowed; separated from traffic.', content: ['A bike lane against the traffic is allowed on a one-way street. At 30 mph or less it needs a double yellow line, an island or a physical separation; at 35 mph or more, a buffer, an island or a physical separation.', { cite: 8 }] },
         { summary: 'Suitable for all ages, with careful corners.', content: ['Well-designed protected lanes against the traffic, or two-way, suit all ages at any speed or volume, with special care at intersections.', { cite: 9 }] },
-        { summary: 'City guide: a two-way lane, strongly considered.', content: ['City guide, Minneapolis: two-way protected bike lanes should be strongly considered on one-way streets.', { cite: 3 }] },
-        { summary: 'Allowed on 30 km/h streets.', content: ['Amsterdam lists a bike lane against the cars as one of its layouts for one-way streets at 30 km/h (19 mph).', { cite: 10 }] },
+        { summary: 'City guide: a two-way lane, strongly considered.', content: ['City guide, Minneapolis: two-way protected bike lanes should be strongly considered on one-way streets. Its Downtown Core drawing with a bus lane puts a 10 ft two-way lane behind a 2 ft buffer.', { cite: 3 }] },
+        { summary: 'Allowed on 30 km/h streets.', content: ['Amsterdam lists a bike lane against the cars as one of its layouts for one-way streets at 30 km/h (19 mph).', { cite: 10 }, ' Copenhagen, Denmark approved Gothersgade in 2012 with a bike track on each side, one against the cars.', { cite: 23 }, { cite: 24 }] },
       ],
     },
     {
@@ -97,8 +97,8 @@ One-Way Street is rated Situational / Discouraged because one-way streets tend t
 ## Speed and modal hierarchy
 
 <SpeedModalHierarchyCard>
-<SpeedLimitSection speeds={[30, 25]} stacked>
-30 mph at Compact, 25 mph at Urban and Core. That is lower than a two-way Arterial, because one-way streets tend to have higher speeds.<Citation index={1} /> Where signals stay, time them to the posted speed, so a faster driver hits red.
+<SpeedLimitSection speeds={[30, 25, 20]} stacked>
+30 mph at Compact, 25 mph at Urban and Core, and 20 mph on [the busiest streets](#when-to-use-20-mph). That is lower than a two-way Arterial, because one-way streets tend to have higher speeds.<Citation index={1} /> Where signals stay, time them to the posted speed, so a faster driver hits red.
 
 </SpeedLimitSection>
 <ModalHierarchySection classification="arterial" rows={[{ tiers: ['transit', 'pedestrian', 'bicycle', 'vehicle', 'freight'] }]}>
@@ -138,6 +138,20 @@ A one-way pair works best when the two streets are no more than a quarter mile a
 ### Keeping speeds down
 
 Three things do most of the work: few lanes, narrow lanes, and signals timed to the posted speed. A new or rebuilt intersection with another Collector or Arterial starts from a roundabout, as on any Arterial. See [Roundabout](/patterns/intersections/roundabout/) <IdPill id="INT-RAB-01" />.
+
+### When to use 20 mph
+
+In an Urban or Core place, design for 20 mph instead of 25 where all three are true:
+
+- Shops or other destinations line the street.
+- Many people walk there.
+- There are three or more crossing points in a quarter mile.
+
+NACTO's method gives streets like these 20 mph.<Citation index={26} /> The three-part test is the Commonway System's own. As everywhere, the street has to be built for the speed, not only signed: narrow lanes, signals timed to 20, and slowing features that work for buses and fire trucks.
+
+### Fire trucks
+
+With only one lane, a stopped car can block a fire truck, because there is a curb on both sides. So the one-lane street gets a paved edge about 4 ft wide, with a low sloped curb a truck can drive onto, for 14 ft clear in all. San Francisco uses that figure for the calm side lanes of a boulevard.<Citation index={25} /> Using it on an Arterial is the Commonway System's own choice, and it is tight: the stopped car usually has to pull over too. The fire department has to agree in writing. Where local code asks for 20 ft clear, as the model fire code does,<Citation index={27} /> build 20. A second lane or a bus lane gives trucks room without the edge.
 
 ### Crossings
 
@@ -192,3 +206,9 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 19. <span id="ref-19"></span><EvidenceChip tier="evidence" /> [V. Gayah and C. Daganzo, "Analytical Capacity Comparison of One-Way and Two-Way Signalized Street Networks," *Transportation Research Record* 2301, 2012.](https://its.berkeley.edu/publications/analytical-capacity-comparison-one-way-and-two-way-signalized-street-networks) Only the abstract was read.
 20. <span id="ref-20"></span><EvidenceChip tier="evidence" /> [C. Tait et al., "Contraflows and cycling safety: Evidence from 22 years of data involving 508 one-way streets," *Accident Analysis and Prevention* 179, 2023.](https://eprints.whiterose.ac.uk/id/eprint/193728/1/1-s2.0-S000145752200330X-main.pdf)
 21. <span id="ref-21"></span><EvidenceChip tier="legal" /> [Oregon DOT, *Crash Reduction Factor Manual* (November 2026), H47, page 112.](https://www.oregon.gov/odot/Engineering/ARTS/CRF-Manual.pdf)
+22. <span id="ref-22"></span><EvidenceChip tier="legal" /> [Oregon DOT, *Highway Design Manual*, Part 300 (January 2025), Table 300-8, page 300-22.](https://www.oregon.gov/odot/Engineering/Documents_RoadwayEng/HDM-0300.pdf)
+23. <span id="ref-23"></span><EvidenceChip tier="precedent" /> [City of Copenhagen (Denmark), Gothersgade project proposal, appendices 3a to 3d, 2012, in Danish.](https://www.kk.dk/sites/default/files/agenda/cfdd39f1-1eb9-4826-b86b-f4b8baa69dab/2d82dd00-98e8-48db-b274-60df21bc8c42-bilag-3.pdf) The drawings print no widths; widths here are measured from the drawing, to about half a foot.
+24. <span id="ref-24"></span><EvidenceChip tier="legal" /> [City of Copenhagen (Denmark), City Council, June 20, 2012, item 29, approval of the Gothersgade project, in Danish.](https://www.kk.dk/dagsordener-og-referater/Borgerrepr%C3%A6sentationen/m%C3%B8de-20062012/referat/punkt-29) Whether the street was built exactly as drawn was not checked.
+25. <span id="ref-25"></span><EvidenceChip tier="precedent" /> [City of San Francisco, *Better Streets Plan*, "Multi-way Boulevards" (city guide, archived).](https://sfbetterstreets.org/design-guidelines/street-types/multi-way-boulevards/)
+26. <span id="ref-26"></span><EvidenceChip tier="precedent" /> [NACTO, *City Limits* Quick Guide: conflict density, activity level and speed limits.](https://nacto.org/publication/city-limits-quick-guide/)
+27. <span id="ref-27"></span><EvidenceChip tier="legal" /> [2021 Seattle Fire Code, Appendix D, page D-1, which reprints the model International Fire Code's note on its 20 ft minimum.](https://seattle.gov/documents/Departments/SDCI/Codes/SeattleFireCode/2021SFCAppendixD.pdf) The model code's own Section 503 was not read.

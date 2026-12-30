@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { accessibleSymbol, APRON_FLARE, artScale, barrierTop, BAY_WORDS, bayLayout, bayWord, bayWordLength, bikeLaneSymbol, brickJoints, CONFLICT_DASH, CONFLICT_GAP, crosswalkRamp, diners, DINING_STEP, diningTop, drivewaysBeside, fillOf, laneArrow, makeIds, ON_BIKE_STYLE, onBikePaint, makeStamps, patternDefs, RAMP_LENGTH, seedOf, sharrow, streetItemTop, vehicleTop } from '$lib/viewer/art'
-  import { BAY_CAR_WIDTH, BAY_LABELS, barrierRuns, bayAt, blocksDriveway, surfaceOf, breakpoints, crossing, drivewaySpan, FEATURE_LABELS, isBrick, isRaised, isRaisedBuffer, isSqueezed, levelOf, onWalkway, parkingBarred, resolveBays, roadAfter, STALL_LENGTH, markingOf, OVERRIDE_LABELS, segmentLabel, spread, widthsAt } from '$lib/viewer/geometry'
+  import { BAY_CAR_WIDTH, barrierRuns, bayAt, bayLabel, blocksDriveway, surfaceOf, breakpoints, crossing, crosswalkReaches, drivewaySpan, FEATURE_LABELS, isBrick, isRaised, isRaisedBuffer, isSqueezed, levelOf, onWalkway, openCurbLabel, parkingBarred, resolveBays, roadAfter, STALL_LENGTH, markingOf, OVERRIDE_LABELS, segmentLabel, spread, widthsAt } from '$lib/viewer/geometry'
   import { formatLength } from '$lib/viewer/state'
   import type { RendererProps, Segment, StreetConfig, StreetFeature } from '$lib/viewer/types'
 
@@ -62,8 +62,9 @@
     // Feature and override labels sit in one row above the street, or two
     // when they wouldn't fit side by side.
     const markTexts = [
-      ...(config.features ?? []).map(f => ({ id: f.id, at: f.at, text: f.label ?? FEATURE_LABELS[f.type] })),
-      ...config.segments.flatMap(s => (s.bays ?? []).map((b, k) => ({ id: `${s.id}-${k}`, at: b.at, text: BAY_LABELS[b.use][0] }))),
+      // The small crossings onto a boarding island go unnamed: the island's own label covers them.
+      ...(config.features ?? []).filter(f => !(f.type === 'raised-crosswalk' && f.across?.length && (config.overrides ?? []).some(o => f.at > o.from && f.at < o.to))).map(f => ({ id: f.id, at: f.at, text: f.label ?? FEATURE_LABELS[f.type] })),
+      ...config.segments.flatMap(s => (s.bays ?? []).map((b, k) => ({ id: `${s.id}-${k}`, at: b.at, text: bayLabel(s, b.use)[0] }))),
       ...(config.overrides ?? []).filter(o => o.type !== 'curb-bay' && o.type !== 'wide-bay').map(o => ({ id: o.id, at: (o.from + o.to) / 2, text: o.label ?? OVERRIDE_LABELS[o.type] })),
     ].sort((a, b) => a.at - b.at)
     const markW = Math.max(0, ...markTexts.map(mk => mk.text.length * (font - 0.5) * 0.56)) + 10
@@ -240,7 +241,7 @@
     // A crosswalk paves every planting strip it crosses (a curb extension's,
     // or the strip beside the sidewalk) as a walkway to the sidewalk.
     const walks = bands.filter(b => b.s.type === 'furnishing').flatMap(b => (config.features ?? [])
-      .filter(f => f.type === 'crosswalk' || f.type === 'raised-crosswalk')
+      .filter(f => (f.type === 'crosswalk' || f.type === 'raised-crosswalk') && crosswalkReaches(f, config.segments, b.i))
       .flatMap((f) => {
         const half = (f.length ?? 10) / 2
         const band = bandAt(b.i, f.at)
@@ -497,8 +498,16 @@
     const marks = markTexts.map((mk, k) => ({ ...mk, x: X(mk.at), row: twoRows ? k % 2 : 0 }))
     const markX = spread(marks.map(mk => mk.x), twoRows ? markW / 2 : markW, m + markW / 2, w - m - markW / 2)
 
+    // The middle of the strip an override widens most (a boarding island), or of the street.
+    const grownAt = (o: NonNullable<StreetConfig['overrides']>[number]) => {
+      const grown = config.segments.map((s, i) => ({ i, by: (o.widths[s.id] ?? s.width) - s.width })).sort((a, b) => b.by - a.by)
+      const band = bandAt(grown[0].i, (o.from + o.to) / 2)
+      const same = grown.filter(g => g.by === grown[0].by).length > 1
+      return grown[0].by > 0 && !same ? (band.top + band.bottom) / 2 : (streetTop + streetBottom) / 2
+    }
+
     // Callouts for things along the street, spread so two at one spot don't overlap.
-    const marked = [...feats.map(f => ({ id: f.f.id, x: f.x })), ...overrides.map(o => ({ id: o.o.id, x: o.x }))]
+    const marked = [...feats.map(f => ({ id: f.f.id, x: f.x, y: (f.top + f.bottom) / 2 })), ...overrides.map(o => ({ id: o.o.id, x: o.x, y: grownAt(o.o) }))]
       .filter(mk => badgeForMark.has(mk.id))
       .sort((a, b) => a.x - b.x)
     const markBadgeX = spread(marked.map(mk => mk.x), 22, m + 10, w - m - 10)
@@ -541,7 +550,7 @@
 
   function bandLabel(s: Segment) {
     // The bays have names of their own above the street, so the strip they're painted on gets a short one.
-    const name = s.bays?.length && s.betweenBays === 'street' ? 'Curb lane' : segmentLabel(s)
+    const name = s.bays?.length && s.betweenBays === 'street' ? openCurbLabel(s) : segmentLabel(s)
     return [annotations.labels ? name : '', annotations.dimensions ? formatLength(s.width, units) : ''].filter(Boolean).join(' · ')
   }
 </script>
@@ -731,7 +740,7 @@
       {/each}
       {#each P.markBadges as mk (mk.id)}
         {@const by = P.streetTop - 12 - P.markRows * (P.font + 6) - (P.markRows ? 6 : 0)}
-        <circle class="hl-ring" cx={mk.x} cy={(P.streetTop + P.streetBottom) / 2} r={Math.min(18, (P.streetBottom - P.streetTop) / 2)} />
+        <circle class="hl-ring" cx={mk.x} cy={mk.y} r={Math.min(18, (P.streetBottom - P.streetTop) / 2)} />
         <path class="leader" d="M {mk.bx} {by + 9} L {mk.x} {P.streetTop}" />
         <circle class="badge" cx={mk.bx} cy={by} r="9.5" />
         <text class="badge-t" x={mk.bx} y={by + 4} text-anchor="middle" font-size="11">{mk.n}</text>

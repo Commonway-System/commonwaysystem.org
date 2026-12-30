@@ -46,7 +46,7 @@ llms: A quiet Local street set up as a main bike route, where people biking shar
     {
       label: 'Blocking through cars',
       cells: [
-        { summary: 'Required above 2,000 a day.', content: ['Something that blocks through cars, such as a diverter, is required above 2,000 vehicles a day. It is recommended where a street stays above 1,000 after slowing features are in.'] },
+        { summary: 'Required above 2,000 a day.', content: ['Something that blocks through cars, such as a diverter, is required above 2,000 vehicles a day. It is recommended where a street stays above 1,000 after slowing features are in. Posts that block cars need the fire department\'s written agreement.'] },
         { summary: 'Diversion is an option.', content: ['Lists managing car access as one of the tools, and says volumes fall if diversion is included.', { cite: 2 }] },
         { summary: 'Diverters and closures, not just signs.', content: ['Partial and full closures, diagonal diverters and paired one-way blocks. Signs alone saying local traffic only usually fail.', { cite: 5 }] },
         { summary: 'City guides: above 2,000, make changes.', content: ['City guide, Portland: more than 2,000 a day triggers changes.', { cite: 1 }, ' City guide, Minneapolis: diverters that bikes can pass.', { cite: 6 }] },
@@ -77,10 +77,10 @@ llms: A quiet Local street set up as a main bike route, where people biking shar
       label: 'Roadway and markings',
       cells: [
         { summary: '20 ft, no center line, sharrows.', content: ['20 ft curb to curb with no center line, as on the Default Local street. Sharrows mark the route once the street meets its speed and traffic limits.'] },
-        { summary: '12 to 22 ft, no center line.', content: ['A shared roadway of 12 to 22 ft, with 7 ft for parking. No center line, and sharrows in the center of the lane.', { cite: 2 }] },
+        { summary: '12 to 22 ft, no center line.', content: ['A shared roadway of 12 to 22 ft, with 7 ft for parking. No center line, and sharrows in the center of the lane.', { cite: 2 }, ' Oregon\'s ordinary street with no parking is 20 ft.', { cite: 11 }] },
         { summary: 'No center line; sharrows every 100 to 250 ft.', content: ['No center line. Sharrows near the center of the lane every 100 to 250 ft. People may bike both ways even where cars go one way.', { cite: 3 }] },
-        { summary: 'City guide: markings and signs, no width.', content: ['City guide, Minneapolis: boulevard markings, wayfinding signs and street signs. No separate width.', { cite: 6 }] },
-        { summary: 'City example: 4.5 to 5.5 m (14.8 to 18 ft), red.', content: ['A city example, Amsterdam: two tracks of 2.25 to 2.75 m (7.4 to 9.0 ft) in red asphalt, not counting edge strips. Parking is parallel, with a buffer, and best on one side only.', { cite: 4 }] },
+        { summary: 'City guide: markings and signs, no width.', content: ['City guide, Minneapolis: boulevard markings, wayfinding signs and street signs.', { cite: 6 }, ' The neighborhood street it builds on has a 16 ft shared roadway between 7 ft parking lanes.', { cite: 12 }] },
+        { summary: 'City example: 4.5 to 5.5 m (14.8 to 18 ft), red.', content: ['A city example, Amsterdam: two tracks of 2.25 to 2.75 m (7.4 to 9.0 ft) in red asphalt, not counting edge strips. Parking is parallel, with a buffer, and best on one side only.', { cite: 4 }, ' The town of Aalsmeer: 4.00 m (13.1 ft) of red asphalt between 0.50 m (1.6 ft) brick edges, with 2.00 m (6.6 ft) sidewalks.', { cite: 13 }] },
       ],
     },
   ]
@@ -191,3 +191,6 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 8. <span id="ref-8"></span><EvidenceChip tier="evidence" /> [City of Portland, *SE Clinton Neighborhood Greenway Enhancement Project Report* (November 2016), pages 6 to 7.](https://www.portland.gov/sites/default/files/2020-09/clinton-final-report-11-29-16-619458.pdf)
 9. <span id="ref-9"></span><EvidenceChip tier="evidence" /> [E. Minikel, "Cyclist Safety on Bicycle Boulevards and Parallel Arterial Routes in Berkeley, California," *Accident Analysis & Prevention* 45 (2012), pages 241 to 247.](https://nacto.org/wp-content/uploads/Minikel-2011.pdf) Only the abstract was read.
 10. <span id="ref-10"></span><EvidenceChip tier="evidence" /> [S. Gebhard et al., "Exploring the role of exposure and design characteristics in the safety of bicycle streets in the Netherlands," *Journal of Safety Research* 99 (2026), pages 103 to 113.](https://doi.org/10.1016/j.jsr.2026.09.002) Only the abstract was read.
+11. <span id="ref-11"></span><EvidenceChip tier="precedent" /> [State of Oregon, *Neighborhood Street Design Guidelines* (November 2000), page 19.](https://www.oregon.gov/lcd/Publications/NeighborhoodStreetDesign_2000.pdf)
+12. <span id="ref-12"></span><EvidenceChip tier="precedent" /> [City of Minneapolis, *Street Design Guide*, "Urban Neighborhood," Figure 2.3.1 (city guide).](https://sdg.minneapolismn.gov/street-types-urban-neighborhood.html)
+13. <span id="ref-13"></span><EvidenceChip tier="precedent" /> [Gemeente Aalsmeer, *LIOR 2024*, PDF pages 64 to 65, bicycle streets (in Dutch).](https://www.aalsmeer.nl/sites/aalsmeer/files/2024-12/LIOR%20Aalsmeer%202024.pdf)
