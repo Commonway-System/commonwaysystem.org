@@ -1,0 +1,174 @@
+/* Junctions from above (PatternViewerJunction.svelte): the few paints and
+   lines the street drawings don't have. Same contract as viewer.css
+   ("Drawing styles"): Muted is the base, ink and print override, all from
+   tokens. Shapes are in feet inside a scaled group: .jl lines are a set
+   number of pixels wide, .jb bands a set number of feet. */
+
+.pvx {
+  --pvj-lawn: #dfe3d3;
+  --pvj-field: #d5dbc3;
+  --pvj-lot: #cfccc4;
+  --pvj-roof: #e0dbd0;
+  --pvj-roof-line: #c6bfb1;
+  --pvj-curb: #f1eee7;
+  --pvj-curb-line: #7d796f;
+  --pvj-table: #8a8279;
+  --pvj-apron: #b98f72;
+  --pvj-mouth: #1d2023;
+  --pvj-rim: var(--pvx-text);
+  --pvj-stop: #b3372f;
+  --pvj-stop-ink: #ffffff;
+  --pvj-signal: #26292d;
+  --pvj-sign-rim: #ffffff;
+  --pvj-lamp-r: #e0564a;
+  --pvj-lamp-a: #f0b13c;
+  --pvj-lamp-g: #4fb98a;
+  --pvj-move: #123f8c;
+  --pvj-move-case: #ffffff;
+}
+
+[data-theme='dark'] .pvx {
+  --pvj-lawn: #2a3128;
+  --pvj-field: #2f3628;
+  --pvj-lot: #34332f;
+  --pvj-roof: #312f2b;
+  --pvj-roof-line: #46433c;
+  --pvj-curb: #a5a298;
+  --pvj-curb-line: #1c1c1a;
+  --pvj-table: #5d574f;
+  --pvj-apron: #7c5d49;
+  --pvj-mouth: #0a0b0c;
+  --pvj-rim: var(--pvx-text);
+  --pvj-stop: #a8332b;
+  --pvj-signal: #101214;
+  --pvj-sign-rim: #d9d6ce;
+  --pvj-move: #9cc0ff;
+  --pvj-move-case: #0d1420;
+}
+
+html[data-art='ink'] .pvx {
+  --pvj-lawn: var(--pvx-paper);
+  --pvj-field: var(--pvx-paper);
+  --pvj-lot: var(--pvx-paper);
+  --pvj-roof: var(--pvx-paper);
+  --pvj-roof-line: var(--pvx-ink-soft);
+  --pvj-curb: var(--pvx-ink);
+  --pvj-curb-line: var(--pvx-ink);
+  --pvj-table: var(--pvx-paper);
+  --pvj-apron: var(--pvx-paper);
+  --pvj-mouth: var(--pvx-ink);
+  --pvj-rim: var(--pvx-text);
+  --pvj-stop: var(--pvx-ink);
+  --pvj-stop-ink: var(--pvx-paper);
+  --pvj-signal: var(--pvx-ink);
+  --pvj-sign-rim: var(--pvx-paper);
+  --pvj-lamp-r: var(--pvx-paper);
+  --pvj-lamp-a: var(--pvx-paper);
+  --pvj-lamp-g: var(--pvx-paper);
+  --pvj-move: var(--pvx-accent);
+  --pvj-move-case: var(--pvx-paper);
+}
+
+html[data-art='print'] .pvx {
+  --pvj-lawn: var(--pvx-paper);
+  --pvj-field: var(--pvx-paper);
+  --pvj-lot: var(--pvx-paper);
+  --pvj-roof: var(--pvx-paper);
+  --pvj-roof-line: var(--pvx-print-1);
+  --pvj-curb: var(--pvx-print-1);
+  --pvj-curb-line: var(--pvx-print-1);
+  --pvj-table: var(--pvx-p-asphalt);
+  --pvj-apron: var(--pvx-paper);
+  --pvj-mouth: var(--pvx-print-1);
+  --pvj-rim: var(--pvx-text);
+  --pvj-stop: var(--pvx-print-1);
+  --pvj-stop-ink: var(--pvx-paper);
+  --pvj-signal: var(--pvx-print-1);
+  --pvj-sign-rim: var(--pvx-paper);
+  --pvj-lamp-r: var(--pvx-paper);
+  --pvj-lamp-a: var(--pvx-paper);
+  --pvj-lamp-g: var(--pvx-paper);
+  --pvj-move: var(--pvx-ink);
+  --pvj-move-case: var(--pvx-paper);
+}
+
+/* High contrast (Display settings): curbs go to full ink, like the street drawings' edges. */
+html[data-contrast='high'] .pvx.pvx { --pvj-curb-line: var(--cw-ink); }
+
+.pvx .jl { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.pvx .jb { fill: none; }
+
+.pvx .j-lawn { fill: var(--pvj-lawn); }
+.pvx .j-field { fill: var(--pvj-field); }
+.pvx .j-lot { fill: var(--pvj-lot); }
+.pvx .j-roof { fill: var(--pvj-roof); }
+.pvx .j-roof-e { stroke: var(--pvj-roof-line); }
+.pvx .j-curb { stroke: var(--pvj-curb-line); }
+.pvx .j-ed { stroke: var(--pvx-edge); }
+.pvx .j-cb { stroke: var(--pvj-curb-line); }
+.pvx .j-wh { stroke: var(--pvx-p-white); }
+.pvx .j-yl { stroke: var(--pvx-p-yellow); }
+.pvx .j-bar { fill: var(--pvx-p-white); }
+.pvx .j-dw { fill: var(--pvx-p-dw); }
+.pvx .j-tb { fill: var(--pvj-table); }
+.pvx .j-tb.sf-brick { fill: var(--pvx-p-brick); }
+.pvx .j-tb.sf-brick-red { fill: var(--pvx-p-brick-red); }
+.pvx .j-tb.sf-asphalt { fill: var(--pvx-p-asphalt); }
+.pvx .j-tb.sf-concrete { fill: var(--pvx-p-concrete-2); }
+.pvx .j-apron { fill: var(--pvj-apron); }
+.pvx .j-shade { fill: var(--pvx-shadow); }
+.pvx .j-gap { fill: var(--pvj-lawn); }
+.pvx .j-zig { stroke: var(--pvx-text); }
+.pvx .j-rail { stroke: var(--pvx-furn-metal); }
+.pvx .j-tie { stroke: var(--pvx-furn-wood); opacity: 0.6; }
+.pvx .j-dit { stroke: var(--pvx-p-grass-dk); }
+/* Sidewalk joints: a dashed band as wide as the walk. */
+.pvx .j-jt { stroke: var(--pvx-p-joint); }
+.pvx .j-st-green { stroke: var(--pvx-p-green); }
+.pvx .j-st-red { stroke: var(--pvx-p-red); }
+.pvx .j-st-asphalt { stroke: var(--pvx-p-asphalt); }
+.pvx .j-st-edge { stroke: var(--pvx-edge); }
+.pvx .j-st-white { stroke: var(--pvx-p-white); }
+
+html[data-art='ink'] .pvx .j-wh,
+html[data-art='ink'] .pvx .j-yl { stroke-width: 1; }
+html[data-art='ink'] .pvx .j-bar,
+html[data-art='ink'] .pvx .j-dw,
+html[data-art='ink'] .pvx .j-tb,
+html[data-art='ink'] .pvx .j-apron { stroke: var(--pvx-ink); stroke-width: 0.8; vector-effect: non-scaling-stroke; }
+html[data-art='ink'] .pvx .j-bar { fill: var(--pvx-paper); }
+html[data-art='print'] .pvx .j-tb.sf-brick,
+html[data-art='print'] .pvx .j-tb.sf-brick-red { fill: var(--pvx-print-2); }
+html[data-art='print'] .pvx .j-tb,
+html[data-art='print'] .pvx .j-apron { stroke: var(--pvx-print-1); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+
+/* Numbered trips: a line with a pale casing, so it reads on any surface. */
+.pvx .j-trip { fill: none; stroke: var(--pvj-move); stroke-width: 3; stroke-linejoin: round; }
+.pvx .j-trip-case { fill: none; stroke: var(--pvj-move-case); stroke-width: 7.5; stroke-linejoin: round; stroke-linecap: round; }
+.pvx .j-trip-head { fill: var(--pvj-move); stroke: var(--pvj-move-case); stroke-width: 1.5; stroke-linejoin: round; }
+.pvx .j-num { fill: var(--pvj-move); stroke: var(--pvj-move-case); stroke-width: 1.5; }
+.pvx .j-num-t { fill: var(--pvj-move-case); font-weight: 700; }
+.pvx .j-plate { fill: var(--pvx-text-bg); stroke: var(--pvx-edge); stroke-width: 0.75; opacity: 0.95; }
+.pvx .j-leader { fill: none; stroke: var(--pvx-text); stroke-width: 1; }
+.pvx .j-leader-case { fill: none; stroke: var(--pvx-text-bg); stroke-width: 3; }
+.pvx .j-dot { fill: var(--pvx-text); stroke: var(--pvx-text-bg); stroke-width: 1.25; }
+.pvx .j-frame { fill: none; stroke: var(--pvx-edge); stroke-width: 1; }
+
+@media (forced-colors: active) {
+  .pvx .j-plate { fill: Canvas; stroke: CanvasText; opacity: 1; }
+  .pvx .j-leader,
+  .pvx .j-frame { stroke: CanvasText; }
+  .pvx .j-leader-case { stroke: Canvas; }
+  .pvx .j-dot { fill: CanvasText; stroke: Canvas; }
+  .pvx .j-trip { stroke: CanvasText; }
+  .pvx .j-trip-case { stroke: Canvas; }
+  .pvx .j-trip-head,
+  .pvx .j-num { fill: CanvasText; stroke: Canvas; }
+  .pvx .j-num-t { fill: Canvas; }
+}
+
+/* Turbo dividers, tunnel mouths, and ways that run underneath. */
+.pvx .j-st-curb { stroke: var(--pvj-curb); }
+.pvx .j-mouth { fill: var(--pvj-mouth); }
+.pvx .j-ghost { stroke: var(--pvx-p-white); }
+.pvx .j-rim { stroke: var(--pvj-rim); }

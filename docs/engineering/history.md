@@ -2,6 +2,15 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## Intersection drawings, 2026.12.30
+
+- All 17 Intersections & Crossings patterns drawn, and the last two guidance tables added (Grade-Separated Walk and Bike Crossing, Walk and Bike Overpass).
+- **How it ran:** research agents wrote the numbers into `docs/review/patterns/viewer-inputs/junctions/`, two Opus agents built the junction and side view renderers, then five agents drew the pages (Sonnet, and Opus for the interchange and displaced left-turn). Kevin answered eleven multiple-choice questions; the answers are in `docs/decisions.md`.
+- **Versions left out because no source gives a layout:** NACTO and city guides on Median U-Turn, Displaced Left-Turn, Restricted Crossing U-Turn and Turbo-Roundabout; Dutch on Median U-Turn, Displaced Left-Turn, Protected Intersection, All-Way Stop and Railroad Grade Crossing; NACTO on the railroad crossing, underpass and overpass; the city guide on Grade-Separated Interchange.
+- **Homepage weight:** `diffEntries()` moved to `src/lib/viewer/diff.ts`, because through `geometry.ts` the junction code had added 25 KB to the homepage.
+- **Older bug found and fixed:** card grids used `minmax(18rem, 1fr)`, which is wider than a phone at the largest text size. They now use `minmax(min(18rem, 100%), 1fr)`; do the same in any new grid.
+- **What review caught that the builders didn't:** slices that left out the bike path a walker crosses, trees standing in a continuous sidewalk, a "2 ft parking lane", a green ring on red Dutch roundabouts, and versions drawn for sources that don't cover the pattern.
+
 ## Pattern viewer build-out, finished 2026.12.30
 
 - The last 18 street patterns drawn in five versions each, Default Local and Boulevard completed, and guidance tables built or revised for the four remaining Collectors. Stroad stays at two versions (Kevin).

@@ -9,6 +9,7 @@ llms: An intersection where the smaller street stops or yields and the bigger st
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-syd-05'
 
   const guidanceRows = [
     {
@@ -28,7 +29,7 @@ llms: An intersection where the smaller street stops or yields and the bigger st
         { summary: 'Under 1,800 a day, clear views, single lanes.', content: ['All of these: enough sight distance; one lane on each approach and no turn lanes; fewer than 1,800 people and vehicles entering a day, or 140 in the busiest hour; streets that meet at 75 to 90 degrees; two local streets, or a local and a collector; and a crash record that fits the change.', { cite: 1 }] },
         { summary: 'One way to take stops off a bikeway.', content: ['On bikeways, yield control is one way to replace a stop.', { cite: 2 }] },
         { summary: 'City example: consider it where a full stop isn\'t always needed.', content: ['City rule, Portland: consider a less restrictive sign, such as a yield sign, where a full stop isn\'t needed at all times.', { cite: 3 }] },
-        { summary: 'Common where a side street meets a 30 km/h main street.', content: ['Yield signs with triangle markings on the side street are a standard form where a local street meets a 30 km/h (19 mph) main street. Another is to build the side street like a driveway.', { cite: 5 }] },
+        { summary: 'Where a side street meets a 30 km/h main street, with conditions.', content: ['One of the forms in the 2023 guide for where a local street meets a 30 km/h (19 mph) main street: yield signs with triangle markings on the side street. The guide says national sign rules allowed that only where there is a separate bike path or bus lane, or a main bike route. Another form is to build the side street like a driveway.', { cite: 5 }] },
       ],
     },
     {
@@ -66,7 +67,7 @@ llms: An intersection where the smaller street stops or yields and the bigger st
 
 An intersection where the smaller street stops or yields and the bigger street keeps moving.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -95,7 +96,7 @@ Neither sign may be used to slow traffic.<Citation index={1} /> Speed is a job f
 ### Where it fits
 
 - **A Local street meeting a Collector.** The sidewalk along the Collector carries on across the side street, on a [continuous sidewalk](/patterns/intersections/continuous-sidewalk/) <IdPill id="INT-CSJ-06" /> or a raised crossing.
-- **Two Local streets.** Two-way stop signs, alternating from corner to corner so no street becomes a fast through route, are the minimum. A mini-roundabout or a raised intersection does more.
+- **Two Local streets.** Two-way stop signs, alternating from corner to corner so no street becomes a fast through route, are the minimum. Crosswalks are painted only across the street that stops. A mini-roundabout or a raised intersection does more.
 - **Two Collector or Arterial streets.** Start from a [Roundabout](/patterns/intersections/roundabout/) <IdPill id="INT-RAB-01" /> instead.
 
 ### The hard part is crossing the bigger street
@@ -137,3 +138,9 @@ No US study comparing stop and yield signs for people walking or biking was foun
 12. <span id="ref-12"></span><EvidenceChip tier="evidence" /> [Reginald Souleyrette and others, *Guidelines for Removal of Traffic Control Devices in Rural Areas*, Iowa State University (October 2005).](https://publications.iowa.gov/3629/1/signs_removal.pdf)
 13. <span id="ref-13"></span><EvidenceChip tier="evidence" /> [CMF Clearinghouse, countermeasure 309, "Convert stop control to yield control" (crash factor 2.27, adjusted standard error 1.26), from McGee and Blankenship, NCHRP Report 320 (1989).](https://cmfclearinghouse.fhwa.dot.gov/detail.php?facid=309) The original study was not read.
 14. <span id="ref-14"></span><EvidenceChip tier="evidence" /> [North Carolina DOT, mini-roundabout crash study, RP2020-32 (2021): crash factor 0.41 for fatal and injury crashes, 0.83 for all crashes.](https://connect.ncdot.gov/projects/research/RNAProjDocs/RP2020-32_Final%20Report.pdf)
+15. <span id="ref-15"></span><EvidenceChip tier="legal" /> [New Jersey, *Residential Site Improvement Standards*, N.J.A.C. 5:21 (September 2023 text), Table 4.3 and Table 4.6 (curb radii).](https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf)
+16. <span id="ref-16"></span><EvidenceChip tier="legal" /> [Washington State, RCW 46.61.570, places where stopping and parking are prohibited.](https://app.leg.wa.gov/rcw/default.aspx?cite=46.61.570)
+17. <span id="ref-17"></span><EvidenceChip tier="precedent" /> City of Minneapolis, *Street Design Guide* (city guide): ["Parking and intersection visibility"](https://sdg.minneapolismn.gov/design-guidance-intersections-parking-and-intersection-visibility.html), ["Curb return radii"](https://sdg.minneapolismn.gov/design-guidance-intersections-curb-return-radii.html), ["Advanced stop bars"](https://sdg.minneapolismn.gov/design-guidance-intersections-pedestrian-crossings-advanced-stop-bars.html). [Its residential street widths](https://sdg.minneapolismn.gov/street-types-urban-neighborhood.html) are Figure 2.3.1.
+18. <span id="ref-18"></span><EvidenceChip tier="legal" /> [Gemeente Maastricht, *Handboek Openbare Ruimte* (adopted July 2021), cycle track and sidewalk widths (in Dutch).](https://repository.officiele-overheidspublicaties.nl/CVDR/CVDR661220/1/html/CVDR661220_1.html)
+19. <span id="ref-19"></span><EvidenceChip tier="precedent" /> [Gemeente Utrecht, *Handboek Openbare Ruimte* (2023 file), PDF page 120 (residential street profile), in Dutch.](https://www.utrecht.nl/templates/hor/HandboekOpenbareRuimteHOR20231128.pdf)
+20. <span id="ref-20"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Street Design Guide*, "Neighborhood Street."](https://nacto.org/publication/urban-street-design-guide/streets/neighborhood-street/)

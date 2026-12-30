@@ -624,7 +624,14 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     }
     const xa = cols[crossed[0]].x0
     const xb = cols[crossed.at(-1)!].x1
-    for (let x = xa + b.S; x < xb - b.S; x += 4 * b.S) {
+    if (f.marking === 'lines') {
+      // Two lines, 1 ft wide, along the crosswalk's edges.
+      for (const i of crossed) {
+        for (const at of [f.at - len / 2, f.at + len / 2 - 1])
+          s += `<rect class="mk-fill-white" x="${r2(cols[i].x0)}" y="${r2(Y(at))}" width="${r2(cols[i].x1 - cols[i].x0)}" height="${r2(b.S)}"/>`
+      }
+    }
+    for (let x = xa + b.S; f.marking !== 'lines' && x < xb - b.S; x += 4 * b.S) {
       for (const i of crossed) {
         const x0 = Math.max(x, cols[i].x0 + 0.5 * b.S)
         const x1 = Math.min(x + 2 * b.S, cols[i].x1 - 0.5 * b.S)

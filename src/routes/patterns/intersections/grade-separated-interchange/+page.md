@@ -9,6 +9,7 @@ llms: "A place where a freeway or expressway passes over or under another road, 
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-gsi-10'
 
   const guidanceRows = [
     {
@@ -25,10 +26,10 @@ llms: "A place where a freeway or expressway passes over or under another road, 
       label: 'Shape of the ramp ends',
       cells: [
         { summary: 'Teardrop roundabouts, then a tight diamond.', content: ['Teardrop roundabouts linked across a bridge over the highway. Where they don\'t fit, a tight diamond with square corners. A diverging diamond only where few people walk. Not a single-point interchange. See ', { href: '/patterns/intersections/roundabout/', label: 'Roundabout' }, '.'] },
-        { summary: 'Like a local street intersection.', content: ['Washington State: ramp ends should work like local street intersections, with roundabouts or walk phases that turning cars don\'t cross.', { cite: 5 }] },
+        { summary: 'Like a local street intersection.', content: ['Washington State: ramp ends should work like local street intersections, with roundabouts or walk phases that turning cars don\'t cross.', { cite: 5 }, ' South Carolina: a tight diamond\'s two signals sit 250 to 350 ft apart and run as one.', { cite: 21 }] },
         { summary: 'Compact intersections; one-lane roundabouts preferred.', content: ['Compact intersections,', { cite: 2 }, ' with one-lane roundabouts preferred over larger ones.', { cite: 6 }] },
         { summary: 'City guide, Detroit: smaller intersections.', content: ['Detroit: design features that make intersections smaller, to keep speeds safe.', { cite: 3 }] },
-        { summary: 'Roundabout preferred where two main streets meet.', content: ['A roundabout is preferred where two distributor roads meet, then a priority intersection or a signal. Ramps aren\'t covered.', { cite: 7 }] },
+        { summary: 'Roundabout preferred where two main streets meet.', content: ['A roundabout is preferred where two distributor roads meet, then a priority intersection or a signal. CROW doesn\'t cover ramps.', { cite: 7 }, ' For ramps, a 1997 national study prefers a roundabout at each end.', { cite: 22 }] },
       ],
     },
     {
@@ -76,7 +77,7 @@ llms: "A place where a freeway or expressway passes over or under another road, 
 
 A place where a freeway or expressway passes over or under another road, with ramps joining the two. The through roads no longer cross at the same level, but the ends of the ramps are still ordinary intersections, and people walking and biking have to get through them.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -171,3 +172,5 @@ Out of town, an interchange is a normal part of a [freeway](/patterns/freeways/d
 18. <span id="ref-18"></span><EvidenceChip tier="evidence" /> [Claros and others, "Are Roundabouts Safe and Economically Viable Replacing Conventional Diamond Interchange Ramp Terminals?" (2021), PDF page 11 for crash types.](https://topslab.wisc.edu/wp-content/uploads/2021/12/Are-Roundabouts-Safe-and-Economically-Viable-Replacing-Conventional-Diamond-Interchange-Ramp-Terminals.pdf)
 19. <span id="ref-19"></span><EvidenceChip tier="evidence" /> [Chakraborty, *Development of Crash Modification Factors for Comparing Standard Diamond Interchange to Other Common Interchange Designs*, draft final report for the North Carolina Department of Transportation, project 2023-19 (July 2025), PDF pages 17 to 19 and 38.](https://connect.ncdot.gov/projects/research/RNAProjDocs/Interchange%20CMF%20Draft_Final_Report_Final.pdf)
 20. <span id="ref-20"></span><EvidenceChip tier="precedent" /> [Federal Highway Administration, *Alternative Intersections/Interchanges: Informational Report*, FHWA-HRT-09-060 (2010), Chapter 7, PDF pages 241 to 257.](https://www.fhwa.dot.gov/publications/research/safety/09060/09060.pdf)
+21. <span id="ref-21"></span><EvidenceChip tier="precedent" /> [South Carolina Department of Transportation, *Roadway Design Manual*, Chapter 10 (February 2021), Section 10.2.5, "Tight-Urban Diamond," page 10.2-6.](https://scdot.org/business/pdf/roadway/revisedChapters/Chapter%2010%20-%20Interchanges.pdf)
+22. <span id="ref-22"></span><EvidenceChip tier="precedent" /> [DHV Milieu en Infrastructuur for Rijkswaterstaat, *Regionale stroomwegen: Verkenning duurzaam veilige inrichting* (November 1997), pages 22 and 23 (in Dutch).](https://open.rijkswaterstaat.nl/publish/pages/86510/verkenning_duurzaam_veilige_409195.pdf)

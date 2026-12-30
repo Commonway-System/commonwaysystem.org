@@ -1,16 +1,16 @@
 ---
 title: "Median U-Turn (MUT) retrofit"
-description: "Reroutes left-turn and through movements from a minor approach away from the main intersection, requiring drivers to turn right first, then complete a U-turn at a median opening downstream."
+description: "Moves left turns away from the main intersection: drivers go past it or turn right first, then make a U-turn at a median opening downstream."
 patternId: RFT-INT-02
 date: 2026-09-03
-llms: "Also known as a Michigan U-turn, reroutes left-turn and through movements from a minor approach away from the main intersection to a median crossover downstream, reducing conflict points and signal complexity."
+llms: "Also known as a Michigan U-turn, moves left turns away from the main intersection to a median crossover downstream, reducing conflict points and signal complexity."
 ---
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Reroutes left-turn and through movements from a minor approach away from the main intersection, requiring drivers to turn right first, then complete a U-turn at a median opening downstream.
+Moves left turns away from the main intersection: drivers go past it or turn right first, then make a U-turn at a median opening downstream.
 
 <PatternViewer image={fm.image} title={fm.title} classification="intersections" retrofit />
 

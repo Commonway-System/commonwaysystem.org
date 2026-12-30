@@ -10,6 +10,7 @@ llms: A side street crossing where the sidewalk carries on at its own level and 
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-csj-06'
 
   const guidanceRows = [
     {
@@ -77,7 +78,7 @@ llms: A side street crossing where the sidewalk carries on at its own level and 
 
 A side street crossing where the sidewalk carries on at its own level and drivers climb a short ramp to cross it. The ground itself shows who goes first.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -162,3 +163,14 @@ No Dutch before-and-after study of people walking was found, and no US one.
 12. <span id="ref-12"></span><EvidenceChip tier="evidence" /> [Living Streets, *Inclusive Design at Continuous Footways*, main report (2023).](https://reports.livingstreets.org.uk/inclusivedesign/CF_MainReport/report.html)
 13. <span id="ref-13"></span><EvidenceChip tier="evidence" /> [Søren Underlien Jensen, *Effekter af overkørsler og blå cykelfelter*, Trafitec (2006), pages 3 and 10 to 15.](https://trafitec.dk/wp-content/uploads/2024/02/Effekter-af-overkoersler-og-blaa-cykelfelter.pdf)
 14. <span id="ref-14"></span><EvidenceChip tier="evidence" /> [Living Streets, *Literature Review: Inclusive Design at Continuous Footways* (2023), PDF pages 30, 32, 33, 52 and 53.](https://www.livingstreets.org.uk/media/gmvoc5yb/ls_inclusivedesign_continuousfooways_litreview.pdf) It summarizes Steer Davies Gleave (2018), Flower, Ricci and Parkin (2020) and an RNIB article (2018). The originals were not read.
+15. <span id="ref-15"></span><EvidenceChip tier="legal" /> [MUTCD 11th Edition with Revision 1 (FHWA, December 2025), Section 2B.11, minor road stop control.](https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/mutcd11theditionr1hl.pdf)
+16. <span id="ref-16"></span><EvidenceChip tier="legal" /> [New Jersey, *Residential Site Improvement Standards*, N.J.A.C. 5:21 (September 2023 text), Table 4.3 and Table 4.6 (curb radii).](https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf)
+17. <span id="ref-17"></span><EvidenceChip tier="legal" /> [Washington State, RCW 46.61.570, places where stopping and parking are prohibited.](https://app.leg.wa.gov/rcw/default.aspx?cite=46.61.570)
+18. <span id="ref-18"></span><EvidenceChip tier="precedent" /> City of Minneapolis, *Street Design Guide* (city guide): ["Raised pedestrian and bicycle crossings"](https://sdg.minneapolismn.gov/design-guidance-intersections-pedestrian-crossings-raised-pedestrian-and-bicycle-crossings.html), ["Parking and intersection visibility"](https://sdg.minneapolismn.gov/design-guidance-intersections-parking-and-intersection-visibility.html).
+19. <span id="ref-19"></span><EvidenceChip tier="legal" /> [AASHTO, *A Policy on Geometric Design of Highways and Streets* ("Green Book"), Collector lane width range, as summarized in Washington State DOT's own AASHTO-comparison reference.](https://wsdot.wa.gov/publications/fulltext/ProjectDev/ProjectSummary/Compare_AASHTO-08.pdf)
+20. <span id="ref-20"></span><EvidenceChip tier="legal" /> [U.S. Access Board, PROWAG (final guidelines, 2023), Section R302.2, "Continuous Clear Width."](https://www.access-board.gov/prowag/complete.html)
+21. <span id="ref-21"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Street Design Guide*, "Neighborhood Street."](https://nacto.org/publication/urban-street-design-guide/streets/neighborhood-street/)
+22. <span id="ref-22"></span><EvidenceChip tier="precedent" /> [NACTO, "Lane Width," *Urban Street Design Guide*.](https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/)
+23. <span id="ref-23"></span><EvidenceChip tier="precedent" /> [City of Minneapolis, *Street Design Guide*, "Urban Neighborhood," Figure 2.3.1 (city guide).](https://sdg.minneapolismn.gov/street-types-urban-neighborhood.html)
+24. <span id="ref-24"></span><EvidenceChip tier="precedent" /> [Gemeente Utrecht, *Handboek Openbare Ruimte* (2023 file), PDF pages 47 (emergency routes), 119 (sidewalk width, Leidsche Rijn) and 120 (residential street profile), in Dutch.](https://www.utrecht.nl/templates/hor/HandboekOpenbareRuimteHOR20231128.pdf)
+25. <span id="ref-25"></span><EvidenceChip tier="legal" /> [Gemeente Maastricht, *Handboek Openbare Ruimte* (adopted July 2021), cycle track and sidewalk widths (in Dutch).](https://repository.officiele-overheidspublicaties.nl/CVDR/CVDR661220/1/html/CVDR661220_1.html)

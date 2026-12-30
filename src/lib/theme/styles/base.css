@@ -773,7 +773,7 @@ svg {
    options: a list of link cards. */
 .cw-content .cw-links > ul {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(18rem, 100%), 1fr));
   gap: 0.75rem;
   margin: 0 0 1.25rem;
   padding: 0;
@@ -895,7 +895,7 @@ html[data-view='simple'] .cw-content .cw-links li.cw-link-card > a:first-child::
    landmark; ISC, see THIRD-PARTY-NOTICES). */
 .cw-content .cw-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
   gap: 1rem;
   margin: 2.5rem 0 1rem;
 }
@@ -995,7 +995,7 @@ html[data-view='simple'] .cw-content .cw-links li.cw-link-card > a:first-child::
 /* A list whose every item starts in bold: tiles. */
 .cw-content .cw-tiles > ul {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   gap: 0.75rem;
   margin: 0 0 1.5rem;
   padding: 0;
@@ -1032,7 +1032,7 @@ html[data-view='simple'] .cw-content .cw-links li.cw-link-card > a:first-child::
 
 .cw-content .cw-options--pair {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
   gap: 0.75rem;
   margin-bottom: 1.1rem;
 }
@@ -1119,7 +1119,7 @@ html[data-view='simple'] .cw-content .cw-links li.cw-link-card > a:first-child::
 
 .cw-content .logo-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
   gap: 1rem;
   margin: 1.5rem 0;
 }

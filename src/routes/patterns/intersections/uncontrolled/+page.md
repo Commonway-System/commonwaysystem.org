@@ -9,6 +9,7 @@ llms: An intersection with no signs or signals saying who goes first, used only 
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-unc-07'
 
   const guidanceRows = [
     {
@@ -56,7 +57,7 @@ llms: An intersection with no signs or signals saying who goes first, used only 
 
 An intersection with no signs or signals saying who goes first. State traffic law decides instead, often by who arrived first or who is on the right.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -122,3 +123,9 @@ Taking signs out is a separate step. Iowa's study closes with advice on the meth
 8. <span id="ref-8"></span><EvidenceChip tier="legal" /> [New York State DOT, *Highway Design Manual*, Appendix 5C, Table 5C-1, from AASHTO's 2011 Green Book.](https://dot.ny.gov/document/appendix-5c-intersection-sight-distance-charts-pdf)
 9. <span id="ref-9"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Street Design Guide*, "Visibility / Sight Distance."](https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/visibility-sight-distance/)
 10. <span id="ref-10"></span><EvidenceChip tier="evidence" /> [Karim El-Basyouny and Tarek Sayed, "A Full Bayes Approach to Before-After Safety Evaluation with Matched Comparison" (2010), CMF Clearinghouse study 173.](https://cmfclearinghouse.fhwa.dot.gov/study_detail.php?stid=173) Only the abstract was read.
+11. <span id="ref-11"></span><EvidenceChip tier="legal" /> [New Jersey, *Residential Site Improvement Standards*, N.J.A.C. 5:21 (September 2023 text), Table 4.3 and Table 4.6 (curb radii).](https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf)
+12. <span id="ref-12"></span><EvidenceChip tier="legal" /> [Washington State, RCW 46.61.570, places where stopping and parking are prohibited.](https://app.leg.wa.gov/rcw/default.aspx?cite=46.61.570)
+13. <span id="ref-13"></span><EvidenceChip tier="precedent" /> City of Minneapolis, *Street Design Guide* (city guide): ["Parking and intersection visibility"](https://sdg.minneapolismn.gov/design-guidance-intersections-parking-and-intersection-visibility.html), ["Curb return radii"](https://sdg.minneapolismn.gov/design-guidance-intersections-curb-return-radii.html).
+14. <span id="ref-14"></span><EvidenceChip tier="precedent" /> [City of Minneapolis, *Street Design Guide*, "Urban Neighborhood," Figure 2.3.1 (city guide).](https://sdg.minneapolismn.gov/street-types-urban-neighborhood.html)
+15. <span id="ref-15"></span><EvidenceChip tier="precedent" /> [Gemeente Utrecht, *Handboek Openbare Ruimte* (2023 file), PDF page 120 (residential street profile), in Dutch.](https://www.utrecht.nl/templates/hor/HandboekOpenbareRuimteHOR20231128.pdf)
+16. <span id="ref-16"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Street Design Guide*, "Neighborhood Street."](https://nacto.org/publication/urban-street-design-guide/streets/neighborhood-street/)

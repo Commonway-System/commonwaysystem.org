@@ -632,7 +632,7 @@
     min-height: 2rem;
     padding: 0.25rem 0.7rem;
     gap: 0.3rem;
-    white-space: nowrap;
+    text-align: center;
     color: var(--cw-ink);
     background: var(--cw-paper);
   }
@@ -781,11 +781,16 @@
 
   .pvc__pick {
     display: inline-flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
   }
+  .pvc__pick-label {
+    white-space: nowrap;
+  }
   .pvc__units {
     display: inline-flex;
+    flex-wrap: wrap;
     border: 1px solid var(--cw-hairline-strong);
     border-radius: var(--cw-radius-sm);
     overflow: hidden;
@@ -813,6 +818,9 @@
     min-height: 1.75rem;
     padding: 0 0.5rem;
     color: var(--cw-ink);
+    /* Large text on a phone: move a whole button to the next line, never
+       split its word. */
+    white-space: nowrap;
   }
 
   .pvc__unit input:checked + span {

@@ -1,9 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { accessibleSymbol, APRON_FLARE, artScale, barrierTop, BAY_WORDS, bayLayout, bayWord, bayWordLength, bikeLaneSymbol, brickJoints, CONFLICT_DASH, CONFLICT_GAP, crosswalkRamp, diners, DINING_STEP, diningTop, drivewaysBeside, fillOf, isVehicle, laneArrow, makeIds, mixOf, ON_BIKE_STYLE, onBikePaint, makeStamps, PATH_CENTER_DASH, PATH_CENTER_STEP, patternDefs, RAMP_LENGTH, RUMBLE_WIDTH, rumbleRuns, runTop, seedOf, sharrow, streetItemTop, userTop, vehicleTop } from '$lib/viewer/art'
-  import { BAY_CAR_WIDTH, barrierRuns, bayAt, bayLabel, blocksDriveway, surfaceOf, breakpoints, crossing, crossStreetSpan, crosswalkReaches, drivewaySpan, FEATURE_LABELS, isBrick, isGrassed, isRail, isRaised, isRaisedBuffer, isSqueezed, levelOf, onCrossStreet, onWalkway, openCurbLabel, parkingBarred, resolveBays, RUN_ITEMS, roadAfter, STALL_LENGTH, markingOf, OVERRIDE_LABELS, segmentLabel, spread, widthsAt } from '$lib/viewer/geometry'
+  import { accessibleSymbol, APRON_FLARE, artScale, barrierTop, BAY_WORDS, bayLayout, bayWord, bayWordLength, bikeLaneSymbol, brickJoints, CONFLICT_DASH, CONFLICT_GAP, crosswalkRamp, diners, DINING_STEP, diningTop, drivewaysBeside, fillOf, isVehicle, laneArrow, makeIds, mixOf, ON_BIKE_STYLE, onBikePaint, makeStamps, PATH_CENTER_DASH, PATH_CENTER_STEP, patternDefs, bareTrack, railCrossing, rails, RAMP_LENGTH, RUMBLE_WIDTH, rumbleRuns, runTop, seedOf, sharrow, streetItemTop, userTop, vehicleTop } from '$lib/viewer/art'
+  import { BAY_CAR_WIDTH, barrierRuns, bayAt, bayLabel, blocksDriveway, surfaceOf, breakpoints, crossing, crossStreetSpan, crosswalkReaches, drivewaySpan, featureLabel, isBrick, isGrassed, isRail, isRaised, isRaisedBuffer, isSqueezed, levelOf, onCrossStreet, onWalkway, openCurbLabel, parkingBarred, resolveBays, RUN_ITEMS, roadAfter, STALL_LENGTH, markingOf, OVERRIDE_LABELS, segmentLabel, spread, widthsAt } from '$lib/viewer/geometry'
   import { formatLength } from '$lib/viewer/state'
   import type { RendererProps, Segment, StreetConfig, StreetFeature } from '$lib/viewer/types'
+
+  import '../styles/viewer-profile.css'
 
   // Top-down renderer: the street runs left to right; the cross-section's
   // left edge is the top band. Drawn to one scale in both directions, from
@@ -69,7 +71,7 @@
     // when they wouldn't fit side by side.
     const markTexts = [
       // The small crossings onto a boarding island go unnamed: the island's own label covers them.
-      ...(config.features ?? []).filter(f => !(f.type === 'raised-crosswalk' && f.across?.length && (config.overrides ?? []).some(o => f.at > o.from && f.at < o.to))).map(f => ({ id: f.id, at: f.at, text: f.label ?? FEATURE_LABELS[f.type] })),
+      ...(config.features ?? []).filter(f => !(f.type === 'raised-crosswalk' && f.across?.length && (config.overrides ?? []).some(o => f.at > o.from && f.at < o.to))).map(f => ({ id: f.id, at: f.at, text: featureLabel(f) })),
       ...config.segments.flatMap(s => (s.bays ?? []).map((b, k) => ({ id: `${s.id}-${k}`, at: b.at, text: bayLabel(s, b.use)[0] }))),
       ...(config.overrides ?? []).filter(o => o.type !== 'curb-bay' && o.type !== 'wide-bay' && o.type !== 'turnaround').map(o => ({ id: o.id, at: (o.from + o.to) / 2, text: o.label ?? OVERRIDE_LABELS[o.type] })),
       ...(config.turnaround ? [{ id: 'turnaround', at: config.turnaround.at, text: config.turnaround.bar ? 'Turning area' : 'Turning circle' }, ...(config.turnaround.link ? [{ id: 'link', at: config.turnaround.at + (config.turnaround.bar ?? config.turnaround.diameter) / 2 + 25, text: 'Path through' }] : [])] : []),
@@ -373,6 +375,8 @@
     const labelEnd = (labelChars * font * 0.56 + 12) / scale
     const arrowStep = Math.min(80, Math.max(30, length - firstArrow - 10))
     // Where the strips give way to a dead end's turning area, ft.
+    // Tracks crossing the street keep arrows, trees and posts well clear.
+    const byTracks = (ft: number, clear: number) => features.some(f => f.crossStreet?.carries === 'rail' && f.crossStreet.grade !== 'under' && ft > crossStreetSpan(f)[0] - clear && ft < crossStreetSpan(f)[1] + clear)
     const stripEnd = ta ? ta.at - (ta.bar ? ta.bar / 2 : ta.diameter / 2) - (ta.walk ?? 0) : length
     const arrows = bands.filter(b => ARROWED.has(b.s.type) && !isRail(b.s) && !(LANES.has(b.s.type) && b.s.marking === 'none')).flatMap((b) => {
       const out = []
@@ -384,6 +388,9 @@
         // None on the turning area at a dead end.
         if (ft + 12 > stripEnd)
           break
+        // None beside railroad tracks, where the approach has its own markings.
+        if (byTracks(ft, isBike(b.s.type) ? 30 : 1000))
+          continue
         // No bike lane symbol on a driveway's conflict marking.
         if (bh < 6 || (isBike(b.s.type) && drivewaysBeside(features, config.segments, b.i).some(({ f }) => ft >= drivewaySpan(f)[0] - 6 && ft <= drivewaySpan(f)[1] + 6)))
           continue
@@ -404,6 +411,8 @@
           const run = !it.spacing && RUN_ITEMS.has(it.type)
           // Nothing stands in a road crossing the drawing, or around a turning circle.
           if (!run && (onCrossStreet(features, ft, 10) || (ta && ft > ta.at - (ta.bar ? ta.bar / 2 + (ta.corner ?? 0) : ta.diameter / 2) - (ta.walk ?? 0) - 8)))
+            continue
+          if (!run && byTracks(ft, 24))
             continue
           const band = bandAt(b.i, ft)
           const bw = (band.bottom - band.top) / scale
@@ -557,7 +566,7 @@
       const [d0, d1] = crossStreetSpan(f)
       const [xa, xb] = [X(d0), X(d1)]
       const xm = (xa + xb) / 2
-      const road = cs.carries !== 'path'
+      const road = (cs.carries ?? 'road') === 'road'
       const ways = grade === 'level' ? bands.filter(b => isWay(b.s)).map(b => ({ s: b.s, ...bandAt(b.i, f.at) })).filter(b => b.bottom - b.top > 1) : []
       // Bars run with the cars, so across the page's width: one every 4 ft of the road.
       const bars = ways.flatMap((wy) => {
@@ -590,7 +599,24 @@
       const half = ((cs.refuge ?? 0) / 2) * scale
       const gap = 1 * scale
       const isle = cs.refuge && ways.length ? [[streetTop, top - gap], [bottom + gap, streetBottom]].map(([a, b]) => ({ y: Math.max(a, streetTop), h: Math.min(b, streetBottom) - Math.max(a, streetTop) })).filter(r => r.h > 1) : []
-      return { f, grade, road, raised: !!cs.raised, xa, xb, xm, ways, bars, dws, teeth, half, isle }
+      // Railroad tracks draw their own crossing from the strips they meet.
+      const track = { cs, at: f.at, X, scale, stipple: pat.stipple, dots: pat.light }
+      const rail = cs.carries !== 'rail' || grade === 'under'
+        ? undefined
+        : grade === 'over'
+          ? { ground: bareTrack(track, streetTop, streetBottom) + rails(track, streetTop, streetBottom), over: '' }
+          : railCrossing({
+              ...track,
+              length,
+              // Only the lanes' own labels are in the marking's way.
+              labelEnd: (Math.max(0, ...bands.filter(b => LANES.has(b.s.type)).map(b => bandLabel(b.s).length)) * font * 0.56 + 12) / scale,
+              bands: bands.map(b => ({
+                kind: LANES.has(b.s.type) ? 'lane' as const : isBike(b.s.type) ? 'bike' as const : ['sidewalk', 'path', 'platform', 'shared-zone'].includes(b.s.type) ? 'walk' as const : ['furnishing', 'median', 'verge', 'ditch', 'curb', 'divider'].includes(b.s.type) ? 'bed' as const : 'road' as const,
+                direction: b.s.direction ?? 'outbound',
+                ...bandAt(b.i, f.at),
+              })).filter(b => b.bottom - b.top > 0.5),
+            }, ids.next('rr'))
+      return { f, grade, road, rail, raised: !!cs.raised, xa, xb, xm, ways, bars, dws, teeth, half, isle }
     })
     const feats = (config.features ?? []).filter(f => f.type !== 'cross-street').map((f) => {
       const len = (f.length ?? defaultLength(f)) * scale
@@ -603,13 +629,20 @@
         const strips = crossed.map(i => bandAt(i, f.at))
         const top = strips.length ? Math.min(...strips.map(b => b.top)) : bandAt(0, f.at).top
         const bottom = strips.length ? Math.max(...strips.map(b => b.bottom)) : bandAt(config.segments.length - 1, f.at).bottom
-        const bars: { y: number, h: number }[] = []
-        for (let y = top + scale; y < bottom - scale; y += 4 * scale) {
+        const bars: { x: number, w: number, y: number, h: number }[] = []
+        // Two lines, one along each edge of the crosswalk, instead of stripes.
+        if (f.marking === 'lines') {
+          for (const b of strips) {
+            for (const x of [X(f.at) - len / 2, X(f.at) + len / 2 - scale])
+              bars.push({ x, w: scale, y: b.top, h: b.bottom - b.top })
+          }
+        }
+        for (let y = top + scale; f.marking !== 'lines' && y < bottom - scale; y += 4 * scale) {
           for (const b of strips) {
             const y0 = Math.max(y, b.top + 0.5 * scale)
             const y1 = Math.min(y + 2 * scale, b.bottom - 0.5 * scale)
             if (y1 - y0 > 0.4 * scale)
-              bars.push({ y: y0, h: y1 - y0 })
+              bars.push({ x: X(f.at) - len / 2, w: len, y: y0, h: y1 - y0 })
           }
         }
         const dws = warnings.map(({ i, edge, depth: deep }) => {
@@ -824,6 +857,8 @@
         {#each P.crossStreets.filter(c => c.grade !== 'over') as c (c.f.id)}
           {#if c.grade === 'under'}
             <path class="cutline" d="M {c.xa} {P.streetTop} V {P.streetBottom} M {c.xb} {P.streetTop} V {P.streetBottom}" />
+          {:else if c.rail}
+            <g aria-hidden="true">{@html c.rail.ground}</g>
           {:else}
             <rect class="s-travel-lane" x={c.xa} y={P.streetTop} width={c.xb - c.xa} height={P.streetBottom - P.streetTop} />
             <path class="mk-yellow" stroke-width="1.5" d="M {c.xm - 1.6} {P.streetTop} V {P.streetBottom} M {c.xm + 1.6} {P.streetTop} V {P.streetBottom}" />
@@ -860,7 +895,7 @@
               <g aria-hidden="true">{@html ft.ramps}</g>
             {/if}
             {#each ft.bars as bar, k (k)}
-              <rect class="mk-fill-white" x={ft.x - ft.len / 2} y={bar.y} width={ft.len} height={bar.h} />
+              <rect class="mk-fill-white" x={bar.x} y={bar.y} width={bar.w} height={bar.h} />
             {/each}
             {#each ft.dws as dw, k (k)}
               <rect class="s-dw" x={ft.x - ft.len / 2} y={dw.y} width={ft.len} height={dw.h} />
@@ -899,6 +934,11 @@
 
         <!-- Street items and bike lane markings, illustrated from above (kept in Simplified view: this is already a plan) -->
         <g class="art art--slice" aria-hidden="true">{@html P.art}</g>
+        {#each P.crossStreets as c (c.f.id)}
+          {#if c.rail?.over}
+            <g aria-hidden="true">{@html c.rail.over}</g>
+          {/if}
+        {/each}
 
         <!-- A dead end's turning circle, over the end of the strips -->
         {#if P.circle}
@@ -943,6 +983,9 @@
               <rect class="s-sidewalk" x={bx} y={P.streetTop} width={6 * P.scale} height={P.streetBottom - P.streetTop} />
               <path class="curb-line" d="M {k ? bx : bx + 6 * P.scale} {P.streetTop} V {P.streetBottom}" />
             {/each}
+          {/if}
+          {#if c.rail}
+            <g aria-hidden="true">{@html c.rail.ground}</g>
           {/if}
           <path class="curb-line" d="M {c.xa} {P.streetTop} V {P.streetBottom} M {c.xb} {P.streetTop} V {P.streetBottom}" />
         {/each}

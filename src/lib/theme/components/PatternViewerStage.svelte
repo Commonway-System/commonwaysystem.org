@@ -4,6 +4,8 @@
   import { thumbUrl } from '$lib/thumbs'
   import type { Annotations, Change, ConfigEntry, RendererProps, Units, ViewKind, ViewSpec } from '$lib/viewer/types'
   import PatternViewerPending from './PatternViewerPending.svelte'
+  import PatternViewerJunction from './PatternViewerJunction.svelte'
+  import PatternViewerProfile from './PatternViewerProfile.svelte'
   import PatternViewerPlan from './PatternViewerPlan.svelte'
   import PatternViewerSection from './PatternViewerSection.svelte'
   import '../styles/viewer.css'
@@ -43,6 +45,8 @@
   const renderers: Partial<Record<ViewKind, Component<RendererProps>>> = {
     'cross-section': PatternViewerSection,
     'plan': PatternViewerPlan,
+    'intersection-plan': PatternViewerJunction,
+    'profile': PatternViewerProfile,
   }
 
   // Canvas/3D renderers: loaded only when that view is opened, so their
@@ -79,7 +83,7 @@
   }
 </script>
 
-<div class="pvs" class:pvs--compare={panes.length > 1} class:pvs--expanded={expanded} class:pvs--natural={view.kind === 'cross-section' && !expanded}>
+<div class="pvs" class:pvs--compare={panes.length > 1} class:pvs--expanded={expanded} class:pvs--natural={view.kind !== 'plan' && view.kind !== 'image' && !expanded}>
   {#if view.kind === 'image' && imageSrc}
     <figure class="pvs__pane pvs__pane--image">
       <img

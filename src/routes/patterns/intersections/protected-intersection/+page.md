@@ -10,6 +10,7 @@ llms: A Dutch-style intersection with raised corner islands and crossings set ba
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-pri-11'
 
   const guidanceRows = [
     {
@@ -25,7 +26,7 @@ llms: A Dutch-style intersection with raised corner islands and crossings set ba
     {
       label: 'Setback, from the car lane to the bike crossing',
       cells: [
-        { summary: 'Aim for 14 to 16 ft, within 6 to 20 ft.', content: ['Aim for 14 to 16 ft. Never more than 20 ft on a tight corner, and less than 10 ft only where space is short.'] },
+        { summary: 'Aim for 14 to 16 ft, within 6 to 20 ft.', content: ['Aim for 14 to 16 ft. Never more than 20 ft on a tight corner, and less than 10 ft only where space is short. At a tight downtown corner, 10 ft with the full sidewalk is the normal answer.'] },
         { summary: 'State examples: 6 to 16.5 ft in Texas; 19.5 ft preferred in Florida.', content: ['State examples: Texas gives 6 to 16.5 ft.', { cite: 6 }, ' A Florida draft prefers 19.5 ft, within 6 to 25 ft.', { cite: 7 }] },
         { summary: 'Typically 10 ft.', content: ['Typically 10 ft.', { cite: 3 }] },
         { summary: 'City guide: 10 to 26 ft, by corner radius.', content: ['City guide, Ottawa: 3 to 6 m (10 to 20 ft) at a tight corner, rising to 6 to 8 m (20 to 26 ft) at a wide one.', { cite: 4 }] },
@@ -77,7 +78,7 @@ llms: A Dutch-style intersection with raised corner islands and crossings set ba
 
 A Dutch-style intersection with raised corner islands and crossings set back from the car lanes, so drivers turn slowly and can see people walking and biking before they cross their path.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -110,7 +111,7 @@ The design came to American streets from Dutch practice, through a 2014 concept 
 
 ### How far to set it back
 
-Agencies differ: 10 ft at NACTO, up to 16.5 ft in Texas, 19.5 ft preferred in a Florida draft. The Commonway System's aim of 14 to 16 ft falls inside most of their ranges.
+Agencies differ: 10 ft at NACTO, up to 16.5 ft in Texas, 19.5 ft preferred in a Florida draft. The Commonway System's aim of 14 to 16 ft falls inside most of their ranges. At a tight downtown corner, 14 ft would take walking space beside the buildings, so 10 ft with the full sidewalk is the normal answer there. The other choices are cutting the building corner back or narrowing the sidewalk.
 
 More is not always better. On a tight corner, Ottawa's guide says the benefit falls beyond 20 ft, because drivers may speed up again before the crossing.<Citation index={4} />
 
@@ -173,3 +174,6 @@ A stop line set farther back helps, and a separate bike signal phase helps more,
 15. <span id="ref-15"></span><EvidenceChip tier="evidence" /> [Schepers, P. et al., "Road safety and bicycle usage impacts of unbundling vehicular and cycle traffic in Dutch urban networks," *European Journal of Transport and Infrastructure Research* 13(3) (2013), citing Welleman and Dijkstra (1988).](https://journals.open.tudelft.nl/ejtir/article/download/3000/3187/8330) The original study was not read.
 16. <span id="ref-16"></span><EvidenceChip tier="evidence" /> [U.S. Government Accountability Office, *Pedestrian and Cyclist Safety: DOT Should Take Steps to Address Risks Related to Limited Driver Visibility*, GAO-26-107954 (2026).](https://www.gao.gov/products/gao-26-107954)
 17. <span id="ref-17"></span><EvidenceChip tier="evidence" /> [Wang, Q. et al., "Exploring the Influencing Factors and Formation of the Blind Zone of a Semitrailer Truck in a Right-Turn Collision," *Sustainability* 14(16), 9805 (2022).](https://doi.org/10.3390/su14169805)
+18. <span id="ref-18"></span><EvidenceChip tier="precedent" /> [Montgomery County (Maryland) Planning, *Complete Streets Design Guide*, Version 1.2 (2024), Sections 6.3, 6.9 to 6.13 (city guide).](https://montgomeryplanning.org/wp-content/uploads/2024/05/Montgomery-County-Complete-Streets-Design-Guide_v1.2.pdf)
+19. <span id="ref-19"></span><EvidenceChip tier="precedent" /> [Montgomery County (Maryland) Planning, *Bicycle Facility Design Toolkit* (May 2018), page 23.](https://montgomeryplanning.org/wp-content/uploads/2018/05/Appendix-B-PB-Final-5.3.18.pdf)
+20. <span id="ref-20"></span><EvidenceChip tier="precedent" /> [City of Minneapolis, *Street Design Guide*, "Downtown Core" (city guide).](https://sdg.minneapolismn.gov/street-types-downtown-core.html)

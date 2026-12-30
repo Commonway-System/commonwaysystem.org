@@ -3,12 +3,13 @@
   import { goto } from '$app/navigation'
   import type { Annotations, ArtStyle, Change, CompareTarget, ConfigEntry, ConfigId, Units, ViewerData, ViewSpec } from '$lib/viewer/types'
   import { CONFIG_LABELS, CONFIG_SHORT_LABELS } from '$lib/viewer/types'
-  import { diffEntries } from '$lib/viewer/geometry'
+  import { diffEntries } from '$lib/viewer/diff'
   import {
     artStyle,
     configIds,
     defaultCompare,
     defaultConfig,
+    entryForView,
     facetApplies,
     facetDefaults,
     ladderIds,
@@ -149,7 +150,7 @@
   }
 
   function entryFor(id: ConfigId | undefined): ConfigEntry | undefined {
-    return data ? resolveEntry(data, id, facetValues) : undefined
+    return data ? entryForView(resolveEntry(data, id, facetValues), view.kind) : undefined
   }
 
   interface Pane { key: string, entry: ConfigEntry, changedFrom?: ConfigEntry, changedLabel?: string, caption: string, changes: Change[] }
@@ -163,7 +164,7 @@
     const opt = parseOptionTarget(compareActive)
     if (opt && config) {
       const a = entryFor(config)
-      const b = resolveEntry(data, config, { ...facetValues, [opt.facet]: opt.option })
+      const b = entryForView(resolveEntry(data, config, { ...facetValues, [opt.facet]: opt.option }), view.kind)
       if (!a || !b)
         return []
       const below = entryFor(rungBelow(data, config))
@@ -402,7 +403,7 @@
     <div
       class="pv__stage"
       class:pv__stage--compare={panes.length > 1}
-      class:pv__stage--natural={view.kind === 'cross-section' && !expanded}
+      class:pv__stage--natural={view.kind !== 'plan' && view.kind !== 'image' && !expanded}
       id={panelId}
       role={views.length > 1 ? 'tabpanel' : undefined}
       aria-labelledby={views.length > 1 ? `${uid}-tab-${view.id}` : undefined}

@@ -9,6 +9,7 @@ llms: "An intersection on a wide divided road where drivers can't turn left dire
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-mut-12'
 
   const guidanceRows = [
     {
@@ -76,7 +77,7 @@ llms: "An intersection on a wide divided road where drivers can't turn left dire
 
 An intersection on a wide divided road where drivers can't turn left directly: they go past it, make a U-turn through an opening in the median, and come back. Also called a Michigan left.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 

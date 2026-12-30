@@ -9,6 +9,7 @@ llms: "A big signalized intersection where left-turning cars cross to the far si
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-dlt-14'
 
   const guidanceRows = [
     {
@@ -76,7 +77,7 @@ llms: "A big signalized intersection where left-turning cars cross to the far si
 
 A big signalized intersection where left-turning cars cross to the far side of oncoming traffic at an earlier signal, so they can turn while through traffic keeps moving. Also called a continuous flow intersection.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 

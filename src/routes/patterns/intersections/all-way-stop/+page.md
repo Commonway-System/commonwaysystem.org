@@ -10,6 +10,7 @@ llms: An intersection where every approach has a stop sign, used where a study o
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-aws-04'
 
   const guidanceRows = [
     {
@@ -77,7 +78,7 @@ llms: An intersection where every approach has a stop sign, used where a study o
 
 An intersection where every approach has a stop sign. Everyone stops, then goes in turn.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -150,3 +151,10 @@ A full stop at every corner wears on a rider. The Commonway System supports stat
 14. <span id="ref-14"></span><EvidenceChip tier="evidence" /> [Carrie L. Simpson and Joseph E. Hummer, "Evaluation of the Conversion from Two-Way Stop Sign Control to All-Way Stop Sign Control at 53 Locations in North Carolina."](https://connect.ncdot.gov/resources/safety/Safety%20Evaluation%20Projects/Four-Way%20Final%20Report.pdf)
 15. <span id="ref-15"></span><EvidenceChip tier="evidence" /> [Zuxuan Deng, dissertation, University of Maryland (2019), Chapter 1, all-way stop conversions in Washington, DC.](https://api.drum.lib.umd.edu/server/api/core/bitstreams/f4e4cb4b-b6b4-4392-a3b0-ba96a0e6ae1b/content)
 16. <span id="ref-16"></span><EvidenceChip tier="evidence" /> [National Highway Traffic Safety Administration, *Bicyclist Stop-as-Yield Law Analysis*, DOT HS 813 641 (December 2024).](https://www.pedbikeinfo.org/downloads/dot_78925_DS1.pdf)
+17. <span id="ref-17"></span><EvidenceChip tier="legal" /> [New Jersey, *Residential Site Improvement Standards*, N.J.A.C. 5:21 (September 2023 text), Table 4.6 (curb radii).](https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf)
+18. <span id="ref-18"></span><EvidenceChip tier="legal" /> [Washington State, RCW 46.61.570, places where stopping and parking are prohibited.](https://app.leg.wa.gov/rcw/default.aspx?cite=46.61.570)
+19. <span id="ref-19"></span><EvidenceChip tier="precedent" /> City of Minneapolis, *Street Design Guide* (city guide): ["Parking and intersection visibility"](https://sdg.minneapolismn.gov/design-guidance-intersections-parking-and-intersection-visibility.html), ["Curb return radii"](https://sdg.minneapolismn.gov/design-guidance-intersections-curb-return-radii.html), ["Marked crosswalks"](https://sdg.minneapolismn.gov/design-guidance-intersections-pedestrian-crossings-marked-crosswalks.html), ["Advanced stop bars"](https://sdg.minneapolismn.gov/design-guidance-intersections-pedestrian-crossings-advanced-stop-bars.html).
+20. <span id="ref-20"></span><EvidenceChip tier="legal" /> [AASHTO, *A Policy on Geometric Design of Highways and Streets* ("Green Book"), Collector lane width range, as summarized in Washington State DOT's own AASHTO-comparison reference.](https://wsdot.wa.gov/publications/fulltext/ProjectDev/ProjectSummary/Compare_AASHTO-08.pdf)
+21. <span id="ref-21"></span><EvidenceChip tier="legal" /> [U.S. Access Board, PROWAG (final guidelines, 2023), Section R302.2, "Continuous Clear Width."](https://www.access-board.gov/prowag/complete.html)
+22. <span id="ref-22"></span><EvidenceChip tier="precedent" /> [NACTO, "Lane Width," *Urban Street Design Guide*.](https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/)
+23. <span id="ref-23"></span><EvidenceChip tier="legal" /> [FHWA, *Separated Bike Lane Planning and Design Guide*.](https://www.fhwa.dot.gov/environment/bicycle_pedestrian/publications/separated_bikelane_pdg/page00.cfm)

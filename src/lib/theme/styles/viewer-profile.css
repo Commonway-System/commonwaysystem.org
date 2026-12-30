@@ -1,0 +1,69 @@
+/* Side views along a path (PatternViewerProfile.svelte): the few paints the
+   street drawings don't have. Same contract as viewer.css ("Drawing
+   styles"): Muted is the base, ink and print override, all from tokens. */
+
+.pvx {
+  /* Retaining walls and grassy sides seen beyond the cut, a tunnel's shade,
+     water. */
+  --pvx-pf-wall: #c3beb3;
+  --pvx-pf-joint: rgba(0, 0, 0, 0.12);
+  --pvx-pf-bank: #a8b994;
+  --pvx-pf-shade: rgba(40, 44, 50, 0.3);
+  --pvx-pf-water: #8fb0bb;
+  --pvx-pf-ripple: #dfeaec;
+  --pvx-pf-rail: #6b7076;
+}
+
+[data-theme='dark'] .pvx {
+  --pvx-pf-wall: #5a5750;
+  --pvx-pf-joint: rgba(0, 0, 0, 0.25);
+  --pvx-pf-bank: #4a5b46;
+  --pvx-pf-shade: rgba(0, 0, 0, 0.34);
+  --pvx-pf-water: #35525d;
+  --pvx-pf-ripple: #7f9da7;
+  --pvx-pf-rail: #8d9399;
+}
+
+html[data-art='ink'] .pvx,
+html[data-art='ink'][data-theme='dark'] .pvx {
+  --pvx-pf-wall: var(--pvx-paper);
+  --pvx-pf-joint: var(--pvx-ink-soft);
+  --pvx-pf-bank: var(--pvx-paper);
+  --pvx-pf-shade: var(--pvx-wash);
+  --pvx-pf-water: var(--pvx-wash);
+  --pvx-pf-ripple: var(--pvx-ink);
+  --pvx-pf-rail: var(--pvx-ink);
+}
+
+html[data-art='print'] .pvx,
+html[data-art='print'][data-theme='dark'] .pvx {
+  --pvx-pf-wall: var(--pvx-paper);
+  --pvx-pf-joint: var(--pvx-ink-soft);
+  --pvx-pf-bank: var(--pvx-paper);
+  --pvx-pf-shade: transparent;
+  --pvx-pf-water: var(--pvx-paper);
+  --pvx-pf-ripple: var(--pvx-print-1);
+  --pvx-pf-rail: var(--pvx-print-1);
+}
+
+/* The original ground, where the road or the path has moved away from it. */
+.pvx .pf-ground { fill: none; stroke: var(--pvx-text); stroke-width: 1.5; stroke-dasharray: 9 4 2 4; }
+.pvx .pf-break { fill: none; stroke: var(--pvx-text); stroke-width: 1.25; stroke-linejoin: round; }
+.pvx .pf-sym { fill: none; stroke: var(--pvx-text); stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+/* A plate behind words that sit on the scene. */
+.pvx .pf-plate { fill: var(--pvx-text-bg); opacity: 0.92; }
+
+/* Railroad gates and lights in the Top down view (art/rail.ts). */
+.pvx .pvx-gate-up { fill: none; stroke: var(--pvx-text); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.pvx .pvx-gate { fill: var(--pvx-furn-sign); stroke: var(--pvx-glyph-stroke); stroke-width: 1; }
+.pvx .pvx-gate-stripe { fill: none; stroke: var(--pvx-lamp-rear); }
+html[data-art='ink'] .pvx .pvx-gate-stripe,
+html[data-art='print'] .pvx .pvx-gate-stripe { stroke: var(--pvx-ink); }
+.pvx .pvx-lamp { fill: var(--pvx-lamp-rear); stroke: var(--pvx-glyph-stroke); stroke-width: 1; }
+
+@media (forced-colors: active) {
+  .pvx .pf-ground,
+  .pvx .pf-break,
+  .pvx .pf-sym { stroke: CanvasText; }
+  .pvx .pf-plate { fill: Canvas; opacity: 1; }
+}

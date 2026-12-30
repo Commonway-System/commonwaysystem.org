@@ -40,6 +40,17 @@ export function plainCyclist(variant: CyclistVariant): string {
   return variant === 'child' ? `<g transform="scale(0.72)">${s}</g>` : s
 }
 
+/** A cyclist from the side, riding toward +x (`towardRight`) or -x. */
+export function plainCyclistSide(variant: CyclistVariant, towardRight: boolean): string {
+  const front = variant === 'cargo' ? 4.3 : 1.7
+  let s = `<circle class="g-line" cx="-1.7" cy="-1.1" r="1.1"/><circle class="g-line" cx="${front}" cy="${variant === 'cargo' ? -0.85 : -1.1}" r="${variant === 'cargo' ? 0.85 : 1.1}"/>`
+    + '<circle class="g" cx="0.45" cy="-5.6" r="0.45"/><path class="g-line" d="M-1.7 -1.1 L-0.7 -3 H1.1 M0.35 -5.15 L-0.7 -3.1 L0.1 -2 L-0.3 -0.6 M0.2 -4.7 L1.1 -3.4"/>'
+  s += variant === 'cargo' ? '<path class="g-line" d="M1.1 -3.4 L1.25 -0.8 H4.3"/><rect class="g" x="1.5" y="-2.3" width="2.1" height="1.5" rx="0.12"/>' : '<path class="g-line" d="M1.1 -3.4 L1.7 -1.1"/>'
+  if (variant === 'child')
+    s = `<g transform="scale(0.72)">${s}</g>`
+  return towardRight ? s : `<g transform="scale(-1 1)">${s}</g>`
+}
+
 export function plainVehicle(variant: VehicleVariant): string {
   if (variant === 'bus')
     return '<rect class="g" x="-4.25" y="-10.4" width="8.5" height="9.5" rx="0.6"/><rect class="g-line" x="-3.5" y="-9.6" width="7" height="3.2" rx="0.3"/><rect class="g-solid" x="-3.9" y="-0.95" width="1.2" height="0.95" rx="0.2"/><rect class="g-solid" x="2.7" y="-0.95" width="1.2" height="0.95" rx="0.2"/>'

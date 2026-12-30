@@ -9,6 +9,7 @@ llms: The place where a private driveway or parking entrance crosses the sidewal
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-dcc-09'
 
   const guidanceRows = [
     {
@@ -76,7 +77,7 @@ llms: The place where a private driveway or parking entrance crosses the sidewal
 
 The place where a private driveway or parking entrance crosses the sidewalk to reach the street. This page covers whether to have one and where it goes. [Curb Cut / Driveway Apron](/patterns/elements/curb-cut-driveway-apron/) <IdPill id="ELM-CCA-04" /> covers its shape.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 

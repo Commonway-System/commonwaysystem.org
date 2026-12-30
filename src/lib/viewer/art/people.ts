@@ -344,6 +344,44 @@ export function cyclist(seed: number, towardReader: boolean, variant: CyclistVar
   return variant === 'child' ? `<g transform="scale(0.72)">${s}</g>` : s
 }
 
+/** Length along the path, in feet, that each cyclist takes seen from the side. */
+export const CYCLIST_LENGTH: Record<CyclistVariant, number> = { commuter: 5.8, child: 4.2, cargo: 8.4 }
+
+/** A cyclist seen from the side, riding toward +x (`towardRight`) or -x: for drawings cut along a path. */
+export function cyclistSide(seed: number, towardRight: boolean, variant: CyclistVariant = 'commuter'): string {
+  const o = look(seed, RIDER)
+  const c = o.tone
+  const front = variant === 'cargo' ? 4.3 : 1.75
+  const wheel = (x: number, r: number) => `<circle cx="${x}" cy="${-r}" r="${r - 0.07}" style="fill:none;stroke:var(--pvx-${GEAR});stroke-width:0.14"/><circle cx="${x}" cy="${-r}" r="0.12" style="fill:var(--pvx-${GEAR})"/>`
+  let s = ellipse((front - 1.75) / 2, 0, (front + 3.6) / 2, 0.12, 'shadow')
+  s += wheel(-1.75, 1.12) + (variant === 'cargo' ? wheel(front, 0.85) : wheel(front, 1.12))
+  // Frame, saddle, fork and handlebar.
+  s += limb([[-1.75, -1.12], [-0.25, -0.98], [-0.72, -2.95], [-1.75, -1.12]], GEAR, 0.12)
+  s += limb([[-0.62, -2.6], [1.15, -2.75], [-0.25, -0.98]], GEAR, 0.12)
+  s += limb([[-1.0, -3.1], [-0.45, -3.1]], GEAR, 0.18)
+  if (variant === 'cargo') {
+    // The long front: a low beam to the small wheel, and a box with a child in it.
+    const kid = otherTone(c)
+    s += limb([[1.0, -3.4], [1.2, -0.9], [3.6, -0.75], [4.3, -0.85]], GEAR, 0.14)
+    s += rect(1.95, -2.75, 0.75, 1.1, kid, 'rx="0.2"') + ellipse(2.35, -3.1, 0.27, 0.33, kid) + path('M2.05 -3.1 Q2.05 -3.55 2.37 -3.55 Q2.68 -3.55 2.68 -3.1 Z', GEAR)
+    s += path('M1.4 -2.2 L3.7 -2.2 L3.4 -0.8 L1.5 -0.8 Z', GEAR)
+  }
+  else {
+    s += limb([[1.0, -3.45], [1.15, -2.75], [front, -1.12]], GEAR, 0.12)
+  }
+  s += limb([[0.85, -3.5], [1.3, -3.45]], GEAR, 0.13)
+  // The rider: far leg, near leg on the low pedal, torso leaning a little, arm to the bar, head and helmet.
+  s += limb([[-0.68, -3.25], [0.35, -2.55], [0.02, -1.45]], c, 0.34) + ellipse(0.16, -1.36, 0.24, 0.1, c)
+  s += limb([[-0.68, -3.25], [0.12, -2.05], [-0.42, -0.62]], c, 0.36) + ellipse(-0.27, -0.52, 0.25, 0.11, c)
+  s += path('M-0.98 -3.05 L-0.42 -3.0 L0.42 -4.6 Q0.5 -5.05 0.2 -5.15 Q-0.2 -5.2 -0.42 -4.75 Z', c)
+  s += limb([[0.18, -4.8], [0.5, -3.95], [1.08, -3.55]], c, 0.23)
+  s += limb([[0.2, -5.0], [0.36, -5.4]], c, 0.26) + ellipse(0.48, -5.72, 0.31, 0.38, c) + path('M0.76 -5.72 L0.87 -5.6 L0.76 -5.55 Z', c)
+  s += path('M0.08 -5.72 Q0.06 -6.28 0.48 -6.28 Q0.86 -6.26 0.9 -5.84 Z', GEAR)
+  if (variant === 'child')
+    s = `<g transform="scale(0.72)">${s}</g>`
+  return towardRight ? s : `<g transform="scale(-1 1)">${s}</g>`
+}
+
 /** A cyclist from above: 5.8 ft long (cargo bikes 8.5 ft). */
 export function cyclistTop(seed: number, towardReader: boolean, variant: CyclistVariant = 'commuter'): string {
   const o = look(seed, RIDER)

@@ -18,6 +18,11 @@
 //   4. Intersections: legs (each a segment list) plus a junction type.
 // Lengths are always stored in feet; the reader's ft/m choice is display only.
 
+import type { IntersectionConfig } from './junction/types'
+import type { ProfileConfig } from './profile/types'
+
+export type { IntersectionConfig, ProfileConfig }
+
 /** Pattern IDs of the Element patterns, e.g. "ELM-PBL-37". Not checked against the routes here. */
 export type ElementId = string
 
@@ -296,8 +301,22 @@ export interface CrossStreet {
   raised?: boolean
   /** Level crossings: a refuge island this many ft wide in the middle of the road. */
   refuge?: number
-  /** What the crossing carries: a road (default), or a walking and biking bridge or underpass. */
-  carries?: 'road' | 'path'
+  /**
+   * What the crossing carries: a road (default), a walking and biking bridge
+   * or underpass, or railroad tracks. A level 'rail' crossing draws itself
+   * from the strips it crosses: smooth panels wherever people walk, bike or
+   * drive, ballast and ties elsewhere, stop lines, detectable warnings on the
+   * walks, the X-and-two-R's marking, posts with flashing lights, and gates.
+   * Leave out `length`; `yields`, `raised` and `refuge` don't apply.
+   */
+  carries?: 'road' | 'path' | 'rail'
+  /** Rail: how many tracks (default 1), and how far apart their centers are, ft (default 14). */
+  tracks?: number
+  spacing?: number
+  /** Rail, level crossings: gates for drivers and bike lanes (default), for people walking too, or lights only. */
+  gates?: 'drivers' | 'everyone' | 'none'
+  /** Rail, level crossings: a train is passing, with the gates down and a car waiting each way where there's room behind the stop line. Otherwise a dashed line shows where each gate comes down. */
+  train?: boolean
 }
 
 export interface StreetFeature {
@@ -315,6 +334,8 @@ export interface StreetFeature {
    * accessibility guidelines require at curb ramps (PROWAG R205, R305).
    */
   detectableWarnings?: boolean
+  /** Crosswalks only: high-visibility bars (the default) or two lines, matching the junction plan's `marking`. */
+  marking?: 'bars' | 'lines'
   /**
    * Driveways only: the side of the street it serves (omit for both). Its
    * strips on that side, from the property line to the travel lanes, are
@@ -420,46 +441,10 @@ export interface StreetConfig {
 // ---------------------------------------------------------------------------
 // Layer 4: intersections
 
-export type JunctionType =
-  | 'uncontrolled'
-  | 'yield'
-  | 'two-way-stop'
-  | 'all-way-stop'
-  | 'signal'
-  | 'roundabout'
-  | 'mini-roundabout'
-  | 'protected-intersection'
-  | 'raised-junction'
+// The model and its comments live in junction/types.ts (top-down junctions)
+// and profile/types.ts (side views along a path that goes under or over).
 
-export interface IntersectionLeg {
-  id: string
-  /** Compass bearing of the leg leaving the junction, degrees (0 = north/up). */
-  bearing: number
-  street: StreetConfig
-  label?: string
-}
-
-export type JunctionDetailType = 'corner-radius' | 'crosswalk' | 'refuge-island' | 'signal-head' | 'protected-corner' | 'stop-line' | 'bike-box'
-
-export interface JunctionDetail {
-  type: JunctionDetailType
-  /** Which leg (or the corner after it, clockwise) it belongs to; omit for all. */
-  leg?: string
-  /** A size where it has one (corner radius in feet). */
-  value?: number
-  elementId?: ElementId
-  label?: string
-  cite?: number[]
-}
-
-export interface IntersectionConfig {
-  kind: 'intersection'
-  junction: JunctionType
-  legs: IntersectionLeg[]
-  details?: JunctionDetail[]
-}
-
-export type Configuration = StreetConfig | IntersectionConfig
+export type Configuration = StreetConfig | IntersectionConfig | ProfileConfig
 
 // ---------------------------------------------------------------------------
 // Facets: other ways the same configuration can vary (on-street parking,
@@ -514,7 +499,12 @@ export interface ConfigEntry {
    * only form a screen reader, the text-only page and the markdown copy get.
    */
   description: string
+  /** What the top-down view draws (and, on street pages, every view). */
   config?: Configuration
+  /** Intersection pages: the street the cross-section view cuts, at its crossing. Omit to cut `config`. */
+  section?: StreetConfig
+  /** Under- and overpasses: the side view along the path, for a view of kind 'profile'. */
+  profile?: ProfileConfig
   /** Overrides CONFIG_LABELS[id]. */
   label?: string
   /** Overrides the short name on the ladder button when `label` is set (the full label stays the tooltip). */
@@ -529,7 +519,7 @@ export interface ConfigEntry {
   when?: Record<string, string>
 }
 
-export type ViewKind = 'cross-section' | 'plan' | 'perspective' | 'intersection-plan' | 'image'
+export type ViewKind = 'cross-section' | 'plan' | 'perspective' | 'intersection-plan' | 'profile' | 'image'
 
 export interface ViewSpec {
   /** Used in the URL (?view=plan), so keep it short and stable. */

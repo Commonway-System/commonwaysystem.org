@@ -10,6 +10,7 @@ llms: A roundabout with two or more lanes where drivers pick their lane before t
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-trb-02'
 
   const silent = { summary: 'Not specified.', content: ['Its roundabout page does not cover turbo-roundabouts.', { cite: 6 }] }
   const cityGap = { summary: 'Not researched.', content: [{ note: 'No city guide covering turbo-roundabouts was found.' }] }
@@ -65,7 +66,7 @@ llms: A roundabout with two or more lanes where drivers pick their lane before t
 
 A roundabout with two or more lanes where drivers pick their lane before they enter and low dividers keep them in it. It is the better form where one lane can't do the job.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 

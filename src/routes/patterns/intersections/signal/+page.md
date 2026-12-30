@@ -9,6 +9,7 @@ llms: An intersection where red, yellow and green lights take turns letting peop
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-sig-03'
 
   const guidanceRows = [
     {
@@ -64,7 +65,7 @@ llms: An intersection where red, yellow and green lights take turns letting peop
     {
       label: 'Separate green for biking',
       cells: [
-        { summary: 'A separate or head-start phase where turns are heavy.', content: ['A separate phase above about 2.5 right turns or 2 left turns a cycle across a one-way bike lane, or 2 right and 1 left across a two-way one. That is about 100 to 150 right-turning cars an hour. It comes up automatically.'] },
+        { summary: 'A separate phase where turns are heavy, a head start elsewhere.', content: ['A separate phase above about 2.5 right turns or 2 left turns a cycle across a one-way bike lane, or 2 right and 1 left across a two-way one. That is about 100 to 150 right-turning cars an hour. It comes up automatically. Below those counts, a head start for bikes is enough. On a less busy Arterial, the outer lane turns right only, so turning cars can wait. On a busier one, a short right-turn pocket keeps both through lanes but makes the crossing about 10 ft longer.'] },
         { summary: 'No turn count.', content: ['No count. A green bike light must never show while a car movement that crosses it is allowed, turns on red included.', { cite: 2 }] },
         { summary: 'The same counts.', content: ['Above about 2.5 right turns a cycle across a one-way bikeway, or 2 across a two-way one. Above 2 left turns a cycle across one opposing lane, or 1 with a two-way bikeway.', { cite: 14 }] },
         { summary: 'Not specified.', content: ['No count in the city guides read.', { cite: 9 }, { cite: 13 }] },
@@ -76,7 +77,7 @@ llms: An intersection where red, yellow and green lights take turns letting peop
 
 An intersection where red, yellow and green lights take turns letting people through. It is a last resort in the Commonway System, and needs written reasons why a roundabout won't work.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -190,3 +191,6 @@ The Insurance Institute for Highway Safety suggests two fixes.<Citation index={2
 21. <span id="ref-21"></span><EvidenceChip tier="evidence" /> [Wang, Q. et al., "Exploring the Influencing Factors and Formation of the Blind Zone of a Semitrailer Truck in a Right-Turn Collision," *Sustainability* 14(16), 9805 (2022).](https://doi.org/10.3390/su14169805)
 22. <span id="ref-22"></span><EvidenceChip tier="evidence" /> [Insurance Institute for Highway Safety, "Vehicles with big blind zones spell danger to pedestrians during left turns" (November 19, 2025).](https://www.iihs.org/news/detail/vehicles-with-big-blind-zones-spell-danger-to-pedestrians-during-left-turns)
 23. <span id="ref-23"></span><EvidenceChip tier="legal" /> [NACTO, *Urban Street Design Guide*, "Coordinated Signal Timing."](https://nacto.org/publication/urban-street-design-guide/intersection-design-elements/traffic-signals/coordinated-signal-timing/)
+24. <span id="ref-24"></span><EvidenceChip tier="precedent" /> [Montgomery County (Maryland) Planning, *Complete Streets Design Guide*, Version 1.2 (2024), Sections 6.3, 6.9 to 6.13 (city guide).](https://montgomeryplanning.org/wp-content/uploads/2024/05/Montgomery-County-Complete-Streets-Design-Guide_v1.2.pdf)
+25. <span id="ref-25"></span><EvidenceChip tier="precedent" /> [Montgomery County (Maryland) Planning, *Bicycle Facility Design Toolkit* (May 2018), page 23.](https://montgomeryplanning.org/wp-content/uploads/2018/05/Appendix-B-PB-Final-5.3.18.pdf)
+26. <span id="ref-26"></span><EvidenceChip tier="precedent" /> [City of Raleigh, Unified Development Ordinance, Section 8.5.6, "Avenue 4-Lane, Divided" (city code).](https://udo.raleighnc.gov/sec-856-major-streets)

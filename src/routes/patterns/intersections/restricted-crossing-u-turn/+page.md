@@ -9,6 +9,7 @@ llms: "An intersection on a divided highway where side road drivers can't go str
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-rcu-13'
 
   const guidanceRows = [
     {
@@ -18,7 +19,7 @@ llms: "An intersection on a divided highway where side road drivers can't go str
         { summary: 'Divided highways with light side road traffic.', content: ['High-speed divided highways where the side road brings less than about a fifth of the traffic.', { cite: 1 }, ' Texas adds rural four-lane highways, and says it may not suit a side road with many left turns or a spot with several private driveways.', { cite: 2 }] },
         { summary: 'Compact intersections; one-lane roundabouts preferred.', content: ['Intersections as compact as possible.', { cite: 3 }, ' A one-lane roundabout is preferred even where forecasts suggest more lanes.', { cite: 4 }, ' The pages read don\'t cover this design.'] },
         { summary: 'City guide, Detroit: not specified.', content: ['Detroit\'s street guide doesn\'t cover this design.', { cite: 5 }] },
-        { summary: 'Roundabout preferred where two main streets meet.', content: ['A roundabout is preferred where two distributor roads meet, then a priority intersection or a signal.', { cite: 6 }, ' The guide doesn\'t cover this design.'] },
+        { summary: 'Roundabout between main streets; no connection on through roads.', content: ['A roundabout is preferred where two distributor roads meet, then a priority intersection or a signal.', { cite: 6 }, ' A 1997 study for regional through roads would instead replace a street-level junction with a crossing over or under and no connection, for people walking and biking and for farm traffic.', { cite: 17 }, ' Neither covers this design.'] },
       ],
     },
     {
@@ -44,7 +45,7 @@ llms: "An intersection on a divided highway where side road drivers can't go str
     {
       label: 'Crossing on foot',
       cells: [
-        { summary: 'Straight across, with an island at least 8 ft wide.', content: ['A straight crossing with a refuge island at least 8 ft wide, and treatments chosen by speed and lanes. At 40 mph or more that means a red light, a roundabout or an underpass. See ', { href: '/patterns/intersections/midblock-crossing/', label: 'Midblock Crossing' }, '.'] },
+        { summary: 'An underpass beside the side road.', content: ['At 40 mph or more a crossing needs a red light, a roundabout or an underpass, so these roads get an underpass beside the side road. On a slower road, a straight crossing with a refuge island at least 8 ft wide may do. See ', { href: '/patterns/intersections/midblock-crossing/', label: 'Midblock Crossing' }, '.'] },
         { summary: 'Usually one long diagonal.', content: ['The usual crossing is a diagonal through the median, longer than an ordinary one, and it links only one pair of opposite corners.', { cite: 1 }, ' Texas says the design suits places where few people cross the main road.', { cite: 2 }] },
         { summary: 'Islands 8 to 10 ft wide; nobody stranded.', content: ['Islands 8 to 10 ft wide by preference and 6 ft at least.', { cite: 10 }, ' Signals timed so that people don\'t get stuck in the median.', { cite: 8 }] },
         { summary: 'City guide, Detroit: islands 8 to 10 ft wide.', content: ['Detroit: islands wherever there is more than one lane each way or a crossing over 40 ft long. They are 6 ft wide at least, and 8 to 10 ft for comfort.', { cite: 5 }] },
@@ -54,7 +55,7 @@ llms: "An intersection on a divided highway where side road drivers can't go str
     {
       label: 'Biking',
       cells: [
-        { summary: 'A separate path through the median.', content: ['Riders crossing the main road get a path through the median with its own crossings. They are never sent into the U-turn opening. See ', { href: '/patterns/intersections/protected-intersection/', label: 'Protected Intersection' }, '.'] },
+        { summary: 'A separate way under the road.', content: ['Riders crossing the main road share the underpass with people walking. They are never sent into the U-turn opening. See ', { href: '/patterns/intersections/grade-separated-walk-bike-crossing/', label: 'Grade-Separated Walk and Bike Crossing' }, '.'] },
         { summary: 'Cross as a pedestrian.', content: ['Texas prefers that side road riders cross as people walking do.', { cite: 2 }, ' North Carolina designed a 10 ft shared path through the median at one site.', { cite: 1 }] },
         { summary: 'A protected or dedicated intersection.', content: ['Protected or dedicated intersections at every major intersection with signals on a bike route.', { cite: 11 }] },
         { summary: 'City guide, Detroit: corner islands or two-step turn boxes.', content: ['Detroit: a protected intersection with corner islands. Where that can\'t be built, two-stage turn boxes.', { cite: 5 }] },
@@ -66,7 +67,7 @@ llms: "An intersection on a divided highway where side road drivers can't go str
 
 An intersection on a divided highway where side road drivers can't go straight across or turn left: they turn right, then make a U-turn through an opening in the median. Also called a J-turn, a superstreet or a reduced conflict intersection.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -172,3 +173,4 @@ A fire engine on the side road takes the long way around too. FHWA says the desi
 14. <span id="ref-14"></span><EvidenceChip tier="evidence" /> [Federal Highway Administration, *Field Evaluation of a Restricted Crossing U-Turn Intersection*, FHWA-HRT-11-067 (June 2012), PDF pages 3, 47 and 50.](https://www.fhwa.dot.gov/publications/research/safety/hsis/11067/11067.pdf)
 15. <span id="ref-15"></span><EvidenceChip tier="evidence" /> [Kentucky Transportation Cabinet, "Reduced Conflict U-Turn," SAFERoads Solutions, before-and-after crash counts.](https://transportation.ky.gov/saferoadsolutions/Pages/RCUT.aspx)
 16. <span id="ref-16"></span><EvidenceChip tier="evidence" /> [Federal Highway Administration, *Safety Evaluation of Signalized Restricted Crossing U-Turn Intersections*, FHWA-HRT-17-082 (December 2017), PDF pages 9, 42, 47 and 55.](https://www.fhwa.dot.gov/publications/research/safety/17082/17082.pdf)
+17. <span id="ref-17"></span><EvidenceChip tier="precedent" /> [DHV Milieu en Infrastructuur for Rijkswaterstaat, *Regionale stroomwegen: Verkenning duurzaam veilige inrichting* (November 1997), PDF pages 22 and 23 (in Dutch).](https://open.rijkswaterstaat.nl/publish/pages/86510/verkenning_duurzaam_veilige_409195.pdf)

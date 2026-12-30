@@ -10,6 +10,7 @@ llms: A circular intersection where drivers slow down, yield on the way in and t
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-rab-01'
 
   const guidanceRows = [
     {
@@ -87,7 +88,7 @@ llms: A circular intersection where drivers slow down, yield on the way in and t
 
 A circular intersection where drivers slow down, yield on the way in and travel one way around a center island. It is the default where two Collector or Arterial streets meet.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -200,3 +201,4 @@ Size the circle for trucks that really use the street, from vehicle counts. Larg
 20. <span id="ref-20"></span><EvidenceChip tier="evidence" /> [CMF Clearinghouse, countermeasure 137, "Install raised pedestrian crosswalks" (Elvik and Vaa, 2004).](https://cmfclearinghouse.fhwa.dot.gov/detail.php?facid=137) The original study was not read.
 21. <span id="ref-21"></span><EvidenceChip tier="legal" /> [Wisconsin Department of Transportation, *Facilities Development Manual*, FDM 11-25, on the costs of larger intersections.](https://wisconsindot.gov/rdwy/fdm/fd-11-25.pdf)
 22. <span id="ref-22"></span><EvidenceChip tier="legal" /> [Washington State Department of Transportation, *Design Manual*, Chapter 1300, "Intersection Control Evaluation," Section 1300.05.](https://wsdot.wa.gov/publications/manuals/fulltext/m22-01/1300.pdf)
+23. <span id="ref-23"></span><EvidenceChip tier="precedent" /> [Montgomery County (Maryland) Planning Department and Department of Transportation, *Complete Streets Design Guide*, Version 1.2 (2024), Chapter 6.](https://montgomeryplanning.org/wp-content/uploads/2024/05/Montgomery-County-Complete-Streets-Design-Guide_v1.2.pdf)

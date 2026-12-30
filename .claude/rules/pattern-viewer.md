@@ -3,13 +3,13 @@ paths:
   - "src/lib/viewer/**"
   - "src/lib/data/street-configs/**"
   - "src/lib/theme/components/PatternViewer*.svelte"
-  - "src/lib/theme/styles/viewer.css"
+  - "src/lib/theme/styles/viewer*.css"
   - "scripts/import-streetmix.mjs"
 ---
 
 # Pattern viewer
 
-**Every Local, Collector, Arterial and Freeway pattern is drawn (2026.12.30),** in five versions (Stroad has two on purpose). Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
+**Every Local, Collector, Arterial, Freeway and Intersections & Crossings pattern is drawn (2026.12.30).** Streets have five versions (Stroad two, on purpose); intersections have only the versions a source gives a real layout for. Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
 
 **Parts added for the last 20 (the comments in `types.ts` are the manual):**
 - Strips `platform`, `shared-zone` and `path` (who is on them: `mix`; `mix: []` draws nobody), `verge`, `ditch`, `divider` (give it a `label`), `shoulder` (`variant: 'inside'`, `rumble`), `transit-lane` with `variant: 'rail'`. A `path` whose `mix` is only cyclists is bike space in the zone band.
@@ -17,7 +17,16 @@ paths:
 - Config: `curbless`, `turnaround` (a circle, or a T-shaped hammerhead with `bar` and `corner`), `undrawn: [left, right]` for right of way too wide to draw. Frontage `woods` and `field`.
 - A `detectable-edge` strip is drawn as ribs, never domes (a decision). Don't cut a section on a `cross-street`.
 - Streets under about 26 ft stop growing at 24 px a foot (`WIDEST_SCALE`) and sit in the middle. Many "What changed" numbers on a phone stagger in two rows.
-- **Can't be drawn:** bends, ramps, interchanges, roundabouts, gates, U-turn openings, rows of square-on parking, a broken yellow center line, a mailbox, a barrier attendant.
+- **A street drawing can't show** bends, ramps, interchanges, roundabouts or U-turn openings (use a junction config, next section), rows of square-on parking, a broken yellow center line, a mailbox, a barrier attendant.
+
+**Junctions and side views (2026.12.30).** Two more renderers sit beside the street ones. Design: `docs/review/patterns/viewer-inputs/junctions/ENGINE.md`; brief and settled questions: `BUILD.md` there; the types' comments are the manual.
+- `intersection-plan` view: `src/lib/viewer/junction/`, `PatternViewerJunction.svelte`, `viewer-junction.css`. A config is `form: 'legs'` (two streets' own segment lists), `'circle'` (one-lane, turbo, teardrop) or `'layout'` (ribbons, for the big ones). `trips` are the numbered arrows, `break` the zigzags.
+- `profile` view: `src/lib/viewer/profile/`, `PatternViewerProfile.svelte`, `viewer-profile.css`: a side view along a path under or over a road.
+- A `ConfigEntry` has `config` (the first view), `section` (the StreetConfig its cross-section cuts, along the crosswalk) and `profile`. `entryForView()` in `state.ts` hands each view its own, and `diffEntries()` in `diff.ts` picks the matching "What changed". Keep junction and profile imports out of `geometry.ts`: the homepage loads it.
+- **The slice must agree with the plan:** every bike path a walker crosses, the same crossing distance, no trees in the walking line, and `marking: 'lines'` on the crosswalk where the plan has two-line crosswalks. Review caught all four.
+- Take leg widths from the street configs (`col-def-01.ts`, `art-def-01.ts` and so on), never typed again.
+- A rail line crossing a street drawing: `cross-street` with `crossStreet: { carries: 'rail', gates }`.
+- Dutch versions color every bike path red, the ring round a roundabout included.
 
 **The five versions of those seven streets** come from `docs/review/patterns/viewer-inputs/` (one file per version, plus `BRIEF.md` and `BUILD.md`, with questions for Kevin at the end of each). Use the same method for the next street: a state standard for the baseline, a city guide for Complete Streets, a published Dutch drawing, and where nothing matches, the closest related street, named as a substitute in the description. A rung can carry its own `label` and `shortLabel` ("Danish" on One-Way Street).
 

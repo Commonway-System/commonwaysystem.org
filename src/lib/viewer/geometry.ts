@@ -3,7 +3,7 @@
 // "what changed" comparison. Pure functions, no DOM, so they run during
 // prerendering too.
 import { formatLength } from './state.js'
-import type { BayUse, Change, ConfigEntry, CurbBay, FeatureType, ItemType, Level, Marking, Segment, SegmentType, ShapeOverride, StreetConfig, StreetFeature, Surface, Units } from './types.js'
+import type { BayUse, Change, CurbBay, FeatureType, ItemType, Level, Marking, Segment, SegmentType, ShapeOverride, StreetConfig, StreetFeature, Surface, Units } from './types.js'
 
 export const SEGMENT_LABELS: Record<SegmentType, string> = {
   'sidewalk': 'Sidewalk',
@@ -280,9 +280,13 @@ export function onWalkway(features: StreetFeature[] | undefined, at: number): bo
 
 /** A cross street's edges, ft along the street. */
 export function crossStreetSpan(f: StreetFeature): [number, number] {
-  const half = (f.length ?? 24) / 2
+  const cs = f.crossStreet
+  const half = (f.length ?? (cs?.carries === 'rail' ? ((cs.tracks ?? 1) - 1) * (cs.spacing ?? 14) + 12 : 24)) / 2
   return [f.at - half, f.at + half]
 }
+
+/** A feature's name: its own label, or its type's. */
+export const featureLabel = (f: StreetFeature): string => f.label ?? (f.crossStreet?.carries === 'rail' ? 'Railroad crossing' : FEATURE_LABELS[f.type])
 
 /** Whether a spot along the street is on a cross street (or within `clear` ft of one); one passing underneath doesn't count. */
 export function onCrossStreet(features: StreetFeature[] | undefined, at: number, clear = 0): boolean {
@@ -541,7 +545,7 @@ export function diffStreets(current: StreetConfig, previous: StreetConfig, units
   if (Math.abs(was - now) > 0.05)
     raw.push({ kind: 'changed', text: `Right of way: ${len(was)} to ${len(now)}` })
 
-  compareMarks(current.features ?? [], previous.features ?? [], f => f.label ?? FEATURE_LABELS[f.type], (a, b) => JSON.stringify(a) === JSON.stringify(b))
+  compareMarks(current.features ?? [], previous.features ?? [], featureLabel, (a, b) => JSON.stringify(a) === JSON.stringify(b))
   compareMarks(current.overrides ?? [], previous.overrides ?? [], o => o.label ?? OVERRIDE_LABELS[o.type], (a, b) => JSON.stringify(a) === JSON.stringify(b))
 
   const changes: Change[] = []
@@ -614,13 +618,6 @@ function placeOf(segments: Segment[], id: string): string {
   if (center > total / 2)
     pair.reverse()
   return `between ${pair[0]} and ${pair[1]}`
-}
-
-/** Changes between two entries, or none when either isn't a street (intersections compare later). */
-export function diffEntries(current: ConfigEntry | undefined, previous: ConfigEntry | undefined, units: Units): Change[] {
-  if (current?.config?.kind !== 'street' || previous?.config?.kind !== 'street')
-    return []
-  return diffStreets(current.config, previous.config, units)
 }
 
 /**

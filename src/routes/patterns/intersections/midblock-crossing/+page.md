@@ -9,6 +9,7 @@ llms: A marked place to cross the street between intersections, used where the n
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-mpc-08'
 
   const guidanceRows = [
     {
@@ -86,7 +87,7 @@ llms: A marked place to cross the street between intersections, used where the n
 
 A marked place to cross the street between intersections, used where the next safe crossing is too far away to walk to. What it needs depends on the street's speed, lanes and traffic.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -196,3 +197,5 @@ The study couldn't say how the results change with lanes, traffic or speed. None
 9. <span id="ref-9"></span><EvidenceChip tier="evidence" /> [Zegeer, C. et al., *Safety Effects of Marked Versus Unmarked Crosswalks at Uncontrolled Locations: Final Report and Recommended Guidelines*, FHWA-HRT-04-100 (2005).](https://www.fhwa.dot.gov/publications/research/safety/04100/04100.pdf)
 10. <span id="ref-10"></span><EvidenceChip tier="evidence" /> [FHWA, "Evaluating Pedestrian Safety Countermeasures," *Public Roads* (March/April 2011), as reprinted by Cañon City, Colorado.](https://canoncity.org/DocumentCenter/View/519/Evaluating-Pedestrian-Safety-Countermeasures-PDF)
 11. <span id="ref-11"></span><EvidenceChip tier="evidence" /> [Zegeer, C. et al., *Development of Crash Modification Factors for Uncontrolled Pedestrian Crossing Treatments*, NCHRP Research Report 841 (2017), as recorded in FHWA's CMF Clearinghouse, study 487.](https://cmfclearinghouse.fhwa.dot.gov/study_detail.php?stid=487) The report itself was not read.
+12. <span id="ref-12"></span><EvidenceChip tier="legal" /> [PROWAG (U.S. Access Board guideline, 2023; law today for transit stops and federal property, not yet for ordinary streets), Section R205, detectable warning surfaces, and Section R305.1.4, their size.](https://www.access-board.gov/prowag/complete.html)
+13. <span id="ref-13"></span><EvidenceChip tier="evidence" /> [FHWA, *Informational Report on Lighting Design for Midblock Crosswalks*, FHWA-HRT-08-053 (2008).](https://www.fhwa.dot.gov/publications/research/safety/08053/08053.pdf)

@@ -9,6 +9,7 @@ llms: "A place where a street, sidewalk or path crosses railroad tracks at the s
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/int-rgc-15'
 
   const guidanceRows = [
     {
@@ -76,7 +77,7 @@ llms: "A place where a street, sidewalk or path crosses railroad tracks at the s
 
 A place where a street, sidewalk or path crosses railroad tracks at the same level.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
 
 <RelatedMedia id={fm.patternId} />
 

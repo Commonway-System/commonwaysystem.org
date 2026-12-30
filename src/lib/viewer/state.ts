@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store'
-import type { ArtStyle, CompareTarget, ConfigEntry, ConfigId, Facet, Units, ViewerData } from './types.js'
+import type { ArtStyle, CompareTarget, ConfigEntry, ConfigId, Facet, Units, ViewerData, ViewKind } from './types.js'
 import { REFERENCES, RETROFIT_STATES, RUNGS } from './types.js'
 
 // ---------------------------------------------------------------------------
@@ -203,4 +203,15 @@ export function writeUrlState(url: URL, state: ViewerUrlState, defaults: ViewerU
   for (const [k, v] of Object.entries(state.facets))
     set(k, v, defaults.facets[k])
   return next
+}
+
+/** The entry as one view draws it: `config` becomes its section or profile where the view asks for one. */
+export function entryForView(entry: ConfigEntry | undefined, kind: ViewKind): ConfigEntry | undefined {
+  if (!entry)
+    return undefined
+  if (kind === 'cross-section' && entry.section)
+    return { ...entry, config: entry.section }
+  if (kind === 'profile')
+    return { ...entry, config: entry.profile }
+  return entry
 }
