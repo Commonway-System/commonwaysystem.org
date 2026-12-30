@@ -74,9 +74,13 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, 2026.12.30:** everything up to commit `f1d4581` is published (v2026.12.30). The drawings for all street patterns are finished on local `main`, **not pushed**. Work not listed here is in the Roadmap (`src/lib/data/roadmap.ts`).
+**Status, end of 2026.12.30:** published up to commit `f1d4581` (v2026.12.30). Local `main` is ahead of `origin/main` with the finished street drawings and Kevin's answers after them: committed, **not pushed**. No other branch or worktree is waiting.
 
-**Pattern viewers:** every Local, Collector, Arterial and Freeway pattern is drawn, in five versions (Stroad in two, on purpose), and all seven Collectors have guidance tables. What Kevin still has to decide is at the end of `docs/engineering/known-gaps.md`. How it was done: `docs/engineering/history.md`, "Pattern viewer build-out".
+**When Kevin says publish:** those commits' changelog lines sit in the 2026.12.30 entry of `releases.ts`, which is already partly live. If the push is on a later day, move only the unpublished lines (`git diff f1d4581 -- src/lib/data/releases.ts`) to a new entry with that day's date.
+
+**Pattern viewers:** every Local, Collector, Arterial and Freeway pattern is drawn, in five versions (Stroad in two, on purpose), and all seven Collectors have guidance tables. How it was done: `docs/engineering/history.md`, "Pattern viewer build-out".
+
+**Possible next pieces, for Kevin to choose:** guidance tables for Grade-Separated Walk and Bike Crossing and Walk and Bike Overpass (Roadmap 36, two pages left); drawings for Networks, Corridors, Intersections & Crossings, Facilities, Elements and the other Retrofits (Roadmap 24); a Bike Highway picture that isn't a rail-trail (end of `docs/engineering/known-gaps.md`).
 
 **Pattern pages outside the Collectors:** finished and published (all 105). Small leftovers are in `docs/engineering/pattern-research.md`. Waiting on Kevin: a new Yield Street picture (`docs/review/patterns/yield-street-picture.md`).
 
