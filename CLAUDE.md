@@ -29,7 +29,7 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 - **pnpm, not npm**, for any dependency change. `ERR_PNPM_IGNORED_BUILDS` is fixed in `pnpm-workspace.yaml`'s `allowBuilds:`. Details: `docs/engineering/architecture.md`.
 - **No test suite, no lint.** `pnpm run check` is the only automated check; it passes with zero errors and zero warnings as of 2026.11.10, so any error is new. It doesn't catch visual regressions or broken internal links: run a real `pnpm run build` (adapter-static `strict: true` fails on any dead `#id` or route) after adding cross-linked pages.
-- **To verify without publishing,** run the build's steps without the version stamp, so `package.json` stays clean: `pnpm exec vite build && node scripts/generate-text-pages.mjs && node scripts/generate-agent-files.mjs && node scripts/build-search-index.mjs && node scripts/make-thumbs.mjs --check`. Use the real `pnpm run build` only on the day of a push.
+- **To verify without publishing,** run the build's steps without the version stamp, so `package.json` stays clean: `pnpm exec vite build && node scripts/generate-text-pages.mjs && node scripts/generate-agent-files.mjs && node scripts/build-search-index.mjs && node scripts/make-thumbs.mjs --check`. Use the real `pnpm run build` only on the day of a push. **Never run `pnpm run check` and `pnpm run build` at the same time:** after the version stamp both reinstall packages, collide, and the build fails (2026.12.30; `pnpm install` fixes it).
 - **Passing checks are not proof for interactive pages.** Check, build and axe all passed on 2026.11.10 with the search page stuck in an endless URL loop. After a dependency upgrade or any change to navigation or URL-synced state, run `clicks.mjs` as well.
 - `qa.mjs` borrows puppeteer-core and axe-core from `/Users/kevinyoung/Documents/pro-how-com/scripts/qa/node_modules` and runs light and dark at 1280 and 375 by default. Lighthouse recipe and caveats: `docs/engineering/accessibility.md`.
 - `pnpm run build` stops the dev server; `preview_start` again before browser checks. The shell is zsh: quote separators (`echo "---"`), no `timeout`, unmatched globs abort the command.
@@ -74,9 +74,11 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Pattern pages outside the Collectors:** all 105 match the locked decisions (rewritten 2026.12.29). The Retrofit and Collector pages that conflicted with a decision are fixed too. Kevin answered all 25 open questions on 2026.12.29 (`docs/review/patterns/rewrites/questions-for-kevin.md`). Waiting: his new Yield Street picture (`docs/review/patterns/yield-street-picture.md`).
+**Status, 2026.12.30:** everything up to commit `f1d4581` is published (v2026.12.30). Work not listed here is in the Roadmap (`src/lib/data/roadmap.ts`).
 
-**Collector build-out, waiting:** four Collector patterns are researched and waiting to be built, **starting with Collector Transit** (Downtown Thoroughfare is done). Read `docs/engineering/collector-buildout.md` first, from "Collector Transit: start here": status, steps, open decisions, what worked last time, viewer gaps, and corrections waiting on live pages. The research is in `docs/review/collectors/`.
+**Next: Collector Transit (COL-CTR-05),** the first of four Collector patterns researched and waiting to be built. Start at "Collector Transit: start here" in `docs/engineering/collector-buildout.md`: status, steps, what is already decided, what to ask Kevin, viewer gaps, and corrections waiting on live pages. The research is in `docs/review/collectors/`.
+
+**Pattern pages outside the Collectors:** finished and published (all 105). Small leftovers are in `docs/engineering/pattern-research.md`. Waiting on Kevin: a new Yield Street picture (`docs/review/patterns/yield-street-picture.md`).
 
 Before editing any rewritten pattern page, read `docs/engineering/pattern-research.md`, the page's notes in `docs/review/patterns/notes/<PATTERN-ID>.md` and its log in `docs/review/patterns/rewrites/`, and recheck a figure at its source before publishing it.
 
@@ -99,7 +101,7 @@ Locked decisions and source rules: `docs/decisions.md` (imported above). Open it
 - `website-audit.md`: the specification.website audit, headers and CSP, no cookies or consent banner, head metadata, endpoints, robots policy, 404, performance, schemamap/OKF/AI catalog, Cloudflare settings.
 - `google-analytics-rollback.md`: how to switch back from Umami to Google Analytics and the cookie banner (removed 2026.12.06), if Kevin ever asks.
 - `collector-buildout.md`: the handoff for the remaining Collector guidance tables and Pattern viewers (remove when done).
-- `pattern-research.md`: the handoff for the patterns outside the Collectors, researched and rewritten: files, what is left, what to recheck.
+- `pattern-research.md`: the patterns outside the Collectors, finished and published: where the research and logs are, small leftovers, what was never confirmed.
 - `known-gaps.md`: deliberately unresolved items; raise them with Kevin rather than deciding.
 - `conventions.md`: working conventions in full.
 - `history.md`: dated session notes and past ticket lessons, including the old Roadmap sync note.

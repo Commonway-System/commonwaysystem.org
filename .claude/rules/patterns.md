@@ -9,7 +9,7 @@ paths:
 
 # Pattern pages
 
-**Rewritten 2026.12.29:** all 105 patterns outside the Collectors match the decisions in `docs/decisions.md`. Before editing one, read its entry in `docs/review/patterns/rewrites/` (what was rechecked, corrected, dropped) and its notes in `docs/review/patterns/notes/<PATTERN-ID>.md`. `python3 docs/review/patterns/rewrites/lint.py <page files>` checks citations, length and wording. Handoff: `docs/engineering/pattern-research.md`.
+**Rewritten 2026.12.29, published 2026.12.30:** all 105 patterns outside the Collectors match the decisions in `docs/decisions.md`. Before editing one, read its entry in `docs/review/patterns/rewrites/` (what was rechecked, corrected, dropped) and its notes in `docs/review/patterns/notes/<PATTERN-ID>.md`. `python3 docs/review/patterns/rewrites/lint.py <page files>` checks citations, length and wording. Handoff: `docs/engineering/pattern-research.md`.
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 

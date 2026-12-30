@@ -2,7 +2,7 @@
 
 The handoff for finishing the seven Collector patterns. Research was done on 2026.12.26; the pages are next. Update the status table as each page ships, and move this file's contents to `history.md` when all seven are done.
 
-**Git:** the 2026.12.26 work (Bike Highway rename and redirect, research notes, the Downtown Thoroughfare build, docs) is committed locally on `main` and was not pushed. Check `git log origin/main..HEAD`. The 2026.12.26 changelog entry has to move to the publish date.
+**Published:** everything done so far, Downtown Thoroughfare and the Bike Highway rename included, went live on 2026.12.30.
 
 **Shared decisions:** all 161 pattern decisions were locked on 2026.12.29, and several also cover Collectors. Before building, read them in `docs/decisions.md`: the bike lane beside a boarding island (D18), bus thresholds (D33), bike lane protection (D135) and boarding island width (D142). They override older proposals in this file and in the Collector research.
 
@@ -45,19 +45,38 @@ In `docs/decisions.md`, dated 2026-12-26: Downtown Thoroughfare is 20 mph; two-w
 
 **Not on the pages yet:** the 20 and 15 mph rider speeds aren't stated on the two trail pages.
 
+**Settled on 2026.12.29 and newer than the notes' section 11** (don't ask again):
+
+- Bike Highway and Multi-Use Trail: distance from the road beside them, one table in `docs/decisions.md`; underpass or bike bridge above 25,000 vehicles a day; posts across a path.
+- Multi-Use Trail 2: separate walkers and riders above 300 people in the busiest hour, about 200 where half or more walk. Trails beside or across railroads.
+- Rural 11: mini-roundabouts at 30 mph at most. Already on the page, along with the path distances and the rumble strip rule.
+
 ## Collector Transit: start here
 
 **Kevin's intent (2026-12-29):** the page shows what a Collector looks like when it has transit. It is not a step on an upgrade ladder. Any bus or volume number is secondary guidance (`docs/decisions.md`).
 
-The page today is a stub: no table, no drawings, one reference that doesn't support its sentence (section 8 of the notes). Open decisions, from section 11 of its notes, with the notes' recommendations:
+The page today is a stub: no table, no drawings, one reference that doesn't support its sentence (section 8 of the notes).
 
-- **The first question is already answered:** no Kennisbank figures ([S17]); CROW's GOW30 guide ([S8]) is allowed from Amersfoort's copy.
-- 1: 11 ft lanes, against 10 ft on Default. Downtown Thoroughfare already allows 11 ft as an exception on frequent bus routes.
-- 2 and 3: buses in mixed traffic by default; bus lanes from about 15 buses in the peak hour plus measured delay.
-- 4 to 6: an in-lane boarding island 10 ft wide (8 ft minimum) as the default stop, saying what blind and low-vision riders' groups object to; stops where riders step into the bike lane highly discouraged; the 7 ft bike lane narrowing to 5 ft beside an island, which is **an exception to a locked decision**.
-- 7 and 8: near-side stops at one-lane signals; roundabout-first kept on bus routes, or not. Kevin's downtown answer (a protected intersection with a signal at tight corners with frequent buses) bears on this but was locked for Downtown Thoroughfare only, so ask.
-- 9 to 11: transit stays first in the modal order; 30 mph only; stops 1,000 to 1,300 ft apart.
-- 12 to 14: extra rows, "designated" for "dedicated", streetcars later. Extra rows are allowed by the table's own rules, so 12 needn't be asked.
+**Already decided, just apply** (`docs/decisions.md`):
+
+- No Kennisbank figures ([S17]); CROW's GOW30 guide ([S8]) is allowed from Amersfoort's copy.
+- 4: a full boarding island with the bike lane behind it, 10 ft wide, 8 ft only on an existing street, with the crossings, strips and objections the decision lists.
+- 5: stops where riders step off into the bike lane are discouraged.
+- 6: the 7 ft bike lane may narrow beside an island, 5 ft at the least, 6 ft where there's room.
+- The secondary numbers for when to look at a street as Collector Transit: above 8 buses an hour or 2,000 vehicles a day.
+- Platform height, shelters, shade and accessible stops; people walking go first at signals unless transit has its own lanes; raised crossings on bus routes built as long flat tables.
+- 12: extra table rows are allowed by the table's own rules.
+
+**Ask Kevin, one at a time** (numbers from section 11, with the notes' recommendation):
+
+- 1: 11 ft lanes, against 10 ft on Default? Downtown Thoroughfare allows 11 ft as an exception on frequent bus routes. (Yes)
+- 2 and 3: buses in mixed traffic by default, with bus lanes from about 15 buses in the peak hour plus measured delay? (Yes)
+- 7: near-side stops at one-lane signals, and how far a stop sits from a crossing without a signal? He asked to be asked again here; Local Transit uses 59, 20 and 10 ft before a crossing, and just past one 20 ft with an island or 98 ft without.
+- 8: roundabout-first kept on ordinary bus routes? The decided exception covers only transit in its own lanes or tracks. The tight downtown corner answer was for Downtown Thoroughfare only. (Yes)
+- 9: transit stays first in the order of priority? (Yes)
+- 10: 30 mph only, without Default's 35 mph option? (Yes)
+- 11: stops 1,000 to 1,300 ft apart? He asked to be asked again here. (Yes)
+- 13 and 14: say "designated", not "dedicated"; draw streetcars later. (Yes to both)
 
 Keep it consistent with Downtown Thoroughfare's Transit row (buses stop in the lane, bike lane behind the platform). Its drawings say floating stops aren't drawn; revisit that once this pattern adds a boarding island.
 
@@ -87,15 +106,13 @@ The decision bars opening or scraping CROW's sites (crow.nl, the Kennisbank). So
 
 Two CROW-written documents hosted elsewhere carry much of the Dutch column: the 30 km/h distributor road guide on Amersfoort's city site, and the 2021 CROW-Fietsberaad note on the Fietsersbond's site. Kevin confirmed the first by name on 2026.12.26. Ask before publishing from the second.
 
-## Corrections waiting on live pages (not made; Kevin to approve)
+## Corrections waiting on live pages (checked against the pages 2026.12.30; Kevin to approve)
 
-- **DONE 2026.12.29 (sentence reworded, Clearinghouse entry added as a source).** **Downtown Thoroughfare, before it is published (page committed, not pushed as of 2026.12.29):** the "Oregon credits ... 47% fewer crashes" sentence. Oregon's manual takes the number from CMF Clearinghouse 5234, a study of signalized corridors in Shanghai. Reword it.
 - **Industrial Collector, lane width, NACTO cell:** says NACTO's 10 ft advice doesn't apply because truck *volumes* exceed the threshold. The threshold is speed (35 mph or less) and the page is 30 mph. Keep 12 ft on the freight sources and rewrite the reason.
 - **Industrial Collector, Dutch cell:** one-way cycle track of 2.00 m looks outdated: CROW raised its minimum from 2.00 to 2.30 m. That was read on CROW's own site before the decision, so find a permitted source first.
-- **Rural Collector:** misquotes FHWA's path threshold (it is "6,000 or 7,000" a day); also the 4 ft shoulder, 2+1 advice and mini-roundabout scope.
-- **DONE 2026.12.29 (source and figures replaced).** **2+1 road retrofit:** reference 1 was a dead link; the 77% and 51% figures were unverified.
-- **One-way to two-way retrofit:** the Louisville figures rest on a working paper marked withdrawn, and the page doesn't mention that Oregon DOT and FHWA sources favor one-way on crashes, as Downtown Thoroughfare now does.
-- **Kennisbank links** on five live pages: Street Types, Default Collector, Industrial Collector, Grade-Separated Walk and Bike Crossing, Walk and Bike Overpass. They predate the decision. Keep or replace?
+- **Rural Collector:** gives FHWA's path threshold as "3,000 to 6,000" vehicles a day, twice; the notes say it is "6,000 or 7,000". Also the flat 4 ft shoulder and the 2+1 advice (its notes, sections 8 and 11).
+
+Fixed and published: the Oregon sentence on Downtown Thoroughfare, the 2+1 road sources, the one-way to two-way retrofit (it now cites the published Louisville paper, abstract only, not the withdrawn draft, and gives the federal evidence for one-way), and the mini-roundabout scope on Rural Collector. Links to CROW's own site stay, with a "not rechecked" note on four pattern pages (Kevin, 2026.12.29); the two Guide pages with such links stay as they are.
 
 ## Reading sources
 

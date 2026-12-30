@@ -1,6 +1,6 @@
 # Questions from the page rewrites
 
-Written 2026-12-29. Nothing here blocks the pages: each one is live in the working copy with the answer noted under "Now". Answer in any order.
+Written 2026-12-29. **All 25 answered and applied, published 2026-12-30.** "Now" describes the page before the answer.
 
 ## Rules that may need a change
 
