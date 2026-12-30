@@ -14,8 +14,9 @@ import type { ConfigEntry, Segment, StreetConfig, ViewerData } from '$lib/viewer
 // 5 m crossing setback [26, 27]; FHWA's 30 ft parking setback at a crosswalk
 // at 26 to 35 mph [30]; street trees every 40 ft (Raleigh [29]); at the
 // driveway, FHWA's 20 ft parking and 15 ft clear-view distances beside a
-// separated bike lane [5] and MassDOT's green conflict marking [27]; CROW's
-// 2.00 m one-way cycle track and its verge of at least 1.0 m [32]. Not
+// separated bike lane [5] and MassDOT's green conflict marking [27]; the
+// 2.30 m (7.5 ft) minimum cycle track of one Dutch town's 2024 handbook [37]
+// and CROW's verge of at least 1.0 m [32]. Not
 // sourced, drawn as typical: the street lights' spacing, the crosswalk and
 // curb extension placement (Complete Streets lists curb extensions as
 // typical [35]), the driveway's place and 30 ft width, its apron's 3 ft
@@ -267,13 +268,13 @@ const dutch: StreetConfig = {
   frontage: { left: 'parking-lot', right: 'lawn' },
   segments: [
     sidewalk('l'),
-    { id: 'bk-l', type: 'protected-bike-lane', width: 6.5, direction: 'inbound', variant: 'cycle-track', surface: 'red', label: 'Cycle track' },
+    { id: 'bk-l', type: 'protected-bike-lane', width: 7.5, direction: 'inbound', variant: 'cycle-track', surface: 'red', label: 'Cycle track' },
     { id: 'fs-l', type: 'furnishing', width: 4, items: [{ type: 'tree', spacing: 30 }] },
     { id: 'ln-l', type: 'travel-lane', width: 11, direction: 'inbound', vehicle: 'truck' },
     { id: 'md', type: 'median', width: 6 },
     { id: 'ln-r', type: 'travel-lane', width: 11, direction: 'outbound' },
     { id: 'fs-r', type: 'furnishing', width: 4, items: [{ type: 'tree', spacing: 30 }] },
-    { id: 'bk-r', type: 'protected-bike-lane', width: 6.5, direction: 'outbound', variant: 'cycle-track', surface: 'red', label: 'Cycle track' },
+    { id: 'bk-r', type: 'protected-bike-lane', width: 7.5, direction: 'outbound', variant: 'cycle-track', surface: 'red', label: 'Cycle track' },
     sidewalk('r'),
   ],
 }
@@ -315,8 +316,8 @@ const data: ViewerData = {
     ...entries('commonway'),
     {
       id: 'dutch',
-      description: `Not an industrial-estate standard: no Dutch cross-section made for industrial estates was found in public sources, so this draws CROW's ideal distributor road inside a built-up area at 50 km/h (about 31 mph). A median separates the two directions of traffic; one lane carries a delivery truck in the drawing. People cycle on one-way cycle tracks, red, 2.00 m (about 6.5 ft) wide, CROW's width for up to 150 riders an hour, behind a planted verge; CROW asks for at least 1.0 m (about 3.3 ft) of verge on such a road. A sidewalk runs beside each cycle track. There is no parking on or along the roadway, and no crosswalk midblock: people walking and cycling cross at intersections. The 11 ft lanes, the 6 ft median, the 4 ft verges and the sidewalks are drawn as typical widths. ${rightOfWay(dutch)}`,
-      cite: [33, 32],
+      description: `Not an industrial-estate standard: no Dutch cross-section made for industrial estates was found in public sources, so this draws CROW's ideal distributor road inside a built-up area at 50 km/h (about 31 mph). A median separates the two directions of traffic; one lane carries a delivery truck in the drawing. People cycle on one-way cycle tracks, red, 2.30 m (about 7.5 ft) wide, the minimum one Dutch town, Kaag en Braassem, set in 2024, behind a planted verge; CROW asks for at least 1.0 m (about 3.3 ft) of verge on such a road. A sidewalk runs beside each cycle track. There is no parking on or along the roadway, and no crosswalk midblock: people walking and cycling cross at intersections. The 11 ft lanes, the 6 ft median, the 4 ft verges and the sidewalks are drawn as typical widths. ${rightOfWay(dutch)}`,
+      cite: [33, 32, 37],
       config: dutch,
     },
   ],

@@ -44,7 +44,13 @@ import type { ConfigEntry, Segment, ShapeOverride, StreetConfig, StreetFeature, 
 //
 // The Dutch reference draws a 30 km/h distributor road (GOW30) that keeps its
 // separate cycle tracks. The guide's own ideal is bike lanes on the roadway.
-// Floating bus stops are not drawn on any rung.
+//
+// The bus stop choice (Kevin, 2026.12.30) is on the Commonway System rung only:
+// a 10 ft boarding island on the left side, past the crossing for traffic going
+// that way. The locked rules set the rest: a refuge island first and at least
+// 20 ft before the stop, a 24 ft flat table where buses run, and a 5 ft bike lane
+// behind the island. Beside the island the sidewalk narrows from 10 to 8 ft; a
+// two-way bike lane keeps 12 ft, so the island there is 8 ft.
 //
 // Every combination is built from the side() and lanes() parts below; segment
 // ids are the same in all of them, so "what changed" lines up.
@@ -74,12 +80,14 @@ type Curb = 'none' | 'loading' | 'parking-right' | 'parking-both'
 type Lanes = 'two' | 'turn' | 'transit' | 'general'
 type Dining = 'off' | 'on'
 type Bikeway = 'one-way' | 'two-way-left'
+type Stop = 'off' | 'on'
 type Rung = 'baseline' | 'nacto' | 'complete-streets' | 'commonway'
 
 const CURBS: Curb[] = ['none', 'loading', 'parking-right', 'parking-both']
 const LANES: Lanes[] = ['two', 'turn', 'transit', 'general']
 const DINING: Dining[] = ['off', 'on']
 const BIKEWAYS: Bikeway[] = ['one-way', 'two-way-left']
+const STOPS: Stop[] = ['off', 'on']
 
 /** Curb lane, one-way and two-way bike lane widths by rung. */
 const CURB_WIDTH: Record<Rung, number> = { 'baseline': 8, 'nacto': 7, 'complete-streets': 8, 'commonway': 8 }
@@ -96,6 +104,9 @@ const isFourLane = (l: Lanes) => l === 'transit' || l === 'general'
 const LOADING = { use: 'loading' as const, at: 76, length: 40 }
 const ACCESSIBLE = { use: 'accessible' as const, at: 153, length: 24 }
 const ACCESSIBLE_WIDTH = 13
+/** The boarding island, and the refuge island the crossing gets with it. */
+const STOP = { from: 104, to: 154 }
+const REFUGE = { from: 185, to: 215 }
 
 const planting = (s: Side, width: number): Segment => ({ id: `fs-${s}`, type: 'furnishing', width, items: [{ type: 'tree', spacing: 30 }, { type: 'street-light', spacing: 60, start: 15 }] })
 
@@ -141,25 +152,29 @@ function side(rung: Rung, s: Side, curb: Curb, bikeway: Bikeway, dining: Dining)
   }
 }
 
-function lanes(rung: Rung, l: Lanes): Segment[] {
+function lanes(rung: Rung, l: Lanes, stop: Stop): Segment[] {
   const width = rung === 'baseline' ? 12 : 10
+  const bus = stop === 'on' ? { vehicle: 'bus' as const } : {}
   const inner: Segment[] = [
-    { id: 'ln-l', type: 'travel-lane', width, direction: 'inbound' },
+    { id: 'ln-l', type: 'travel-lane', width, direction: 'inbound', ...(isFourLane(l) ? {} : bus) },
+    // Zero wide except at the crossing, where the refuge island opens it.
+    ...(stop === 'on' ? [{ id: 'md-c', type: 'buffer' as const, width: 0, level: 'sidewalk' as const, surface: 'pavers' as const, label: 'Refuge island', shortLabel: 'Refuge' }] : []),
     ...(l === 'turn' ? [{ id: 'tn', type: 'turn-lane' as const, width: 10, direction: 'both' as const, label: 'Center turn lane', shortLabel: 'Turn lane' }] : []),
     { id: 'ln-r', type: 'travel-lane', width, direction: 'outbound' },
   ]
   if (l === 'transit')
-    return [{ id: 'tl-l', type: 'transit-lane', width: 11, direction: 'inbound' }, ...inner, { id: 'tl-r', type: 'transit-lane', width: 11, direction: 'outbound' }]
+    return [{ id: 'tl-l', type: 'transit-lane', width: 11, direction: 'inbound', ...bus }, ...inner, { id: 'tl-r', type: 'transit-lane', width: 11, direction: 'outbound' }]
   if (l === 'general')
-    return [{ id: 'lx-l', type: 'travel-lane', width: 10, direction: 'inbound' }, ...inner, { id: 'lx-r', type: 'travel-lane', width: 10, direction: 'outbound' }]
+    return [{ id: 'lx-l', type: 'travel-lane', width: 10, direction: 'inbound', ...bus }, ...inner, { id: 'lx-r', type: 'travel-lane', width: 10, direction: 'outbound' }]
   return inner
 }
 
-function street(rung: Rung, curb: Curb, l: Lanes, dining: Dining, bikeway: Bikeway): StreetConfig {
-  const segments = [...side(rung, 'l', curb, bikeway, dining), ...lanes(rung, l), ...side(rung, 'r', curb, bikeway, dining).reverse()]
+function street(rung: Rung, curb: Curb, l: Lanes, dining: Dining, bikeway: Bikeway, stop: Stop): StreetConfig {
+  const island: Segment[] = stop === 'on' ? [{ id: 'ba-l', type: 'sidewalk', width: 0, label: 'Boarding island', shortLabel: 'Island', items: [{ type: 'transit-shelter', spacing: 1000, start: 129 }] }] : []
+  const segments = [...side(rung, 'l', curb, bikeway, dining), ...island, ...lanes(rung, l, stop), ...side(rung, 'r', curb, bikeway, dining).reverse()]
   const width = (id: string) => segments.find(s => s.id === id)?.width ?? 0
   const raised = rung === 'commonway' && !isFourLane(l)
-  const crosswalk: StreetFeature = { id: 'xw', type: raised ? 'raised-crosswalk' : 'crosswalk', at: 200, length: 10, detectableWarnings: true }
+  const crosswalk: StreetFeature = { id: 'xw', type: raised ? 'raised-crosswalk' : 'crosswalk', at: 200, length: stop === 'on' && raised ? 24 : 10, detectableWarnings: true }
   const overrides: ShapeOverride[] = []
   if (curb === 'loading') {
     // The accessible space takes what it needs from the furnishing strip, then the sidewalk.
@@ -178,15 +193,37 @@ function street(rung: Rung, curb: Curb, l: Lanes, dining: Dining, bikeway: Bikew
     const widths = Object.fromEntries(extended.flatMap(s => [[`pk-${s}`, 0], [`ce-${s}`, width(`pk-${s}`)]]))
     overrides.push({ id: 'ce', type: 'curb-extension', from: 181, to: 219, taper: 6, widths, elementId: 'ELM-CBE-02' })
   }
+  if (stop === 'on') {
+    const parked = curb === 'parking-both'
+    // The refuge island takes 4 ft of planting from each side, or the turn lane's place
+    // (loading bays are planted between, so there it comes from the furnishing strip).
+    const strip = (s: Side) => (curb === 'loading' ? ['fs'] : ['ce', 'pk', 'fs']).map(k => `${k}-${s}`).find(id => segments.some(sg => sg.id === id))!
+    const taken = (s: Side) => strip(s) === `ce-${s}` ? { [strip(s)]: width(`pk-${s}`) - 4 } : { [strip(s)]: width(strip(s)) - 4 }
+    overrides.push(
+      { id: 'ri', type: 'median-start', ...REFUGE, taper: 10, widths: l === 'turn' ? { 'md-c': 10, 'tn': 0 } : { 'md-c': 8, ...taken('l'), ...taken('r') }, label: 'Refuge island' },
+      {
+        id: 'bs',
+        type: 'curb-extension',
+        ...STOP,
+        taper: 8,
+        widths: parked ? { 'pk-l': 0, 'fs-l': 4, 'ba-l': 10 } : { 'fs-l': 0, 'sw-l': 8, ...(bikeway === 'one-way' ? { 'bk-l': 5, 'ba-l': 10 } : { 'ba-l': 8 }) },
+        label: 'Bus stop',
+      },
+    )
+  }
+  const islandCrossings: StreetFeature[] = stop === 'on'
+    ? [STOP.from + 6, STOP.to - 6].map((at, k) => ({ id: `ix-${k}`, type: 'raised-crosswalk' as const, at, length: 8, across: ['bk-l'], detectableWarnings: true }))
+    : []
   return {
     kind: 'street',
     frontage: { left: 'buildings', right: 'buildings' },
     segments,
-    features: [crosswalk],
+    features: [crosswalk, ...islandCrossings],
     ...(overrides.length ? { overrides } : {}),
     sections: [
       { id: 'midblock', label: 'Midblock', at: 80 },
       ...(curb === 'loading' ? [{ id: 'accessible', label: 'At the accessible space', at: ACCESSIBLE.at }] : []),
+      ...(stop === 'on' ? [{ id: 'stop', label: 'At the bus stop', at: 129 }] : []),
       { id: 'crossing', label: 'At the crosswalk', at: 200 },
     ],
   }
@@ -232,10 +269,25 @@ function curbText(rung: Rung, curb: Curb, bikeway: Bikeway): Said {
 /** The caution every two-way bike lane carries. */
 const TWO_WAY = 'The Commonway System discourages two-way bike lanes: drivers turning across one look for riders coming the usual way and miss the ones coming the other way. The right side has no bike lane.'
 
-function crosswalkText(rung: Rung, l: Lanes): Said {
+/** The bus stop choice, Commonway System rung only. */
+function stopText(curb: Curb, bikeway: Bikeway): string {
+  const where = curb === 'parking-both'
+    ? 'The island takes the place of the parking there.'
+    : bikeway === 'one-way'
+      ? 'Beside it the bike lane narrows to 5 ft and the sidewalk to 8 ft.'
+      : 'It is 8 ft wide rather than 10 because the two-way bike lane keeps its 12 ft, and the sidewalk narrows to 8 ft beside it.'
+  return `On the left side the bus stops in its lane at a boarding island${bikeway === 'one-way' || curb === 'parking-both' ? ' 10 ft wide' : ''}, past the crosswalk, and the bike lane passes behind. ${where} Raised crossings near each end of the island take people over the bike lane, and riders yield.`
+}
+
+function crosswalkText(rung: Rung, l: Lanes, stop: Stop): Said {
   const warnings = `${rung === 'baseline' ? 'Yellow' : 'The crosswalk stripes continue across every bike lane, and yellow'} detectable warning strips mark where people step off the sidewalk.`
   if (rung !== 'commonway')
     return { text: `The crosswalk is painted, at street level. ${warnings}`, cite: [CITE.prowag] }
+  if (stop === 'on')
+    return {
+      text: `${isFourLane(l) ? 'The crosswalk is marked but not raised, because federal guidance lists raised crosswalks only on two- and three-lane streets under 9,000 vehicles a day.' : 'The crosswalk is a raised table 24 ft long, gentle enough for buses.'} A refuge island ${l === 'turn' ? '10' : '8'} ft wide lets people cross one direction of traffic at a time. ${warnings}`,
+      cite: [CITE.crossings, CITE.prowag],
+    }
   return isFourLane(l)
     ? { text: `The crosswalk is marked but not raised: federal guidance lists raised crosswalks only on two- and three-lane streets under 9,000 vehicles a day. A four-lane street needs a signal or a refuge island at its crossings; neither is drawn. ${warnings}`, cite: [CITE.crossings, CITE.prowag] }
     : { text: `The crosswalk is raised to sidewalk height, with a short ramp on each side that slows drivers. ${warnings}`, cite: [CITE.crossings, CITE.prowag] }
@@ -248,11 +300,11 @@ const LANE_TEXT: Record<Lanes, string> = {
   general: 'Four 10 ft general travel lanes at 20 mph, two each way. The Commonway System strongly discourages this. It needs a serious, documented exception, because more lanes are harder to cross on foot. Cut the through traffic or move it to another street first. A street that needs 6 to 8 lanes is an Arterial, not a Collector.',
 }
 
-function describe(rung: Rung, curb: Curb, l: Lanes, dining: Dining, bikeway: Bikeway): Said {
+function describe(rung: Rung, curb: Curb, l: Lanes, dining: Dining, bikeway: Bikeway, stop: Stop): Said {
   const tw = bikeway !== 'one-way'
   const cb = curbText(rung, curb, bikeway)
-  const xw = crosswalkText(rung, l)
-  const join = (parts: string[], cite: number[]): Said => ({ text: [...parts, cb.text, xw.text, 'Floating bus stops are not drawn.'].join(' '), cite: [...cite, ...cb.cite, ...xw.cite] })
+  const xw = crosswalkText(rung, l, stop)
+  const join = (parts: string[], cite: number[]): Said => ({ text: [...parts, cb.text, xw.text, stop === 'on' ? stopText(curb, bikeway) : rung === 'commonway' ? '' : 'Bus stops are not drawn.'].filter(Boolean).join(' '), cite: [...cite, ...cb.cite, ...xw.cite] })
   switch (rung) {
     case 'baseline':
       return join(['A plain downtown street at 20 mph, drawn from typical widths rather than sourced ones: two 12 ft travel lanes, one each way, and on each side a 10 ft sidewalk and a 4 ft furnishing strip with street trees. There is no bike lane.'], [])
@@ -292,10 +344,10 @@ function describe(rung: Rung, curb: Curb, l: Lanes, dining: Dining, bikeway: Bik
 
 function entries(rung: Rung): ConfigEntry[] {
   const cw = rung === 'commonway'
-  return CURBS.flatMap(curb => (cw ? LANES : LANES.slice(0, 1)).flatMap(l => (cw ? DINING : DINING.slice(0, 1)).flatMap(dining => (rung === 'baseline' ? BIKEWAYS.slice(0, 1) : BIKEWAYS).map((bikeway) => {
-    const config = street(rung, curb, l, dining, bikeway)
-    const when: Record<string, string> = { curb, ...(cw ? { lanes: l, dining } : {}), ...(rung === 'baseline' ? {} : { bikeway }) }
-    const d = describe(rung, curb, l, dining, bikeway)
+  return CURBS.flatMap(curb => (cw ? LANES : LANES.slice(0, 1)).flatMap(l => (cw ? DINING : DINING.slice(0, 1)).flatMap(dining => (rung === 'baseline' ? BIKEWAYS.slice(0, 1) : BIKEWAYS).flatMap(bikeway => (cw ? STOPS : STOPS.slice(0, 1)).map((stop) => {
+    const config = street(rung, curb, l, dining, bikeway, stop)
+    const when: Record<string, string> = { curb, ...(cw ? { lanes: l, dining, stop } : {}), ...(rung === 'baseline' ? {} : { bikeway }) }
+    const d = describe(rung, curb, l, dining, bikeway, stop)
     return {
       id: rung,
       ...(rung === 'complete-streets' ? { label: 'Complete Streets (city guide: Minneapolis)', shortLabel: 'Complete Streets' } : {}),
@@ -304,7 +356,7 @@ function entries(rung: Rung): ConfigEntry[] {
       config,
       when,
     }
-  }))))
+  })))))
 }
 
 const dutchSide = (s: Side): Segment[] => [
@@ -352,6 +404,15 @@ const data: ViewerData = {
         { id: 'general', label: 'Four general lanes', advice: 'highly-discouraged', note: 'Only with a serious, documented exception. Four general lanes are harder to cross on foot. Cut the through traffic or move it to another street first. A street that needs 6 to 8 lanes is an Arterial.' },
       ],
       why: { href: '#how-many-lanes', label: 'More on lanes' },
+    },
+    {
+      id: 'stop',
+      label: 'Bus stop',
+      default: 'off',
+      options: [
+        { id: 'off', label: 'Off' },
+        { id: 'on', label: 'On, boarding island' },
+      ],
     },
     {
       id: 'dining',

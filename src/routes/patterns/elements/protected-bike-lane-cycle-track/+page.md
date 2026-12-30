@@ -51,7 +51,7 @@ This is the Commonway System's own rule. The federal manual counts tubular posts
 | Other buffers | 2 ft at least<Citation index={9} /> |
 | Strip for rigid posts, outside the lane | 3 ft at least |
 
-FHWA calls 7 ft and more preferred (5 ft is its minimum). Narrower lanes behind a barrier often need special sweepers and plows.<Citation index={10} /> NACTO prefers 6 to 9 ft for the lane itself.<Citation index={11} /> No source gives a number for "many people", so that is local judgment. A lane narrowed at a [Transit Boarding Island](/patterns/elements/transit-boarding-island/) <IdPill id="ELM-TBI-41" /> tapers back to 7 ft on both sides.
+FHWA calls 7 ft and more preferred (5 ft is its minimum). Narrower lanes behind a barrier often need special sweepers and plows.<Citation index={10} /> NACTO prefers 6 to 9 ft for the lane itself, so 7 ft sits inside its range, and 8 to 12.5 ft for the whole width people can ride in.<Citation index={11} /> Go wider than 7 ft wherever there is room. No source gives a number for "many people", so that is local judgment. A lane narrowed at a [Transit Boarding Island](/patterns/elements/transit-boarding-island/) <IdPill id="ELM-TBI-41" /> tapers back to 7 ft on both sides.
 
 ### One-way on each side
 

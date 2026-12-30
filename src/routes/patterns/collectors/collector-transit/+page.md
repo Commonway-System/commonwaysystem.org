@@ -76,7 +76,7 @@ llms: A Collector street with a designated bus route, at 30 mph, with 11 ft lane
     {
       label: 'Stop spacing and placement',
       cells: [
-        { summary: '1,000 to 1,300 ft. Just past a crossing.', content: ['Stops 1,000 to 1,300 ft apart. At a crossing without a signal, just past it: build a refuge island first and stop at least 20 ft beyond.'] },
+        { summary: '1,000 to 1,300 ft. Just past a crossing.', content: ['Stops 1,000 to 1,300 ft apart. At a crossing without a signal, just past it: build a refuge island first and stop at least 20 ft beyond. At a signal with one lane each way, just before it, so cars waiting behind the bus don\'t block the crossing.'] },
         { summary: 'Stops beyond the crosswalk.', content: ['FHWA: put bus stops downstream of a crosswalk, not on its approach.', { cite: 15 }] },
         { summary: 'Far side preferred; near side at stop signs.', content: ['Far-side stops are generally preferred. At stop signs with one lane each way, near side, so the bus stops once.', { cite: 6 }] },
         { summary: 'Agency guide: 300 to 500 m frequent routes.', content: ['Transit agency guide, British Columbia: 250 to 300 m (820 to 980 ft) on local routes, 300 to 500 m (980 to 1,640 ft) on frequent ones. Just past a crossing at 50 km/h: 65 m (213 ft), or 6 m (20 ft) with a refuge.', { cite: 8 }] },
