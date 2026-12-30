@@ -130,6 +130,12 @@ export interface Leg {
   refuge?: number
   /** The main street's sidewalk and bike lane carry straight on across this leg at their own height; drivers climb over. */
   continuous?: boolean
+  /**
+   * With `continuous`: this leg is a shop's driveway, not a street. Its lot is level with the sidewalk, so the only ramp
+   * is in the planting strip; behind the sidewalk come a parking lot and the shop. No yield teeth or warning strips.
+   * `clear` is how far trees and posts stop short of the opening on each side, ft.
+   */
+  driveway?: { clear?: { trees?: number, posts?: number } }
   /** Lanes that change paint for turning, by segment id. Turn lanes default to 'left' beside the center line and 'right' by the curb. */
   arrows?: Record<string, LaneArrow>
   /** A bike box this deep between the stop line and the crosswalk, ft. */
@@ -325,7 +331,7 @@ export interface Note {
 
 // PART IDS (for `labels`, and what "What changed" compares). X is a leg, C a corner.
 //   leg:X  strip:X:<segment id>  crosswalk:X  refuge:X  control:X  stopline:X  bikebox:X  uturn:X
-//   extension:X  continuous:X  corner:C  island:C  apron:C  bikecrossing:X
+//   extension:X  continuous:X  driveway:X  lot:X  shop:X  corner:C  island:C  apron:C  bikecrossing:X
 //   raised  trafficcircle  circle  center  truckapron  tail:X  splitter:X  bikepath  dividers  underpass
 //   and your own roads, islands, moves and notes by their id.
 // In a layout, a piece's parts start with its id: 'west.crosswalk:N'.

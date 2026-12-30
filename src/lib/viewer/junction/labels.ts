@@ -94,6 +94,10 @@ export function layoutLabels(scene: Scene, f: Frame, opt: Options): Layout {
       signs.push(box)
     }
   }
+  for (const [p, q] of scene.keep.map(k => k.map(px))) {
+    const [x, y] = [Math.min(p[0], q[0]), Math.min(p[1], q[1])]
+    taken.push({ x, y, w: Math.abs(q[0] - p[0]), h: Math.abs(q[1] - p[1]) })
+  }
   for (const b of scene.breaks) {
     const at = px(b.at)
     const w = wide(b.text) + 12
@@ -260,7 +264,7 @@ export function layoutLabels(scene: Scene, f: Frame, opt: Options): Layout {
     const lines = wrap(text, s => wide(s), small ? 120 : 170)
     const w = Math.max(...lines.map(s => wide(s))) + 10 + mine.length * BADGE
     const h = Math.max(lines.length * LINE + 5, mine.length ? 22 : 0)
-    const best = seek(w, h, g.parts.map(p => px(p.at)), 20, small ? 24 : 26, g.rank <= 2 ? (small ? 300 : 420) : small ? 105 : 190, /sign|beacon/i.test(name))
+    const best = seek(w, h, g.parts.flatMap(p => [p.at, ...(p.or ?? [])]).map(px), 20, small ? 24 : 26, g.rank <= 2 ? (small ? 300 : 420) : small ? 105 : 190, /sign|beacon/i.test(name))
     if (!best)
       continue
     count++
@@ -272,7 +276,7 @@ export function layoutLabels(scene: Scene, f: Frame, opt: Options): Layout {
   for (const c of opt.changes) {
     if (nums.has(c.n))
       continue
-    const spots = scene.parts.filter(p => c.marks.includes(p.id)).map(p => px(p.at)).filter(p => shown(p))
+    const spots = scene.parts.filter(p => c.marks.includes(p.id)).flatMap(p => [p.at, ...(p.or ?? [])]).map(px).filter(p => shown(p))
     const best = spots.length ? seek(BADGE, BADGE, spots, 14, 3, 700) : undefined
     if (best) {
       taken.push(best.box)

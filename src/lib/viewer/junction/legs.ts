@@ -75,7 +75,8 @@ export function buildLegs(cfg: LegsJunction, ctx: Ctx, prefix = '', lift = 0): {
     if (u === undefined)
       return flat
     const c = add([ui[0] * u, ui[1] * u], right(ui), edgeV(i, 1))
-    const r = (typeof cfg.radius === 'number' ? cfg.radius : cfg.radius?.[id]) ?? 15
+    // A driveway's opening flares only in its ramp: the street's own curb runs straight.
+    const r = p.spec.driveway || plans[j].spec.driveway ? 0 : (typeof cfg.radius === 'number' ? cfg.radius : cfg.radius?.[id]) ?? 15
     return { ...flat, c, r, ...fillet(c, ui, uj, r), r2: r + (prot?.apron ? prot.apron / 0.414 : 0) }
   })
   /** The corner on one side of leg i, and where its rounding ends along the leg. */
@@ -111,14 +112,27 @@ export function buildLegs(cfg: LegsJunction, ctx: Ctx, prefix = '', lift = 0): {
     let u0 = spec?.setback !== undefined && !cont ? curb + spec.setback : walkU !== undefined ? Math.max(walkU - width / 2, cont ? 0 : curb + 1) : curb + 4
     if (bike !== undefined && !cont && spec?.setback === undefined)
       u0 = Math.max(u0, bike + w / 2 + (prot ? 2 : 1))
-    const xw = spec || cont ? { u0, u1: u0 + width, marking: cont ? 'none' as const : spec?.marking ?? 'bars' as const, raised: cont || !!spec?.raised || !!cfg.raised, warnings: spec?.warnings ?? true, beacon: spec?.beacon, setback: u0 - curb } : undefined
+    const drive = !!p.spec.driveway
+    const xw = spec || cont ? { u0, u1: u0 + width, marking: cont ? 'none' as const : spec?.marking ?? 'bars' as const, raised: cont || !!spec?.raised || !!cfg.raised, warnings: spec?.warnings ?? !drive, beacon: spec?.beacon, setback: u0 - curb } : undefined
     const byRule = cfg.control === 'signal' ? 'signal' : cfg.control === 'all-way-stop' ? 'stop' : cfg.control === 'two-way-stop' && p.street !== 'main' ? 'stop' : cfg.control === 'yield' && p.street !== 'main' ? 'yield' : 'none'
-    const control = p.spec.control ?? (cont ? 'yield' : byRule)
+    const control = p.spec.control ?? (drive ? 'none' : cont ? 'yield' : byRule)
     const edge = xw ? xw.u1 : curb
     const box = p.spec.bikeBox ? p.spec.bikeBox + 3 : 0
     const line = p.spec.stopLine
     return { curb, bike, w, xw, control, cont, stop: edge + (cont ? 9 : box || (line || (line === 0 ? 0 : 4))) + (spec?.raised && !cfg.raised && !line ? 4 : 0), hasLine: line !== false && control !== 'none' }
   })
+
+  /** Beside a driveway: how far out the trees and posts on that side stop. */
+  const clearOf = (i: number): Arm['clear'] => {
+    for (const side of [-1, 1] as const) {
+      const j = beside(i, side)
+      const d = j === undefined ? undefined : plans[j].spec.driveway
+      if (d) {
+        const half = Math.abs(edgeV(j!, (-side) as Side))
+        return { side, trees: half + (d.clear?.trees ?? 0), posts: half + (d.clear?.posts ?? 0) }
+      }
+    }
+  }
 
   /** At a T, the side of a through leg that no street joins. */
   const past = (i: number): Arm['past'] => {
@@ -192,6 +206,7 @@ export function buildLegs(cfg: LegsJunction, ctx: Ctx, prefix = '', lift = 0): {
       tracks,
       outer: { [-1]: outerFrom(-1), 1: outerFrom(1) } as Arm['outer'],
       past: past(i),
+      clear: clearOf(i),
       inner: pinch >= 0 ? pinch + 7 : x.xw ? x.xw.u1 + 1 : Math.max(tangent(i, -1), tangent(i, 1)),
       control: x.control,
       median: through ? 0 : nose,
@@ -389,7 +404,7 @@ export function buildLegs(cfg: LegsJunction, ctx: Ctx, prefix = '', lift = 0): {
         const [p, q] = [a, z].map((x, m) => x.st.bands(x.inner).find(h => isBike(h.s) && h.v1 - h.v0 > 1 && !Object.values(x.tracks).some(t => t!.i === h.i) && (h.v0 + h.v1) * (m ? -side : side) > 0))
         // Only over the legs crossed; not where a street runs straight past.
         if (p && q && beside(i, side) !== undefined)
-          paintBikeCrossing(b, [a.st.at(across[i].curb, (p.v0 + p.v1) / 2), z.st.at(across[k].curb, (q.v0 + q.v1) / 2)], p.v1 - p.v0, style, false)
+          paintBikeCrossing(b, [a.st.at(across[i].curb, (p.v0 + p.v1) / 2), z.st.at(across[k].curb, (q.v0 + q.v1) / 2)], p.v1 - p.v0, style, !!plans[side > 0 ? next(i) : prev(i)].spec.driveway)
       }
     })
   }
@@ -420,7 +435,7 @@ export function buildLegs(cfg: LegsJunction, ctx: Ctx, prefix = '', lift = 0): {
     b.part({ id: 'trafficcircle', label: 'Traffic circle', facts: [{ name: 'diameter', ft: cfg.trafficCircle, show: true }], at: add(o, [r * 0.7, -r * 0.7]), rank: 1 })
   }
 
-  arms.forEach((a, i) => across[i].cont ? paintContinuous(b, a, across[i].curb) : paintArm(b, a, cfg))
+  arms.forEach((a, i) => a.spec.driveway ? paintDriveway(b, a, across[i].curb) : across[i].cont ? paintContinuous(b, a, across[i].curb) : paintArm(b, a, cfg))
 
   // Who's there.
   if (cfg.cast !== 'none') {
@@ -512,4 +527,69 @@ function paintContinuous(b: Draw, a: Arm, curbU: number) {
     putRider(b, st.at(a.bx.u, v0 + (v1 - v0) * 0.72), [-along[0], -along[1]], 4)
   if (into.length)
     putCar(b, st.at(a.stop + 11, (into[0].v0 + into[0].v1) / 2), [-a.u[0], -a.u[1]], 7)
+}
+
+/**
+ * A shop's driveway: the street's sidewalk (and raised bike lane) runs straight across at its own level, cars ramp up
+ * only between the curb and the first path, and behind the sidewalk lie the parking lot and the shop.
+ */
+function paintDriveway(b: Draw, a: Arm, curbU: number) {
+  const { st } = a
+  const x = a.xw!
+  const [v0, v1] = [st.bands(x.u1)[a.road[0]].v0, st.bands(x.u1)[a.road[1]].v1]
+  const w = v1 - v0
+  const STALL = 18
+  const lotU = x.u1 + 12
+  const lotEnd = lotU + 9 * 7
+  // The way in, then the lot: one aisle with stalls on both sides.
+  const way = patch(st, x.u1, lotU, v0, v1)
+  const park = patch(st, lotU, lotEnd, v0 - STALL, v1 + STALL)
+  for (const pts of [way, park])
+    b.line(Z.road, 'curb', pts, 3, undefined, true)
+  b.fill(Z.road + 1, 's-travel-lane', park)
+  b.fill(Z.road + 1, 's-travel-lane', patch(st, x.u1, lotU + 0.5, v0, v1))
+  b.line(Z.road + 1.2, 'ed', [st.at(x.u1, v0), st.at(x.u1, v1)], 1)
+  for (const side of [-1, 1] as const) {
+    const e = side < 0 ? v0 : v1
+    for (let k = 0; k <= 7; k++)
+      b.line(Z.paint, 'wh', [st.at(lotU + k * 9, e), st.at(lotU + k * 9, e + side * STALL)], 1.5)
+    for (const k of side < 0 ? [0, 1, 3, 4, 6] : [2, 3, 5])
+      putCar(b, st.at(lotU + (k + 0.5) * 9, e + side * (STALL / 2 + 0.5)), [right(a.u)[0] * side, right(a.u)[1] * side], k * 2 + (side < 0 ? 1 : 4))
+  }
+  // The shop, past a walkway beside the stalls.
+  const shop = v1 + STALL + 6
+  b.fill(Z.planting, 's-sidewalk', patch(st, x.u1, lotEnd, v1 + STALL, shop))
+  const roof = (set: number) => patch(st, x.u1 + 4 + set, lotEnd - set, shop + set, shop + 70 - set)
+  b.fill(Z.planting + 0.5, 'roof', roof(0))
+  b.line(Z.planting + 0.6, 'roof-e', roof(0), 1.6, undefined, true)
+  b.line(Z.planting + 0.6, 'roof-e', roof(2.5), 1, undefined, true)
+  b.scene.busy.push(way)
+  // The crossing and the driver waiting at it stay in sight.
+  b.scene.keep.push([st.at(curbU, v0), st.at(x.u1, v1)], [st.at(x.u1, v0), st.at(x.u1 + 20, 0)])
+
+  const word = (n: number) => Math.round(n * 10) / 10
+  b.part({ id: `driveway:${a.id}`, label: 'Driveway', facts: [{ name: 'width', ft: word(w), show: true }], at: st.at(x.u1 + 5, v1 * 0.6), rank: 1 })
+
+  // The curb is lowered across the opening; where there is a planting strip, it holds the ramp.
+  const top = a.bx ? a.bx.u - a.bx.w / 2 : x.u0
+  if (top - curbU > 1) {
+    const f = Math.min(3, top - curbU)
+    const mouth = [st.at(curbU, v0 - f), st.at(top, v0), st.at(top, v1), st.at(curbU, v1 + f)]
+    b.fill(Z.crossing - 0.3, 'tb', mouth)
+    b.line(Z.crossing - 0.2, 'ed', mouth, 1, undefined, true)
+    b.part({ id: `ramp:${a.id}`, label: 'Ramp for cars', facts: [{ name: 'depth', ft: Math.round((top - curbU) * 10) / 10 }], at: st.at((curbU + top) / 2, v0 * 0.8), or: [st.at((curbU + top) / 2, v1 * 0.8)], rank: 1 })
+  }
+  b.part({ id: `continuous:${a.id}`, label: a.bx ? 'Sidewalk and bike lane carry on' : 'Sidewalk carries on', facts: [{ name: 'sidewalk width', ft: word(x.u1 - x.u0) }], at: st.at((x.u0 + x.u1) / 2, v1 * 0.85), or: [st.at((x.u0 + x.u1) / 2, v0 * 0.85)], outline: poly(patch(st, a.bx ? a.bx.u - a.bx.w / 2 : x.u0, x.u1, v0, v1)), rank: 1 })
+  b.part({ id: `waits:${a.id}`, label: 'Drivers wait here', facts: [], at: st.at(x.u1 + 1.5, v0 * 0.6), rank: 2 })
+  b.part({ id: `lot:${a.id}`, label: 'Shop parking lot', facts: [], at: st.at(lotU + 16, v1 * 0.5), rank: 2 })
+  b.part({ id: `shop:${a.id}`, label: 'Shop', facts: [], at: st.at(lotU + 6, shop + 10), rank: 2 })
+
+  // Someone walking and someone riding go first; a driver leaving waits behind the sidewalk.
+  const m = (x.u0 + x.u1) / 2
+  const along: P = right(st.head(m))
+  putWalker(b, st.at(m, v0 + w * 0.3), along, 5, 'walker')
+  putWalker(b, st.at(m + 0.6, v1 + 12), [-along[0], -along[1]], 8, 'adult-child')
+  if (a.bx)
+    putRider(b, st.at(a.bx.u, v0 + w * 0.78), [-along[0], -along[1]], 4)
+  putCar(b, st.at(x.u1 + 10.5, v0 + w / 4), [-a.u[0], -a.u[1]], 7)
 }

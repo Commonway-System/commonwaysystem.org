@@ -75,6 +75,8 @@ export interface Part {
   many?: string
   facts: Fact[]
   at: P
+  /** Other spots its label may point at instead. */
+  or?: P[]
   /** For the change highlight; a ring round `at` without one. */
   outline?: string
   /** 1 is kept longest where space is short; 0 is never written in the drawing (it only counts for "What changed"). */
@@ -92,6 +94,8 @@ export interface Scene {
   trips: Trip[]
   /** Streets and paths: labels look for a place outside these. */
   busy: P[][]
+  /** Never under a label: opposite corners of a box. */
+  keep: [P, P][]
   /** Names written along the legs at the edge of the drawing. */
   names: { text: string, at: P, u: P }[]
   /** Text written on a break across a road. */
@@ -104,7 +108,7 @@ const area = (p: P[]) => p.reduce((t, a, i) => {
 }, 0)
 
 export class Draw {
-  scene: Scene = { shapes: [], placed: [], parts: [], dims: [], trips: [], busy: [], names: [], breaks: [] }
+  scene: Scene = { shapes: [], placed: [], parts: [], dims: [], trips: [], busy: [], keep: [], names: [], breaks: [] }
   constructor(public lift = 0, public prefix = '') {}
 
   shape(s: Shape) {

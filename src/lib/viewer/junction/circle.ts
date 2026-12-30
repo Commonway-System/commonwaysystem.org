@@ -431,11 +431,17 @@ export function buildCircle(cfg: CircleJunction, ctx: Ctx, prefix = '', lift = 0
         if (w.v1 - w.v0 < 1.2 && u > across[i].edge)
           break
         const [p, q] = [a.st.at(u, follow(i, -1, w.v0, u)), a.st.at(u, follow(i, 1, w.v1, u))]
-        // Its near end follows the circle, a foot outside it.
+        // Its near end follows the circle, a foot outside it. An edge that
+        // bends far enough crosses the circle and comes out again past the
+        // exit: only the run from the street to the first crossing counts.
         if (len(sub(p, c.c)) > c.R + 1)
           l.push(p)
+        else
+          l.length = 0
         if (len(sub(q, ring(i, 1).c)) > c.R + 1)
           r.push(q)
+        else
+          r.length = 0
         last = u
       }
       if (l.length > 1 && r.length > 1) {

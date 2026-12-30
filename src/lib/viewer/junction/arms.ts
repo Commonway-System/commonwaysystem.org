@@ -52,6 +52,8 @@ export interface Arm {
   inner: number
   /** A T's far side, where no street joins: the strips between the car lanes and the curb run on to the middle, up to this far out. */
   past?: { side: Side, to: number }
+  /** Beside a driveway: trees and posts on that side start this far out. */
+  clear?: { side: Side, trees: number, posts: number }
   control: 'stop' | 'yield' | 'signal' | 'none'
   median: number
   /** At a roundabout: the middle of the lane that goes round. */
@@ -244,7 +246,10 @@ export function paintArm(b: Draw, a: Arm, cfg: LegsJunction | CircleJunction, op
     const out = i < r0 || i > r1
     if (s.type === 'median')
       return [Math.max(a.median + 6, (a.xw?.u1 ?? 0) + 8), st.hi]
-    return [out ? Math.max(a.outer[sideOf(i)], (a.xw?.u1 ?? 0) + 2) : a.inner + (isBike(s) ? 0 : 4), st.hi]
+    const from = out ? Math.max(a.outer[sideOf(i)], (a.xw?.u1 ?? 0) + 2) : a.inner + (isBike(s) ? 0 : 4)
+    const c = a.clear && a.clear.side === sideOf(i) ? a.clear : undefined
+    // A strip's first tree or post stands a little way in from its start.
+    return [c ? Math.max(from, s.items?.some(it => it.type === 'tree') ? c.trees - 14 + 7 : c.posts - 5) : from, st.hi]
   }, 1, u => !uturn || Math.abs(u - uturn.at) > (uturn.width ?? 30) / 2 + 8)
 
   // Medians, open at a U-turn, cut through at the crosswalk.
@@ -291,7 +296,8 @@ export function paintArm(b: Draw, a: Arm, cfg: LegsJunction | CircleJunction, op
     paintUturn(b, a, uturn)
 
   // Lane lines, arrows, parked cars.
-  const noX = a.stop
+  // Past a driveway the center line runs on unbroken.
+  const noX = a.clear ? 0 : a.stop
   paintLines(b, st, noX, st.hi, r0, r1, gap.map(g => [g[0], g[1]]), (i, j) => tracked.has(i) || tracked.has(j))
   paintArrows(b, st, a.stop + 17, a.stop + 32, spec.arrows)
   st.segs.forEach((s, i) => {
@@ -316,7 +322,7 @@ export function paintArm(b: Draw, a: Arm, cfg: LegsJunction | CircleJunction, op
   for (const x of st.bands(st.hi)) {
     if (x.v1 - x.v0 < 0.05)
       continue
-    const from = tracked.has(x.i) ? a.stop + 6 : x.i < r0 || x.i > r1 ? Math.max(a.outer[sideOf(x.i)], a.xw?.u1 ?? 0) : a.stop
+    const from = a.clear ? (sideOf(x.i) === a.clear.side && (x.i < r0 || x.i > r1 || x.s.type !== 'travel-lane') ? a.inner : 0) : tracked.has(x.i) ? a.stop + 6 : x.i < r0 || x.i > r1 ? Math.max(a.outer[sideOf(x.i)], a.xw?.u1 ?? 0) : a.stop
     const edge = Math.min(st.hi, from + 400)
     const facts: Fact[] = [{ name: '', ft: word(x.v1 - x.v0) }]
     b.part({ id: `strip:${a.id}:${x.s.id}`, label: segmentLabel(x.s), facts, at: st.at(Math.min(from + 18, edge), (x.v0 + x.v1) / 2), outline: poly(patch(st, from, edge, u => v(x.i, 0, u), u => v(x.i, 1, u))), rank: 0 })
