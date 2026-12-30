@@ -14,6 +14,7 @@ llms: A quiet Local street, usually without curbs, where people walking, biking 
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/loc-lsw-06'
 
   const guidanceRows = [
     {
@@ -40,10 +41,10 @@ llms: A quiet Local street, usually without curbs, where people walking, biking 
       label: 'Shared space',
       cells: [
         { summary: 'One undivided space, at least 12 ft clear.', content: ['One undivided space with no lanes and no center line. At least 12 ft stays clear along the whole street, with open areas of 20 by 50 ft for fire crews.'] },
-        { summary: 'Not specified.', content: ['FHWA\'s guide describes the shared zone and gives no width.', { cite: 1 }] },
+        { summary: 'Not specified. State example: 16 ft lane.', content: ['FHWA\'s guide describes the shared zone and gives no width.', { cite: 1 }, ' State example, New Jersey: its neighborhood street, not a shared one, has a 16 ft traveled way between two 7 ft parking lanes.', { cite: 17 }] },
         { summary: 'Drawn at 20 to 22 ft in a 30 ft street.', content: ['Its drawings show a 20 ft shared way on a home street', { cite: 9 }, ' and 22 ft on a shopping street,', { cite: 10 }, ' both in a 30 ft right of way.'] },
-        { summary: 'County guide: 18 ft two-way, 12 ft one-way.', content: ['County guide, Montgomery County, Maryland: 18 ft by default and 16 ft at least for two-way traffic, 12 ft for one-way.', { cite: 4 }] },
-        { summary: 'City example: over 18 m between buildings.', content: ['City practice, Amsterdam: the type suits streets over 18 m (59 ft) from building to building. Lanes under 8 m (26 ft) are treated as alleys.', { cite: 8 }] },
+        { summary: 'County guide: 18 ft two-way, 12 ft one-way.', content: ['County guide, Montgomery County, Maryland: 18 ft by default and 16 ft at least for two-way traffic, 12 ft for one-way.', { cite: 4 }, ' City guide, Seattle: an 11 ft travel lane between two 7 ft flex zones on a curbless neighborhood street.', { cite: 18 }] },
+        { summary: 'City examples: a 15.7 ft road in one project.', content: ['City practice, Amsterdam: the type suits streets over 18 m (59 ft) from building to building. Lanes under 8 m (26 ft) are treated as alleys.', { cite: 8 }, ' City project, Waddinxveen (2024): a 15.7 ft (4.80 m) shared road in a street 39 ft (11.95 m) wide.', { cite: 19 }] },
       ],
     },
     {
@@ -53,7 +54,7 @@ llms: A quiet Local street, usually without curbs, where people walking, biking 
         { summary: 'At least 6 ft.', content: ['FHWA: a walking-only "comfort zone" at least 6 ft wide, straight and without barriers, on both sides where space allows.', { cite: 1 }] },
         { summary: 'Optional, 3 to 5 ft.', content: ['An optional clear path of 3 to 5 ft, discouraged on narrow shared streets.', { cite: 9 }, ' Edges should be detectable for blind people.', { cite: 3 }] },
         { summary: 'County guide: 8 ft, 6 ft at least.', content: ['County guide, Montgomery County, Maryland: 8 ft by default and 6 ft at least, on each side.', { cite: 4 }] },
-        { summary: 'People may walk anywhere.', content: ['By law, people may walk across the full width of an erf.', { cite: 6 }, { note: ' No Dutch rule for a separate path was found.' }] },
+        { summary: 'People may walk anywhere.', content: ['By law, people may walk across the full width of an erf.', { cite: 6 }, { note: ' No Dutch rule for a separate path was found.' }, ' One city project, Waddinxveen, draws a 6.4 ft (1.95 m) walking strip along one side, with no detectable edge.', { cite: 19 }] },
       ],
     },
     {
@@ -91,7 +92,7 @@ llms: A quiet Local street, usually without curbs, where people walking, biking 
 
 A quiet Local street, usually without curbs, where people walking, biking and driving share one space. Drivers are guests: they go 10 mph or less and give way to people on foot or bike. The layout holds them to it, not signs alone.
 
-<PatternViewer image={fm.image} title={fm.title} classification="local" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="local" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -209,3 +210,6 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 14. <span id="ref-14"></span><EvidenceChip tier="evidence" /> [Transport Scotland, *Inclusive Design in Town Centres and Busy Street Areas*, Appendix A, literature review.](https://www.transport.gov.scot/publication/inclusive-design-in-town-centres-and-busy-street-areas/appendix-a-literature-review/) It reports the review of 18 shared spaces (Edquist and Corben, 2012) and the 2010 survey. The originals were not read.
 15. <span id="ref-15"></span><EvidenceChip tier="legal" /> [PROWAG (U.S. Access Board guideline, 2023; law today for transit stops and federal property, not yet for ordinary streets), Section R205.2.2, "Blended Transitions."](https://www.access-board.gov/prowag/complete.html)
 16. <span id="ref-16"></span><EvidenceChip tier="evidence" /> [CMF Clearinghouse, "Implement home zone design in residential neighborhoods," from Biddulph (2010).](https://cmfclearinghouse.fhwa.dot.gov/detail.php?facid=2836) The original study was not read.
+17. <span id="ref-17"></span><EvidenceChip tier="legal" /> [New Jersey, *Residential Site Improvement Standards*, N.J.A.C. 5:21-4.2, Table 4.3 (text through September 2023), PDF pages 55 to 56.](https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf)
+18. <span id="ref-18"></span><EvidenceChip tier="precedent" /> [City of Seattle, *Streets Illustrated*, Section 2.17, "Curbless Deviations," neighborhood curbless graphic (city guide).](https://streetsillustrated.seattle.gov/street-type-standards/curbless-deviations/)
+19. <span id="ref-19"></span><EvidenceChip tier="precedent" /> [Gemeente Waddinxveen, *Reconstructie Otto-erf en Woubrechterf*, cross-sections, sheet 13, cross-section 7 (January 12, 2024, in Dutch).](https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/332237/documenten/10365895/content)

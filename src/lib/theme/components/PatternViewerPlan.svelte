@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { accessibleSymbol, APRON_FLARE, artScale, barrierTop, BAY_WORDS, bayLayout, bayWord, bayWordLength, bikeLaneSymbol, brickJoints, CONFLICT_DASH, CONFLICT_GAP, crosswalkRamp, diners, DINING_STEP, diningTop, drivewaysBeside, fillOf, laneArrow, makeIds, ON_BIKE_STYLE, onBikePaint, makeStamps, patternDefs, RAMP_LENGTH, seedOf, sharrow, streetItemTop, vehicleTop } from '$lib/viewer/art'
-  import { BAY_CAR_WIDTH, barrierRuns, bayAt, bayLabel, blocksDriveway, surfaceOf, breakpoints, crossing, crosswalkReaches, drivewaySpan, FEATURE_LABELS, isBrick, isRaised, isRaisedBuffer, isSqueezed, levelOf, onWalkway, openCurbLabel, parkingBarred, resolveBays, roadAfter, STALL_LENGTH, markingOf, OVERRIDE_LABELS, segmentLabel, spread, widthsAt } from '$lib/viewer/geometry'
+  import { accessibleSymbol, APRON_FLARE, artScale, barrierTop, BAY_WORDS, bayLayout, bayWord, bayWordLength, bikeLaneSymbol, brickJoints, CONFLICT_DASH, CONFLICT_GAP, crosswalkRamp, diners, DINING_STEP, diningTop, drivewaysBeside, fillOf, isVehicle, laneArrow, makeIds, mixOf, ON_BIKE_STYLE, onBikePaint, makeStamps, PATH_CENTER_DASH, PATH_CENTER_STEP, patternDefs, RAMP_LENGTH, RUMBLE_WIDTH, rumbleRuns, runTop, seedOf, sharrow, streetItemTop, userTop, vehicleTop } from '$lib/viewer/art'
+  import { BAY_CAR_WIDTH, barrierRuns, bayAt, bayLabel, blocksDriveway, surfaceOf, breakpoints, crossing, crossStreetSpan, crosswalkReaches, drivewaySpan, FEATURE_LABELS, isBrick, isGrassed, isRail, isRaised, isRaisedBuffer, isSqueezed, levelOf, onCrossStreet, onWalkway, openCurbLabel, parkingBarred, resolveBays, RUN_ITEMS, roadAfter, STALL_LENGTH, markingOf, OVERRIDE_LABELS, segmentLabel, spread, widthsAt } from '$lib/viewer/geometry'
   import { formatLength } from '$lib/viewer/state'
   import type { RendererProps, Segment, StreetConfig, StreetFeature } from '$lib/viewer/types'
 
@@ -37,7 +37,13 @@
     return () => ro.disconnect()
   })
 
-  const config = $derived(entry.config?.kind === 'street' ? resolveBays(entry.config) : undefined)
+  // A turning circle has its own drawing here, so the override that gives the cross-section its widths there is left out.
+  const config = $derived.by(() => {
+    if (entry.config?.kind !== 'street')
+      return undefined
+    const c = resolveBays(entry.config)
+    return c.turnaround ? { ...c, overrides: c.overrides?.filter(o => o.type !== 'turnaround') } : c
+  })
   const badgeForSeg = $derived(new Map(changes.flatMap(c => c.segments.map(id => [id, c.n] as const))))
   const badgeForMark = $derived(new Map(changes.flatMap(c => c.marks.map(id => [id, c.n] as const))))
 
@@ -65,7 +71,8 @@
       // The small crossings onto a boarding island go unnamed: the island's own label covers them.
       ...(config.features ?? []).filter(f => !(f.type === 'raised-crosswalk' && f.across?.length && (config.overrides ?? []).some(o => f.at > o.from && f.at < o.to))).map(f => ({ id: f.id, at: f.at, text: f.label ?? FEATURE_LABELS[f.type] })),
       ...config.segments.flatMap(s => (s.bays ?? []).map((b, k) => ({ id: `${s.id}-${k}`, at: b.at, text: bayLabel(s, b.use)[0] }))),
-      ...(config.overrides ?? []).filter(o => o.type !== 'curb-bay' && o.type !== 'wide-bay').map(o => ({ id: o.id, at: (o.from + o.to) / 2, text: o.label ?? OVERRIDE_LABELS[o.type] })),
+      ...(config.overrides ?? []).filter(o => o.type !== 'curb-bay' && o.type !== 'wide-bay' && o.type !== 'turnaround').map(o => ({ id: o.id, at: (o.from + o.to) / 2, text: o.label ?? OVERRIDE_LABELS[o.type] })),
+      ...(config.turnaround ? [{ id: 'turnaround', at: config.turnaround.at, text: config.turnaround.bar ? 'Turning area' : 'Turning circle' }, ...(config.turnaround.link ? [{ id: 'link', at: config.turnaround.at + (config.turnaround.bar ?? config.turnaround.diameter) / 2 + 25, text: 'Path through' }] : [])] : []),
     ].sort((a, b) => a.at - b.at)
     const markW = Math.max(0, ...markTexts.map(mk => mk.text.length * (font - 0.5) * 0.56)) + 10
     const twoRows = markTexts.length * markW > w - 2 * m
@@ -73,11 +80,11 @@
     const topPad = 8 + markRows * (font + 6) + (markRows ? 6 : 0) + (changes.some(c => c.marks.length) ? 22 : 0)
     const sections = config.sections ?? []
     // Cut labels go on two rows where neighbors would run into each other.
-    const cutRow = (gapPx: (a: number, b: number) => number) => sections.some((sec, k) => k > 0 && gapPx(sections[k - 1].at, sec.at) < ((sec.label.length + sections[k - 1].label.length) / 2) * (font - 1) * 0.5 + 6)
     const bottomPad = 8 + (sections.length ? font + 8 : 0) + (annotations.dimensions ? font + 14 : 0)
 
     const probe = breakpoints(config, config.length ?? 1000)
-    const maxTotal = Math.max(...probe.map(x => widthsAt(config, x).reduce((a, b) => a + b, 0)))
+    const ta = config.turnaround
+    const maxTotal = Math.max(ta ? ta.diameter + 2 * (ta.walk ?? 0) + 6 : 0, ...probe.map(x => widthsAt(config, x).reduce((a, b) => a + b, 0)))
     const availW = w - 2 * m - leftPad
     const availH = Math.max(h - topPad - bottomPad, 20)
     let scale: number
@@ -94,6 +101,7 @@
         ...config.segments.flatMap(s => (s.bays ?? []).map(b => b.at + b.length / 2 + 10)),
         ...(config.overrides ?? []).filter(o => o.type !== 'curb-bay').map(o => o.to + (o.taper ?? 0) + 30),
         ...(config.sections ?? []).map(sec => sec.at + 30),
+        ta ? ta.at + ta.diameter / 2 + (ta.walk ?? 0) + 45 : 0,
       )
       scale = availH / maxTotal
       length = availW / scale
@@ -106,7 +114,20 @@
         scale = availW / length
       }
     }
-    const cutRows = cutRow((a, b) => (b - a) * scale)
+    // Each cut label takes the first row where it clears its neighbors, and stays inside the drawing.
+    const cutLabels = new Map<string, { x: number, row: number }>()
+    {
+      const ends: number[] = []
+      for (const sec of [...sections].sort((a, b) => a.at - b.at)) {
+        const half = sec.label.length * (font - 1) * 0.27
+        const x = Math.min(Math.max(m + leftPad + sec.at * scale, m + half), w - m - half)
+        let row = ends.findIndex(end => end + 6 <= x - half)
+        if (row < 0)
+          row = ends.length
+        ends[row] = x + half
+        cutLabels.set(sec.id, { x, row })
+      }
+    }
     const x0 = m + leftPad
     const streetH = maxTotal * scale
     const y0 = topPad + (availH - streetH) / 2
@@ -162,7 +183,8 @@
     // Driveway openings (ft along the street) on a strip's side of the street.
     const features = config.features ?? []
     const openings = (idx: number) => drivewaysBeside(features, config.segments, idx).map(({ f }) => drivewaySpan(f))
-    const markings: { d: string, cls: string, dash: string, style?: string }[] = runs.flatMap(({ i, j, k0, k1 }) => {
+    const curbDiff = (a: Segment, b: Segment) => !config.curbless && levelOf(a) !== levelOf(b)
+    const markings: { d: string, cls: string, dash: string, style?: string, w?: number }[] = runs.flatMap(({ i, j, k0, k1 }) => {
       const s = config.segments[i]
       const next = config.segments[j]
       const pair = (a: Segment['type'], b: Segment['type']) => (s.type === a && next.type === b) || (s.type === b && next.type === a)
@@ -192,22 +214,35 @@
       const dashed = `${2 * scale} ${2 * scale}`
       // A buffer paved at sidewalk level has no paint, only its edges.
       if (isRaisedBuffer(s) || isRaisedBuffer(next))
-        return [{ d: edge, cls: levelOf(s) !== levelOf(next) ? 'curb-line' : 'edge', dash: '' }]
+        return [{ d: edge, cls: curbDiff(s, next) ? 'curb-line' : 'edge', dash: '' }]
       // Every buffer has a white stripe down each side, just inside its edge.
       if (s.type === 'buffer' || next.type === 'buffer') {
         const stripe = (d: number) => gaps.length
           ? [{ d: piece(d, gaps, false), cls: 'mk-white', dash: '' }, { d: piece(d, gaps, true), cls: 'mk-white', dash: dashed }]
           : [{ d: off(d), cls: 'mk-white', dash: '' }]
         return [
-          ...(levelOf(s) !== levelOf(next) ? [{ d: edge, cls: 'curb-line', dash: '' }] : []),
+          ...(curbDiff(s, next) ? [{ d: edge, cls: 'curb-line', dash: '' }] : []),
           ...(s.type === 'buffer' ? stripe(-1.6) : []),
           ...(next.type === 'buffer' ? stripe(1.6) : []),
         ]
       }
-      if (levelOf(s) !== levelOf(next))
+      // A platform's detectable warning strip, 2 ft deep along each edge beside a lane.
+      if ((s.type === 'platform' && LANES.has(next.type)) || (next.type === 'platform' && LANES.has(s.type)))
+        return [{ d: off((s.type === 'platform' ? -1 : 1) * scale), cls: 'mk-dw', dash: '', w: 2 * scale }, { d: edge, cls: 'curb-line', dash: '' }]
+      if (curbDiff(s, next))
         return [{ d: edge, cls: 'curb-line', dash: '' }]
+      if (s.type === 'divider' || next.type === 'divider')
+        return [{ d: edge, cls: 'edge', dash: '' }]
+      if ((s.line === 'dashed' || next.line === 'dashed') && (LANES.has(s.type) || LANES.has(next.type)))
+        return [{ d: edge, cls: 'mk-white', dash: `${3 * scale} ${3 * scale}` }]
+      // A road's edge line, beside its shoulder: yellow on a divided road's median side.
+      if ((s.type === 'shoulder' && LANES.has(next.type)) || (next.type === 'shoulder' && LANES.has(s.type)))
+        return [{ d: edge, cls: [s, next].some(q => q.type === 'shoulder' && q.variant === 'inside') ? 'mk-yellow' : 'mk-white', dash: '' }]
       // A roadway with no center line.
       if (LANES.has(s.type) && LANES.has(next.type) && s.marking === 'none' && next.marking === 'none')
+        return []
+      // Two tracks side by side have no paint between them.
+      if (isRail(s) && isRail(next))
         return []
       if (LANES.has(s.type) && LANES.has(next.type)) {
         if (s.type === 'turn-lane' || next.type === 'turn-lane')
@@ -232,10 +267,35 @@
         markings.push({ d: xs.map((x, k) => `${k ? 'L' : 'M'} ${X(x)} ${(at[k][b.i].top + at[k][b.i].bottom) / 2}`).join(' '), cls: 'mk-yellow', dash: `${2 * scale} ${4 * scale}`, style: surfaceOf(b.s) === 'green' ? ON_BIKE_STYLE : undefined })
     }
 
-    // A detectable edge: a row of low domes a foot or a cane can feel.
+    for (const b of bands) {
+      const midline = (d: number) => xs.map((x, k) => `${k ? 'L' : 'M'} ${X(x)} ${(at[k][b.i].top + at[k][b.i].bottom) / 2 + d}`).join(' ')
+      // A path's dashed center line.
+      if (b.s.type === 'path' && markingOf(b.s) !== 'none')
+        markings.push({ d: midline(0), cls: markingOf(b.s) === 'path-center-white' ? 'mk-white' : 'mk-yellow', dash: `${PATH_CENTER_DASH * scale} ${(PATH_CENTER_STEP - PATH_CENTER_DASH) * scale}` })
+      // Rails, on ties where the track bed is gravel.
+      if (isRail(b.s)) {
+        if (surfaceOf(b.s) === 'gravel')
+          markings.push({ d: midline(0), cls: 'mk-tie', dash: `${0.8 * scale} ${1.4 * scale}`, w: 8.4 * scale })
+        markings.push(...[-2.35, 2.35].map(d => ({ d: midline(d * scale), cls: 'mk-rail', dash: '', w: Math.max(1.2, 0.25 * scale) })))
+      }
+      // A ditch: its bottom, darker than its slopes.
+      if (b.s.type === 'ditch')
+        markings.push({ d: midline(0), cls: 'mk-ditch', dash: '', w: b.s.width * 0.24 * scale })
+      // A rumble strip along the lane, broken for bikes.
+      if (b.s.rumble) {
+        const laneAbove = b.i > 0 && LANES.has(config.segments[b.i - 1].type)
+        for (const [r0, r1] of rumbleRuns(b.s.rumble, 0, length)) {
+          const band = bandAt(b.i, r0)
+          const ry = laneAbove ? band.top + (0.4 + RUMBLE_WIDTH / 2) * scale + 1 : band.bottom - (0.4 + RUMBLE_WIDTH / 2) * scale - 1
+          markings.push({ d: `M ${X(r0)} ${ry} H ${X(r1)}`, cls: 'mk-rumble', dash: `${Math.max(0.7 * scale, 1.2)} ${Math.max(0.7 * scale, 1.2)}`, w: Math.max(RUMBLE_WIDTH * scale, 2.5) })
+        }
+      }
+    }
+
+    // A detectable edge: ribs along the path that a foot or a cane can feel.
     for (const b of bands) {
       if (b.s.variant === 'detectable-edge')
-        markings.push({ d: xs.map((x, k) => `${k ? 'L' : 'M'} ${X(x)} ${(at[k][b.i].top + at[k][b.i].bottom) / 2}`).join(' '), cls: 'edge', dash: '1.5 2' })
+        markings.push({ d: xs.map((x, k) => `${k ? 'L' : 'M'} ${X(x)} ${(at[k][b.i].top + at[k][b.i].bottom) / 2}`).join(' '), cls: 'edge', dash: '' })
     }
 
     // A crosswalk paves every planting strip it crosses (a curb extension's,
@@ -310,14 +370,20 @@
       ? Math.max(0, ...config.segments.map(sg => [annotations.labels ? segmentLabel(sg) : '', annotations.dimensions ? formatLength(sg.width, units) : ''].filter(Boolean).join(' · ').length))
       : 0
     const firstArrow = Math.max(30, (labelChars * font * 0.56 + 40) / scale)
+    const labelEnd = (labelChars * font * 0.56 + 12) / scale
     const arrowStep = Math.min(80, Math.max(30, length - firstArrow - 10))
-    const arrows = bands.filter(b => ARROWED.has(b.s.type) && !(LANES.has(b.s.type) && b.s.marking === 'none')).flatMap((b) => {
+    // Where the strips give way to a dead end's turning area, ft.
+    const stripEnd = ta ? ta.at - (ta.bar ? ta.bar / 2 : ta.diameter / 2) - (ta.walk ?? 0) : length
+    const arrows = bands.filter(b => ARROWED.has(b.s.type) && !isRail(b.s) && !(LANES.has(b.s.type) && b.s.marking === 'none')).flatMap((b) => {
       const out = []
       // Sharrows sit 100 to 250 ft apart (NACTO), not at the arrows' closer step.
       const step = markingOf(b.s) === 'sharrow' ? Math.max(100, arrowStep) : arrowStep
       for (let ft = firstArrow; ft < length - 10; ft += step) {
         const band = bandAt(b.i, ft)
         const bh = band.bottom - band.top
+        // None on the turning area at a dead end.
+        if (ft + 12 > stripEnd)
+          break
         // No bike lane symbol on a driveway's conflict marking.
         if (bh < 6 || (isBike(b.s.type) && drivewaysBeside(features, config.segments, b.i).some(({ f }) => ft >= drivewaySpan(f)[0] - 6 && ft <= drivewaySpan(f)[1] + 6)))
           continue
@@ -335,17 +401,21 @@
         const j = types.indexOf(it.type)
         const first = it.start ?? (it.spacing ? 0 : length / 2)
         for (let ft = first; ft <= length; ft += it.spacing ?? Number.POSITIVE_INFINITY) {
+          const run = !it.spacing && RUN_ITEMS.has(it.type)
+          // Nothing stands in a road crossing the drawing, or around a turning circle.
+          if (!run && (onCrossStreet(features, ft, 10) || (ta && ft > ta.at - (ta.bar ? ta.bar / 2 + (ta.corner ?? 0) : ta.diameter / 2) - (ta.walk ?? 0) - 8)))
+            continue
           const band = bandAt(b.i, ft)
           const bw = (band.bottom - band.top) / scale
           if (bw < 0.5 || isSqueezed(b.s, bw))
             continue
           // Nothing stands on a crosswalk's walkway or a driveway apron, and no tree within the clear-view distance beside a driveway.
-          if ((b.s.type === 'furnishing' || (b.s.type === 'buffer' && it.spacing)) && onWalkway(config.features, ft))
+          if ((b.s.type === 'furnishing' || b.s.type === 'verge' || (b.s.type === 'buffer' && it.spacing)) && onWalkway(config.features, ft))
             continue
           if (drivewaysBeside(features, config.segments, b.i).some(({ f }) => (b.s.type === 'furnishing' && ft >= drivewaySpan(f)[0] - APRON_FLARE && ft <= drivewaySpan(f)[1] + APRON_FLARE) || (it.type === 'tree' && blocksDriveway([f], config.segments, b.i, ft))))
             continue
           const across = it.offset !== undefined ? it.offset : types.length > 1 && it.type !== 'tree' ? ((j + 1) * bw) / (types.length + 1) : bw / 2
-          out.push({ type: it.type, x: X(ft), y: band.top + across * scale, key: `${b.s.id}-${it.type}-${ft}`, continuous: !it.spacing && it.type === 'barrier' })
+          out.push({ type: it.type, x: X(ft), y: band.top + across * scale, key: `${b.s.id}-${it.type}-${ft}`, continuous: run })
           if (!it.spacing)
             break
         }
@@ -364,22 +434,42 @@
     // Hue said again by pattern in the drawing styles without it: planting
     // is stippled (ink) or screened teal (print); a red surface is hatched
     // (ink) or screened dark (print); brick is screened teal (print).
-    const pat = { stipple: fillOf(ids, 'stipple'), green: fillOf(ids, 'ht-t2'), hatch: fillOf(ids, 'hatch'), dark: fillOf(ids, 'ht-d3'), brick: fillOf(ids, 'ht-t1') }
+    const pat = { stipple: fillOf(ids, 'stipple'), green: fillOf(ids, 'ht-t2'), hatch: fillOf(ids, 'hatch'), dark: fillOf(ids, 'ht-d3'), light: fillOf(ids, 'ht-d1'), brick: fillOf(ids, 'ht-t1') }
     const patDefs = patternDefs(ids)
     const stamps = makeStamps(ids)
     const mid = (streetTop + streetBottom) / 2
     const turn = (x: number, y: number, inner: string) => `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(90) scale(${scale.toFixed(3)})">${inner}</g>`
     let art = ''
     for (const it of items) {
-      if (it.type === 'barrier' && it.continuous) {
+      if (it.continuous) {
         for (const [r0, r1] of barrierRuns(config.features, 0, length))
-          art += turn(X((r0 + r1) / 2), it.y, barrierTop(r1 - r0))
+          art += turn(X((r0 + r1) / 2), it.y, it.type === 'barrier' ? barrierTop(r1 - r0) : runTop(it.type, r1 - r0, it.y < mid ? 1 : -1))
         continue
       }
       // Toward the street's middle: art +x becomes plan +y after the turn.
       const toward = it.y < mid ? 1 : -1
       const strip = it.key.slice(0, it.key.lastIndexOf('-'))
       art += turn(it.x, it.y, stamps.use(`${strip}|${toward}`, () => streetItemTop(ids, it.type, seedOf(strip), toward)))
+    }
+    // People, bikes and slow vehicles on a shared surface or a path, one every
+    // 22 ft or so in the data's order, scattered across it (seeded).
+    for (const b of bands.filter(b => b.s.type === 'shared-zone' || b.s.type === 'path')) {
+      const who = mixOf(b.s)
+      let ft = labelEnd + 8
+      for (let n = 0; who.length && ft < length - 6 && n < 60; n++) {
+        const u = who[n % who.length]
+        const sd = seedOf(b.s.id, 'plan', n)
+        const band = bandAt(b.i, ft)
+        const wd = (band.bottom - band.top) / scale
+        const half = isVehicle(u) ? 4.5 : 1.8
+        const toward = n % 2 === 0
+        // Each keeps right: those heading left ride and walk in the upper half.
+        const y = isVehicle(u) && wd < 18 ? wd / 2 : Math.min(wd - half, Math.max(half, wd * ((toward ? 0.08 : 0.55) + (sd % 100) * 0.0037)))
+        // A vehicle appears once; people don't stand where a road crosses.
+        if (wd > 2 * half - 1 && !(isVehicle(u) && n >= who.length) && !onCrossStreet(features, ft, 4) && !(ta && ft > ta.at - ta.diameter / 2 - 10))
+          art += turn(X(ft), band.top + y * scale, userTop(u, sd, toward))
+        ft += isVehicle(u) ? 34 : b.s.type === 'path' ? 26 : 14 + (sd % 7)
+      }
     }
     // Outdoor dining: a table every DINING_STEP ft, some seats taken.
     for (const b of bands.filter(b => b.s.type === 'frontage-zone' && b.s.variant === 'dining')) {
@@ -457,7 +547,52 @@
       }
       return out
     })
-    const feats = (config.features ?? []).map((f) => {
+    // Roads crossing the drawing: the pavement edge to edge, the marked
+    // crossing on every strip people walk or bike along, yield triangles, a
+    // refuge island; a bridge is drawn last, over everything.
+    const isWay = (s: Segment) => s.type === 'path' || s.type === 'sidewalk' || isBike(s.type)
+    const crossStreets = features.filter(f => f.type === 'cross-street').map((f) => {
+      const cs = f.crossStreet ?? {}
+      const grade = cs.grade ?? 'level'
+      const [d0, d1] = crossStreetSpan(f)
+      const [xa, xb] = [X(d0), X(d1)]
+      const xm = (xa + xb) / 2
+      const road = cs.carries !== 'path'
+      const ways = grade === 'level' ? bands.filter(b => isWay(b.s)).map(b => ({ s: b.s, ...bandAt(b.i, f.at) })).filter(b => b.bottom - b.top > 1) : []
+      // Bars run with the cars, so across the page's width: one every 4 ft of the road.
+      const bars = ways.flatMap((wy) => {
+        const out = []
+        for (let ft = d0 + 1; ft < d1 - 1; ft += 4)
+          out.push({ x: X(ft), w: 2 * scale, y: wy.top + 0.4 * scale, h: wy.bottom - wy.top - 0.8 * scale })
+        return out
+      })
+      const dws = ways.filter(wy => !isBike(wy.s.type)).flatMap(wy => [xa - 2 * scale, xb].map(x => ({ x, w: 2 * scale, y: wy.top, h: wy.bottom - wy.top })))
+      const top = ways.length ? Math.min(...ways.map(wy => wy.top)) : 0
+      const bottom = ways.length ? Math.max(...ways.map(wy => wy.bottom)) : 0
+      // Yield triangles, points toward whoever gives way: on each approach of the road, or of each path.
+      const t = 1.1 * scale
+      let teeth = ''
+      if (ways.length && cs.yields !== 'path') {
+        // Drivers keep right: coming down the page they are on its left half.
+        for (const [x0, x1, y, dir] of [[xa, xm, top - 5 * scale, -1], [xm, xb, bottom + 5 * scale, 1]] as const) {
+          for (let x = x0 + 1.5 * t; x < x1 - t; x += 2.6 * t)
+            teeth += `M ${x - t} ${y} H ${x + t} L ${x} ${y + dir * 2 * t} Z `
+        }
+      }
+      else {
+        for (const wy of ways) {
+          for (const [x, dir] of [[xa - 5 * scale, -1], [xb + 5 * scale, 1]] as const) {
+            for (let y = wy.top + 1.2 * t; y < wy.bottom - 0.6 * t; y += 2.6 * t)
+              teeth += `M ${x} ${y - t} V ${y + t} L ${x + dir * 2 * t} ${y} Z `
+          }
+        }
+      }
+      const half = ((cs.refuge ?? 0) / 2) * scale
+      const gap = 1 * scale
+      const isle = cs.refuge && ways.length ? [[streetTop, top - gap], [bottom + gap, streetBottom]].map(([a, b]) => ({ y: Math.max(a, streetTop), h: Math.min(b, streetBottom) - Math.max(a, streetTop) })).filter(r => r.h > 1) : []
+      return { f, grade, road, raised: !!cs.raised, xa, xb, xm, ways, bars, dws, teeth, half, isle }
+    })
+    const feats = (config.features ?? []).filter(f => f.type !== 'cross-street').map((f) => {
       const len = (f.length ?? defaultLength(f)) * scale
       if (f.type === 'crosswalk' || f.type === 'raised-crosswalk') {
         // Stripes every 4 ft across the strips the crosswalk crosses (bike
@@ -493,10 +628,10 @@
       const [a, b] = spanOf(config, f)
       return { f, top: bandAt(a, f.at).top, bottom: bandAt(b, f.at).bottom, x: X(f.at), len, bars: [], dws: [], tables: [], ramps: '' }
     })
-    const overrides = (config.overrides ?? []).filter(o => o.type !== 'curb-bay').map(o => ({ o, x: X((o.from + o.to) / 2), x0: X(o.from), x1: X(o.to) }))
+    const overrides = (config.overrides ?? []).filter(o => o.type !== 'curb-bay' && o.type !== 'turnaround').map(o => ({ o, x: X((o.from + o.to) / 2), x0: X(o.from), x1: X(o.to) }))
 
     const marks = markTexts.map((mk, k) => ({ ...mk, x: X(mk.at), row: twoRows ? k % 2 : 0 }))
-    const markX = spread(marks.map(mk => mk.x), twoRows ? markW / 2 : markW, m + markW / 2, w - m - markW / 2)
+    const markX = spread(marks.map(mk => mk.x), twoRows ? markW / 2 : markW, x0 + markW / 2 - 6, w - m - markW / 2)
 
     // The middle of the strip an override widens most (a boarding island), or of the street.
     const grownAt = (o: NonNullable<StreetConfig['overrides']>[number]) => {
@@ -507,7 +642,7 @@
     }
 
     // Callouts for things along the street, spread so two at one spot don't overlap.
-    const marked = [...feats.map(f => ({ id: f.f.id, x: f.x, y: (f.top + f.bottom) / 2 })), ...overrides.map(o => ({ id: o.o.id, x: o.x, y: grownAt(o.o) }))]
+    const marked = [...crossStreets.map(c => ({ id: c.f.id, x: c.xm, y: (streetTop + streetBottom) / 2 })), ...feats.map(f => ({ id: f.f.id, x: f.x, y: (f.top + f.bottom) / 2 })), ...overrides.map(o => ({ id: o.o.id, x: o.x, y: grownAt(o.o) }))]
       .filter(mk => badgeForMark.has(mk.id))
       .sort((a, b) => a.x - b.x)
     const markBadgeX = spread(marked.map(mk => mk.x), 22, m + 10, w - m - 10)
@@ -516,8 +651,13 @@
     const segBadges = bands.filter(b => badgeForSeg.has(b.s.id))
     // Many callouts on a narrow drawing need more height than the street has: let them run
     // past it, above and below, in the empty left margin, rather than overlap.
-    const badgeOver = Math.max(0, ((segBadges.length - 1) * 21 - (streetBottom - streetTop - 8)) / 2)
-    const badgeY = spread(segBadges.map(b => (b.base.top + b.base.bottom) / 2), 21, streetTop + 4 - badgeOver, streetBottom - 4 + badgeOver)
+    // Past the drawing's own height, they close up into two staggered columns.
+    const badgeGap = Math.min(21, (h - 22) / Math.max(1, segBadges.length - 1))
+    const badgeStagger = badgeGap < 19.5 ? 18 : 0
+    const badgeRun = (segBadges.length - 1) * badgeGap
+    const badgeOver = Math.max(0, (badgeRun - (streetBottom - streetTop - 8)) / 2)
+    const badgeLo = Math.min(Math.max(11, streetTop + 4 - badgeOver), h - 11 - badgeRun)
+    const badgeY = spread(segBadges.map(b => (b.base.top + b.base.bottom) / 2), badgeGap, badgeLo, Math.max(badgeLo + badgeRun, Math.min(h - 11, streetBottom - 4 + badgeOver)))
 
     // A scale bar with a round number.
     const target = 100 / scale
@@ -526,7 +666,24 @@
 
     /** Whether a stretch of strip i overlaps a driveway opening on its side. */
     const inOpening = (idx: number, a: number, b2: number) => openings(idx).some(([d0, d1]) => b2 >= d0 && a <= d1)
-    return { cutRows, pat, patDefs, m, font, scale, length, X, x0, inOpening, bricks, walks, aprons, conflicts, openingLines, bayLines, openingAsphalt, stalls, markRows, markBadges, bands, markings, arrows: arrows.filter(a => a.marking !== 'sharrow' && (a.dir === 'both' ? !(a.bike && a.marking === 'bike-symbol') : !a.bike)), feats, overrides, marks, markX, segBadges, badgeY, streetTop, streetBottom, sections, barFt, art, joints }
+    const circle = ta ? { x: X(ta.at), y: (streetTop + streetBottom) / 2, r: (ta.diameter / 2) * scale, walk: (ta.walk ?? 0) * scale, island: ((ta.island ?? 0) / 2) * scale, link: (ta.link ?? 0) * scale, end: X(length), tee: ta.bar ? tee(ta.bar, ta.corner ?? 0, ta.walk ?? 0) : undefined } : undefined
+    /** A hammerhead's outlines (the walk around it, then the roadway): the stem, two rounded corners and the bar across. */
+    function tee(bar: number, corner: number, walk: number) {
+      const cy = (streetTop + streetBottom) / 2
+      const road = bands.filter(b => LANES.has(b.s.type)).map(b => b.base)
+      const stem = (Math.max(...road.map(b => b.bottom)) - Math.min(...road.map(b => b.top))) / 2
+      const from = X(ta!.at - bar / 2 - corner)
+      const outline = (grow: number) => {
+        const q = Math.max(0, corner - grow) * scale
+        const g = grow * scale
+        const xa = X(ta!.at - bar / 2) - g
+        const xb = X(ta!.at + bar / 2) + g
+        const half = (ta!.diameter / 2) * scale + g
+        return `M ${from} ${cy - stem - g} H ${xa - q} A ${q} ${q} 0 0 0 ${xa} ${cy - stem - g - q} V ${cy - half} H ${xb} V ${cy + half} H ${xa} V ${cy + stem + g + q} A ${q} ${q} 0 0 0 ${xa - q} ${cy + stem + g} H ${from}`
+      }
+      return { walk: outline(walk), road: outline(0) }
+    }
+    return { stripEnd, crossStreets, circle, cutLabels, pat, patDefs, m, font, scale, length, X, x0, inOpening, bricks, walks, aprons, conflicts, openingLines, bayLines, openingAsphalt, stalls, markRows, markBadges, bands, markings, arrows: arrows.filter(a => a.marking !== 'sharrow' && (a.dir === 'both' ? !(a.bike && a.marking === 'bike-symbol') : !a.bike)), feats, overrides, marks, markX, segBadges, badgeY, badgeStagger, streetTop, streetBottom, sections, barFt, art, joints }
   })
 
   function defaultLength(f: StreetFeature): number {
@@ -563,24 +720,36 @@
         <clipPath id="pvx-street-{entry.id}">
           <rect x={P.x0} y={P.streetTop - 40} width={P.length * P.scale} height={P.streetBottom - P.streetTop + 80} />
         </clipPath>
+        {#if P.circle}
+          <!-- Highlights stop where the strips give way to the turning area. -->
+          <clipPath id="{uid}-stem">
+            <rect x="0" y="0" width={P.X(P.stripEnd)} height={h} />
+          </clipPath>
+        {/if}
       </defs>
 
       <g clip-path="url(#pvx-street-{entry.id})">
+        {#if P.circle}
+          <rect class="s-verge" x={P.x0} y={P.streetTop} width={P.length * P.scale} height={P.streetBottom - P.streetTop} />
+        {/if}
         {#each P.bands as b (b.s.id)}
-          <polygon class="s-{b.s.type}{b.s.surface && b.s.type !== 'furnishing' && b.s.type !== 'median' ? ` sf-${b.s.surface}` : ''}" points={b.points} />
-          {#if b.s.type === 'furnishing' || b.s.type === 'median'}
+          <polygon class="s-{b.s.type}{b.s.surface && !isGrassed(b.s) ? ` sf-${b.s.surface}` : ''}" points={b.points} />
+          {#if isGrassed(b.s)}
             <polygon class="only-ink" points={b.points} style="fill:{P.pat.stipple}" />
             <polygon class="only-print" points={b.points} style="fill:{P.pat.green}" />
           {:else if surfaceOf(b.s) === 'red' || surfaceOf(b.s) === 'brick-red'}
             <polygon class="only-ink" points={b.points} style="fill:{P.pat.hatch}" />
             <polygon class="only-print" points={b.points} style="fill:{P.pat.dark}" />
+          {:else if surfaceOf(b.s) === 'gravel'}
+            <polygon class="only-ink" points={b.points} style="fill:{P.pat.stipple}" />
+            <polygon class="only-print" points={b.points} style="fill:{P.pat.light}" />
           {:else if surfaceOf(b.s) === 'brick'}
             <polygon class="only-print" points={b.points} style="fill:{P.pat.brick}" />
           {/if}
           {#if P.bricks && isBrick(b.s)}
             <polygon points={b.points} style="fill:{P.bricks.fill}" />
           {/if}
-          {#if b.s.type === 'buffer' && !isRaisedBuffer(b.s) && !(b.s.items ?? []).some(i => i.type === 'barrier')}
+          {#if b.s.type === 'buffer' && !isRaisedBuffer(b.s) && !(b.s.items ?? []).some(i => RUN_ITEMS.has(i.type))}
             {#each Array.from({ length: Math.ceil(P.length / 8) }) as _, k (k)}
               {@const xx = P.X(k * 8)}
               <!-- Ends on the edge stripes, 1.6 px inside each edge; none where the buffer narrows (a curb extension) -->
@@ -638,7 +807,7 @@
         {/each}
 
         {#each P.markings as mk, k (k)}
-          <path class={mk.cls} d={mk.d} style={mk.style} stroke-dasharray={mk.dash || undefined} stroke-width={mk.cls.startsWith('mk') ? 1.5 : undefined} />
+          <path class={mk.cls} d={mk.d} style={mk.style} stroke-dasharray={mk.dash || undefined} stroke-width={mk.w ?? (mk.cls.startsWith('mk') ? 1.5 : undefined)} />
         {/each}
 
         {#each P.arrows as a (a.key)}
@@ -649,6 +818,35 @@
               <path class="g-arrow" d="M {-a.size * 2} {-a.size * 0.25} H {a.size * 0.6} V {-a.size * 0.8} L {a.size * 2} 0 L {a.size * 0.6} {a.size * 0.8} V {a.size * 0.25} H {-a.size * 2} Z" />
             {/if}
           </g>
+        {/each}
+
+        <!-- Roads crossing the drawing at its own level, or passing below it (dashed) -->
+        {#each P.crossStreets.filter(c => c.grade !== 'over') as c (c.f.id)}
+          {#if c.grade === 'under'}
+            <path class="cutline" d="M {c.xa} {P.streetTop} V {P.streetBottom} M {c.xb} {P.streetTop} V {P.streetBottom}" />
+          {:else}
+            <rect class="s-travel-lane" x={c.xa} y={P.streetTop} width={c.xb - c.xa} height={P.streetBottom - P.streetTop} />
+            <path class="mk-yellow" stroke-width="1.5" d="M {c.xm - 1.6} {P.streetTop} V {P.streetBottom} M {c.xm + 1.6} {P.streetTop} V {P.streetBottom}" />
+            {#each c.ways as wy (wy.s.id)}
+              <rect class={c.raised ? `s-${wy.s.type}${wy.s.surface ? ` sf-${wy.s.surface}` : ''}` : 's-travel-lane'} x={c.xa} y={wy.top} width={c.xb - c.xa} height={wy.bottom - wy.top} />
+              {#if c.raised}
+                <path class="curb-line" d="M {c.xa} {wy.top} H {c.xb} M {c.xa} {wy.bottom} H {c.xb}" />
+              {/if}
+            {/each}
+            {#each c.isle as r, k (k)}
+              <rect class="s-median" x={c.xm - c.half} y={r.y} width={2 * c.half} height={r.h} rx={Math.min(c.half, 6)} />
+              <rect class="curb-line" x={c.xm - c.half} y={r.y} width={2 * c.half} height={r.h} rx={Math.min(c.half, 6)} />
+            {/each}
+            {#each c.bars as bar, k (k)}
+              <rect class="mk-fill-white" x={bar.x} y={bar.y} width={bar.w} height={bar.h} />
+            {/each}
+            {#each c.dws as dw, k (k)}
+              <rect class="s-dw" x={dw.x} y={dw.y} width={dw.w} height={dw.h} />
+            {/each}
+            {#if c.teeth}
+              <path class="mk-fill-white" d={c.teeth} />
+            {/if}
+          {/if}
         {/each}
 
         <!-- Things at a spot along the street -->
@@ -674,9 +872,15 @@
               <path class="mk-white" stroke-width="1.5" d="M {ft.x - ft.len / 4} {yy - 1.5 * P.scale} L {ft.x} {yy} L {ft.x - ft.len / 4} {yy + 1.5 * P.scale}" />
             {/each}
           {:else if f.type === 'modal-filter'}
-            {#each Array.from({ length: Math.max(2, Math.floor((ft.bottom - ft.top) / (5 * P.scale))) }) as _, k (k)}
-              <circle class="g" cx={ft.x} cy={ft.top + (k + 0.5) * 5 * P.scale} r={Math.max(1.6, 0.5 * P.scale)} />
+            {@const span = (ft.bottom - ft.top) / P.scale}
+            {@const n = f.gap ? Math.max(1, Math.floor(span / (f.gap + 0.67))) : Math.max(2, Math.floor(span / 5))}
+            {#each Array.from({ length: n }) as _, k (k)}
+              <circle class="g" cx={ft.x} cy={ft.top + (f.gap ? (k + 1) * span / (n + 1) : (k + 0.5) * 5) * P.scale} r={Math.max(1.6, 0.5 * P.scale)} />
             {/each}
+          {:else if f.type === 'closure'}
+            {@const open = (f.gap ?? 0) * P.scale}
+            <rect class="closure" x={ft.x - 1.2 * P.scale} y={ft.top + open / 2} width={2.4 * P.scale} height={Math.max(0, ft.bottom - ft.top - open)} />
+            <path class="closure-stripe" stroke-width={2.4 * P.scale} stroke-dasharray="{1.5 * P.scale} {1.5 * P.scale}" d="M {ft.x} {ft.top + open / 2} V {ft.bottom - open / 2}" />
           {:else if f.type === 'refuge-island'}
             <rect class="s-median" x={ft.x - ft.len / 2} y={ft.top} width={ft.len} height={ft.bottom - ft.top} rx={2 * P.scale} />
             <rect class="edge" x={ft.x - ft.len / 2} y={ft.top} width={ft.len} height={ft.bottom - ft.top} rx={2 * P.scale} />
@@ -695,15 +899,62 @@
 
         <!-- Street items and bike lane markings, illustrated from above (kept in Simplified view: this is already a plan) -->
         <g class="art art--slice" aria-hidden="true">{@html P.art}</g>
+
+        <!-- A dead end's turning circle, over the end of the strips -->
+        {#if P.circle}
+          {@const c = P.circle}
+          <rect class="s-verge" x={c.x} y={P.streetTop} width={Math.max(0, c.end - c.x)} height={P.streetBottom - P.streetTop} />
+          {#if c.link}
+            <rect class="s-path" x={c.x} y={c.y - c.link / 2} width={Math.max(0, c.end - c.x)} height={c.link} />
+            <path class="edge" d="M {c.x} {c.y - c.link / 2} H {c.end} M {c.x} {c.y + c.link / 2} H {c.end}" />
+          {/if}
+          {#if c.tee}
+            <path class="s-sidewalk" d={c.tee.walk} />
+            <path class="edge" d={c.tee.walk} />
+            <path class="s-travel-lane" d={c.tee.road} />
+            <path class="curb-line" d={c.tee.road} />
+          {:else}
+            <circle class="s-sidewalk" cx={c.x} cy={c.y} r={c.r + c.walk} />
+            <circle class="edge" cx={c.x} cy={c.y} r={c.r + c.walk} />
+            <circle class="s-travel-lane" cx={c.x} cy={c.y} r={c.r} />
+            <!-- The stem's roadway runs into the circle through the sidewalk ring. -->
+            {#each P.bands.filter(b => LANES.has(b.s.type)) as b (b.s.id)}
+              <rect class="s-travel-lane" x={c.x - c.r - c.walk - 2} y={b.base.top} width={c.walk + c.r * 0.6} height={b.base.bottom - b.base.top} />
+            {/each}
+          {/if}
+          {#if c.island}
+            <circle class="s-median" cx={c.x} cy={c.y} r={c.island} />
+            <circle class="only-ink" cx={c.x} cy={c.y} r={c.island} style="fill:{P.pat.stipple}" />
+            <circle class="only-print" cx={c.x} cy={c.y} r={c.island} style="fill:{P.pat.green}" />
+            <circle class="curb-line" cx={c.x} cy={c.y} r={c.island} />
+          {/if}
+        {/if}
+
+        <!-- Bridges over everything -->
+        {#each P.crossStreets.filter(c => c.grade === 'over') as c (c.f.id)}
+          <rect class="shade" x={c.xa + 4} y={P.streetTop} width={c.xb - c.xa + 3} height={P.streetBottom - P.streetTop} />
+          <rect class={c.road ? 's-travel-lane' : 's-sidewalk'} x={c.xa} y={P.streetTop} width={c.xb - c.xa} height={P.streetBottom - P.streetTop} />
+          {#if c.road}
+            <path class="mk-yellow" stroke-width="1.5" d="M {c.xm - 1.6} {P.streetTop} V {P.streetBottom} M {c.xm + 1.6} {P.streetTop} V {P.streetBottom}" />
+          {/if}
+          {#if c.road && c.xb - c.xa > 28 * P.scale}
+            <!-- A 6 ft sidewalk along each side of a street bridge -->
+            {#each [c.xa, c.xb - 6 * P.scale] as bx, k (k)}
+              <rect class="s-sidewalk" x={bx} y={P.streetTop} width={6 * P.scale} height={P.streetBottom - P.streetTop} />
+              <path class="curb-line" d="M {k ? bx : bx + 6 * P.scale} {P.streetTop} V {P.streetBottom}" />
+            {/each}
+          {/if}
+          <path class="curb-line" d="M {c.xa} {P.streetTop} V {P.streetBottom} M {c.xb} {P.streetTop} V {P.streetBottom}" />
+        {/each}
       </g>
 
       <path class="edge" d="M {P.x0} {P.streetTop} H {P.x0 + P.length * P.scale} M {P.x0} {P.streetBottom} H {P.x0 + P.length * P.scale}" />
 
       <!-- Cut lines matching the cross-section's "Cut at" choice -->
-      {#each P.sections as sec, k (sec.id)}
+      {#each P.sections as sec (sec.id)}
         {@const sx = P.X(sec.at)}
         <path class="cutline" d="M {sx} {P.streetTop - 6} V {P.streetBottom + 6}" opacity={sec.id === (cut ?? P.sections[0]?.id) ? 1 : 0.45} />
-        <text class="t" x={sx} y={P.streetBottom + 8 + P.font + (P.cutRows && k % 2 ? P.font + 3 : 0)} text-anchor="middle" font-size={P.font - 1}>{sec.label}</text>
+        <text class="t" x={P.cutLabels.get(sec.id)?.x ?? sx} y={P.streetBottom + 8 + P.font + (P.cutLabels.get(sec.id)?.row ?? 0) * (P.font + 3)} text-anchor="middle" font-size={P.font - 1}>{sec.label}</text>
       {/each}
 
       <!-- Strip labels where a band is tall enough to hold one -->
@@ -729,14 +980,19 @@
       <!-- Change highlights and numbered callouts -->
       {#each P.bands as b (b.s.id)}
         {#if badgeForSeg.has(b.s.id)}
-          <polygon class="hl" points={b.points} />
+          <polygon class="hl" points={b.points} clip-path={P.circle ? `url(#${uid}-stem)` : undefined} />
         {/if}
       {/each}
       {#each P.segBadges as b, k (b.s.id)}
         {@const by = P.badgeY[k]}
-        <path class="leader" d="M {P.m + 10} {by} L {P.x0} {(b.base.top + b.base.bottom) / 2}" />
-        <circle class="badge" cx={P.m + 9} cy={by} r="9.5" />
-        <text class="badge-t" x={P.m + 9} y={by + 4} text-anchor="middle" font-size="11">{badgeForSeg.get(b.s.id)}</text>
+        {@const bx = P.m + 9 + (k % 2) * P.badgeStagger}
+        <path class="leader" d="M {bx} {by} L {P.x0} {(b.base.top + b.base.bottom) / 2}" />
+      {/each}
+      {#each P.segBadges as b, k (b.s.id)}
+        {@const by = P.badgeY[k]}
+        {@const bx = P.m + 9 + (k % 2) * P.badgeStagger}
+        <circle class="badge" cx={bx} cy={by} r="9.5" />
+        <text class="badge-t" x={bx} y={by + 4} text-anchor="middle" font-size="11">{badgeForSeg.get(b.s.id)}</text>
       {/each}
       {#each P.markBadges as mk (mk.id)}
         {@const by = P.streetTop - 12 - P.markRows * (P.font + 6) - (P.markRows ? 6 : 0)}

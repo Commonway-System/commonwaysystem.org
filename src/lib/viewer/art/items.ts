@@ -138,6 +138,65 @@ export function curbStopTop(): string {
   return rect(-3, -0.25, 6, 0.5, 'furn-curb', O) + rect(-3, 0.25, 6, 0.1, 'shadow')
 }
 
+/** A concrete median barrier, 3 ft tall and 2 ft wide at the base. */
+export function medianBarrier(): string {
+  return ellipse(0, 0, 1.2, 0.1, 'shadow')
+    + path('M-1 0 L-1 -0.25 L-0.55 -1.1 L-0.3 -3 L0.3 -3 L0.55 -1.1 L1 -0.25 L1 0 Z', 'furn-concrete', O)
+    + path('M0.05 -3 L0.3 -3 L0.55 -1.1 L1 -0.25 L1 0 L0.25 0 Z', 'furn-concrete-dk')
+}
+
+/** A steel guardrail seen end-on: a post with the rail on the traffic side. */
+export function guardrail(toward: 1 | -1): string {
+  return ellipse(0, 0, 0.5, 0.08, 'shadow') + rect(-0.25, -2.5, 0.5, 2.5, 'furn-wood', O)
+    + rect(toward > 0 ? 0.25 : -0.6, -2.6, 0.35, 1.1, METAL, 'rx="0.1"')
+}
+
+/** A sound wall seen end-on, 14 ft tall. */
+export function soundWall(): string {
+  return ellipse(0, 0, 0.9, 0.1, 'shadow') + rect(-0.4, -14, 0.8, 14, 'furn-concrete', O) + rect(0.05, -14, 0.35, 14, 'furn-concrete-dk') + rect(-0.6, -14.4, 1.2, 0.5, 'furn-concrete', O)
+}
+
+/** A fence seen end-on, 4 ft tall. */
+export const fence = (): string => rect(-0.12, -4, 0.24, 4, METAL, 'rx="0.05"') + rect(-0.2, -4.15, 0.4, 0.2, METAL)
+
+/** A wooden utility pole, 21 ft drawn (real ones are taller), with a crossarm across the street. */
+export const utilityPole = (): string => ellipse(0, 0, 0.6, 0.1, 'shadow') + rect(-0.35, -21, 0.7, 21, 'furn-wood', O) + rect(-2.6, -19.8, 5.2, 0.35, 'furn-wood', O)
+
+/** An event tent, 10 ft square: a peaked canopy on two poles over a table. */
+export function marketStall(): string {
+  return ellipse(0, 0, 5, 0.12, 'shadow') + limb([[-4.6, 0], [-4.6, -7.2]], METAL, 0.16) + limb([[4.6, 0], [4.6, -7.2]], METAL, 0.16)
+    + rect(-3.4, -2.7, 6.8, 0.25, 'furn-wood') + rect(-3.3, -2.5, 6.6, 2.1, 'awning', O)
+    + path('M-5 -7.2 L-2.2 -9.6 L0 -11 L2.2 -9.6 L5 -7.2 Z', 'awning', O) + rect(-5, -7.25, 10, 0.8, 'furn-concrete', O)
+}
+
+export function marketStallTop(): string {
+  const l = 'style="fill:none;stroke:var(--pvx-furn-concrete);stroke-width:0.25"'
+  return rect(-4.6, -4.6, 10, 10, 'shadow') + rect(-5, -5, 10, 10, 'awning', O) + `<path d="M-5 -5 L5 5 M5 -5 L-5 5 M-5 0 H5 M0 -5 V5" ${l}/>`
+}
+
+/**
+ * A continuous item from above, as a run `len` feet long: every kind but the
+ * precast separator, which has its own (barrierTop).
+ */
+export function runTop(type: ItemType, len: number, toward: 1 | -1): string {
+  const y = -len / 2
+  if (type === 'median-barrier') {
+    let s = rect(-0.6, y + 0.4, 2, len, 'shadow') + rect(-1, y, 2, len, 'furn-curb', O) + rect(-0.3, y, 0.6, len, 'furn-joint')
+    for (let k = y + 20; k < -y; k += 20)
+      s += rect(-1, k, 2, 0.1, 'furn-joint')
+    return s
+  }
+  if (type === 'sound-wall')
+    return rect(0, y, 2.4, len, 'shadow') + rect(-0.6, y, 1.2, len, 'furn-curb', O) + rect(-0.15, y, 0.3, len, METAL)
+  if (type === 'guardrail' || type === 'fence') {
+    let s = rect(type === 'guardrail' ? toward * 0.3 - 0.2 : -0.12, y, type === 'guardrail' ? 0.4 : 0.24, len, METAL)
+    for (let k = y + 3; k < -y; k += type === 'guardrail' ? 6.25 : 10)
+      s += rect(-0.4, k, 0.8, 0.5, METAL)
+    return s
+  }
+  return barrierTop(len)
+}
+
 // Outdoor dining on a frontage zone: a small table with a chair either side,
 // across the strip, 5.2 ft wide in all. One chair is taken, one is empty.
 
@@ -197,6 +256,12 @@ export function streetItem(ids: Ids, type: ItemType, seed: number, toward: 1 | -
     case 'transit-shelter': return transitShelter(toward)
     case 'sign': return sign()
     case 'curb-stop': return curbStop()
+    case 'median-barrier': return medianBarrier()
+    case 'guardrail': return guardrail(toward)
+    case 'sound-wall': return soundWall()
+    case 'fence': return fence()
+    case 'utility-pole': return utilityPole()
+    case 'market-stall': return marketStall()
   }
 }
 
@@ -213,6 +278,12 @@ export function streetItemTop(ids: Ids, type: ItemType, seed: number, toward: 1 
     case 'transit-shelter': return transitShelterTop()
     case 'sign': return signTop()
     case 'curb-stop': return curbStopTop()
+    case 'median-barrier':
+    case 'guardrail':
+    case 'sound-wall':
+    case 'fence': return runTop(type, 10, toward)
+    case 'utility-pole': return `<circle cx="0" cy="0" r="0.5" style="fill:var(--pvx-furn-wood)"/>` + rect(-2.6, -0.18, 5.2, 0.36, WOOD)
+    case 'market-stall': return marketStallTop()
   }
 }
 

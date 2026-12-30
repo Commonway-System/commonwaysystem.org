@@ -70,7 +70,7 @@ llms: An Arterial with a center roadway for through traffic and a calm side lane
         { summary: 'Not researched.', content: [{ note: 'No federal or state width for a boulevard was found.' }] },
         { summary: 'Drawn at 164 ft.', content: ['Its drawing shows a 116 ft roadway within 164 ft.', { cite: 5 }] },
         { summary: 'City guide: over 100 ft; 86 ft at the least.', content: ['City guide, San Francisco: generally more than 100 ft, though it could be as little as 86 ft.', { cite: 3 }] },
-        { summary: 'Not researched.', content: [{ note: 'No Dutch width for this layout was found.' }] },
+        { summary: 'Not researched.', content: ['No Dutch width for two side lanes was found. Utrecht drew about 111 ft (33.96 m) for the Socrateslaan, with one side lane,', { cite: 23 }, ' and has since ordered its side lanes removed.', { cite: 24 }] },
       ],
     },
   ]
@@ -132,6 +132,7 @@ The corner is the hard part, because side lanes add a second set of turning cars
 
 ### Side medians and side lanes
 
+- **Fire trucks past the through lanes:** a 4 ft paved edge with a low, sloped curb on each side of the center median gives 14 ft clear beside the single 10 ft lane. It needs the fire department's written agreement, and 20 ft clear where local code says so. Using San Francisco's 14 ft side-lane figure here is the Commonway System's own choice.<Citation index={3} />
 - **Medians:** San Francisco prefers 10 ft, with 6 ft for trees and planting and 4 ft for walking.<Citation index={3} />
 - **Crossings:** a raised crossing over each side lane, from the sidewalk to the median.<Citation index={3} />
 - **A 14 ft clear width** is hard to fit beside parked cars. A curb trucks can drive over, with firm paving behind it, lets the median help.
@@ -175,7 +176,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 6. <span id="ref-6"></span><EvidenceChip tier="legal" /> [Municipality of Zeist (Netherlands), *Wegencategoriseringsplan*, Gemeenteblad 2025 no. 297319 (July 9, 2025), pages 3 and 17, in Dutch.](https://zoek.officielebekendmakingen.nl/gmb-2025-297319.pdf)
 7. <span id="ref-7"></span><EvidenceChip tier="legal" /> [2021 Seattle Fire Code, Appendix D, page D-1, which reprints the model International Fire Code's note on its 20 ft minimum.](https://seattle.gov/documents/Departments/SDCI/Codes/SeattleFireCode/2021SFCAppendixD.pdf) The model code's own Section 503 was not read.
 8. <span id="ref-8"></span><EvidenceChip tier="precedent" /> [CROW, *Handreiking voorlopige inrichtingskenmerken GOW30* (May 2023), PDF page 12, as published by the city of Amersfoort (in Dutch).](https://www.amersfoort.nl/sites/default/files/2025-09/2023-crow-handreiking-voorlopige-inrichtingskenmerken-gow30.pdf)
-9. <span id="ref-9"></span><EvidenceChip tier="legal" /> [Florida DOT, *Design Manual*, Chapter 210, "Arterials and Collectors" (January 2026), Section 210.2.3.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm210arterialscollectors.pdf)
+9. <span id="ref-9"></span><EvidenceChip tier="legal" /> [Florida DOT, *Design Manual*, Chapter 210, "Arterials and Collectors" (January 2026): Section 210.2.3 and Tables 210.2.1, 210.3.1 and 210.7.1.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm210arterialscollectors.pdf)
 10. <span id="ref-10"></span><EvidenceChip tier="precedent" /> [FHWA, *Separated Bike Lane Planning and Design Guide* (2015), Chapter 5.](https://www.fhwa.dot.gov/environment/bicycle_pedestrian/publications/separated_bikelane_pdg/page07.cfm)
 11. <span id="ref-11"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Street Design Guide*, "Residential Boulevard."](https://nacto.org/publication/urban-street-design-guide/streets/residential-boulevard/)
 12. <span id="ref-12"></span><EvidenceChip tier="evidence" /> [Jacobs, A. B., Rofé, Y. Y., and Macdonald, E. S., *Boulevards: A Study of Safety, Behavior, and Usefulness*, University of California Transportation Center (1994).](https://ideas.repec.org/p/cdl/uctcwp/qt2rq947j9.html) Only the abstract was read.
@@ -183,3 +184,11 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 14. <span id="ref-14"></span><EvidenceChip tier="evidence" /> [New York City DOT, Queens Boulevard briefing (January 2017), page 7: Roosevelt Avenue to 73rd Street.](https://www.nyc.gov/html/dot/downloads/pdf/queens-blvd-cb6-jan2017.pdf)
 15. <span id="ref-15"></span><EvidenceChip tier="precedent" /> [Elinson, Z., The Bay Citizen, "San Francisco's Most Dangerous Intersection," republished by KQED (October 3, 2012).](https://www.kqed.org/news/77340/san-franciscos-most-dangerous-intersection) A news report; the city and police figures behind it were not read.
 16. <span id="ref-16"></span><EvidenceChip tier="precedent" /> [New York City DOT, *Grand Concourse, E 163rd St to E 171st St, Corridor Safety Improvements*.](https://www.nyc.gov/html/dot/downloads/pdf/x-grandconcourse-163-171.pdf)
+17. <span id="ref-17"></span><EvidenceChip tier="legal" /> [Florida DOT, *Design Manual*, Chapter 222, "Pedestrian Facilities" (January 2026), Table 222.2.1.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm222peds.pdf)
+18. <span id="ref-18"></span><EvidenceChip tier="legal" /> [Caltrans, *Highway Design Manual*, Chapter 300, Topic 310.2, "Outer Separation," page 300-48.](https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp0300-a11y.pdf)
+19. <span id="ref-19"></span><EvidenceChip tier="legal" /> [Texas DOT, *Roadway Design Manual*, Section 6.1.2, "Target Design Values."](https://www.txdot.gov/manuals/des/rdw/chapter-6--collectors--4r-/6-1-design-considerations/6-1-2-target-design-values.html)
+20. <span id="ref-20"></span><EvidenceChip tier="legal" /> [Texas DOT, *Roadway Design Manual*, Section 4.10, "Cross-Sectional Elements."](https://www.txdot.gov/manuals/des/rdw/chapter-4--basic-design-criteria/4-10-cross-sectional-elements.html)
+21. <span id="ref-21"></span><EvidenceChip tier="precedent" /> [New York City DOT, *Queens Boulevard, 74th Street to Eliot Avenue* (May 2016), slide 9.](https://nycdotprojects.info/sites/default/files/Queens%20Blvd%20-%2074th%20to%20Eliot%20-%20May%202016%20CB4_0.pdf)
+22. <span id="ref-22"></span><EvidenceChip tier="precedent" /> [City of Raleigh, Unified Development Ordinance, Section 8.5.6, "Multi-Way Boulevard, Parallel Parking" (city code).](https://udo.raleighnc.gov/sec-856-major-streets)
+23. <span id="ref-23"></span><EvidenceChip tier="precedent" /> [City of Utrecht, *Herinrichting Socrateslaan, Dwarsprofielen*, drawing 330.0145.DO.LEV.11 (June 29, 2022, marked concept), profile 4, in Dutch.](https://www.tenderned.nl/papi/tenderned-rs-tns/v2/publicaties/268009/documenten/8115681/content)
+24. <span id="ref-24"></span><EvidenceChip tier="legal" /> [City of Utrecht, traffic order for the Socrateslaan, Gemeenteblad 2025 no. 37905 (January 2025), in Dutch.](https://zoek.officielebekendmakingen.nl/gmb-2025-37905.html)

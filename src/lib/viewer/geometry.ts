@@ -19,6 +19,12 @@ export const SEGMENT_LABELS: Record<SegmentType, string> = {
   'transit-lane': 'Transit lane',
   'median': 'Median',
   'shoulder': 'Shoulder',
+  'platform': 'Platform',
+  'shared-zone': 'Shared surface',
+  'path': 'Shared-use path',
+  'verge': 'Verge',
+  'ditch': 'Ditch',
+  'divider': 'Separator',
 }
 
 export const ITEM_LABELS: Record<ItemType, string> = {
@@ -32,7 +38,16 @@ export const ITEM_LABELS: Record<ItemType, string> = {
   'sign': 'Signs',
   'barrier': 'Barrier',
   'curb-stop': 'Curb stops',
+  'median-barrier': 'Concrete median barrier',
+  'guardrail': 'Guardrail',
+  'sound-wall': 'Sound wall',
+  'fence': 'Fence',
+  'utility-pole': 'Utility poles',
+  'market-stall': 'Event stalls',
 }
+
+/** Items drawn as one continuous run along the street when they have no `spacing`. */
+export const RUN_ITEMS: ReadonlySet<ItemType> = new Set<ItemType>(['barrier', 'median-barrier', 'guardrail', 'sound-wall', 'fence'])
 
 export const FEATURE_LABELS: Record<FeatureType, string> = {
   'speed-hump': 'Speed hump',
@@ -48,6 +63,8 @@ export const FEATURE_LABELS: Record<FeatureType, string> = {
   'bus-stop': 'Bus stop',
   'refuge-island': 'Refuge island',
   'driveway': 'Driveway',
+  'cross-street': 'Road crossing',
+  'closure': 'Street closure',
 }
 
 export const OVERRIDE_LABELS: Record<ShapeOverride['type'], string> = {
@@ -59,6 +76,9 @@ export const OVERRIDE_LABELS: Record<ShapeOverride['type'], string> = {
   'median-start': 'Median',
   'wide-bay': 'Wider bay',
   'curb-bay': 'Curb bay',
+  'platform': 'Platform',
+  'passing-place': 'Passing place',
+  'turnaround': 'Turning circle',
 }
 
 /** A curb bay's name, and its short name for narrow strips. */
@@ -90,8 +110,12 @@ export function surfaceOf(s: Segment): Surface {
     return 'green'
   if (s.type === 'transit-lane')
     return 'red'
-  if (s.type === 'sidewalk' || s.type === 'frontage-zone' || s.type === 'curb')
+  if (s.type === 'sidewalk' || s.type === 'frontage-zone' || s.type === 'curb' || s.type === 'platform')
     return 'concrete'
+  if (s.type === 'shared-zone')
+    return 'pavers'
+  if (s.type === 'verge' || s.type === 'ditch')
+    return 'grass'
   return 'asphalt'
 }
 
@@ -99,11 +123,13 @@ export function surfaceOf(s: Segment): Surface {
 export function markingOf(s: Segment): Marking {
   if (s.marking)
     return s.marking
+  if (s.type === 'path')
+    return 'path-center'
   return s.type === 'bike-lane' || s.type === 'protected-bike-lane' ? 'bike-symbol' : 'none'
 }
 
-const SURFACE_WORDS: Record<Surface, string> = { 'asphalt': 'plain asphalt', 'green': 'green paint', 'red': 'red paint', 'concrete': 'concrete', 'pavers': 'pavers', 'brick': 'brick pavers', 'brick-red': 'red brick pavers' }
-const MARKING_WORDS: Record<Marking, string> = { 'bike-symbol': 'bike lane markings', 'sharrow': 'shared lane markings', 'stalls': 'T marks at each parking stall', 'none': 'no markings' }
+const SURFACE_WORDS: Record<Surface, string> = { 'asphalt': 'plain asphalt', 'green': 'green paint', 'red': 'red paint', 'concrete': 'concrete', 'pavers': 'pavers', 'brick': 'brick pavers', 'brick-red': 'red brick pavers', 'gravel': 'gravel', 'grass': 'grass' }
+const MARKING_WORDS: Record<Marking, string> = { 'bike-symbol': 'bike lane markings', 'sharrow': 'shared lane markings', 'stalls': 'T marks at each parking stall', 'none': 'no markings', 'path-center': 'a dashed yellow center line', 'path-center-white': 'a dashed white center line' }
 
 /** Length of one parallel parking stall, ft (where a parking lane's marking is 'stalls'). */
 export const STALL_LENGTH = 22
@@ -114,7 +140,14 @@ export const isRaisedBuffer = (s: Segment): boolean => s.type === 'buffer' && le
 /** Strips people walk on: a crosswalk paints no stripes there. */
 export function isWalkable(s: Segment): boolean {
   return s.type === 'sidewalk' || s.type === 'frontage-zone' || s.type === 'furnishing' || s.type === 'curb' || s.type === 'median' || isRaisedBuffer(s)
+    || s.type === 'platform' || s.type === 'shared-zone' || s.type === 'path' || s.type === 'verge' || s.type === 'ditch'
 }
+
+/** A railway or streetcar track: a transit lane with the 'rail' variant. */
+export const isRail = (s: Segment): boolean => s.type === 'transit-lane' && s.variant === 'rail'
+
+/** Strips planted with grass or trees rather than paved. */
+export const isGrassed = (s: Segment): boolean => s.type === 'furnishing' || s.type === 'median' || ((s.type === 'verge' || s.type === 'ditch') && surfaceOf(s) === 'grass')
 
 /** Detectable warning surfaces are 24 inches deep in the direction of travel (PROWAG R305.1.4). */
 export const WARNING_DEPTH = 2
@@ -184,7 +217,7 @@ export function drivewaySpan(f: StreetFeature): [number, number] {
  * in to the first travel, turn or transit lane. A driveway changes only these.
  */
 export function sideStrips(segments: Segment[], side: 'left' | 'right' | undefined): number[] {
-  const lanes = segments.flatMap((s, i) => s.type === 'travel-lane' || s.type === 'turn-lane' || s.type === 'transit-lane' ? [i] : [])
+  const lanes = segments.flatMap((s, i) => s.type === 'travel-lane' || s.type === 'turn-lane' || s.type === 'transit-lane' || s.type === 'shared-zone' ? [i] : [])
   if (!lanes.length)
     return []
   const first = lanes[0]
@@ -245,6 +278,22 @@ export function onWalkway(features: StreetFeature[] | undefined, at: number): bo
   return onCrosswalk(features, at - WALKWAY_CLEARANCE, at + WALKWAY_CLEARANCE)
 }
 
+/** A cross street's edges, ft along the street. */
+export function crossStreetSpan(f: StreetFeature): [number, number] {
+  const half = (f.length ?? 24) / 2
+  return [f.at - half, f.at + half]
+}
+
+/** Whether a spot along the street is on a cross street (or within `clear` ft of one); one passing underneath doesn't count. */
+export function onCrossStreet(features: StreetFeature[] | undefined, at: number, clear = 0): boolean {
+  return (features ?? []).some((f) => {
+    if (f.type !== 'cross-street' || f.crossStreet?.grade === 'under')
+      return false
+    const [a, b] = crossStreetSpan(f)
+    return at >= a - clear && at <= b + clear
+  })
+}
+
 /** Clear gap between a barrier's end and the crosswalk's edge, in feet. */
 export const BARRIER_GAP = 1
 
@@ -256,6 +305,7 @@ export function barrierRuns(features: StreetFeature[] | undefined, from: number,
   const cuts = (features ?? [])
     .filter(f => f.type === 'crosswalk' || f.type === 'raised-crosswalk')
     .map(f => [f.at - (f.length ?? 10) / 2 - BARRIER_GAP, f.at + (f.length ?? 10) / 2 + BARRIER_GAP] as [number, number])
+    .concat((features ?? []).filter(f => f.type === 'cross-street' && (f.crossStreet?.grade ?? 'level') === 'level').map(f => crossStreetSpan(f)))
     .sort((p, q) => p[0] - q[0])
   const runs: [number, number][] = []
   let a = from
@@ -345,7 +395,7 @@ export const BAY_CAR_WIDTH = 8
 export function levelOf(s: Segment): Level {
   if (s.level)
     return s.level
-  if (s.type === 'sidewalk' || s.type === 'frontage-zone' || s.type === 'furnishing' || s.type === 'median' || s.type === 'curb' || s.variant === 'raised' || s.variant === 'cycle-track')
+  if (s.type === 'sidewalk' || s.type === 'frontage-zone' || s.type === 'furnishing' || s.type === 'median' || s.type === 'curb' || s.type === 'platform' || s.type === 'shared-zone' || s.type === 'path' || s.type === 'verge' || s.type === 'ditch' || s.variant === 'raised' || s.variant === 'cycle-track')
     return 'sidewalk'
   return 'road'
 }
@@ -358,7 +408,7 @@ export function isRaised(s: Segment): boolean {
 const LEVEL_WORDS: Record<Level, string> = { 'road': 'at road level', 'intermediate': 'raised partway to sidewalk height', 'sidewalk': 'at sidewalk level' }
 
 export function totalWidth(config: StreetConfig, at?: number): number {
-  return widthsAt(config, at).reduce((a, b) => a + b, 0)
+  return widthsAt(config, at).reduce((a, b) => a + b, 0) + (config.undrawn ?? [0, 0]).reduce((a, b) => a + b, 0)
 }
 
 /**

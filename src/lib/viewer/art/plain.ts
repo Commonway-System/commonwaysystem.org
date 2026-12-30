@@ -45,6 +45,8 @@ export function plainVehicle(variant: VehicleVariant): string {
     return '<rect class="g" x="-4.25" y="-10.4" width="8.5" height="9.5" rx="0.6"/><rect class="g-line" x="-3.5" y="-9.6" width="7" height="3.2" rx="0.3"/><rect class="g-solid" x="-3.9" y="-0.95" width="1.2" height="0.95" rx="0.2"/><rect class="g-solid" x="2.7" y="-0.95" width="1.2" height="0.95" rx="0.2"/>'
   if (variant === 'truck')
     return '<rect class="g" x="-4" y="-11" width="8" height="10" rx="0.3"/><rect class="g-line" x="-3.4" y="-6" width="6.8" height="2.3" rx="0.3"/><rect class="g-solid" x="-3.7" y="-1" width="1.2" height="1" rx="0.2"/><rect class="g-solid" x="2.5" y="-1" width="1.2" height="1" rx="0.2"/>'
+  if (variant === 'train')
+    return '<rect class="g" x="-4.4" y="-11.8" width="8.8" height="11" rx="1.2"/><rect class="g-line" x="-3.5" y="-10" width="7" height="4.2" rx="0.4"/><rect class="g-solid" x="-2.7" y="-0.8" width="0.7" height="0.8"/><rect class="g-solid" x="2" y="-0.8" width="0.7" height="0.8"/>'
   const k = variant === 'suv' ? 1.15 : 1
   return `<g transform="scale(${k})"><path class="g" d="M -2.3 -3.4 L -1.8 -4.9 H 1.8 L 2.3 -3.4 Z"/><rect class="g" x="-3" y="-3.4" width="6" height="2.5" rx="0.5"/><rect class="g-solid" x="-2.7" y="-0.95" width="0.9" height="0.95" rx="0.2"/><rect class="g-solid" x="1.8" y="-0.95" width="0.9" height="0.95" rx="0.2"/></g>`
 }
@@ -65,5 +67,11 @@ export function plainItem(type: ItemType, toward: 1 | -1): string {
     case 'transit-shelter': return '<rect class="g" x="-2.6" y="-8.4" width="5.2" height="0.5"/><path class="g-line" d="M -2.3 -7.9 V 0 M 2.3 -7.9 V 0"/>'
     case 'sign': return '<path class="g-line" d="M 0 0 V -7"/><rect class="g" x="-1" y="-9" width="2" height="2"/>'
     case 'curb-stop': return '<rect class="g" x="-1" y="-0.5" width="2" height="0.5"/>'
+    case 'median-barrier': return '<path class="g" d="M -1 0 L -0.55 -1.1 L -0.3 -3 H 0.3 L 0.55 -1.1 L 1 0 Z"/>'
+    case 'guardrail': return `<path class="g-line" d="M 0 0 V -2.5"/><rect class="g" x="${toward > 0 ? 0 : -0.5}" y="-2.6" width="0.5" height="1.1"/>`
+    case 'sound-wall': return '<rect class="g" x="-0.5" y="-14" width="1" height="14"/>'
+    case 'fence': return '<path class="g-line" d="M 0 0 V -4 M -0.4 -4 H 0.4"/>'
+    case 'utility-pole': return '<rect class="g" x="-0.35" y="-21" width="0.7" height="21"/><path class="g-line" d="M -2.6 -19.6 H 2.6"/>'
+    case 'market-stall': return '<path class="g-line" d="M -4.6 0 V -7.2 M 4.6 0 V -7.2 M -3.4 -2.6 H 3.4"/><path class="g" d="M -5 -7.2 L 0 -11 L 5 -7.2 Z"/>'
   }
 }

@@ -10,6 +10,7 @@ llms: An Arterial through open country whose scenery, history or natural charact
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/art-scb-03'
 
   const nactoSilent = { summary: 'Not specified.', content: ['Not specified. NACTO\'s guides cover city streets, not roads through open country.'] }
   const cityGuideSilent = { summary: 'Not specified.', content: ['Not specified. The Complete Streets coalition publishes no dimensions, and city street guides don\'t cover open-country roads.'] }
@@ -31,8 +32,8 @@ llms: An Arterial through open country whose scenery, history or natural charact
         { summary: 'One each way: 11 ft, or 12 ft at 55 mph.', content: ['One lane each way. 11 ft at 40 to 45 mph and 12 ft at 50 to 55.'] },
         { summary: '10 to 12 ft. Maryland: try a parallel route before widening.', content: ['Typical widths are 10 to 12 ft on minor arterials and 11 to 12 ft on other principal arterials.', { cite: 4 }, ' Maryland: before adding room for more traffic, ask whether a parallel road can carry it.', { cite: 2 }] },
         nactoSilent,
-        cityGuideSilent,
-        { summary: 'One each way, no passing.', content: ['One lane each way, with no passing at 60 or 80 km/h.', { cite: 3 }] },
+        { summary: 'County guide: 11 ft on a rural arterial.', content: ['Boulder County, Colorado draws one 11 ft lane each way on a rural Minor Arterial. It is not a scenic road standard.', { cite: 15 }] },
+        { summary: 'One each way, no passing.', content: ['One lane each way, with no passing at 60 or 80 km/h.', { cite: 3 }, ' The Waaldijk, a scenic road on a river dike, has one 4.20 to 4.60 m (13.8 to 15.1 ft) strip of asphalt that cars, bikes and walkers share.', { cite: 16 }] },
       ],
     },
     {
@@ -41,7 +42,7 @@ llms: An Arterial through open country whose scenery, history or natural charact
         { summary: 'Paved shoulder or a separate path.', content: ['A paved shoulder or a separate path. At 55 mph one of the two is required.'] },
         { summary: '7 ft shoulder on a minor arterial at 55 mph.', content: ['Recommended minimum paved shoulders: 7 ft on a minor arterial with up to 6,000 vehicles a day at 55 mph, and 8 ft on a principal arterial with up to 8,500 a day at 65 mph.', { cite: 5 }, ' Maryland prefers at least 4 ft, and allows a waiver where widening would harm the byway.', { cite: 2 }] },
         nactoSilent,
-        cityGuideSilent,
+        { summary: 'County guide: 5 ft shoulders and an 8 ft path.', content: ['Boulder County\'s rural Minor Arterial has a 5 ft shoulder on each side and an 8 ft shared use path on one side.', { cite: 15 }] },
         { summary: 'A separate bike path.', content: ['A separate bike path, at 60 and at 80 km/h.', { cite: 3 }] },
       ],
     },
@@ -80,7 +81,7 @@ llms: An Arterial through open country whose scenery, history or natural charact
 
 An Arterial through open country whose scenery, history or natural character is worth protecting. The federal byways program recognizes roads like this, and can pay for walking and biking paths, shoulders and overlooks along them.<Citation index={1} /> Maryland's byway guide warns that widening the road, cutting trees and changing its curves often destroy that character, and usually make people drive faster.<Citation index={2} />
 
-<PatternViewer image={fm.image} title={fm.title} classification="arterial" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="arterial" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -108,7 +109,7 @@ Between stops, the road is for driving through the landscape. At overlooks and i
 
 ## Layered guidance across sources
 
-The Commonway System column comes first: it is the answer. NACTO's guides and the city street guides cover towns, so most of the outside guidance here comes from states and from Dutch practice on country roads.
+The Commonway System column comes first: it is the answer. NACTO's guides and the city street guides cover towns, so most of the outside guidance here comes from states, a county and Dutch practice on country roads.
 
 <GuidanceTable rows={guidanceRows} caption="Scenic Highway / Byway design guidance by source, from the Commonway System answer through federal and state baseline, NACTO, Complete Streets, and Dutch practice" />
 
@@ -173,9 +174,15 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 3. <span id="ref-3"></span><EvidenceChip tier="precedent" /> [Goudappel, *GOW60 Gereedschapskist*, version 5.1 (2026), pages 3, 16 and 17, a consultant's toolkit that draws on CROW recommendations (in Dutch).](https://www.goudappel.nl/sites/goudappel_nl/files/2026-08/GOW60%20Gereedschapskist%20versie%205.1%20als%20spreads.pdf)
 4. <span id="ref-4"></span><EvidenceChip tier="legal" /> [FHWA, *Highway Functional Classification: Concepts, Criteria and Procedures*, 2023 Edition, Table 3-5.](https://www.fhwa.dot.gov/planning/processes/statewide/related/hwy-functional-classification-2023.pdf)
 5. <span id="ref-5"></span><EvidenceChip tier="legal" /> [FHWA, *Small Town and Rural Multimodal Networks* (2016), Table 3-1, page 3-5.](https://www.fhwa.dot.gov/environment/bicycle_pedestrian/publications/small_towns/fhwahep17024_lg.pdf)
-6. <span id="ref-6"></span><EvidenceChip tier="legal" /> [Washington State DOT, *Design Manual*, Section 1600.03(2)(a), "Trees."](https://www.wsdot.wa.gov/publications/manuals/fulltext/M22-01/1600.pdf)
+6. <span id="ref-6"></span><EvidenceChip tier="legal" /> [Washington State DOT, *Design Manual*, Section 1600.03(2)(a), "Trees," and Exhibit 1600-3, design clear zone distances.](https://www.wsdot.wa.gov/publications/manuals/fulltext/M22-01/1600.pdf)
 7. <span id="ref-7"></span><EvidenceChip tier="legal" /> [MUTCD 11th Edition with Revision 1 (FHWA, December 2025), Section 2B.55, "Emergency Restriction Signs."](https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/mutcd11theditionr1hl.pdf)
 8. <span id="ref-8"></span><EvidenceChip tier="legal" /> [FHWA, National Scenic Byways Program interim policy, *Federal Register* 60, no. 96, May 18, 1995, section 9, from New Jersey DOT's copy.](https://nj.gov/transportation/community/scenic/pdf/federaregisterinterimpolicy051895.pdf)
 9. <span id="ref-9"></span><EvidenceChip tier="legal" /> [23 U.S.C. § 131(s), "Scenic Byway Prohibition."](https://www.law.cornell.edu/uscode/text/23/131)
 10. <span id="ref-10"></span><EvidenceChip tier="evidence" /> [Insurance Institute for Highway Safety, "Fatality Facts 2024: Collisions with fixed objects and animals."](https://www.iihs.org/topics/fatality-statistics/detail/collisions-with-fixed-objects-and-animals)
 11. <span id="ref-11"></span><EvidenceChip tier="precedent" /> [National Park Service, "Blue Ridge Parkway launches Rule the Ridge": 83 of about 394 crashes in 2023.](https://www.nps.gov/blri/learn/news/blue-ridge-parkway-launches-rule-the-ridge.htm)
+12. <span id="ref-12"></span><EvidenceChip tier="legal" /> [National Park Service, *Park Road Standards* (1984), Table 10, page 29.](https://npshistory.com/publications/transportation/park-road-standards-1984.pdf)
+13. <span id="ref-13"></span><EvidenceChip tier="legal" /> [Minnesota Statutes 160.04, "Width of Roads."](https://www.revisor.mn.gov/statutes/cite/160.04)
+14. <span id="ref-14"></span><EvidenceChip tier="precedent" /> [Clackamas County, Oregon, Figure 5-2c, "Typical Rural Collector Cross Section" (amended March 2014).](https://dochub.clackamas.us/documents/drupal/1fae84b7-64a4-42fe-8818-d20c267ec19b)
+15. <span id="ref-15"></span><EvidenceChip tier="legal" /> [Boulder County, Colorado, *Multimodal Transportation Standards* (July 2012), page A-3, Minor Arterial drawing.](https://assets.bouldercounty.gov/wp-content/uploads/2019/10/multimodaltransstds_bookmarked.pdf)
+16. <span id="ref-16"></span><EvidenceChip tier="precedent" /> [Megaborn for Waterschap Rivierenland, *Gastvrije Waaldijk, verkeerskundig onderzoek*, draft 2.0 (January 2022) (in Dutch).](https://cuatro.sim-cdn.nl/waterschaprivierenland/uploads/verkeerskundig_onderzoek_gvwd.pdf)
+17. <span id="ref-17"></span><EvidenceChip tier="legal" /> [North Carolina DOT, *Roadway Design Manual*, Chapter 9, "Right of Way" (July 2007), page 1.](https://connect.ncdot.gov/projects/Roadway/Roadway%20Design%20Manual/09.%20Right%20of%20Way.pdf)

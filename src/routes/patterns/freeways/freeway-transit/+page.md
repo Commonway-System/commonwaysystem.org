@@ -9,11 +9,12 @@ llms: Commuter or heavy rail that moves people at Freeway scale without the free
 
 <script>
   import { Citation, DensityChip, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/fre-ftr-04'
 </script>
 
 Commuter or heavy rail that moves people at Freeway scale without the freeway. Heavy rail is fully separated from streets; commuter rail may cross them at street level.<Citation index={1} />
 
-<PatternViewer image={fm.image} title={fm.title} classification="freeway" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="freeway" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -35,6 +36,12 @@ The other Freeway patterns fit best between towns and fade as places get denser.
 - **Commuter rail** links a central city with its outlying towns, often on ordinary railroad tracks.<Citation index={1} /> Stations are far apart. Southern California's operator suggests about five miles,<Citation index={2} /> and the Minneapolis–Saint Paul region averages seven or more.<Citation index={3} />
 
 Light rail and bus rapid transit in the street belong to [Arterial Transit](/patterns/arterials/arterial-transit/) <IdPill id="ART-ATR-04" />.
+
+### What the drawing shows
+
+The rail widths in the baseline and Commonway System drawings are one transit agency's criteria: 15 ft between track centers, 10 ft from a track center to the edge of the corridor, and side platforms 15 ft wide.<Citation index={11} /> Its manual could not be reopened for this drawing, so treat these figures as not rechecked. The Commonway System drawing adds planting, an underpass and, as a choice, a path at least 25 ft from the nearest track.
+
+The Complete Streets drawing is a state and transit agency example, Seattle's I-90 bridge, not Coalition policy.<Citation index={12} /> The freeway median choice sets aside the 62 ft California asks for where transit is planned.<Citation index={13} /> The Dutch drawing is measured from a 1997 draft plan for a line beside a motorway.<Citation index={14} />
 
 ### Where it makes sense
 
@@ -92,3 +99,7 @@ People arrive on foot first, then by bike, bus, drop-off, and park and ride, in 
 8. <span id="ref-8"></span><EvidenceChip tier="evidence" /> [D. Houston et al., "The cost of convenience: Air pollution and noise on freeway and arterial light rail station platforms in Los Angeles," *Transportation Research Part D* 49 (2016).](https://www.worldtransitresearch.info/research/6106) Only the abstract was read.
 9. <span id="ref-9"></span><EvidenceChip tier="evidence" /> [A. Schaffer, "Passenger Exposure to Noise at Transit Platforms in Los Angeles" (2012), UCLA policy brief by N. Holmes.](https://www.lewis.ucla.edu/wp-content/uploads/sites/17/2018/09/Cant-Hear-the-Train-Comin_-Passenger-Exposure-to-Noise-at-Los-Angeles-Transit-Platforms.pdf) The brief was read, not the full study.
 10. <span id="ref-10"></span><EvidenceChip tier="evidence" /> [Y. Freemark, "Transit Stations along Highways Expose Riders to Pollution and Limit Development Opportunities," Urban Institute (July 2024), a commentary.](https://www.urban.org/urban-wire/transit-stations-along-highways-expose-riders-pollution-and-limit-development)
+11. <span id="ref-11"></span><EvidenceChip tier="precedent" /> [Utah Transit Authority, *Design Criteria Manual* (2024), PDF pages 44, 152, 202 and 203.](https://atwww.rideuta.com/-/media/Files/Doing-Business/Design-Info/UTA_Design_Criteria_Manual_R1_2024_10_01.pdf) The link did not open on December 30, 2026.
+12. <span id="ref-12"></span><EvidenceChip tier="precedent" /> [Sound Transit, *East Link Segment A* fact sheet (July 2011), page 2, I-90 cross-section.](https://www.soundtransit.org/sites/default/files/documents/pdf/projects/eastlink/factsheets/SegA_EL_Factsheet_070111.pdf)
+13. <span id="ref-13"></span><EvidenceChip tier="legal" /> [California Department of Transportation, *Highway Design Manual*, Chapter 300 (July 2020), Section 305.1, median standards.](https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp0300-a11y.pdf)
+14. <span id="ref-14"></span><EvidenceChip tier="precedent" /> [*Ontwerp-Tracébesluit HSL-Zuid*, Breda map sheets (October 1997, in Dutch), sheet 99.](https://open.rijkswaterstaat.nl/publish/pages/51684/70626-7.pdf) Widths were measured from the drawing.

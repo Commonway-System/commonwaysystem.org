@@ -13,11 +13,12 @@ llms: "A fast divided highway that limits access but keeps some intersections at
 
 <script>
   import { Citation, DensityChip, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/fre-exp-02'
 </script>
 
 A fast divided highway that limits access but keeps some intersections at road level.<Citation index={1} /> It sits between a [freeway](/patterns/freeways/default/), which has none, and an [Arterial](/patterns/arterials/default/).
 
-<PatternViewer image={fm.image} title={fm.title} classification="freeway" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="freeway" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -42,6 +43,14 @@ Coming into town, it has to become something else: a slower street, through a [R
 An Iowa State University report says an expressway with fewer than five access points a mile can have crash rates close to a freeway's, at moderate traffic.<Citation index={2} /> Going all the way to a freeway can double the cost of building it, or more.<Citation index={2} />
 
 So the cheapest safety step is to have fewer places to turn. Close driveways, send side roads to a shared entrance, and allow no new ones.
+
+### What the drawing shows
+
+The lanes, shoulders and median are state highway figures, which the Commonway System doesn't set.<Citation index={5} /><Citation index={6} /> The baseline drawing is Florida's rural divided highway.<Citation index={5} /> The Dutch one is a 1997 proposal, not an adopted standard.<Citation index={8} />
+
+The median barrier is the Commonway System's own rule, at any width. Washington State requires one on fully access-controlled highways posted 45 mph or more only where the median is 50 ft or narrower.<Citation index={7} /> No crash study was read for the wider rule.
+
+The drawing's underpass is 16 ft wide, the top of the 14 to 16 ft Texas gives.<Citation index={9} />
 
 ### Intersections are the weak point
 
@@ -82,3 +91,9 @@ Design speed equals the posted limit, as on every road. If the limit drops, the 
 2. <span id="ref-2"></span><EvidenceChip tier="evidence" /> [Center for Transportation Research and Education, Iowa State University, *Rural Expressway Intersection Synthesis of Practice and Crash Analysis*, project 03-157 (October 2004), PDF pages 14, 15 and 86 to 100.](https://ctre.iastate.edu/wp-content/uploads/2018/03/expressway.pdf)
 3. <span id="ref-3"></span><EvidenceChip tier="evidence" /> [Federal Highway Administration, *Field Evaluation of a Restricted Crossing U-Turn Intersection*, FHWA-HRT-11-067 (June 2012), PDF pages 9.](https://www.fhwa.dot.gov/publications/research/safety/hsis/11067/11067.pdf)
 4. <span id="ref-4"></span><EvidenceChip tier="evidence" /> [Minnesota Department of Transportation, *Traffic Safety Evaluation at Reduced Conflict Intersections in Minnesota*, MN 2021-22 (August 2021), PDF pages 9 to 18.](https://www.dot.mn.gov/trafficeng/safety/docs/reduced-conflict-intersection-safety-eval-2021.pdf)
+5. <span id="ref-5"></span><EvidenceChip tier="legal" /> [Florida Department of Transportation, *Design Manual* (2026), Chapter 210, Arterials and Collectors, Tables 210.2.1, 210.3.1, 210.4.1 and 210.7.1.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm210arterialscollectors.pdf)
+6. <span id="ref-6"></span><EvidenceChip tier="legal" /> [Florida Department of Transportation, *Design Manual* (2026), Chapter 211, Limited Access Facilities, Sections 211.2 to 211.6 and Tables 211.3.1 and 211.4.1.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm211lafacilities.pdf)
+7. <span id="ref-7"></span><EvidenceChip tier="legal" /> [Washington State Department of Transportation, *Design Manual*, Chapter 1600 (November 2026), Exhibit 1600-3 and Section 1600.05, pages 1600-7 and 1600-23.](https://www.wsdot.wa.gov/publications/manuals/fulltext/M22-01/1600.pdf)
+8. <span id="ref-8"></span><EvidenceChip tier="precedent" /> [DHV Milieu en Infrastructuur, *Verkenning duurzaam veilige inrichting: regionale stroomwegen* (November 1997, in Dutch), Figure 4, a proposal.](https://open.rijkswaterstaat.nl/publish/pages/86510/verkenning_duurzaam_veilige_409195.pdf)
+9. <span id="ref-9"></span><EvidenceChip tier="legal" /> [Texas Department of Transportation, *Roadway Design Manual*, Section 19.7.3, "Pedestrian/Bike Bridges and Underpasses."](https://www.txdot.gov/manuals/des/rdw/chapter-19-pedestrian-facilities/19-7-overcrossings-and-underpasses/19-7-3-pedestrian-bike-bridges-and-underpasses.html)
+10. <span id="ref-10"></span><EvidenceChip tier="precedent" /> [National Complete Streets Coalition, *Complete Streets Policy Framework* (2018), PDF page 16, exceptions.](https://wordpress.smartgrowthamerica.org/wp-content/uploads/2018/02/Complete-Streets-Policy-Framework.pdf)

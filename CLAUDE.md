@@ -74,13 +74,9 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, 2026.12.30:** everything up to commit `f1d4581` is published (v2026.12.30). Later commits (the seven streets' drawings and six new decisions) are on local `main`, **not pushed**: Kevin asked for commits only. Work not listed here is in the Roadmap (`src/lib/data/roadmap.ts`).
+**Status, 2026.12.30:** everything up to commit `f1d4581` is published (v2026.12.30). The drawings for all street patterns are finished on local `main`, **not pushed**. Work not listed here is in the Roadmap (`src/lib/data/roadmap.ts`).
 
-**Next (Kevin, 2026.12.30): complete the Pattern viewers for every remaining Local, Collector, Arterial and Freeway pattern,** researching everything needed first, then drawing all five versions of each. 18 patterns have no drawings. Start at `docs/engineering/viewer-buildout.md`: what is left, the method, the checks, and what to ask Kevin.
-
-**The four remaining Collectors** are part of that, and also need guidance tables. Collector Transit (COL-CTR-05) comes first among them. See "Collector Transit: start here" in `docs/engineering/collector-buildout.md`: status, steps, what is already decided, what to ask Kevin, viewer gaps, and corrections waiting on live pages. The research is in `docs/review/collectors/`.
-
-**Drawn 2026.12.30, all five versions:** Default Arterial, One-Way Street, Main Street, Yield Street, Bicycle Boulevard, Local Transit, Frontage Road. Research: `docs/review/patterns/viewer-inputs/`.
+**Pattern viewers:** every Local, Collector, Arterial and Freeway pattern is drawn, in five versions (Stroad in two, on purpose), and all seven Collectors have guidance tables. What Kevin still has to decide is at the end of `docs/engineering/known-gaps.md`. How it was done: `docs/engineering/history.md`, "Pattern viewer build-out".
 
 **Pattern pages outside the Collectors:** finished and published (all 105). Small leftovers are in `docs/engineering/pattern-research.md`. Waiting on Kevin: a new Yield Street picture (`docs/review/patterns/yield-street-picture.md`).
 
@@ -104,8 +100,6 @@ Locked decisions and source rules: `docs/decisions.md` (imported above). Open it
 - `search-and-text-pages.md`: thumbnails rule in full, markdown copies for AI readers, Pagefind search, the human site map, featured images and thumbnails.
 - `website-audit.md`: the specification.website audit, headers and CSP, no cookies or consent banner, head metadata, endpoints, robots policy, 404, performance, schemamap/OKF/AI catalog, Cloudflare settings.
 - `google-analytics-rollback.md`: how to switch back from Umami to Google Analytics and the cookie banner (removed 2026.12.06), if Kevin ever asks.
-- `viewer-buildout.md`: the handoff for drawing the 18 remaining street patterns (remove when done).
-- `collector-buildout.md`: the handoff for the remaining Collector guidance tables and Pattern viewers (remove when done).
 - `pattern-research.md`: the patterns outside the Collectors, finished and published: where the research and logs are, small leftovers, what was never confirmed.
 - `known-gaps.md`: deliberately unresolved items; raise them with Kevin rather than deciding.
 - `conventions.md`: working conventions in full.

@@ -9,6 +9,7 @@ llms: An Arterial where buses or trains have their own lanes for most of the rou
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/art-atr-04'
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
 
   const guidanceRows = [
@@ -79,7 +80,7 @@ llms: An Arterial where buses or trains have their own lanes for most of the rou
         { summary: 'Not specified.', content: ['Not specified in the federal sources read for this page.'] },
         { summary: 'Raised bike lanes both sides; no bikes in a center transitway.', content: ['Raised bike lanes on both sides of a transit corridor.', { cite: 9 }, ' Bikes aren\'t allowed in a center transitway.', { cite: 2 }] },
         { summary: 'City guide: Washington, DC, allows shared bus and bike lanes.', content: ['City guide, Washington, DC: includes a shared bike and transit lane, painted red.', { cite: 16 }, ' This is a precedent the Commonway System doesn\'t follow.'] },
-        { summary: 'Not researched.', content: ['Not researched.', { note: ' No Dutch rule on biking beside an arterial transitway was read for this page.' }] },
+        { summary: 'Amsterdam: one-way paths behind parking.', content: ['No Dutch rule was read. One Amsterdam design draws a 2.5 m (8.2 ft) one-way bike path on each side of a street with tram and bus lanes.', { cite: 31 }] },
       ],
     },
   ]
@@ -87,7 +88,7 @@ llms: An Arterial where buses or trains have their own lanes for most of the rou
 
 An Arterial where buses or trains have their own lanes for most of the route. Any gaps are short and away from the worst traffic.
 
-<PatternViewer image={fm.image} title={fm.title} classification="arterial" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="arterial" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -134,6 +135,12 @@ Center lanes stay clear of driveways, right turns, deliveries and parked cars, a
 A study of bus corridors, mostly in Latin America, found that the center position by itself made no clear difference to crashes in Mexico City. What went with fewer crashes was the rest of the rebuild: a median, shorter crossings, fewer lanes and simpler intersections.<Citation index={3} /> So a center lane without those changes isn't enough.
 
 Lanes running against the traffic did worst. In Mexico City they went with 55% more vehicle crashes and 39% more pedestrian crashes.<Citation index={3} />
+
+### Widths in the drawing
+
+The drawing's normal street has one 10 ft general lane each way between the planted strip and the station median. Beside that lane is a 4 ft paved edge with a low, sloped curb that fire trucks can drive onto, so 14 ft is clear in all. It needs the fire department's written agreement, and 20 ft clear where local code says so. The 14 ft is San Francisco's figure for side lanes,<Citation index={32} /> and using it on an Arterial is the Commonway System's own choice.
+
+Some agencies build wider than this pattern. Montgomery County, Maryland asks for bus lanes of at least 12 ft, 13 desired, and a station median of at least 12 ft, 14 desired.<Citation index={33} /> The drawing shows buses. For rail, the operator sets the widths.
 
 ### Left turns
 
@@ -214,3 +221,14 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 20. <span id="ref-20"></span><EvidenceChip tier="precedent" /> [Metropolitan Council, *Regional Transitway Guidelines*, Chapter 3, Table 3-1.](https://metrocouncil.org/Transportation/Publications-And-Resources/Regional-Transitway-Guidelines-Chapter-3-Station-S.aspx)
 21. <span id="ref-21"></span><EvidenceChip tier="evidence" /> [City of Boston, "Center Running Bus Lanes & Street Safety: Columbus Avenue Case Study" (March 2025).](https://www.boston.gov/sites/default/files/file/2025/09/_Columbus%20Ave%20bus%20lanes%20crash%20analysis_0.pdf)
 22. <span id="ref-22"></span><EvidenceChip tier="precedent" /> [Insurance Institute for Highway Safety, "Transit-only lanes in San Francisco," case study (July 2026).](https://www.iihs.org/media/56cc0420-87e6-4486-a4e6-b4e09e7b92d5/8pqXXw/misc/30x30/Case%20studies%20page/PDFs/San-Francisco.pdf) The city's own crash study was not read.
+23. <span id="ref-23"></span><EvidenceChip tier="precedent" /> [Utah Transit Authority, *Design Criteria Manual*, R1 (October 2024), Chapters 3 and 8.](https://www.rideuta.com/-/media/Files/Doing-Business/Design-Info/UTA_Design_Criteria_Manual_R1_2024_10_01.pdf)
+24. <span id="ref-24"></span><EvidenceChip tier="legal" /> [Florida DOT, *Design Manual*, Chapter 210, "Arterials and Collectors" (January 2026), Tables 210.2.1 and 210.7.1.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm210arterialscollectors.pdf)
+25. <span id="ref-25"></span><EvidenceChip tier="legal" /> [Florida DOT, *Design Manual*, Chapter 222, "Pedestrian Facilities" (January 2026), Table 222.2.1.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm222peds.pdf)
+26. <span id="ref-26"></span><EvidenceChip tier="legal" /> [Florida DOT, *Design Manual*, Chapter 223, "Bicycle Facilities" (January 2026), Section 223.2.1.1.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm223bikes.pdf)
+27. <span id="ref-27"></span><EvidenceChip tier="precedent" /> [Los Angeles County Metro, *BRT Design Guidelines* (November 2020), Figure 10 and station dimensions.](https://www.metro.net/documents/2025/01/nov_2020_brtvp-design-manualpdf/)
+28. <span id="ref-28"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Street Design Guide*, "Lane Width."](https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/)
+29. <span id="ref-29"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Bikeway Design Guide* (2025), "Designing Protected Bike Lanes."](https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/protected-bike-lanes/designing-protected-bike-lanes/)
+30. <span id="ref-30"></span><EvidenceChip tier="precedent" /> [City of Raleigh, Unified Development Ordinance, Section 8.5.6, "Busway 2-Lane" (city code).](https://udo.raleighnc.gov/sec-856-major-streets)
+31. <span id="ref-31"></span><EvidenceChip tier="precedent" /> [City of Amsterdam, *Reconstructie Amstelveenseweg, Dwarsprofielen 1 t/m 4*, final design (March 27, 2018), profile 3, in Dutch.](https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2018-52445/currentItem)
+32. <span id="ref-32"></span><EvidenceChip tier="precedent" /> [City of San Francisco, *Better Streets Plan*, "Multi-way Boulevards" (city guide, archived).](https://sfbetterstreets.org/design-guidelines/street-types/multi-way-boulevards/)
+33. <span id="ref-33"></span><EvidenceChip tier="precedent" /> [Montgomery County (Maryland) DOT, *Flash BRT Guidelines* (February 2024), Table 3.1 and the exclusive lane guidelines.](https://montgomerycountymd.gov/dot-dte/Resources/Files/Standards/MCDOT%20FLASH%20BRT%20Guidelines.pdf)

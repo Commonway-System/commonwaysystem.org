@@ -11,6 +11,8 @@ llms: A short, local path away from the roadway, shared by people walking and bi
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedModalHierarchyCard } from '$lib/theme/components'
 
+  import viewerData from '$lib/data/street-configs/loc-sup-13'
+
   const guidanceRows = [
     {
       label: 'Width',
@@ -18,8 +20,8 @@ llms: A short, local path away from the roadway, shared by people walking and bi
         { summary: '10 ft; 12 ft where busy.', content: ['10 ft for a short local link and 12 ft where it is busy. 8 ft only for a short, tight spot.'] },
         { summary: 'FHWA: 10 to 12 ft. Washington State: 12, at least 10.', content: ['FHWA\'s small-town guide: 10 to 12 ft, 12 to 14 ft for heavy use, and 8 ft only where traffic is low or for short lengths.', { cite: 1 }, ' Washington State: 12 ft desirable and 10 ft at least.', { cite: 2 }] },
         { summary: 'At least 10 ft at low use, wider with more bikes.', content: ['At least 10 ft for about 25 people walking and up to 75 biking an hour. By bikes in the busiest hour: 11 ft for 50, 15 ft for up to 400, 20 ft above that.', { cite: 3 }] },
-        { summary: 'City guides: 10 to 12 ft, up to 14.', content: ['City guide, Minneapolis: 10 to 12 ft preferred.', { cite: 4 }, ' City guide, Seattle: 12 to 14 ft where use is high and 30% or more of people are walking.', { cite: 5 }] },
-        { summary: 'Not specified.', content: ['A Dutch note says a bike path that a few people walk on should be wider, and that how much wider still needs research.', { cite: 6 }] },
+        { summary: 'City guides: 10 to 12 ft, up to 14.', content: ['City guide, San Diego: 12 ft preferred and 10 ft where use is low, with 2 ft shoulders.', { cite: 12 }, ' City guide, Minneapolis: 10 to 12 ft preferred.', { cite: 4 }, ' City guide, Seattle: 12 to 14 ft where use is high and 30% or more of people are walking.', { cite: 5 }] },
+        { summary: 'One city design: 11.5 ft.', content: ['Alphen aan den Rijn drew an 11.5 ft (3.50 m) two-way path with 3.3 ft (1.00 m) verges.', { cite: 13 }, ' A Dutch note says a bike path that a few people walk on should be wider, and that how much wider still needs research.', { cite: 6 }] },
       ],
     },
     {
@@ -59,7 +61,7 @@ llms: A short, local path away from the roadway, shared by people walking and bi
         { summary: '2 ft each side; 10 ft overhead.', content: ['FHWA\'s small-town guide: 2 ft on each side.', { cite: 1 }, ' Washington State: 10 ft of clear height.', { cite: 2 }] },
         { summary: '2 ft; 1 ft where tight.', content: ['2 ft clear of objects, or 1 ft where space is tight.', { cite: 3 }] },
         { summary: 'City guide: 2 ft.', content: ['City guide, Minneapolis: 2 ft on each side.', { cite: 4 }] },
-        { summary: 'No figure used.', content: [{ note: 'No side or height clearance was taken from the Dutch sources read.' }] },
+        { summary: 'One city design: 3.3 ft verges.', content: ['Alphen aan den Rijn drew 3.3 ft (1.00 m) of clear verge beside its path.', { cite: 13 }, { note: ' No height clearance was taken from the Dutch sources read.' }] },
       ],
     },
     {
@@ -87,7 +89,7 @@ llms: A short, local path away from the roadway, shared by people walking and bi
 
 A short, local path away from the roadway, shared by people walking and biking as equals, that links streets, schools, parks and stops.
 
-<PatternViewer image={fm.image} title={fm.title} classification="local" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="local" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -197,3 +199,5 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 9. <span id="ref-9"></span><EvidenceChip tier="legal" /> [City of Portland, Oregon, TRN 1.09, *Design Standards for Public Streets*, "Connectivity."](https://www.portland.gov/policies/transportation/streets-sidewalks/trn-109-design-standards-public-streets)
 10. <span id="ref-10"></span><EvidenceChip tier="evidence" /> [J. Gerlach, University of Wuppertal, lecture slides 23 to 25, reporting crash research on 371 km of paths (2019), in German.](https://transzent.uni-wuppertal.de/fileadmin/transzent/Fuss_Rad_gem_Norbahntr_Ger.pdf) The original study was not read.
 11. <span id="ref-11"></span><EvidenceChip tier="evidence" /> [K. Teschke et al., "Route Infrastructure and the Risk of Injuries to Bicyclists: A Case-Crossover Study," *American Journal of Public Health* 102, no. 12 (2012), Table 3.](https://pmc.ncbi.nlm.nih.gov/articles/PMC3519333/)
+12. <span id="ref-12"></span><EvidenceChip tier="legal" /> [City of San Diego, *Street Design Manual* (2024), Chapter 4.2.1, "Class I Multi-use Paths/Shared-use Facilities," Tables 4-1 and 4-2 (city guide).](https://sandiego.gov/sites/default/files/2024-12/sdmu-ch4.pdf)
+13. <span id="ref-13"></span><EvidenceChip tier="precedent" /> [Gemeente Alphen aan den Rijn, *VO Ontwerpnotitie Ziendeweg* (August 9, 2021), PDF page 7, section DP-6, preliminary design, in Dutch.](https://repository.officiele-overheidspublicaties.nl/externebijlagen/exb-2024-21830/1/bijlage/exb-2024-21830.pdf)

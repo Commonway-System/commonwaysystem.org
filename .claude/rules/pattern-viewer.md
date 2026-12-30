@@ -9,12 +9,15 @@ paths:
 
 # Pattern viewer
 
-**What is left to draw (2026.12.30; plan and method in `docs/engineering/viewer-buildout.md`),** by the viewer work each group needs. Take widths from the live page and `docs/decisions.md`; section 4 of the research notes is older and sometimes overruled (Default Arterial's median).
-- Center or side platform, or a boarding island (now drawn, see below): Collector Transit (`docs/engineering/collector-buildout.md`), Arterial Transit.
-- Shared surface, people in the roadway, event stalls, open and closed states: Living Street, Alley, Festival Street, Pedestrian Street, School Street.
-- Path, verge, ditch, rumble strip, a road crossing the path: Shared-Use Path, Bike Highway, Multi-Use Trail, Rural Collector, Scenic Highway, Parkway.
-- Turning circle: Cul-de-sac.
-- More research first (no sourced lane, shoulder or median widths): Default Freeway, Beltway, Expressway, and the freeway around Freeway-scale Transit.
+**Every Local, Collector, Arterial and Freeway pattern is drawn (2026.12.30),** in five versions (Stroad has two on purpose). Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
+
+**Parts added for the last 20 (the comments in `types.ts` are the manual):**
+- Strips `platform`, `shared-zone` and `path` (who is on them: `mix`; `mix: []` draws nobody), `verge`, `ditch`, `divider` (give it a `label`), `shoulder` (`variant: 'inside'`, `rumble`), `transit-lane` with `variant: 'rail'`. A `path` whose `mix` is only cyclists is bike space in the zone band.
+- Items `median-barrier`, `guardrail` (also stands in for cable barrier), `sound-wall`, `fence`, `utility-pole`, `market-stall`. Features `cross-street` and `closure`. A `modal-filter` or `closure` takes `gap`; name its strips in `across`.
+- Config: `curbless`, `turnaround` (a circle, or a T-shaped hammerhead with `bar` and `corner`), `undrawn: [left, right]` for right of way too wide to draw. Frontage `woods` and `field`.
+- A `detectable-edge` strip is drawn as ribs, never domes (a decision). Don't cut a section on a `cross-street`.
+- Streets under about 26 ft stop growing at 24 px a foot (`WIDEST_SCALE`) and sit in the middle. Many "What changed" numbers on a phone stagger in two rows.
+- **Can't be drawn:** bends, ramps, interchanges, roundabouts, gates, U-turn openings, rows of square-on parking, a broken yellow center line, a mailbox, a barrier attendant.
 
 **The five versions of those seven streets** come from `docs/review/patterns/viewer-inputs/` (one file per version, plus `BRIEF.md` and `BUILD.md`, with questions for Kevin at the end of each). Use the same method for the next street: a state standard for the baseline, a city guide for Complete Streets, a published Dutch drawing, and where nothing matches, the closest related street, named as a substitute in the description. A rung can carry its own `label` and `shortLabel` ("Danish" on One-Way Street).
 

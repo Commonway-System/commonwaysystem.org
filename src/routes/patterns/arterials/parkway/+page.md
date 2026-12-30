@@ -11,6 +11,8 @@ llms: "A scenic Arterial through or beside parkland, with a wide planted median,
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
 
+  import viewerData from '$lib/data/street-configs/art-pky-07'
+
   const guidanceRows = [
     {
       label: 'Speed',
@@ -19,7 +21,7 @@ llms: "A scenic Arterial through or beside parkland, with a wide planted median,
         { summary: 'Federal example: 45 mph.', content: ['On the Blue Ridge Parkway, the design speed and the limit are both 45 mph, except where a lower limit is set for safety.', { cite: 1 }] },
         { summary: '35 mph at most in cities.', content: ['35 mph at most for an urban arterial, with higher speeds possible outside built-up areas. It has no page on parkways.', { cite: 2 }] },
         { summary: 'City guide: 20 or 25 mph.', content: ['City guide, Minneapolis: 20 or 25 mph. Its parkways are slow roads on park land.', { cite: 3 }] },
-        { summary: 'No matching road type found.', content: [{ note: 'No Dutch equivalent of a parkway was found.' }] },
+        { summary: 'Closest road: 50 mph.', content: ['No Dutch parkway was found. The closest road, the N280 at Leudal, is designed for 50 mph (80 km/h).', { cite: 23 }] },
       ],
     },
     {
@@ -29,7 +31,7 @@ llms: "A scenic Arterial through or beside parkland, with a wide planted median,
         { summary: 'Florida: 22 to 40 ft medians at 40 mph and up.', content: ['Florida: 22 ft medians at 40 to 45 mph. At 50 mph or more, 30 ft with curbs and 40 ft without.', { cite: 4 }] },
         { summary: 'No lane count. Refuge islands 6 ft or wider.', content: ['No lane count for this kind of road. Refuge islands are at least 6 ft wide, 8 to 10 ft preferred.', { cite: 5 }] },
         { summary: 'City guide: one 10 ft lane each way, 6 ft median.', content: ['City guide, Minneapolis: at most one 10 ft lane each way, often with a planted median 6 ft or wider.', { cite: 3 }] },
-        { summary: 'One each way; more is possible.', content: ['The closest road type is a 50 km/h (31 mph) distributor: one lane each way in the ideal layout, with a strip that can\'t be driven over between them.', { cite: 6 }] },
+        { summary: 'One each way; more is possible.', content: ['The N280 at Leudal has one lane each way, a 9.8 ft (3.00 m) grass median and a tree row on each side.', { cite: 22 }, ' The closest road type is a 50 km/h (31 mph) distributor: one lane each way in the ideal layout, with a strip that can\'t be driven over between them.', { cite: 6 }] },
       ],
     },
     {
@@ -39,7 +41,7 @@ llms: "A scenic Arterial through or beside parkland, with a wide planted median,
         { summary: 'New York bans both. A federal parkway asks for permits.', content: ['New York State bans trucks and buses from its parkways, where some bridges are as low as 6 ft 11 in.', { cite: 7 }, ' The George Washington Memorial Parkway requires a permit for commercial vehicles, and refuses it when another route reaches the destination.', { cite: 8 }] },
         { summary: 'Not specified.', content: ['No rule on trucks or buses on parkways in the pages read.'] },
         { summary: 'City guide: both mostly banned.', content: ['City guide, Minneapolis: public transit is prohibited with a few exceptions, and trucks are prohibited on most parkways.', { cite: 3 }] },
-        { summary: 'No matching road type found.', content: [{ note: 'No Dutch equivalent of a parkway was found.' }] },
+        { summary: 'Not researched.', content: [{ note: 'No Dutch rule for trucks or buses on such a road was looked up.' }] },
       ],
     },
     {
@@ -69,7 +71,7 @@ llms: "A scenic Arterial through or beside parkland, with a wide planted median,
         { summary: 'Washington: a clear zone at 40 mph and on rural roads.', content: ['Washington State keeps a clear zone at 40 mph or more and on rural roads at any speed. It also says removing trees may not be desirable on scenic highways, in parks and forests, or in built-up places, and asks for a look at crash reports first.', { cite: 13 }] },
         { summary: 'Clear zones don\'t apply in cities.', content: ['Clear zones don\'t apply in urban settings.', { cite: 14 }] },
         { summary: 'City guide: trees come first.', content: ['City guide, Minneapolis: street trees and planted strips, 6 ft or wider, are a priority.', { cite: 3 }] },
-        { summary: 'Not researched.', content: [{ note: 'Not researched.' }] },
+        { summary: 'One design: tree rows on both sides of most of the road.', content: ['The N280 design replants tree rows on both sides of most of the road, with gaps at bridges, power lines, a windmill and open country.', { cite: 23 }] },
       ],
     },
   ]
@@ -77,7 +79,7 @@ llms: "A scenic Arterial through or beside parkland, with a wide planted median,
 
 A scenic Arterial through or beside parkland, with a wide planted median, few intersections and no driveways, at 45 mph or less.
 
-<PatternViewer image={fm.image} title={fm.title} classification="arterial" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="arterial" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -175,3 +177,10 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 14. <span id="ref-14"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Street Design Guide*, "Sidewalk Design."](https://nacto.org/publication/urban-street-design-guide/street-design-elements/sidewalks/sidewalk-design/)
 15. <span id="ref-15"></span><EvidenceChip tier="legal" /> [FHWA, *Highway Functional Classification: Concepts, Criteria and Procedures* (2023).](https://www.fhwa.dot.gov/planning/processes/statewide/related/hwy-functional-classification-2023.pdf)
 16. <span id="ref-16"></span><EvidenceChip tier="precedent" /> [National Park Service, "South Parkway Safety Study: Frequently Asked Questions."](https://www.nps.gov/gwmp/learn/management/south-parkway-safety-study-frequently-asked-questions.htm)
+17. <span id="ref-17"></span><EvidenceChip tier="precedent" /> [National Register of Historic Places, Merritt Parkway registration form (listed 1991).](https://npgallery.nps.gov/NRHP/GetAsset/NRHP/91000410_text)
+18. <span id="ref-18"></span><EvidenceChip tier="precedent" /> [City of Minneapolis, *Street Design Guide*, Figure 2.10.1, parkway typical cross section (city guide).](https://sdg.minneapolismn.gov/files/2.10A_Parkway.pdf)
+19. <span id="ref-19"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Street Design Guide*, "Lane Width."](https://nacto.org/publication/urban-street-design-guide/street-design-elements/lane-width/)
+20. <span id="ref-20"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Bikeway Design Guide*, 3rd Edition (2025), "Paths."](https://nacto.org/publication/urban-bikeway-design-guide/designing-bikeways-for-all-ages-and-abilities/paths/)
+21. <span id="ref-21"></span><EvidenceChip tier="legal" /> [Washington State DOT, *Design Manual* M 22-01.24, Chapter 1232, Exhibit 1232-2 (November 2026). A freeway figure.](https://www.wsdot.wa.gov/publications/manuals/fulltext/M22-01/1232.pdf)
+22. <span id="ref-22"></span><EvidenceChip tier="precedent" /> [Provincie Limburg and Gemeente Leudal, *N280-West, wegvak Leudal*, concept final design presentation (April 10, 2018), slide 5, in Dutch.](https://www.n280verbindtleudal.nl/publish/pages/3224/presentatie_verkeersontwerp_n280-west_wegvak_leudal_10_april_2018.pdf)
+23. <span id="ref-23"></span><EvidenceChip tier="precedent" /> [Provincie Limburg, N280-West zoning plan explanation, *PIP toelichting* (April 2022), PDF pages 17 to 22, in Dutch.](https://www.n280verbindtleudal.nl/publish/pages/6936/20220404-pli175-rap-pip-toelichting_pip_2_0.pdf)

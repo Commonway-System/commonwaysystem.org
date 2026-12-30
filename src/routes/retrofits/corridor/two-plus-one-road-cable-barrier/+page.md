@@ -26,7 +26,6 @@ Run-off and head-on crashes together account for the large majority of fatalitie
 
 <div class="cw-links">
 
-- [Rural Collector / Farm-to-Market Road](/patterns/collectors/rural-collector/) <IdPill id="COL-FTM-02" />
 - [Default (No Parking, No Direct Property Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" />
 - [Scenic Highway / Byway](/patterns/arterials/scenic-highway-byway/) <IdPill id="ART-SCB-03" />
 
@@ -43,7 +42,7 @@ First ask whether the road could run slower instead. A 2+1 road is for a road th
 
 Appropriate on rural two-lane roads where design speed, terrain, or existing posted speed exceeds roughly 45 mph. Past that point two vehicles closing head-on hit each other at roughly 90 mph or more combined, and collision energy scales with the square of closing speed, not linearly, so the safety answer changes qualitatively rather than just numerically.
 
-It is the direct destination for the terrain and volume combinations in Rural Collector / Farm-to-Market Road's own [Speed management row](/patterns/collectors/rural-collector/#layered-guidance-across-sources) that cross that threshold: level terrain at 400 to 2,000 vehicles per day (50 mph) and above 2,000 (60 mph), and rolling terrain above 2,000 vehicles per day (50 mph). It also applies to the Rural density tier of Default (No Parking, No Direct Property Access) and to Scenic Highway / Byway, wherever a two-lane rural road is functioning as a through-highway.
+It applies to the Rural density tier of [Default (No Parking, No Direct Property Access)](/patterns/arterials/default/) and to [Scenic Highway / Byway](/patterns/arterials/scenic-highway-byway/) where it runs at 55 mph, wherever a two-lane rural road is functioning as a through-highway. A [Rural Collector](/patterns/collectors/rural-collector/) tops out at 45 mph, so a road that has to run faster is planned as an Arterial first.
 
 People walking and biking need their own space: a separate path, or a wide shoulder where a path won't fit. The barrier also blocks informal crossing, so plan safe crossings where people need them. At 40 mph or more, that means a red light, a roundabout or an underpass.
 

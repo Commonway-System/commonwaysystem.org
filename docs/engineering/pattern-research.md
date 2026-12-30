@@ -1,6 +1,6 @@
 # Pattern research and rewrites: finished
 
-All 105 patterns outside the seven Collectors were researched, decided (D1 to D161, in `docs/decisions.md`) and rewritten on 2026.12.29, and **published on 2026.12.30** (`f1d4581`, v2026.12.30). 103 were rewritten and two only checked (INT-GSW-16, INT-OVP-17); 35 gained the five-column guidance table. Kevin's answers to the 25 follow-up questions are applied. The Collectors have their own handoff, `collector-buildout.md`.
+All 105 patterns outside the seven Collectors were researched, decided (D1 to D161, in `docs/decisions.md`) and rewritten on 2026.12.29, and **published on 2026.12.30** (`f1d4581`, v2026.12.30). 103 were rewritten and two only checked (INT-GSW-16, INT-OVP-17); 35 gained the five-column guidance table. Kevin's answers to the 25 follow-up questions are applied. The Collectors were finished on 2026.12.30 (`history.md`).
 
 ## Where things are (`docs/review/patterns/`)
 

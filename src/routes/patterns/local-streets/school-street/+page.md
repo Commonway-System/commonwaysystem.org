@@ -9,6 +9,7 @@ llms: A Local street beside a school that closes to almost all cars for short pe
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/loc-sch-11'
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
 
   const guidanceRows = [
@@ -17,8 +18,8 @@ llms: A Local street beside a school that closes to almost all cars for short pe
       cells: [
         { summary: 'Around arrival and dismissal on school days.', content: ['Short periods around arrival and dismissal on school days, posted on signs at each entrance.'] },
         { summary: 'State example: hours set by the local authority.', content: ['State example, California: the closure may be limited to the hours and days the local authority chooses.', { cite: 1 }] },
-        { summary: 'Not specified for schools.', content: ['Its page on temporary closures sets no hours for schools.', { cite: 2 }] },
-        { summary: 'City program: school applies.', content: ['City program, New York: a school applies to close the street in front of its building. Uses include recess and lessons as well as pick-up and drop-off.', { cite: 3 }] },
+        { summary: 'Not specified for schools.', content: ['Its page on temporary closures sets no hours for schools.', { cite: 2 }, ' Its pandemic-era guide allows hours, months or long-term.', { cite: 15 }] },
+        { summary: 'City program: school applies.', content: ['City program, New York: a school applies to close the street in front of its building. Uses include recess and lessons as well as pick-up and drop-off.', { cite: 3 }, ' Seattle: temporary ones generally run 7 a.m. to 5 p.m. on school days; permanent ones run all day, every day.', { cite: 16 }] },
         { summary: 'City examples: 30 to 60 minutes.', content: ['City example, Amsterdam: 8:10 to 8:40 and 14:45 to 15:15, and midday on Wednesdays.', { cite: 4 }, ' City example, Rotterdam: 45 minutes in the morning and an hour later in the day.', { cite: 5 }] },
       ],
     },
@@ -27,7 +28,7 @@ llms: A Local street beside a school that closes to almost all cars for short pe
       cells: [
         { summary: 'A barrier with someone at it.', content: ['A movable barrier at each entrance, with a person there to let through those on the list. People walking and biking pass at any time.'] },
         { summary: 'ROAD CLOSED sign; EXCEPT BICYCLES plaque.', content: ['The ROAD CLOSED sign is for roads closed to all but authorized vehicles, and an EXCEPT BICYCLES plaque can exempt bikes.', { cite: 6 }, { note: ' No sign made for School Streets was found in the manual.' }] },
-        { summary: 'A removable barrier and a regular sign.', content: ['A removable barrier or traffic control device is the critical element, with a regulatory sign for regular closures.', { cite: 2 }] },
+        { summary: 'A removable barrier and a regular sign.', content: ['A removable barrier or traffic control device is the critical element, with a regulatory sign for regular closures.', { cite: 2 }, ' Its pandemic-era guide says large planters can serve as the barrier.', { cite: 15 }] },
         { summary: 'City program: an emergency lane stays clear.', content: ['City program, New York: a full closure keeps an emergency lane clear at all times.', { cite: 3 }] },
         { summary: 'City examples: signs, and a post the school sets out.', content: ['City examples, Amsterdam and Rotterdam: a sign with the hours on a plate, and a barrier or folding post that school staff put out and take away.', { cite: 4 }, { cite: 5 }] },
       ],
@@ -38,7 +39,7 @@ llms: A Local street beside a school that closes to almost all cars for short pe
         { summary: 'Emergency, residents, disabled people, listed school transport.', content: ['Emergency vehicles, residents, disabled people and school transport on a list the school keeps, all at walking speed. Parents, staff and deliveries wait or come at other times.'] },
         { summary: 'Authorized vehicles.', content: ['The ROAD CLOSED sign allows for authorized vehicles and doesn\'t say who they are.', { cite: 6 }] },
         { summary: 'Not specified for schools.', content: ['Its page on temporary closures lists no exemptions for schools.', { cite: 2 }] },
-        { summary: 'City program: emergency vehicles.', content: ['City program, New York: emergency access is required at all times.', { cite: 3 }] },
+        { summary: 'City programs: emergency; some residents and deliveries.', content: ['City program, New York: emergency access is required at all times.', { cite: 3 }, ' City program, Seattle: residents, school buses, pupils with mobility needs, deliveries, waste pickup and emergency vehicles.', { cite: 16 }] },
         { summary: 'City example: no motor vehicles in the posted hours.', content: ['City example, Amsterdam: closed to all motor vehicles during the posted hours. The barrier stops those with more than two wheels.', { cite: 4 }] },
       ],
     },
@@ -46,7 +47,7 @@ llms: A Local street beside a school that closes to almost all cars for short pe
       label: 'Speed the rest of the day',
       cells: [
         { summary: '20 mph.', content: ['20 mph, as on any Local street, with slowing features that work all day.'] },
-        { summary: 'Not researched.', content: [{ note: 'School zone speed limits set by states were not researched for this page.' }] },
+        { summary: 'State examples: 25 mph design; no automatic 20.', content: ['New Jersey designs residential streets for 25 mph.', { cite: 13 }, ' In Oregon a school zone does not by itself carry a 20 mph limit.', { cite: 14 }] },
         { summary: '20 mph on neighborhood streets.', content: ['20 mph neighborhood zones.', { cite: 7 }] },
         { summary: 'Not researched.', content: [{ note: 'Not researched for school streets.' }] },
         { summary: 'City example: 30 km/h (19 mph).', content: ['City example, Rotterdam: the School Street is an access street with a 30 km/h (19 mph) limit.', { cite: 5 }] },
@@ -57,7 +58,7 @@ llms: A Local street beside a school that closes to almost all cars for short pe
 
 A Local street beside a school that closes to almost all cars for short periods while children arrive and leave. The rest of the day it is an ordinary Local street.
 
-<PatternViewer image={fm.image} title={fm.title} classification="local" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="local" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -150,3 +151,9 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 10. <span id="ref-10"></span><EvidenceChip tier="evidence" /> [Gellatly, R. and Marner, B., *London School Streets Air Quality Monitoring Study* (March 2021), executive summary.](https://www.london.gov.uk/sites/default/files/school_streets_monitoring_study_march21.pdf)
 11. <span id="ref-11"></span><EvidenceChip tier="evidence" /> [Sustrans, *School Streets and Traffic Displacement: Technical Report* (July 2022), executive summary.](https://www.sustrans.org.uk/media/10843/school-streets-and-traffic-displacement-technical-report.pdf)
 12. <span id="ref-12"></span><EvidenceChip tier="evidence" /> [Thomas, Furlong and Aldred, on the spread of London's School Streets, *Transportation Research Part D* 110 (2022).](https://pmc.ncbi.nlm.nih.gov/articles/PMC9373876)
+13. <span id="ref-13"></span><EvidenceChip tier="legal" /> [New Jersey, *Residential Site Improvement Standards*, N.J.A.C. 5:21 (September 2023 text), Table 4.3, Illustration 2 and Sections 5:21-4.5(g) and 4.20.](https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf)
+14. <span id="ref-14"></span><EvidenceChip tier="precedent" /> [Oregon DOT, *A Guide to School Area Safety* (January 2017), page 7.](https://www.oregon.gov/odot/Engineering/Docs_TrafficEng/Guide_to_School_Area_Safety.pdf)
+15. <span id="ref-15"></span><EvidenceChip tier="precedent" /> [NACTO, *Streets for Pandemic Response and Recovery* (June 25, 2020), pages 42 to 43, from the State of Vermont's copy.](https://outside.vermont.gov/agency/ACCD/ACCD_Web_Docs/CD/CPR/Better-Places/TOOLKIT%20LINKS/CPR-BP-StreetsForRecovery_NACTO.pdf)
+16. <span id="ref-16"></span><EvidenceChip tier="precedent" /> [Seattle Department of Transportation, "School Streets" (city program).](https://www.seattle.gov/transportation/projects-and-programs/safety-first/safe-routes-to-school/school-streets)
+17. <span id="ref-17"></span><EvidenceChip tier="precedent" /> [Seattle Department of Transportation, *Streets Illustrated*, "Neighborhood Yield" street type (city guide).](https://streetsillustrated.seattle.gov/street-type-standards/neighborhood-yield/)
+18. <span id="ref-18"></span><EvidenceChip tier="precedent" /> [Gemeente Utrecht, *Handboek Openbare Ruimte* (2023 file), PDF page 123, residential street with parking on one side (in Dutch).](https://www.utrecht.nl/templates/hor/HandboekOpenbareRuimteHOR20231128.pdf)

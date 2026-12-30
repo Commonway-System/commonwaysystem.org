@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import type { CyclistVariant, Measure, PedestrianVariant, SceneBox, SceneColumn, SliceColumn, VehicleVariant } from '$lib/viewer/art'
-  import { artScale, CROSSING_POOL, CROSSING_WIDTH, cyclist, dining, fillOf, frontage, groundCut, isRaisedSegment, surfaceY, laneVehicle, makeIds, measureText, measureWith, PEDESTRIAN_POOL, PEDESTRIAN_WIDTH, pedestrian, pedestrianSide, place, plainCyclist, plainDining, plainItem, plainPedestrian, plainPedestrianSide, plainVehicle, rng, seedOf, sky, slice, streetItem, vehicle } from '$lib/viewer/art'
+  import { artScale, CROSSING_POOL, CROSSING_WIDTH, cyclist, dining, fillOf, frontage, groundCut, isRaisedSegment, isVehicle, layoutMix, riderOf, surfaceY, laneVehicle, makeIds, measureText, measureWith, PEDESTRIAN_POOL, PEDESTRIAN_WIDTH, pedestrian, pedestrianSide, place, plainCyclist, plainDining, plainItem, plainPedestrian, plainPedestrianSide, plainVehicle, rng, seedOf, sky, slice, streetItem, vehicle } from '$lib/viewer/art'
   import { BAY_CAR_WIDTH, bayAt, bayLabel, crossing, drivewaysAt, isBrick, isSharedLane, isSqueezed, isWalkable, onCrosswalk, openCurbLabel, parkingBarred, resolveBays, roadAfter, spread, widthsAt } from '$lib/viewer/geometry'
   import { layoutAnnotations } from '$lib/viewer/section-layout'
   import { formatLength } from '$lib/viewer/state'
@@ -62,6 +62,9 @@
   /** Tallest standing object, feet (a mature street tree); sets the glyph scale when space is short. */
   const TALLEST = 22.5
 
+  /** The most px a foot may take, so that a 5 ft path isn't drawn larger than life. */
+  const WIDEST_SCALE = 24
+
   /** Gap above the top-down slice, and the caption row under it, px. */
   const SLICE_GAP = 12
   const SLICE_CAPTION = 20
@@ -108,8 +111,11 @@
     const total = segs.reduce((a, x) => a + x.wd, 0)
     const front = { left: config.frontage?.left ?? 'lawn', right: config.frontage?.right ?? 'lawn' } as const
     const frontW = (kind: string) => kind === 'buildings' ? Math.max(16, Math.min(width * 0.08, 90)) : Math.max(12, Math.min(width * 0.05, 64))
-    const left = frontW(front.left)
-    const right = width - frontW(front.right)
+    // A very narrow street (an alley, a path) stops growing here and sits in the
+    // middle, with more of what's beside it on show.
+    const spare = Math.max(0, width - frontW(front.left) - frontW(front.right) - total * WIDEST_SCALE) / 2
+    const left = frontW(front.left) + spare
+    const right = width - frontW(front.right) - spare
 
     const scale = (right - left) / Math.max(total, 1)
 
@@ -129,15 +135,17 @@
       dimensions: annotations.dimensions,
       units,
       cutLabel: section && (config.sections?.length ?? 0) > 1 ? section.label : undefined,
-      isRaised: isRaisedSegment,
+      undrawn: config.undrawn ? config.undrawn[0] + config.undrawn[1] : undefined,
+      // With no curbs there is no curb-to-curb row to give.
+      isRaised: config.curbless ? () => true : isRaisedSegment,
       measure,
     })
     const top = changes.some(c => c.segments.length) ? 26 : 4
     const cutH = Math.max(12, Math.min(3.2 * scale, 40))
-    const curbH = Math.max(3, Math.min(8, 0.5 * scale))
+    const curbH = config.curbless ? 0 : Math.max(3, Math.min(8, 0.5 * scale))
     // The slice shows about a third of the street's width in length (18 ft
     // of a 56 ft street), at the same scale.
-    const sliceNatural = annotations.slice ? (right - left) * 0.32 : 0
+    const sliceNatural = annotations.slice ? Math.max((right - left) * 0.32, spare ? width * 0.2 : 0) : 0
     let road: number
     let sliceH: number
     if (availH === null) {
@@ -158,8 +166,10 @@
     const H = sliceH ? sliceY + sliceH + SLICE_CAPTION : ay + ann.height
 
     const badged = placed.filter(c => badgeFor.has(c.s.id))
-    const badgeX = spread(badged.map(c => c.cx), 21, left + 10, right - 10)
-    const badges = badged.map((c, i) => ({ c, x: badgeX[i], n: badgeFor.get(c.s.id)! }))
+    // Too many for one row on a narrow screen: two staggered rows.
+    const badgeGap = Math.min(21, (right - left - 20) / Math.max(1, badged.length - 1))
+    const badgeX = spread(badged.map(c => c.cx), badgeGap, left + 10, right - 10)
+    const badges = badged.map((c, i) => ({ c, x: badgeX[i], dy: badgeGap < 19.5 ? (i % 2) * 18 : 0, n: badgeFor.get(c.s.id)! }))
 
     return { cols: placed, total, left, right, scale, road, gs, b, front, top, badges, ann, ay, sliceY, sliceH, H }
   }
@@ -314,7 +324,24 @@
         if (c.s.variant === 'dining')
           put(c.cx, c.y, dining(seedOf(c.s.id, 'dining')), plainDining())
       }
-      else if (t === 'sidewalk') {
+      else if (t === 'shared-zone' || t === 'path' || t === 'shoulder') {
+        // Whoever is on the strip, each keeping right.
+        const users = layoutMix(c.s, c.wd)
+        if (users.length)
+          sc.users = { kind: 'mix', users }
+        users.forEach((u, k) => {
+          const x = c.x0 + u.x * L.scale
+          const seed = seedOf(c.s.id, 'mix', k)
+          const rider = riderOf(u.who)
+          if (isVehicle(u.who))
+            put(x, c.y, vehicle(u.who, seed, u.toward), plainVehicle(u.who))
+          else if (rider)
+            put(x, c.y, cyclist(seed, u.toward, rider), plainCyclist(rider))
+          else
+            put(x, c.y, pedestrian(u.who as PedestrianVariant, seed), plainPedestrian(u.who as PedestrianVariant))
+        })
+      }
+      else if (t === 'sidewalk' || t === 'platform') {
         // A walkway cut at a crosswalk: the people on it are crossing the
         // street, so they're drawn from the side, heading toward the road.
         const crossing = c.s !== c.src
@@ -387,7 +414,7 @@
       }
     })
     const sliceArt = L.sliceH && config
-      ? slice(ids, sliceCols, { w: b.w, left: L.left, right: L.right, y: L.sliceY, h: L.sliceH, S: L.scale, at: section?.at ?? 0 }, L.front, config.features ?? [], seedOf('slice', L.total), config.segments)
+      ? slice(ids, sliceCols, { w: b.w, left: L.left, right: L.right, y: L.sliceY, h: L.sliceH, S: L.scale, at: section?.at ?? 0, curbless: config.curbless }, L.front, config.features ?? [], seedOf('slice', L.total), config.segments)
       : ''
     return { scene, objects, plain, slice: sliceArt, hatch }
   })
@@ -513,7 +540,7 @@
 
       <!-- Numbered callouts, matching the "What changed" list -->
       {#each L.badges as b (b.c.s.id)}
-        {@const by = 13}
+        {@const by = 13 + b.dy}
         {#if Math.abs(b.x - b.c.cx) > 1}
           <path class="leader" d="M {b.x} {by + 9} L {b.c.cx} {L.top}" />
         {/if}

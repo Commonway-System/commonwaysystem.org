@@ -5,14 +5,14 @@
 // street by spacing land where the data puts them. Pixels, with objects
 // placed in feet at the street's own scale.
 
-import { BAY_CAR_WIDTH, barrierRuns, bayAt, blocksDriveway, crossing, crosswalkReaches, drivewaySpan, isBrick, isRaisedBuffer, markingOf, onCrosswalk, onWalkway, parkingBarred, roadAfter, sideStrips, STALL_LENGTH, surfaceOf } from '../geometry'
-import type { BayUse, CurbBay, FrontageType, ItemType, Segment, StreetFeature } from '../types'
+import { BAY_CAR_WIDTH, barrierRuns, bayAt, blocksDriveway, crossing, crosswalkReaches, drivewaySpan, isBrick, isGrassed, isRail, isRaisedBuffer, markingOf, onCrosswalk, onWalkway, RUN_ITEMS, parkingBarred, roadAfter, sideStrips, STALL_LENGTH, surfaceOf } from '../geometry'
+import type { BayUse, CurbBay, FrontageType, ItemType, Segment, StreetFeature, StripUser } from '../types'
 import type { Ids } from './core'
 import { artScale, brickJoints, makeStamps, onBikePaint, overlay, patternDefs, place, r2, rect, rng, seedOf } from './core'
-import { accessibleSymbol, barrierTop, bayWord, bikeLaneSymbol, crosswalkRamp, diners, DINING_STEP, diningTop, laneArrow, RAMP_LENGTH, sharrow, streetItemTop } from './items'
-import { crownRadius, shrubTop } from './nature'
+import { accessibleSymbol, barrierTop, bayWord, bikeLaneSymbol, crosswalkRamp, diners, DINING_STEP, diningTop, laneArrow, RAMP_LENGTH, runTop, sharrow, streetItemTop } from './items'
+import { crownRadius, shrubTop, treeTop } from './nature'
 import type { CyclistVariant, PedestrianVariant } from './people'
-import { cyclistTop, PEDESTRIAN_WIDTH, pedestrianTop } from './people'
+import { cyclistTop, CYCLIST_WIDTH, PEDESTRIAN_WIDTH, pedestrianTop } from './people'
 import type { VehicleVariant } from './vehicles'
 import { VEHICLE_LENGTH, VEHICLE_WIDTH, vehicleTop } from './vehicles'
 import { levelOf } from '../geometry'
@@ -27,7 +27,7 @@ export interface SliceColumn {
   /** Items' x positions, the same as in the section above. */
   items: { type: ItemType, x: number }[]
   /** Who's on this strip in the section, so the slice shows the same people and vehicles. */
-  users?: { kind: 'pedestrians', variants: PedestrianVariant[] } | { kind: 'vehicle', variant: VehicleVariant, toward: boolean, rider?: CyclistVariant } | { kind: 'cyclist', variant: CyclistVariant, toward: boolean }
+  users?: { kind: 'pedestrians', variants: PedestrianVariant[] } | { kind: 'vehicle', variant: VehicleVariant, toward: boolean, rider?: CyclistVariant } | { kind: 'cyclist', variant: CyclistVariant, toward: boolean } | { kind: 'mix', users: MixUser[] }
 }
 
 export interface SliceBox {
@@ -42,19 +42,79 @@ export interface SliceBox {
   S: number
   /** Feet along the street at the middle of the slice (the section's cut point). */
   at: number
+  /** No curbs: every strip at one height. */
+  curbless?: boolean
+}
+
+/** Someone or something on a shared surface, `x` ft from the strip's left edge. */
+export interface MixUser { who: StripUser, x: number, toward: boolean }
+
+const CYCLIST_OF: Partial<Record<StripUser, CyclistVariant>> = { 'cyclist': 'commuter', 'cargo-bike': 'cargo', 'child-cyclist': 'child' }
+/** Which rider a strip user is, or undefined for a walker or a vehicle. */
+export const riderOf = (u: StripUser): CyclistVariant | undefined => CYCLIST_OF[u]
+export const isVehicle = (u: StripUser): u is VehicleVariant => u in VEHICLE_WIDTH
+export const userWidth = (u: StripUser): number => isVehicle(u) ? VEHICLE_WIDTH[u] : riderOf(u) ? CYCLIST_WIDTH[riderOf(u)!] : PEDESTRIAN_WIDTH[u as PedestrianVariant]
+export const userLength = (u: StripUser): number => isVehicle(u) ? VEHICLE_LENGTH[u] : riderOf(u) ? 6.5 : 4
+
+/** Who's on a strip when its data doesn't say: walkers and riders on a path, people and a slow car on a shared surface, nobody on a shoulder. */
+export const mixOf = (s: Segment): StripUser[] => s.mix ?? (s.type === 'path' ? ['cyclist', 'walker', 'cyclist'] : s.type === 'shared-zone' ? ['adult-child', 'cyclist', 'walker'] : [])
+
+/** Lays a strip's users out across `width` ft: as many as fit, evenly spaced, those in the left half heading toward the reader. */
+export function layoutMix(s: Segment, width: number): MixUser[] {
+  const fit: StripUser[] = []
+  let used = 0.4
+  for (const u of mixOf(s)) {
+    if (used + userWidth(u) + 0.4 > width)
+      continue
+    fit.push(u)
+    used += userWidth(u) + 0.4
+  }
+  const gap = (width - fit.reduce((t, u) => t + userWidth(u), 0)) / (fit.length + 1)
+  let x = 0
+  return fit.map((who) => {
+    x += gap + userWidth(who) / 2
+    const at = x
+    x += userWidth(who) / 2
+    return { who, x: at, toward: at <= width / 2 }
+  })
+}
+
+/** A strip user from above. */
+export function userTop(u: StripUser, seed: number, toward: boolean): string {
+  const rider = riderOf(u)
+  return isVehicle(u) ? vehicleTop(u, seed, toward) : rider ? cyclistTop(seed, toward, rider) : pedestrianTop(u as PedestrianVariant, seed, toward)
+}
+
+/** A shoulder's rumble strip: 1.3 ft wide, grooves drawn every 2 ft (really every 12 in). */
+export const RUMBLE_WIDTH = 1.3
+/** The rumble strip's stretches of [from, to], broken by its gaps for bikes. */
+export function rumbleRuns(r: NonNullable<Segment['rumble']>, from: number, to: number): [number, number][] {
+  if (!r.gap || !r.every)
+    return [[from, to]]
+  const out: [number, number][] = []
+  for (let a = Math.floor(from / r.every) * r.every; a < to; a += r.every) {
+    const [p, q] = [Math.max(a + r.gap, from), Math.min(a + r.every, to)]
+    if (q > p)
+      out.push([p, q])
+  }
+  return out
 }
 
 const LANES = new Set<Segment['type']>(['travel-lane', 'turn-lane', 'transit-lane'])
 /** A two-way bike lane's dotted center line, in feet: 2 ft dots every 6 ft (the spacing is only drawn as typical). */
 const BIKE_CENTER_DASH = 2
 const BIKE_CENTER_STEP = 6
+/** A path's center line: 3 ft dashes, 9 ft gaps (MUTCD). */
+export const PATH_CENTER_DASH = 3
+export const PATH_CENTER_STEP = 12
+const O_EDGE = 'class="o"'
 
 function surface(s: Segment): string {
-  if (s.type === 'furnishing' || s.type === 'median')
+  if (isGrassed(s))
     return 'p-grass'
   if (s.type === 'curb')
     return 'p-curb'
-  return { 'asphalt': 'p-asphalt', 'green': 'p-green', 'red': 'p-red', 'concrete': 'p-concrete', 'pavers': 'p-pavers', 'brick': 'p-brick', 'brick-red': 'p-brick-red' }[surfaceOf(s)]
+  return { 'asphalt': 'p-asphalt', 'green': 'p-green', 'red': 'p-red', 'concrete': 'p-concrete', 'pavers': 'p-pavers', 'brick': 'p-brick', 'brick-red': 'p-brick-red', 'gravel': 'p-gravel', 'grass': 'p-grass' }[surfaceOf(s)]
 }
 
 /** Seeded speckles of groundcover over a planted area. */
@@ -89,6 +149,8 @@ function surfaceOverlay(ids: Ids, s: Segment, x: number, y: number, w: number, h
     return overlay(ids, 'ink', 'hatch', x, y, w, h) + overlay(ids, 'print', 'ht-d3', x, y, w, h)
   if (f === 'brick')
     return overlay(ids, 'print', 'ht-t1', x, y, w, h)
+  if (f === 'gravel')
+    return overlay(ids, 'ink', 'stipple', x, y, w, h) + overlay(ids, 'print', 'ht-d1', x, y, w, h)
   return ''
 }
 
@@ -121,7 +183,7 @@ export function drivewaysBeside(features: StreetFeature[], segments: Segment[], 
     const strips = sideStrips(segments, f.side)
     if (!strips.includes(i))
       return []
-    const lane = segments.findIndex(s => s.type === 'travel-lane' || s.type === 'turn-lane' || s.type === 'transit-lane')
+    const lane = segments.findIndex(s => s.type === 'travel-lane' || s.type === 'turn-lane' || s.type === 'transit-lane' || s.type === 'shared-zone')
     return [{ f, roadAfter: i < lane }]
   })
 }
@@ -186,6 +248,10 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     else {
       s += rect(x0, b.y, x1 - x0, b.h, kind === 'field' ? 'p-grass-dk' : 'p-grass')
       s += speckles(x0, x1, b.y, y1, b.S, seedOf(seed, side, 'grass')) + planted(ids, x0, b.y, x1 - x0, b.h)
+      if (kind === 'woods') {
+        for (let k = 0; k < 3; k++)
+          s += place((x0 + x1) / 2 + dir * (k % 2) * 3, Y(a0 + (L * (k + 0.5)) / 3), b.S, treeTop(ids, 22, seedOf(seed, side, 'wood', k)))
+      }
       if (kind === 'lawn' && x1 - x0 > 2 * b.S)
         s += place((x0 + x1) / 2, Y(b.at + L * 0.25 * dir), b.S, shrubTop(ids, Math.min(5, (x1 - x0) / b.S * 0.8), seedOf(seed, side, 'shrub')))
     }
@@ -202,7 +268,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     if (bricks && isBrick(c.s))
       s += rect(c.x0, b.y, w, b.h, bricks.fill)
     // A brick buffer still gets its painted chevrons, below.
-    if (surfaceOf(c.s) === 'pavers' && t !== 'furnishing' && t !== 'median') {
+    if (surfaceOf(c.s) === 'pavers' && !isGrassed(c.s)) {
       // A running-bond paving grid, 1 by 2 ft units.
       for (let a = Math.floor(a0); a < a0 + L; a += 1) {
         s += rect(c.x0, Y(a), w, 1, 'p-joint')
@@ -210,7 +276,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
           s += rect(x, Y(a), 1, b.S, 'p-joint')
       }
     }
-    else if ((t === 'sidewalk' || t === 'frontage-zone') && surfaceOf(c.s) === 'concrete') {
+    else if ((t === 'sidewalk' || t === 'frontage-zone' || t === 'platform') && surfaceOf(c.s) === 'concrete') {
       const first = Math.floor(a0 / 5) * 5
       for (let a = first, k = 0; a < a0 + L; a += 5, k++) {
         if (Math.abs(Math.round(a / 5)) % 2)
@@ -218,7 +284,10 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
         s += rect(c.x0, Y(a), w, 1, 'p-joint')
       }
     }
-    else if (t === 'furnishing' || t === 'median') {
+    else if (isGrassed(c.s)) {
+      // A ditch: its bottom reads darker than its slopes.
+      if (t === 'ditch')
+        s += rect(c.x0 + w * 0.38, b.y, w * 0.24, b.h, 'p-grass-dk') + rect(c.x0 + w * 0.38, b.y, 1, b.h, 'p-joint') + rect(c.x1 - w * 0.38, b.y, 1, b.h, 'p-joint')
       s += speckles(c.x0, c.x1, b.y, y1, b.S, seedOf(c.s.id, 'grass')) + planted(ids, c.x0, b.y, w, b.h)
       // A driveway paves a planting strip on its side as its apron, flared
       // toward the road.
@@ -243,7 +312,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
         }
       }
     }
-    else if (t === 'buffer' && !isRaisedBuffer(c.s) && !c.items.some(i => i.type === 'barrier')) {
+    else if (t === 'buffer' && !isRaisedBuffer(c.s) && !c.items.some(i => RUN_ITEMS.has(i.type))) {
       // A painted buffer: chevrons between its two edge stripes (drawn
       // with the markings below, centered `sm` inside each edge), ending on
       // them; none across a driveway opening.
@@ -257,13 +326,13 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     }
   }
 
-  // A detectable edge: rows of low domes a foot or a cane can feel.
+  // A detectable edge: ribs along the path that a foot or a cane can feel (never domes, which mean a crossing).
   for (const c of cols) {
     if (c.s.variant !== 'detectable-edge')
       continue
     const w = c.x1 - c.x0
     for (const k of w > 6 ? [0.3, 0.7] : [0.5])
-      s += `<path d="M${r2(c.x0 + w * k)} ${r2(b.y + 2)}V${r2(y1)}" stroke-dasharray="0 ${r2(Math.max(0.5 * b.S, 4))}" stroke-width="${r2(Math.max(1.6, 0.25 * b.S))}" style="fill:none;stroke:var(--pvx-ink-soft);stroke-linecap:round"/>`
+      s += `<path d="M${r2(c.x0 + w * k)} ${r2(b.y + 2)}V${r2(y1)}" stroke-width="${r2(Math.max(1.2, 0.16 * b.S))}" style="fill:none;stroke:var(--pvx-ink-soft)"/>`
   }
 
   // A brick parking lane or buffer is plain asphalt across a driveway opening on its side.
@@ -286,6 +355,8 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
       s += rect(e.within === 'left' ? a.x1 - ew : a.x1, b.y, ew, b.h, 'p-concrete-2') + rect(a.x1 - 0.5, b.y, 1, b.h, 'p-joint')
       continue
     }
+    if (b.curbless)
+      continue
     const ha = HEIGHT[levelOf(a.s)]
     const hc = HEIGHT[levelOf(c.s)]
     if (ha === hc)
@@ -350,6 +421,9 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     else if (lane(a.type) && lane(c.type) && a.marking === 'none' && c.marking === 'none') {
       // A roadway with no center line.
     }
+    else if (isRail(a) && isRail(c)) {
+      // Two tracks side by side have no paint between them.
+    }
     else if (lane(a.type) && lane(c.type)) {
       if (a.type === 'turn-lane' || c.type === 'turn-lane')
         s += solid(x - mw, 'p-yellow') + solid(x + mw, 'p-yellow')
@@ -362,8 +436,54 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     else if ((a.type === 'parking' && a.marking === 'none') || (c.type === 'parking' && c.marking === 'none')) {
       // Parking with no painted line (a yield street).
     }
+    else if (a.type === 'divider' || c.type === 'divider') {
+      // A separator has no paint of its own.
+    }
+    else if ([a, c].some(q => q.line === 'dashed') && [a, c].some(q => lane(q.type))) {
+      // A dashed edge line: 3 ft dashes, 3 ft gaps.
+      for (let a2 = Math.floor(a0 / 6) * 6; a2 < a0 + L; a2 += 6)
+        s += run(x, Y(a2), Y(a2 + 3), 'p-white')
+    }
+    else if ([a, c].some(q => lane(q.type)) && [a, c].some(q => q.type === 'shoulder' && q.variant === 'inside')) {
+      s += solid(lane(a.type) ? x - mw : x + mw, 'p-yellow')
+    }
     else if ((lane(a.type) && !isRaisedSegment(c)) || (lane(c.type) && !isRaisedSegment(a))) {
       s += broken(lane(a.type) ? x - mw : x + mw, 'p-white', gaps)
+    }
+  }
+  for (let i = 0; i < cols.length; i++) {
+    const { s: sg, x0, x1 } = cols[i]
+    const [prev, next] = [cols[i - 1]?.s, cols[i + 1]?.s]
+    // Rails, on ties where the track bed is gravel.
+    if (isRail(sg)) {
+      const [cx, rw] = [(x0 + x1) / 2, Math.max(0.25 * b.S, 1.2)]
+      if (surfaceOf(sg) === 'gravel') {
+        for (let a = Math.floor(a0 / 2) * 2; a < a0 + L; a += 2)
+          s += rect(cx - 4.2 * b.S, Y(a), 8.4 * b.S, 0.7 * b.S, 'furn-wood', 'opacity="0.7"')
+      }
+      s += rect(cx - 2.35 * b.S - rw / 2, b.y, rw, b.h, 'furn-metal') + rect(cx + 2.35 * b.S - rw / 2, b.y, rw, b.h, 'furn-metal')
+    }
+    // A platform's detectable warning strip along each edge beside a lane.
+    if (sg.type === 'platform') {
+      const d = Math.min(2 * b.S, (x1 - x0) / 3)
+      if (prev && LANES.has(prev.type))
+        s += rect(x0, b.y, d, b.h, 'p-dw', O_EDGE)
+      if (next && LANES.has(next.type))
+        s += rect(x1 - d, b.y, d, b.h, 'p-dw', O_EDGE)
+    }
+    if (sg.rumble) {
+      const x = prev && LANES.has(prev.type) ? x0 + 0.4 * b.S : x1 - (0.4 + RUMBLE_WIDTH) * b.S
+      for (const [p, q] of rumbleRuns(sg.rumble, a0, a0 + L)) {
+        for (let a = p; a < q; a += 2)
+          s += rect(x, Y(a), RUMBLE_WIDTH * b.S, 0.9 * b.S, 'p-joint') + rect(x, Y(a), RUMBLE_WIDTH * b.S, 0.35 * b.S, 'p-white', 'opacity="0.55"')
+      }
+    }
+    // A path's dashed center line.
+    if (sg.type === 'path' && markingOf(sg) !== 'none') {
+      for (let a = Math.floor(a0 / PATH_CENTER_STEP) * PATH_CENTER_STEP; a < a0 + L; a += PATH_CENTER_STEP) {
+        if (!onCrosswalk(features, a, a + PATH_CENTER_DASH))
+          s += run((x0 + x1) / 2, Y(a), Y(a + PATH_CENTER_DASH), markingOf(sg) === 'path-center-white' ? 'p-white' : 'p-yellow')
+      }
     }
   }
   // The driveway opening's two edges, a white line across each parking lane on its side.
@@ -546,9 +666,9 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     for (const it of c.items) {
       const spec = list.find(i => i.type === it.type)
       const toward = it.x < (b.left + b.right) / 2 ? 1 : -1
-      if (it.type === 'barrier') {
+      if (it.type === 'barrier' || (RUN_ITEMS.has(it.type) && !spec?.spacing)) {
         for (const [r0, r1] of barrierRuns(features, a0 - 1, a0 + L + 1))
-          itemsMarkup += place(it.x, Y((r0 + r1) / 2), b.S, barrierTop(r1 - r0))
+          itemsMarkup += place(it.x, Y((r0 + r1) / 2), b.S, it.type === 'barrier' ? barrierTop(r1 - r0) : runTop(it.type, r1 - r0, toward))
         continue
       }
       const step = spec?.spacing
@@ -563,7 +683,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
       }
       // Nothing stands on a crosswalk's walkway or a driveway apron, and no
       // tree within the clear-view distance beside a driveway.
-      const keep = (a: number) => !((t2 === 'furnishing' || (t2 === 'buffer' && step)) && onWalkway(features, a)) && !drivewaysBeside(features, segments, idx(c)).some(({ f }) => {
+      const keep = (a: number) => !((t2 === 'furnishing' || t2 === 'verge' || (t2 === 'buffer' && step)) && onWalkway(features, a)) && !drivewaysBeside(features, segments, idx(c)).some(({ f }) => {
         const [d0, d1] = drivewaySpan(f)
         return (t2 === 'furnishing' && a >= d0 - APRON_FLARE && a <= d1 + APRON_FLARE) || (it.type === 'tree' && blocksDriveway([f], segments, idx(c), a))
       })
@@ -672,8 +792,20 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
         // (left half toward the reader, as the left lanes run in this data).
         if (a !== null && shared && c.s.direction === 'both')
           users += place(c.x0 + (c.x1 - c.x0) / 4, Y(a), b.S, sharrow(true)) + place(c.x1 - (c.x1 - c.x0) / 4, Y(a), b.S, sharrow(false))
-        else if (a !== null)
+        // One arrow would make a two-way lane look one-way.
+        else if (a !== null && (shared || c.s.direction !== 'both'))
           users += place(cx, Y(a), b.S, shared ? sharrow(u.toward) : laneArrow(6, u.toward))
+      }
+    }
+    else if (u?.kind === 'mix') {
+      for (const [k, m] of u.users.entries()) {
+        const x = c.x0 + m.x * b.S
+        const len = userLength(m.who)
+        const a = findSpot(x, len, taken, `${c.s.id}|mix|${k}`, isVehicle(m.who))
+        if (a === null)
+          continue
+        taken.push([a - len / 2, a + len / 2])
+        users += place(x, Y(a), b.S, userTop(m.who, seedOf(c.s.id, 'mix', k), m.toward))
       }
     }
     else if (u?.kind === 'cyclist') {

@@ -4,12 +4,12 @@
 // and passes them in; objects standing in the scene are placed in feet with
 // place() at the glyph scale.
 
-import { isBrick, isRaisedBuffer, levelOf, surfaceOf } from '../geometry'
+import { isBrick, isGrassed, isRail, isRaisedBuffer, levelOf, surfaceOf } from '../geometry'
 import type { FrontageType, Segment } from '../types'
 import type { Ids } from './core'
 import { ellipse, fillOf, overlay, patternDefs, place, r2, rect, rng, seedOf } from './core'
 import { fencePost, streetLight } from './items'
-import { cloud, shrub } from './nature'
+import { cloud, shrub, tree } from './nature'
 import { car } from './vehicles'
 
 /** One strip of the street, laid out in pixels. */
@@ -47,11 +47,11 @@ export function isRaisedSegment(s: Segment): boolean {
 export const isApron = (s: Segment) => s.variant === 'apron'
 
 /** Strips that are planted rather than paved. */
-const isPlanted = (s: Segment) => (s.type === 'furnishing' && !isApron(s)) || s.type === 'median'
+const isPlanted = (s: Segment) => isGrassed(s) && !isApron(s) && s.type !== 'verge' && s.type !== 'ditch'
 
 /** Palette token for a strip's surface in section (see surfaceOf). */
 export function surfacePaint(s: Segment): string {
-  return { 'asphalt': 'asphalt', 'green': 'paint-green', 'red': 'paint-red', 'concrete': 'concrete', 'pavers': 'pavers', 'brick': 'brick', 'brick-red': 'brick-red' }[surfaceOf(s)]
+  return { 'asphalt': 'asphalt', 'green': 'paint-green', 'red': 'paint-red', 'concrete': 'concrete', 'pavers': 'pavers', 'brick': 'brick', 'brick-red': 'brick-red', 'gravel': 'gravel', 'grass': 'turf' }[surfaceOf(s)]
 }
 
 /** Surface y of a column, px. */
@@ -90,6 +90,9 @@ export function edgeStrip(a: Segment, c: Segment): EdgeStrip | undefined {
     return { low: 'left', within: 'right' }
   return undefined
 }
+
+/** How deep a ditch is drawn, px: a quarter of its width, never through the cut. */
+const ditchDepth = (c: SceneColumn, b: SceneBox): number => Math.min((c.x1 - c.x0) * 0.25, (b.cutBottom - b.road) * 0.55)
 
 /** Width of the edge strip, px (a little over a foot, so the slope reads). */
 export const edgeStripW = (b: { S: number }) => Math.max(1.2 * b.S, 5)
@@ -190,22 +193,42 @@ export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox): string {
         s += ellipse(c.x0 + ((i + 0.5) * w) / n, y - 0.5, k, k * 0.55, 'groundcover', 'class="o"')
       }
     }
+    else if (c.s.type === 'ditch') {
+      // A dip in the ground: open air down to the turf on its slopes.
+      const dip = ditchDepth(c, b)
+      const [xa, xb] = [c.x0 + w * 0.38, c.x1 - w * 0.38]
+      const d = `M${r2(c.x0)} ${r2(y - 0.5)} L${r2(xa)} ${r2(y + dip)} L${r2(xb)} ${r2(y + dip)} L${r2(c.x1)} ${r2(y - 0.5)}`
+      s += `<path d="${d} Z" style="fill:var(--pvx-sky-bottom)"/><path d="${d}" style="fill:none;stroke:var(--pvx-turf);stroke-width:${r2(Math.max(0.25 * b.S, 2))}"/>`
+    }
+    else if (surfaceOf(c.s) === 'grass') {
+      // Grass on plain ground (a verge, a grass track).
+      s += rect(c.x0, y - 1, w, Math.max(0.3 * b.S, 2.5), 'turf') + overlay(ids, 'print', 'ht-c2', c.x0, y + 2, w, Math.max(0.5 * b.S, 4))
+    }
+    else if (surfaceOf(c.s) === 'gravel') {
+      s += rect(c.x0, y, w, Math.max(0.6 * b.S, 4), 'gravel') + overlay(ids, 'ink', 'hatch', c.x0, y, w, Math.max(0.6 * b.S, 4))
+    }
     else if (surfaceOf(c.s) === 'concrete' || surfaceOf(c.s) === 'pavers' || isBrick(c.s)) {
       // Brick and pavers sit on a sand and gravel bed like a walk's slab.
       const x0 = c.x0 + insetL(ci)
       const sw = w - insetL(ci) - insetR(ci)
-      s += rect(x0, y + slabT, sw, walkBase, 'gravel')
+      s += rect(x0, y + slabT, sw, Math.max(0, Math.min(walkBase, b.cutBottom - y - slabT)), 'gravel')
       s += rect(x0, y, sw, slabT, surfacePaint(c.s)) + rect(x0, y + slabT - 1, sw, 1, 'concrete-shade')
       if (isBrick(c.s))
         s += rect(x0, y, sw, slabT, t.brick)
       slabLine(x0, x0 + sw, y + slabT)
     }
     else {
-      s += rect(c.x0, y + asphaltT, w, roadBase, 'base')
+      s += rect(c.x0, y + asphaltT, w, Math.max(0, Math.min(roadBase, b.cutBottom - y - asphaltT)), 'base')
       s += rect(c.x0, y, w, asphaltT, surfacePaint(c.s))
       slabLine(c.x0, c.x1, y + asphaltT)
     }
-    // A detectable edge: low domes along the surface.
+    // Rails, 4 ft 8.5 in apart, standing just above the surface.
+    if (isRail(c.s)) {
+      const rw = Math.max(0.35 * b.S, 1.5)
+      for (const k of [-2.35, 2.35])
+        s += rect((c.x0 + c.x1) / 2 + k * b.S - rw / 2, y - Math.max(0.35 * b.S, 1.5), rw, Math.max(0.5 * b.S, 2.5), 'furn-metal')
+    }
+    // A detectable edge: low ribs along the surface, seen end on.
     if (c.s.variant === 'detectable-edge') {
       for (let k = 0; k < 3; k++)
         s += ellipse(c.x0 + ((k + 0.5) * w) / 3, y, w / 9, Math.max(0.12 * b.S, 1.2), 'curb', 'class="o"')
@@ -262,6 +285,11 @@ export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox): string {
   let d = `M0 ${r2(top)} L${r2(b.left)} ${r2(top)}`
   cols.forEach((c, i) => {
     const [yl, yr] = isApron(c.s) ? apronY(i) : [surfaceY(c, b), surfaceY(c, b)]
+    if (c.s.type === 'ditch') {
+      const [y, dip, w] = [surfaceY(c, b), ditchDepth(c, b), c.x1 - c.x0]
+      d += ` L${r2(c.x0)} ${r2(y)} L${r2(c.x0 + w * 0.38)} ${r2(y + dip)} L${r2(c.x1 - w * 0.38)} ${r2(y + dip)} L${r2(c.x1)} ${r2(y)}`
+      return
+    }
     d += ` L${r2(bevelL.has(i) ? c.x0 + esW : c.x0)} ${r2(yl)} L${r2(bevelR.has(i) ? c.x1 - esW : c.x1)} ${r2(yr)}`
   })
   d += ` L${r2(b.w)} ${r2(top)}`
@@ -340,6 +368,12 @@ export function frontage(ids: Ids, kind: FrontageType, side: 'left' | 'right', b
     s += place(cx, top - 1, b.gs, car(seed, side === 'left'))
     s += rect(face - dir * (0.8 * b.S) - (dir > 0 ? 0.6 * b.S : 0), top - 0.5 * b.gs, 0.6 * b.S, 0.5 * b.gs, 'concrete')
     s += place(a + w * (side === 'left' ? 0.15 : 0.85), top - 1, b.gs, streetLight(side === 'left' ? 1 : -1))
+  }
+  else if (kind === 'woods') {
+    s += rect(a, top - 2, w, 4, 'turf')
+    const n = Math.max(2, Math.round(w / (6 * b.gs)))
+    for (let i = 0; i < n; i++)
+      s += place(a + ((i + 0.5) * w) / n, top - 1, b.gs * (0.8 + 0.18 * (seedOf(seed, i) % 2)), tree(ids, 22, seedOf(seed, 'w', i)))
   }
   else if (kind === 'field') {
     s += rect(a, top - 2, w, 4, 'turf')

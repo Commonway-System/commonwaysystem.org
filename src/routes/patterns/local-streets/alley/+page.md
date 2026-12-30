@@ -10,6 +10,7 @@ llms: A narrow back street, designed for 10 mph, that reaches the rear or side o
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/loc-aly-02'
 
   const guidanceRows = [
     {
@@ -26,10 +27,10 @@ llms: A narrow back street, designed for 10 mph, that reaches the rear or side o
       label: 'Width',
       cells: [
         { summary: '20 ft for new alleys. Narrower old ones stay.', content: ['20 ft of public land for new alleys. Narrower old ones stay: one-way with about 10 ft clear, and walking and handcarts only below that.'] },
-        { summary: 'State example: 18 ft two-way, 9 ft one-way.', content: ['New Jersey: 18 ft of paving for two-way alleys and 9 ft for one-way.', { cite: 5 }] },
+        { summary: 'State example: 18 ft two-way, 9 ft one-way.', content: ['New Jersey: 18 ft of paving for two-way alleys and 9 ft for one-way.', { cite: 5 }, ' In 22 ft and 11 ft of public land.', { cite: 14 }, ' Florida, traditional neighborhoods: at least 12 ft of paving in 20 ft.', { cite: 18 }] },
         { summary: 'Drawings only: 20 and 28 ft.', content: ['No minimum. The commercial alley drawing shows a 10 ft path in 20 ft of public land; the green alley shows 14 ft in 28 ft.', { cite: 1 }, { cite: 6 }] },
-        { summary: 'City guides: 20 ft.', content: ['City guides. Los Angeles: 20 ft, or 30 ft beside industrial land.', { cite: 3 }, ' San Diego: 20 ft, paved full width.', { cite: 4 }, ' Portland: 20 ft for two-way alleys with 18 ft for driving, and 12 ft for one-way with 10 ft for driving.', { cite: 7 }] },
-        { summary: 'Not researched.', content: [{ note: 'No Dutch width for service alleys was found.' }] },
+        { summary: 'City guides: 20 ft.', content: ['City guides. Los Angeles: 20 ft, or 30 ft beside industrial land.', { cite: 3 }, ' San Diego: 20 ft, paved full width.', { cite: 4 }, ' Portland: 20 ft for two-way alleys with 18 ft for driving, and 12 ft for one-way with 10 ft for driving.', { cite: 7 }, ' Seattle: a 20 ft commercial alley.', { cite: 15 }] },
+        { summary: 'Back paths: at least 4.9 ft.', content: ['A city example, Den Helder: a back path, for walking, bikes and bins, is at least 4.9 ft (1.50 m).', { cite: 17 }, { note: ' No Dutch width for service alleys was found.' }] },
       ],
     },
     {
@@ -59,7 +60,7 @@ llms: A narrow back street, designed for 10 mph, that reaches the rear or side o
         { summary: 'Not researched.', content: [{ note: 'No federal or state paving rule for alleys was read.' }] },
         { summary: 'Paving that drains, light in color.', content: ['Paving that drains and reflects heat. Sweeping and plowing may be harder, so use materials that stand up to plows.', { cite: 1 }] },
         { summary: 'City guide: slope first.', content: ['City guide, Chicago: slope every alley to its center and on to the street. Add paving that drains, with underdrains where soil drains slowly.', { cite: 10 }] },
-        { summary: 'Not researched.', content: [{ note: 'No Dutch guidance specific to alleys was found.' }] },
+        { summary: 'City example: a drain under the path.', content: ['A city example, Den Helder: new and renewed back paths on city land get a drain pipe, with gullies at most 82 ft (25 m) apart.', { cite: 17 }] },
       ],
     },
     {
@@ -77,7 +78,7 @@ llms: A narrow back street, designed for 10 mph, that reaches the rear or side o
 
 A narrow back street that reaches the rear or side of buildings, for garages, deliveries, garbage collection and utilities. People walking come first, and service vehicles always have access.
 
-<PatternViewer image={fm.image} title={fm.title} classification="local" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="local" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -118,6 +119,8 @@ An alley keeps garages, trash bins and deliveries off the street in front, so th
 ### Holding 10 mph
 
 A new alley 20 ft wide is as wide as a [Default](/patterns/local-streets/default/) <IdPill id="LOC-DEF-01" /> roadway, so it needs humps, planters or bends to hold 10 mph. Humps alone aren't enough: they need closer spacing than on a 20 mph street, and other features with them. See [Vertical Speed Control](/patterns/elements/vertical-speed-control/) <IdPill id="ELM-VSC-06" />.
+
+A new 20 ft alley may have planters on alternating sides that leave 14 ft clear, with humps between them. No source was found for planters in alleys; this is the Commonway System's own judgment. An alley that homes rely on for fire access keeps the full 20 ft clear, with humps only. The drawing's 4 ft center drain follows one Texas city's standard alley.<Citation index={16} />
 
 A finished alley has to pass a speed test: 85 of 100 drivers at or under 15 mph. If it fails, add more slowing features, not just signs. The pass mark is the Commonway System's own.
 
@@ -179,3 +182,8 @@ On a bridge, or where it passes under a rail viaduct, this pattern's shared surf
 11. <span id="ref-11"></span><EvidenceChip tier="precedent" /> [Los Angeles Bureau of Engineering, street design manual, Section E 514, "Alley Termination" (city guide).](https://completestreetdesignmanual.engineering.lacity.gov/e-500-design-criteria-special-street-components-and-projects/e-510-alleys/e-514-alley-termination)
 12. <span id="ref-12"></span><EvidenceChip tier="evidence" /> [A. Sidebottom et al., "Gating Alleys to Reduce Crime: A Meta-Analysis and Realist Synthesis," *Justice Quarterly* 35(1), 2018.](https://discovery.ucl.ac.uk/id/eprint/1540036/1/Bowers_6-7-2018_Gating%20All.pdf)
 13. <span id="ref-13"></span><EvidenceChip tier="evidence" /> [E. Morrow and S. Hutton, *The Chicago Alley Lighting Project: Final Evaluation Report* (2000), PDF pages 8 to 13.](https://www.csu.edu/cerc/researchreports/documents/ChicagoAlleyLightingProject2000_000.pdf)
+14. <span id="ref-14"></span><EvidenceChip tier="legal" /> [New Jersey, *Residential Site Improvement Standards*, N.J.A.C. 5:21-4.2, Table 4.3 (text through September 2023), PDF page 55.](https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf)
+15. <span id="ref-15"></span><EvidenceChip tier="precedent" /> [City of Seattle, *Streets Illustrated*, Section 2.16, "Commercial Alley" (city guide).](https://streetsillustrated.seattle.gov/street-type-standards/commercial-alley/)
+16. <span id="ref-16"></span><EvidenceChip tier="precedent" /> [City of New Braunfels, Texas, standard drawing ST-024, "Alley, Zero Lot Line/Townhouse" (July 2008).](https://www.newbraunfels.gov/DocumentView.aspx?DID=1089)
+17. <span id="ref-17"></span><EvidenceChip tier="precedent" /> [Gemeente Den Helder, *Leidraad Inrichting Openbare Ruimte 2023-2024*, requirement 4.4-3, PDF pages 85 to 86 (in Dutch).](https://zoek.officielebekendmakingen.nl/gmb-2023-507248.pdf)
+18. <span id="ref-18"></span><EvidenceChip tier="legal" /> [Florida DOT, *Florida Greenbook* (2023), Chapter 19, alleys, pages 19-14 to 19-15.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/floridagreenbook/2023/2023floridagreenbook.pdf) Not reopened on 2026.12.30.

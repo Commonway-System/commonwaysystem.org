@@ -92,7 +92,20 @@ export type SegmentType =
   | 'turn-lane'
   | 'transit-lane'
   | 'median'
+  /** A road's paved shoulder. A line separates it from the lane: white, or yellow with `variant: 'inside'` (a divided road's median side). */
   | 'shoulder'
+  /** A transit platform or boarding island, at sidewalk height, with a detectable warning strip along each edge beside a lane. */
+  | 'platform'
+  /** One surface that people walking, biking and driving share (a living street, an alley, a closed street). Say who's there with `mix`. */
+  | 'shared-zone'
+  /** A path people walk and bike on together. Asphalt with a dashed yellow center line unless `surface` or `marking` says otherwise. */
+  | 'path'
+  /** Ground beside a road or a path: grass, or gravel with `surface: 'gravel'`. Unlike `furnishing`, nobody's sidewalk zone. */
+  | 'verge'
+  /** A grass ditch or swale, drawn as a dip in the ground. */
+  | 'ditch'
+  /** A narrow strip nobody walks or drives on, with no paint: a barrier's footing, a track separator, a gutter. */
+  | 'divider'
 
 /** Which way traffic in a segment moves, relative to the drawing (left to right across the street). */
 export type Direction = 'inbound' | 'outbound' | 'both'
@@ -108,6 +121,14 @@ export type ItemType =
   | 'sign'
   | 'barrier'
   | 'curb-stop'
+  /** A 3 ft concrete median barrier, a steel guardrail, a 14 ft sound wall, a fence: continuous runs unless `spacing` is set. */
+  | 'median-barrier'
+  | 'guardrail'
+  | 'sound-wall'
+  | 'fence'
+  | 'utility-pole'
+  /** A 10 by 10 ft event tent. */
+  | 'market-stall'
 
 export interface SegmentItem {
   type: ItemType
@@ -129,7 +150,7 @@ export interface SegmentItem {
  * 'brick-red' are brick or permeable pavers, drawn tan and red; no standard
  * sets a color, so the tan is only an illustration.
  */
-export type Surface = 'asphalt' | 'green' | 'red' | 'concrete' | 'pavers' | 'brick' | 'brick-red'
+export type Surface = 'asphalt' | 'green' | 'red' | 'concrete' | 'pavers' | 'brick' | 'brick-red' | 'gravel' | 'grass'
 
 /**
  * The pavement marking drawn in a lane in the top-down views. Defaults by
@@ -142,6 +163,8 @@ export type Surface = 'asphalt' | 'green' | 'red' | 'concrete' | 'pavers' | 'bri
  * roadway with no center line).
  */
 export type Marking = 'bike-symbol' | 'sharrow' | 'stalls' | 'none'
+  /** Paths only: a dashed center line, yellow (US) or white (Dutch). */
+  | 'path-center' | 'path-center-white'
 
 /**
  * How high a strip's surface sits. Defaults by type (levelOf in
@@ -167,7 +190,10 @@ export type PersonVariant = 'walker' | 'walker-dress' | 'adult-child' | 'wheelch
  * lane); set it only where what drives there is the point, a delivery truck
  * on an Industrial Collector.
  */
-export type LaneVehicle = 'sedan' | 'suv' | 'bus' | 'truck'
+export type LaneVehicle = 'sedan' | 'suv' | 'bus' | 'truck' | 'train'
+
+/** Anyone or anything using a shared surface, a path or a shoulder (see `mix`). */
+export type StripUser = PersonVariant | 'cyclist' | 'cargo-bike' | 'child-cyclist' | LaneVehicle
 
 /** What a curb bay is for. */
 export type BayUse = 'loading' | 'accessible' | 'drop-off' | 'parking'
@@ -218,6 +244,16 @@ export interface Segment {
   /** Lanes: the vehicle drawn in the cross-section and its slice. */
   vehicle?: LaneVehicle
   /**
+   * Shared zones, paths and shoulders: who's on the strip, in order across
+   * it (only as many as fit; those in the left half head toward the reader).
+   * The top-down view scatters the same people along the street. [] draws nobody.
+   */
+  mix?: StripUser[]
+  /** Bike lanes and shoulders: the line beside the travel lane is dashed (a Dutch edge strip, an advisory lane). */
+  line?: 'dashed'
+  /** Shoulders: a rumble strip along the travel lane, broken by a `gap` ft opening every `every` ft for bikes (omit both for none). */
+  rumble?: { gap?: number, every?: number }
+  /**
    * Parking lanes only: the strip is a bay only over these stretches, and
    * planted at sidewalk height everywhere else, like a curb extension (so a
    * street with bays needs no curb extension override at its crosswalk). A
@@ -245,6 +281,24 @@ export type FeatureType =
   | 'bus-stop'
   | 'refuge-island'
   | 'driveway'
+  /** A road crossing the whole drawing (a path, a freeway); `length` is its width. See `crossStreet`. */
+  | 'cross-street'
+  /** Barriers across the street that close it to cars; name the strips in `across`, and the opening left for bikes and wheelchairs in `gap`. */
+  | 'closure'
+
+/** How a road crosses the drawn path or road. */
+export interface CrossStreet {
+  /** 'level' (default): paths, sidewalks and bike lanes cross it on a marked crossing. 'over': it passes above on a bridge. 'under': it passes below. */
+  grade?: 'level' | 'over' | 'under'
+  /** Level crossings: who gives way, shown with yield triangles (default the road). */
+  yields?: 'road' | 'path'
+  /** Level crossings: the crossing is raised to the path's height. */
+  raised?: boolean
+  /** Level crossings: a refuge island this many ft wide in the middle of the road. */
+  refuge?: number
+  /** What the crossing carries: a road (default), or a walking and biking bridge or underpass. */
+  carries?: 'road' | 'path'
+}
 
 export interface StreetFeature {
   id: string
@@ -273,6 +327,10 @@ export interface StreetFeature {
   noParking?: number
   /** Driveways only: feet either side of the driveway kept clear of trees, so drivers and riders see each other. */
   clearView?: number
+  /** Cross streets only. */
+  crossStreet?: CrossStreet
+  /** Closures: ft left open for bikes and wheelchairs. Modal filters: the least clear ft between posts, spread evenly across (default a post every 5 ft). */
+  gap?: number
   /** Driveways only: a dashed green conflict marking, with dotted white edge lines, where a bike lane crosses. */
   conflictMarking?: boolean
   elementId?: ElementId
@@ -284,7 +342,7 @@ export interface StreetFeature {
 // Layer 3: features that change the street's shape over a stretch
 
 /** 'wide-bay' widens a curb bay (an accessible space). 'curb-bay' is made by resolveBays() from a strip's `bays`; don't write it by hand. */
-export type OverrideType = 'curb-extension' | 'pinch-point' | 'chicane' | 'turn-pocket' | 'median-break' | 'median-start' | 'wide-bay' | 'curb-bay'
+export type OverrideType = 'curb-extension' | 'pinch-point' | 'chicane' | 'turn-pocket' | 'median-break' | 'median-start' | 'wide-bay' | 'curb-bay' | 'platform' | 'passing-place' | 'turnaround'
 
 export interface ShapeOverride {
   id: string
@@ -313,15 +371,44 @@ export interface CutSection {
  * What lies past the property line on each side, drawn as context only (the
  * description carries the meaning): lawns and shrubs, buildings up to the
  * line (storefronts, awnings, upper floors), a parking lot edge, or open
- * rural land.
+ * rural land, or woods.
  */
-export type FrontageType = 'lawn' | 'buildings' | 'parking-lot' | 'field'
+export type FrontageType = 'lawn' | 'buildings' | 'parking-lot' | 'field' | 'woods'
+
+/**
+ * A dead end's turning circle, or a T-shaped hammerhead when `bar` is set,
+ * drawn over the right end of the top-down view.
+ * Everything past it is lawn, apart from the path through the end. To cut a
+ * cross-section through it, add a 'turnaround' override at `at` with the
+ * widths there (it isn't drawn or named in the top-down view).
+ */
+export interface Turnaround {
+  /** The circle's (or the bar's) center, ft along the street. */
+  at: number
+  /** Curb to curb, ft: the circle's diameter, or the hammerhead's full length across the street. */
+  diameter: number
+  /** Makes it a hammerhead: how wide the bar across the end is, ft. */
+  bar?: number
+  /** A hammerhead's inside corner radius, ft. */
+  corner?: number
+  /** The planted island's diameter, ft. */
+  island?: number
+  /** The sidewalk around the circle, ft. */
+  walk?: number
+  /** The walking and biking path on through the end, ft wide. */
+  link?: number
+}
 
 export interface StreetConfig {
   kind: 'street'
   segments: Segment[]
   /** Past the property lines; lawn on both sides if omitted. */
   frontage?: { left?: FrontageType, right?: FrontageType }
+  /** No curbs anywhere: every strip is drawn at one height (rural roads, paths, freeways, curbless streets). */
+  curbless?: boolean
+  turnaround?: Turnaround
+  /** Right of way left off the left and right edges because the road is too wide to draw, ft. The total in the drawing still counts it. */
+  undrawn?: [number, number]
   features?: StreetFeature[]
   overrides?: ShapeOverride[]
   /** Length shown in plan views, feet (renderer default if omitted). */

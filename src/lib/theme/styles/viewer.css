@@ -115,6 +115,7 @@
   --pvx-p-green: #4f8f79;
   --pvx-p-red: #b06656;
   --pvx-p-pavers: #c4a48d;
+  --pvx-p-gravel: #cdc3b0;
   --pvx-p-brick: #b89772;
   --pvx-p-brick-red: #a85a4b;
   --pvx-p-white: #f4f2ec;
@@ -199,6 +200,7 @@
   --pvx-p-green: #347a68;
   --pvx-p-red: #7a3e33;
   --pvx-p-pavers: #786152;
+  --pvx-p-gravel: #6d675c;
   --pvx-p-brick: #77603f;
   --pvx-p-brick-red: #763a2e;
   --pvx-p-white: #d9d6ce;
@@ -297,6 +299,7 @@ html[data-art='ink'] .pvx {
   --pvx-p-green: var(--pvx-accent-wash);
   --pvx-p-red: var(--pvx-wash);
   --pvx-p-pavers: var(--pvx-paper);
+  --pvx-p-gravel: var(--pvx-paper);
   --pvx-p-brick: var(--pvx-paper);
   --pvx-p-brick-red: var(--pvx-paper);
   --pvx-p-white: var(--pvx-ink);
@@ -413,6 +416,7 @@ html[data-art='print'] .pvx {
   --pvx-p-green: var(--pvx-print-2);
   --pvx-p-red: var(--pvx-paper);
   --pvx-p-pavers: var(--pvx-paper);
+  --pvx-p-gravel: var(--pvx-paper);
   --pvx-p-brick: var(--pvx-paper);
   --pvx-p-brick-red: var(--pvx-paper);
   --pvx-p-white: var(--pvx-pop);
@@ -512,7 +516,15 @@ html[data-contrast='high'][data-art] .pvx-sky { background: var(--cw-paper-raise
 .pvx .s-turn-lane { fill: var(--pvx-p-asphalt); }
 .pvx .s-transit-lane { fill: var(--pvx-p-red); }
 .pvx .s-median { fill: var(--pvx-p-grass); }
-.pvx .s-shoulder { fill: var(--pvx-p-asphalt); }
+.pvx .s-shoulder,
+.pvx .s-path,
+.pvx .s-divider { fill: var(--pvx-p-asphalt); }
+.pvx .s-platform { fill: var(--pvx-p-concrete); }
+.pvx .s-shared-zone { fill: var(--pvx-p-pavers); }
+.pvx .s-verge,
+.pvx .s-ditch { fill: var(--pvx-p-grass); }
+.pvx .sf-gravel { fill: var(--pvx-p-gravel); }
+.pvx .sf-grass { fill: var(--pvx-p-grass); }
 .pvx .sf-asphalt { fill: var(--pvx-p-asphalt); }
 .pvx .sf-green { fill: var(--pvx-p-green); }
 .pvx .sf-red { fill: var(--pvx-p-red); }
@@ -526,6 +538,14 @@ html[data-contrast='high'][data-art] .pvx-sky { background: var(--cw-paper-raise
 .pvx .curb-line { stroke: var(--pvx-glyph-stroke); stroke-width: 2; fill: none; }
 .pvx .mk-white { stroke: var(--pvx-p-white); fill: none; }
 .pvx .mk-yellow { stroke: var(--pvx-p-yellow); fill: none; }
+.pvx .mk-dw { stroke: var(--pvx-p-dw); fill: none; }
+.pvx .mk-rail { stroke: var(--pvx-furn-metal); fill: none; }
+.pvx .mk-tie { stroke: var(--pvx-furn-wood); fill: none; opacity: 0.6; }
+.pvx .mk-ditch { stroke: var(--pvx-p-grass-dk); fill: none; }
+.pvx .mk-rumble { stroke: var(--pvx-p-white); fill: none; opacity: 0.75; }
+.pvx .closure { fill: var(--pvx-furn-sign); stroke: var(--pvx-furn-sign-ink); stroke-width: 1; }
+.pvx .closure-stripe { stroke: var(--pvx-furn-sign-ink); fill: none; }
+.pvx .shade { fill: var(--pvx-shadow); }
 .pvx .mk-fill-white { fill: var(--pvx-p-white); }
 .pvx .hatch { stroke: var(--pvx-p-white); stroke-width: 1.5; opacity: 0.7; }
 /* Painted lines in the slice: stroked paths, width as an attribute. */
@@ -596,6 +616,7 @@ html[data-art='ink'] .pvx rect.zone { stroke: var(--pvx-ink); stroke-width: 0.9;
 html[data-art='ink'] .pvx .zp { fill: var(--pvx-paper); }
 /* Two-ink print: the walk and separator cells are paper, so outline them. */
 html[data-art='print'] .pvx rect.zone--ped,
+html[data-art='print'] .pvx rect.zone--shared,
 html[data-art='print'] .pvx rect.zone--hatch { stroke: var(--pvx-ink); stroke-width: 1.2; }
 html[data-art='print'] .pvx .sl-edge { stroke-width: 1.4; }
 html[data-art='print'] .pvx .curb-line { stroke: var(--pvx-print-1); }
@@ -629,10 +650,14 @@ html[data-view='simple'] .pvx .art--slice { display: inline; }
 .pvx .zone--bike { fill: var(--pvx-z-bike); }
 .pvx .zone--transit { fill: var(--pvx-z-transit); }
 .pvx .zone--car { fill: var(--pvx-z-car); }
+.pvx .zone--shared { fill: var(--pvx-z-ped); }
+.pvx .zone--path { fill: var(--pvx-z-bike); }
 .pvx .zone--sep { fill: var(--pvx-z-sep); }
 .pvx .zt { fill: var(--pvx-z-text); }
 .pvx .zt--ped { fill: var(--pvx-zt-ped, var(--pvx-z-text)); }
 .pvx .zt--bike { fill: var(--pvx-zt-bike, var(--pvx-z-text)); }
+.pvx .zt--shared { fill: var(--pvx-zt-ped, var(--pvx-z-text)); }
+.pvx .zt--path { fill: var(--pvx-zt-bike, var(--pvx-z-text)); }
 .pvx .zt--transit { fill: var(--pvx-zt-transit, var(--pvx-z-text)); }
 .pvx .zt--car { fill: var(--pvx-zt-car, var(--pvx-z-text)); }
 

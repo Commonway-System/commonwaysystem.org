@@ -9,6 +9,7 @@ llms: A short street that is a dead end for cars, with a walking and biking path
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/loc-cds-03'
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
 
   const guidanceRows = [
@@ -29,7 +30,7 @@ llms: A short street that is a dead end for cars, with a walking and biking path
         { summary: 'Model code: wider roads past 500 ft.', content: ['Model fire code, where adopted: a dead-end fire road can stay 20 ft wide up to 500 ft. From 501 to 750 ft it has to be 26 ft, and longer needs special approval.', { cite: 1 }] },
         { summary: 'Not specified.', content: ['No length given.'] },
         { summary: 'Not specified.', content: ['Clackamas County\'s section on street connections gives no length.', { cite: 5 }] },
-        { summary: 'Not researched.', content: [{ note: 'No Dutch limit was found.' }] },
+        { summary: 'Fire regions: 262 ft.', content: ['A regional example, the Brabant fire regions: a dead end with a turning place may be up to 80 m (262 ft) long, on a roadway at least 4.50 m (14.8 ft) wide.', { cite: 15 }] },
       ],
     },
     {
@@ -48,15 +49,15 @@ llms: A short street that is a dead end for cars, with a walking and biking path
         { summary: 'The smallest the fire department accepts.', content: ['The smallest shape the fire department accepts, needed on any dead end over 150 ft.'] },
         { summary: 'Model code: 96 ft circle or 120 ft hammerhead.', content: ['Model fire code, where adopted: beyond 150 ft, a 96 ft wide circle, a 120 ft hammerhead or a 60 ft "Y".', { cite: 1 }, ' New Jersey: a 40 ft turning radius.', { cite: 3 }] },
         { summary: 'Not specified.', content: ['No turnaround size given.'] },
-        { summary: 'City guide: 70 ft circle.', content: ['City guide, Portland: a paved circle 70 ft across on streets of 300 ft or more, and typically 36 ft on shorter ones.', { cite: 7 }] },
-        { summary: 'Not researched.', content: [{ note: 'No Dutch size was found.' }] },
+        { summary: 'City guides: 70 ft circle.', content: ['City guide, Portland: a paved circle 70 ft across on streets of 300 ft or more, and typically 36 ft on shorter ones.', { cite: 7 }, ' City guide, Seattle: a 35 ft paved radius on a new street.', { cite: 14 }] },
+        { summary: 'Fire regions: 10 m outer radius.', content: ['The Brabant fire regions set turning radii: at least 10 m (33 ft) outside, with 4.50 m (14.8 ft) of roadway. Drawn as a full circle, that is about 20 m (65.6 ft) across.', { cite: 15 }] },
       ],
     },
     {
       label: 'Path through the end',
       cells: [
-        { summary: 'Always, where there is somewhere to go.', content: ['Always, where there is somewhere to go: another street, a school, a park, a shop or a bus stop.'] },
-        { summary: 'Not researched.', content: [{ note: 'No federal or state rule for these paths was read.' }] },
+        { summary: 'Always, where there is somewhere to go; 10 ft.', content: ['Always, where there is somewhere to go: another street, a school, a park, a shop or a bus stop. The path is 10 ft wide.'] },
+        { summary: 'State example: a 10 ft easement.', content: ['New Jersey lets a town require a walkway easement at least 10 ft wide through blocks over 600 ft long.', { cite: 13 }, { note: ' That is land, not a paved width.' }] },
         { summary: 'Not specified.', content: ['No page on dead-end streets.'] },
         { summary: 'County code: 8 ft wide, every 330 ft at most.', content: ['A county example, Clackamas County, Oregon: an 8 ft hard surface on 15 ft of public land, straight, lit and visible, at most 330 ft apart, and reachable from dead ends.', { cite: 5 }] },
         { summary: 'City example: the direct route.', content: ['A city example, Houten: walking and biking get the quickest, most convenient routes between neighborhoods, and cars go around.', { cite: 6 }] },
@@ -77,7 +78,7 @@ llms: A short street that is a dead end for cars, with a walking and biking path
 
 A short street that is a dead end for cars, with a walking and biking path through the end wherever there is somewhere to go.
 
-<PatternViewer image={fm.image} title={fm.title} classification="local" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="local" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -128,7 +129,7 @@ Longer ones that already exist can stay. Their first improvement is a path throu
 
 ### The path through
 
-The path lets people walking and biking go on where cars stop. Keep it straight, lit and in view of nearby homes, with a [Modal Filter](/patterns/elements/modal-filter-point-closure/) <IdPill id="ELM-MFP-44" /> if cars might try it. Where streets don't connect, there should be a walking and biking link about every 330 ft.
+The path lets people walking and biking go on where cars stop. Make it 10 ft wide. Keep it straight, lit and in view of nearby homes, with a [Modal Filter](/patterns/elements/modal-filter-point-closure/) <IdPill id="ELM-MFP-44" /> if cars might try it. Where streets don't connect, there should be a walking and biking link about every 330 ft.
 
 An existing through street can become this pattern too, by closing one end to cars and leaving it open to everyone else.
 
@@ -171,3 +172,8 @@ On a bridge, or where it passes under a rail viaduct, this pattern's sidewalks a
 10. <span id="ref-10"></span><EvidenceChip tier="evidence" /> ["Is the Grass Always Greener in Suburban Neighborhoods? Outdoors Play in Suburban and Inner-City Neighborhoods," a study in Rishon LeZion, Israel.](https://pmc.ncbi.nlm.nih.gov/articles/PMC5551197)
 11. <span id="ref-11"></span><EvidenceChip tier="evidence" /> [Johnson and Bowers, "Permeability and Burglary Risk: Are Cul-de-Sacs Safer?," *Journal of Quantitative Criminology* 26 (2010), pages 89 to 111.](https://ojp.gov/ncjrs/virtual-library/abstracts/permeability-and-burglary-risk-are-cul-de-sacs-safer) Only the abstract was read.
 12. <span id="ref-12"></span><EvidenceChip tier="evidence" /> [Marshall and Garrick, "Does street network design affect traffic safety?," *Accident Analysis and Prevention* 43(3) (2011), pages 769 to 781, as summarized by the University of Notre Dame.](https://housingandcommunityregeneration.nd.edu/research/does-street-network-design-affect-traffic-safety/) The study itself was not read.
+13. <span id="ref-13"></span><EvidenceChip tier="legal" /> [New Jersey, *Residential Site Improvement Standards*, N.J.A.C. 5:21 (September 2023 text), Table 4.3 with note e, Illustration 1 and Sections 5:21-4.5(f) and 4.20.](https://www.nj.gov/dca/codes/codreg/pdf_regs/njac_5_21.pdf)
+14. <span id="ref-14"></span><EvidenceChip tier="precedent" /> [Seattle Department of Transportation, *Streets Illustrated*, "Turn Arounds and Cul-de-Sacs," Figure F (city guide).](https://streetsillustrated.seattle.gov/design-standards/roadway-construction/turn-arounds-and-cul-de-sacs/)
+15. <span id="ref-15"></span><EvidenceChip tier="legal" /> [Veiligheidsregio Brabant-Noord, Midden- en West-Brabant and Brabant-Zuidoost, *Beleidsregels Bereikbaarheid en Bluswatervoorziening* (January 2016), sections 2.3 and 2.5.3 (in Dutch).](https://lokaleregelgeving.overheid.nl/CVDR673032/1)
+16. <span id="ref-16"></span><EvidenceChip tier="precedent" /> [Gemeente Utrecht, *Handboek Openbare Ruimte* (2023 file), PDF page 120, residential street profile (in Dutch).](https://www.utrecht.nl/templates/hor/HandboekOpenbareRuimteHOR20231128.pdf)
+17. <span id="ref-17"></span><EvidenceChip tier="precedent" /> [City of Vancouver, Washington, Fire Marshal's Office, standard plan F-503.2.4, "Fire Apparatus Turn-Arounds."](https://www.cityofvancouver.us/wp-content/uploads/2023/06/turnarounddetail8-18-05.pdf) It cites the 2003 model fire code and may have been replaced.

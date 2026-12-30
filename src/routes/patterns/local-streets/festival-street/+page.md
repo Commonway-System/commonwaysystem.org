@@ -10,6 +10,7 @@ llms: A Local street built to close to cars for regular events and to work as an
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/loc-fes-08'
 
   const guidanceRows = [
     {
@@ -27,7 +28,7 @@ llms: A Local street built to close to cars for regular events and to work as an
       cells: [
         { summary: '20 ft clear, during events too.', content: ['20 ft clear. It is the roadway on ordinary days and the fire lane during events, free of stalls, tents, cables and stages.'] },
         { summary: 'Not researched.', content: [{ note: 'Not researched as a federal rule. See Default (Standard Local Street) for the model fire code and state examples.' }] },
-        { summary: 'Not specified.', content: ['The pages read give no width for a festival street.', { cite: 2 }] },
+        { summary: 'None for festival streets; a shared street is drawn 30 ft wide.', content: ['The pages read give no width for a festival street.', { cite: 2 }, ' The closest drawing, the Commercial Shared Street, is 30 ft wide with a 22 ft shared way.', { cite: 14 }] },
         { summary: 'County guide: 20 ft. City guide: 20 ft for fire access.', content: ['County guide, Montgomery County, Maryland: 20 ft by default and 18 ft at least for two-way traffic.', { cite: 3 }, ' City guide, San Diego: at least 20 ft unobstructed for fire access.', { cite: 4 }] },
         { summary: 'Regional example: 4.5 m (14.8 ft).', content: ['Regional example, Groningen: emergency services need a way through an event at least 4.5 m (14.8 ft) wide, with 3.25 m (10.7 ft) of it paved, and 4.2 m (13.8 ft) high.', { cite: 5 }] },
       ],
@@ -35,11 +36,11 @@ llms: A Local street built to close to cars for regular events and to work as an
     {
       label: 'Walking space and its edge',
       cells: [
-        { summary: 'At least 6 ft along the buildings, with an edge people can detect.', content: ['A clear path at least 6 ft wide along the buildings, open on event days too. On a curbless street its edge can be felt and seen.'] },
+        { summary: 'At least 6 ft along the buildings, with an edge people can detect.', content: ['A clear path at least 6 ft wide along the buildings, open on event days too. On a curbless street its edge can be felt and seen. During an event, 10 ft stalls take the 6 ft furniture strip and 4 ft of a 10 ft path, leaving 6 ft clear behind them. The stalls cover the edge, so nothing may stand in the path.'] },
         { summary: 'Keep an accessible route open during events.', content: ['FHWA: keep an accessible path at all times, ideally the same one on event days and ordinary days.', { cite: 1 }, ' PROWAG covers temporary facilities as well as permanent ones.', { cite: 6 }] },
         { summary: 'Edges people can detect.', content: ['Shared spaces need detectable edges for blind people.', { cite: 2 }] },
         { summary: 'County guide: 10 ft, 6 ft at least.', content: ['County guide, Montgomery County, Maryland: 10 ft by default and 6 ft at least on each side. Planters, trees, furniture or a 2 in sloping curb mark the edge. Warning strips mark crossings only.', { cite: 3 }] },
-        { summary: 'Not researched.', content: [{ note: 'Not researched for festival streets.' }] },
+        { summary: 'Local fair rule: 1 m (3.3 ft) behind stalls.', content: ['Local rule, Noord-Beveland, for street fairs on any street: at least 1 m (3.3 ft) stays clear between the backs of the stalls and the buildings, and at least 3.5 m (11.5 ft) between facing awnings, kept for emergency crews.', { cite: 15 }, { note: ' No rule for a street built for events was found.' }] },
       ],
     },
     {
@@ -67,7 +68,7 @@ llms: A Local street built to close to cars for regular events and to work as an
 
 A Local street built to close to cars for regular events and to work as an ordinary street the rest of the time.
 
-<PatternViewer image={fm.image} title={fm.title} classification="local" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="local" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -160,3 +161,6 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 10. <span id="ref-10"></span><EvidenceChip tier="precedent" /> [City of Seattle, *Right-of-Way Improvements Manual*, Section 5.2, "Festival Streets," which cites Seattle Municipal Code 11.14.203.](https://streetsillustrated.seattle.gov/urban-design/public-space/festival-streets/)
 11. <span id="ref-11"></span><EvidenceChip tier="evidence" /> [New York City DOT, *Streets for Recovery: The Economic Benefits of the NYC Open Streets Program* (2022), PDF pages 4 and 8.](https://www.nyc.gov/html/dot/downloads/pdf/streets-for-recovery.pdf)
 12. <span id="ref-12"></span><EvidenceChip tier="precedent" /> [City of Minneapolis, *Shared Streets Study*: traffic volume (PDF page 9) and Argyle Street, Chicago (pages 22 to 23).](https://www.minneapolismn.gov/media/-www-content-assets/documents/Shared-Streets-Study.pdf) Its facts about other cities come from interviews with their staff.
+13. <span id="ref-13"></span><EvidenceChip tier="precedent" /> [New Jersey DOT and Pennsylvania DOT, *Smart Transportation Guidebook* (March 2008), PDF page 46 (main street dimensions).](https://nj.gov/transportation/community/mobility/pdf/smarttransportationguidebook2008.pdf)
+14. <span id="ref-14"></span><EvidenceChip tier="precedent" /> [NACTO, "Commercial Shared Street," *Urban Street Design Guide*.](https://nacto.org/publication/urban-street-design-guide/streets/commercial-shared-street/)
+15. <span id="ref-15"></span><EvidenceChip tier="legal" /> [Gemeente Noord-Beveland, *Voorschriftenbijlagen voor het houden van braderieën in de buitenlucht* (2016), Article 1, PDF page 2 (in Dutch).](https://www.noord-beveland.nl/sites/noord_beveland/files/2021-06/Voorschriftenbijlagen%20voor%20het%20houden%20van%20braderiee%CC%88n%20in%20de%20buitenlucht.pdf)

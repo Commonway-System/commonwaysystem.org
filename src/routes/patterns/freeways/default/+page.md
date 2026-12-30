@@ -13,11 +13,12 @@ llms: "A divided highway for long trips between cities, reached only by ramps, w
 
 <script>
   import { Citation, DensityChip, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/fre-def-01'
 </script>
 
 A divided highway for long trips between cities, reached only by ramps, with no intersections and no driveways.<Citation index={1} /><Citation index={2} />
 
-<PatternViewer image={fm.image} title={fm.title} classification="freeway" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="freeway" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -38,6 +39,16 @@ Freeways are very much encouraged between cities, for long trips across the coun
 **Why between cities.** Freeways are the safest big roads for the driving they carry. In 2022, rural Interstates had 0.74 deaths per 100 million vehicle miles, against 2.04 on other main rural highways. In urban areas the figures were 0.63 and 1.85.<Citation index={3} /> Those rates count deaths on the freeway itself, not what it does to the streets around it.
 
 **Why not inside them.** A freeway takes a wide strip of land, cuts streets in two, and sends fast traffic onto the streets at its ramps. It also moves people out. One study of US cities found that, from 1960 to 2000, each highway running into the center shifted 14 to 16% of the central city's working residents outward, and 4 to 6% of its jobs.<Citation index={4} />
+
+### What the drawing shows
+
+A drawing has to show widths, so the lanes, shoulders and medians in the Commonway System drawing are state highway figures.<Citation index={10} /> The Commonway System doesn't set them.
+
+The median always has a barrier, at any width. This is the Commonway System's own rule. Washington State requires one on fully access-controlled highways posted 45 mph or more only where the median is 50 ft or narrower, and says to consider one on wider medians with a history of cross-median crashes.<Citation index={12} /> No crash study was read for the wider rule.
+
+The clear grass comes from Washington's clear zone table: 38 ft from the lane edge, shoulder included, at 65 mph with more than 6,000 vehicles a day on a 6 to 1 downhill slope, and 28 ft at 55 mph.<Citation index={12} /> Through a built-up area, sound walls stand at least ten times as far apart as they are tall.<Citation index={14} />
+
+The baseline drawing follows Florida, including its 36 ft clear zone.<Citation index={10} /><Citation index={11} /> The Complete Streets one repeats it, under the National Complete Streets Coalition's exception for roads where some users are barred.<Citation index={13} /> The Dutch one uses a 2007 national guideline.<Citation index={15} /> A 2019 edition exists and could not be read.
 
 ### Adding lanes
 
@@ -61,7 +72,7 @@ So keep homes, schools and playgrounds back from the road where there is a choic
 
 ### What this page leaves out
 
-Lane widths, curves and ramp layouts for freeways are outside this publication, which is about streets. That is the Commonway System's own choice of scope. State highway manuals cover them.
+The Commonway System doesn't set lane widths, curves or ramp layouts for freeways. This publication is about streets, and that is its own choice of scope. State highway manuals cover them. The drawing above uses state highway figures.
 
 ## Related patterns
 
@@ -95,3 +106,9 @@ Lane widths, curves and ramp layouts for freeways are outside this publication, 
 7. <span id="ref-7"></span><EvidenceChip tier="evidence" /> [Liu and others, "A Meta-Analysis of Selected Near-Road Air Pollutants Based on Concentration Decay Rates" (2019).](https://pmc.ncbi.nlm.nih.gov/articles/PMC6716115)
 8. <span id="ref-8"></span><EvidenceChip tier="evidence" /> [Health Effects Institute, "Traffic Pollution and Your Health," key findings from its scientific review.](https://www.healtheffects.org/sites/default/files/traffic-review-factsheet.pdf)
 9. <span id="ref-9"></span><EvidenceChip tier="precedent" /> [Federal Highway Administration, *Keeping the Noise Down: Highway Traffic Noise Barriers*, PDF pages 3 and 8.](https://www.fhwa.dot.gov/environment/noise/noise_barriers/design_construction/keepdown.pdf)
+10. <span id="ref-10"></span><EvidenceChip tier="legal" /> [Florida Department of Transportation, *Design Manual* (2026), Chapter 211, Limited Access Facilities, Sections 211.2 to 211.6 and Tables 211.3.1 and 211.4.1.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm211lafacilities.pdf)
+11. <span id="ref-11"></span><EvidenceChip tier="legal" /> [Florida Department of Transportation, *Design Manual* (2026), Chapter 215, Roadside Safety, Table 215.2.1, clear zone widths.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2026/2026fdm215roadsidesafety.pdf)
+12. <span id="ref-12"></span><EvidenceChip tier="legal" /> [Washington State Department of Transportation, *Design Manual*, Chapter 1600 (November 2026), Exhibit 1600-3 and Section 1600.05, pages 1600-7 and 1600-23.](https://www.wsdot.wa.gov/publications/manuals/fulltext/M22-01/1600.pdf)
+13. <span id="ref-13"></span><EvidenceChip tier="precedent" /> [National Complete Streets Coalition, *Complete Streets Policy Framework* (2018), PDF page 16, exceptions.](https://wordpress.smartgrowthamerica.org/wp-content/uploads/2018/02/Complete-Streets-Policy-Framework.pdf)
+14. <span id="ref-14"></span><EvidenceChip tier="legal" /> [California Department of Transportation, *Highway Design Manual*, Chapter 1100, Highway Traffic Noise Abatement (July 2020), Sections 1102.2 and 1102.3.](https://dot.ca.gov/-/media/dot-media/programs/design/documents/chp1100-a11y.pdf)
+15. <span id="ref-15"></span><EvidenceChip tier="precedent" /> [Rijkswaterstaat, *Nieuwe Ontwerprichtlijn Autosnelwegen* (January 2007, in Dutch), Figure 4-3 and Tables 4-2, 7-19 and 7-20.](https://open.rijkswaterstaat.nl/publish/pages/127502/noa2007.pdf) A 2019 guideline replaces it and could not be read.

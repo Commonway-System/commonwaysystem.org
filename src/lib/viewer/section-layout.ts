@@ -24,9 +24,15 @@ const SHORT: Record<SegmentType, string> = {
   'transit-lane': 'Bus lane',
   'median': 'Median',
   'shoulder': 'Shoulder',
+  'platform': 'Platform',
+  'shared-zone': 'Shared',
+  'path': 'Path',
+  'verge': 'Verge',
+  'ditch': 'Ditch',
+  'divider': 'Separator',
 }
 
-export type Zone = 'ped' | 'bike' | 'transit' | 'car' | 'sep'
+export type Zone = 'ped' | 'bike' | 'transit' | 'car' | 'shared' | 'path' | 'sep'
 
 /** Who each strip is for. Separators (buffers, medians) are hatched in their neighbors' colors. */
 const ZONE: Record<SegmentType, Zone> = {
@@ -42,7 +48,13 @@ const ZONE: Record<SegmentType, Zone> = {
   'turn-lane': 'car',
   'transit-lane': 'transit',
   'median': 'sep',
-  'shoulder': 'car',
+  'shoulder': 'sep',
+  'platform': 'transit',
+  'shared-zone': 'shared',
+  'path': 'path',
+  'verge': 'sep',
+  'ditch': 'sep',
+  'divider': 'sep',
 }
 
 const ZONE_TEXT: Record<Exclude<Zone, 'sep'>, [string, string]> = {
@@ -50,6 +62,8 @@ const ZONE_TEXT: Record<Exclude<Zone, 'sep'>, [string, string]> = {
   bike: ['BICYCLE', 'BIKE'],
   transit: ['TRANSIT', 'BUS'],
   car: ['VEHICLE', 'DRIVE'],
+  shared: ['EVERYONE SHARES', 'SHARED'],
+  path: ['WALKING AND BIKING', 'PATH'],
 }
 
 export interface LayoutColumn {
@@ -120,6 +134,8 @@ export interface AnnotationInput {
   units: Units
   /** Appended to the right-of-way text when the street has more than one cut point. */
   cutLabel?: string
+  /** Right of way left off the edges, ft (see `undrawn` in types.ts). */
+  undrawn?: number
   isRaised: (s: Segment) => boolean
   measure: Measure
 }
@@ -208,10 +224,11 @@ export function layoutAnnotations(o: AnnotationInput): AnnotationLayout {
   let row: Span | undefined
   const varies: AnnotationLayout['varies'] = []
   if (o.dimensions) {
-    const total = formatLength(o.cols.reduce((t, c) => t + c.wd, 0), o.units)
-    const long = `RIGHT OF WAY · ${total}${o.cutLabel ? ` · ${o.cutLabel.toUpperCase()}` : ''}`
+    const hidden = o.undrawn ?? 0
+    const total = formatLength(o.cols.reduce((t, c) => t + c.wd, 0) + hidden, o.units)
+    const long = `RIGHT OF WAY · ${total}${hidden ? ` · ${formatLength(hidden, o.units)} OF IT NOT DRAWN` : ''}${o.cutLabel ? ` · ${o.cutLabel.toUpperCase()}` : ''}`
     const mid = `RIGHT OF WAY · ${total}`
-    row = { x0: o.left, x1: o.right, text: [long, mid, total].find(t => o.measure(t, num) <= o.right - o.left - 10) ?? total }
+    row = { x0: o.left, x1: o.right, text: [long, hidden ? `${total} · ${formatLength(hidden, o.units)} NOT DRAWN` : mid, mid, total].find(t => o.measure(t, num) <= o.right - o.left - 10) ?? total }
     rowY = y + 8
     for (const [x0, x1] of [[4, o.left], [o.right, o.w - 4]]) {
       if (x1 - x0 > 8)
@@ -229,6 +246,13 @@ export function layoutAnnotations(o: AnnotationInput): AnnotationLayout {
     // a cycle track and the road (the Dutch layout) it is a separator.
     const zoneOf = (i: number): Zone => {
       const t = o.cols[i].s.type
+      // A shared zone closed to cars is walking space.
+      if (t === 'shared-zone' && o.cols[i].s.variant === 'walking')
+        return 'ped'
+      // A path drawn with riders only (a bike highway with its own walking path) is bike space.
+      const mix = o.cols[i].s.mix
+      if (t === 'path' && mix?.length && mix.every(u => u === 'cyclist'))
+        return 'bike'
       if (t !== 'furnishing')
         return ZONE[t]
       const near = [o.cols[i - 1]?.s.type, o.cols[i + 1]?.s.type]

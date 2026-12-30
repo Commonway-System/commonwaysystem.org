@@ -13,13 +13,13 @@ import { ellipse, facing, path, pick, rect, rng } from './core'
 
 const BODY = ['car-a', 'car-b', 'car-c', 'car-d'] as const
 
-export type VehicleVariant = 'sedan' | 'suv' | 'bus' | 'truck'
+export type VehicleVariant = 'sedan' | 'suv' | 'bus' | 'truck' | 'train'
 
 /** Width across the lane, feet. */
-export const VEHICLE_WIDTH: Record<VehicleVariant, number> = { sedan: 6, suv: 6.5, bus: 8.5, truck: 8 }
+export const VEHICLE_WIDTH: Record<VehicleVariant, number> = { sedan: 6, suv: 6.5, bus: 8.5, truck: 8, train: 8.8 }
 
 /** Length along the street, feet (top views). */
-export const VEHICLE_LENGTH: Record<VehicleVariant, number> = { sedan: 15, suv: 16, bus: 40, truck: 24 }
+export const VEHICLE_LENGTH: Record<VehicleVariant, number> = { sedan: 15, suv: 16, bus: 40, truck: 24, train: 90 }
 
 /** Body color token for a seed, shared by the front and top views of the same car. */
 export const carColor = (seed: number): string => pick(BODY, rng(seed))
@@ -108,6 +108,14 @@ function truck(color: string, towardReader: boolean): string {
   return s
 }
 
+/** A light rail car: 8.8 ft wide, 11.8 ft tall, on its rails. */
+function train(towardReader: boolean): string {
+  return ellipse(0, 0, 4.6, 0.25, 'shadow') + rect(-2.75, -0.9, 0.75, 0.9, 'tire') + rect(2, -0.9, 0.75, 0.9, 'tire')
+    + rect(-4.4, -11.8, 8.8, 11, 'bus-body', `rx="1.3" ${O}`) + rect(-4.4, -3.6, 8.8, 1.1, 'bus-stripe')
+    + path('M-3.6 -5.2 L-3.3 -10.2 Q-3.2 -10.7 -2.7 -10.7 L2.7 -10.7 Q3.2 -10.7 3.3 -10.2 L3.6 -5.2 Z', GLASS, O)
+    + lamps(towardReader, 2.3, -2, 1.1, 0.5)
+}
+
 /** A vehicle seen from the front (toward the reader) or the rear. */
 export function vehicle(variant: VehicleVariant, seed: number, towardReader: boolean): string {
   const color = carColor(seed)
@@ -120,6 +128,8 @@ export function vehicle(variant: VehicleVariant, seed: number, towardReader: boo
       return bus(towardReader)
     case 'truck':
       return truck(color, towardReader)
+    case 'train':
+      return train(towardReader)
   }
 }
 
@@ -158,6 +168,13 @@ export function vehicleTop(variant: VehicleVariant, seed: number, towardReader: 
     // Roof hatches and the air-conditioning unit.
     for (const y of [-14, -6, 2, 10])
       s += rect(-2.2, y, 4.4, 3.0, 'car-low', 'rx="0.3"')
+  }
+  else if (variant === 'train') {
+    // Two articulated sections, with a dark bellows between them.
+    s = rect(-4, -44.6, 8.8, 90, 'shadow', 'rx="1.6"') + rect(-4.4, -45, 8.8, 90, top('bus-body'), `rx="1.6" ${O}`) + rect(-4.4, -0.8, 8.8, 1.6, 'tire')
+    s += rect(-3.4, 42.4, 6.8, 1.4, TOP_GLASS, 'rx="0.4"')
+    for (const y of [-34, -16, 10, 28])
+      s += rect(-2, y, 4, 7, 'car-low', 'rx="0.3"')
   }
   else {
     s = rect(-3.6, -11.6, 8, 24, 'shadow', 'rx="0.4"')

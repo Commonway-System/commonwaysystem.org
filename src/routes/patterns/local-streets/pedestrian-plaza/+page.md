@@ -10,6 +10,7 @@ llms: A Local street kept for people walking, with no general traffic. Deliverie
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedModalHierarchyCard } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/loc-ped-09'
 
   const guidanceRows = [
     {
@@ -58,8 +59,8 @@ llms: A Local street kept for people walking, with no general traffic. Deliverie
         { summary: '20 ft for fire trucks; a 6 ft path along the buildings.', content: ['20 ft kept clear for fire trucks and deliveries, and a clear path at least 6 ft wide along the buildings with an edge people can feel and see.'] },
         { summary: '4 ft minimum route; warning strips at crossings.', content: ['PROWAG: a clear route at least 48 in wide, warning strips where a level walkway meets a crosswalk, and at least 5% of tables accessible.', { cite: 10 }, ' FHWA suggests a 6 ft path on shared streets.', { cite: 11 }] },
         { summary: 'Edges people can detect.', content: ['Shared spaces need detectable edges for blind people.', { cite: 8 }] },
-        { summary: 'City guide: 20 ft for fire access.', content: ['City guide, San Diego: at least 20 ft unobstructed for fire access.', { cite: 12 }, ' County guide, Montgomery County, Maryland: a walking path of 10 ft, and 6 ft at least, on each side of a curbless street.', { cite: 13 }] },
-        { summary: 'Not researched.', content: [{ note: 'No Dutch width for a pedestrian street was found.' }] },
+        { summary: 'City guides: 14 to 20 ft clear.', content: ['City guide, San Diego: at least 20 ft unobstructed for fire access.', { cite: 12 }, ' City guide, San Francisco: a 14 ft clear path, which may bend, through a permanently closed street.', { cite: 22 }, ' City guide, Seattle: a 6 ft walking path on each side of a curbless street.', { cite: 21 }, ' County guide, Montgomery County, Maryland: a walking path of 10 ft, and 6 ft at least, on each side of a curbless street.', { cite: 13 }] },
+        { summary: 'City example: 4 m (13.1 ft) clear.', content: ['City example, Utrecht: shop displays are allowed in the city center pedestrian area only where 4 m (13.1 ft) stays clear, with a display zone 0.5 m (1.6 ft) deep at the shopfront.', { cite: 23 }] },
       ],
     },
   ]
@@ -67,7 +68,7 @@ llms: A Local street kept for people walking, with no general traffic. Deliverie
 
 A Local street kept for people walking, with no general traffic. Deliveries come at set hours, and emergency vehicles can always get in. A street is a way through, lined with doors; a place to stay is a [Plaza](/patterns/facilities/plaza-parklet/) <IdPill id="FAC-PLZ-07" />.
 
-<PatternViewer image={fm.image} title={fm.title} classification="local" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="local" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -170,3 +171,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 17. <span id="ref-17"></span><EvidenceChip tier="precedent" /> [Katie Jickling, on the Church Street Marketplace budget and fees, *Seven Days* (November 21, 2018).](https://www.sevendaysvt.com/news/marketplace-futures-how-burlington-aims-to-reorganize-downtown-23424679)
 18. <span id="ref-18"></span><EvidenceChip tier="evidence" /> [Transport Research Laboratory, *Cycling in vehicle restricted areas*, TRL583 (2003), PDF pages 5, 7, 11 to 12 and 16.](https://www.trl.co.uk/uploads/trl/documents/TRL583.pdf)
 19. <span id="ref-19"></span><EvidenceChip tier="evidence" /> [Yoshimura et al., "Street pedestrianization in urban districts," *Cities* (2022), authors' copy, PDF pages 11 to 13.](https://senseable.mit.edu/papers/pdf/20211028_Yoshimura-etal_StreetPedestrianization_Cities.pdf)
+20. <span id="ref-20"></span><EvidenceChip tier="precedent" /> [New Jersey DOT and Pennsylvania DOT, *Smart Transportation Guidebook* (March 2008), PDF page 46 (main street dimensions).](https://nj.gov/transportation/community/mobility/pdf/smarttransportationguidebook2008.pdf)
+21. <span id="ref-21"></span><EvidenceChip tier="precedent" /> [City of Seattle, *Streets Illustrated*, Section 2.17, "Curbless Deviations" (city guide).](https://streetsillustrated.seattle.gov/street-type-standards/curbless-deviations/)
+22. <span id="ref-22"></span><EvidenceChip tier="precedent" /> [City of San Francisco, *Better Streets Plan* (2010), "Pedestrian-Only Streets," printed page 168 (PDF page 182).](https://archives.sfplanning.org/BetterStreets/docs/Better-Streets-Plan_Final-Adopted-10-7-2010.pdf)
+23. <span id="ref-23"></span><EvidenceChip tier="legal" /> [City of Utrecht, *Nadere regel uitstallingen*, in force April 1, 2024, Article 1 (display zone) and Article 4 (clear space) (in Dutch).](https://lokaleregelgeving.overheid.nl/CVDR702126/1)
