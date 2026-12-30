@@ -248,7 +248,9 @@ export function layoutAnnotations(o: AnnotationInput): AnnotationLayout {
         r.right = band.slice(i + 1).find(x => x.zone !== 'sep')?.zone
         return
       }
-      const [full, short] = ZONE_TEXT[r.zone]
+      // A lane bikes and cars share, one each way in one strip, says so.
+      const shared = r.zone === 'car' && o.cols.some(c => c.x0 >= r.x0 && c.x1 <= r.x1 && c.s.marking === 'sharrow' && c.s.direction === 'both')
+      const [full, short] = shared ? ['BICYCLE AND VEHICLE', 'SHARED'] : ZONE_TEXT[r.zone]
       const st = { size: font, weight: 700 as const, tracking: 0.12 }
       const room = r.x1 - r.x0 - 6
       r.text = o.measure(full, st) <= room ? full : o.measure(short, st) <= room ? short : ''

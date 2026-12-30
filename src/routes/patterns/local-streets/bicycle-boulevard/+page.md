@@ -10,6 +10,7 @@ llms: A quiet Local street set up as a main bike route, where people biking shar
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/loc-bbg-12'
 
   const guidanceRows = [
     {
@@ -87,7 +88,7 @@ llms: A quiet Local street set up as a main bike route, where people biking shar
 
 A quiet Local street set up as a main bike route, where people biking share the roadway, through car traffic is kept out, and every bigger street has a safe crossing.
 
-<PatternViewer image={fm.image} title={fm.title} classification="local" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="local" />
 
 <div class="cw-context">
 

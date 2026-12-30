@@ -21,7 +21,7 @@ const side = (s: 'l' | 'r'): Segment[] => {
     { id: `bf-${s}`, type: 'buffer', width: 3, level: 'intermediate', surface: 'brick' },
     { id: `pk-${s}`, type: 'parking', width: 7 },
     { id: `ac-${s}`, type: 'travel-lane', width: 10, direction, label: 'Side lane' },
-    { id: `dr-${s}`, type: 'median', width: 4, surface: 'pavers', label: 'Drivable edge', shortLabel: 'Edge' },
+    { id: `dr-${s}`, type: 'buffer', width: 4, level: 'sidewalk', surface: 'pavers', label: 'Drivable edge', shortLabel: 'Edge' },
     { id: `md-${s}`, type: 'median', width: 6, label: 'Side median', shortLabel: 'Median', items: [{ type: 'tree', spacing: 25, start: 17 }, { type: 'street-light', spacing: 75, start: 29 }] },
   ]
   return s === 'l' ? strips : strips.reverse()

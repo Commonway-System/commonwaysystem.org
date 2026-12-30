@@ -9,6 +9,7 @@ llms: The baseline Arterial, a street that carries through traffic, with one lan
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/art-def-01'
 
   const guidanceRows = [
     {
@@ -106,7 +107,7 @@ llms: The baseline Arterial, a street that carries through traffic, with one lan
 
 The baseline Arterial: a street that carries through traffic, with one lane each way, a raised median, no parking on the roadway and no private driveways. Homes and shops along it are reached from side streets, a lane behind, or a [Frontage / Service Road](/patterns/local-streets/frontage-service-road/) <IdPill id="LOC-FSR-04" />.
 
-<PatternViewer image={fm.image} title={fm.title} classification="arterial" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="arterial" />
 
 <RelatedMedia id={fm.patternId} />
 

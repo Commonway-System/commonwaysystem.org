@@ -10,6 +10,7 @@ llms: A Local street with a bus route on it, where the roadway, stops and slowin
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/loc-ltr-10'
 
   const guidanceRows = [
     {
@@ -77,7 +78,7 @@ llms: A Local street with a bus route on it, where the roadway, stops and slowin
 
 A Local street with a bus route on it, where the roadway, stops and slowing features are shaped so buses can run without the street losing its 20 mph speed.
 
-<PatternViewer image={fm.image} title={fm.title} classification="local" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="local" />
 
 <RelatedMedia id={fm.patternId} />
 

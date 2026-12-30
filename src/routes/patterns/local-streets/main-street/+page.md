@@ -10,6 +10,7 @@ llms: A two-lane, 20 mph shopping street in a town or neighborhood center, where
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/loc-mst-05'
 
   const guidanceRows = [
     {
@@ -87,7 +88,7 @@ llms: A two-lane, 20 mph shopping street in a town or neighborhood center, where
 
 A two-lane, 20 mph shopping street in a town or neighborhood center, where people walking, meeting and shopping come first and driving through comes last.
 
-<PatternViewer image={fm.image} title={fm.title} classification="local" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="local" />
 
 <RelatedMedia id={fm.patternId} />
 

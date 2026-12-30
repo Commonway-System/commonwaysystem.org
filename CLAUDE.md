@@ -78,6 +78,8 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 **Next: Collector Transit (COL-CTR-05),** the first of four Collector patterns researched and waiting to be built. Start at "Collector Transit: start here" in `docs/engineering/collector-buildout.md`: status, steps, what is already decided, what to ask Kevin, viewer gaps, and corrections waiting on live pages. The research is in `docs/review/collectors/`.
 
+**Pattern viewer drawings:** seven more streets drawn 2026.12.30 (Kevin's choice, ahead of Collector Transit). What is left and what each needs: top of `.claude/rules/pattern-viewer.md`.
+
 **Pattern pages outside the Collectors:** finished and published (all 105). Small leftovers are in `docs/engineering/pattern-research.md`. Waiting on Kevin: a new Yield Street picture (`docs/review/patterns/yield-street-picture.md`).
 
 Before editing any rewritten pattern page, read `docs/engineering/pattern-research.md`, the page's notes in `docs/review/patterns/notes/<PATTERN-ID>.md` and its log in `docs/review/patterns/rewrites/`, and recheck a figure at its source before publishing it.

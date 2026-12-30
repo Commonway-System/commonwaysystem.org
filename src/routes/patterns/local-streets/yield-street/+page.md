@@ -10,6 +10,7 @@ llms: A quiet two-way street with parking on both sides and one shared lane betw
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/loc-yld-07'
 
   const guidanceRows = [
     {
@@ -77,7 +78,7 @@ llms: A quiet two-way street with parking on both sides and one shared lane betw
 
 A quiet two-way street with parking on both sides and one shared lane between, so a driver pulls into a gap to let an oncoming car pass.
 
-<PatternViewer image={fm.image} title={fm.title} classification="local" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="local" />
 
 <RelatedMedia id={fm.patternId} />
 

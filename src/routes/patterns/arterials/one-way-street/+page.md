@@ -10,6 +10,7 @@ llms: An Arterial where cars travel in one direction only, usually paired with a
 
 <script>
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, ModalHierarchySection, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/art-ows-06'
 
   const guidanceRows = [
     {
@@ -77,7 +78,7 @@ llms: An Arterial where cars travel in one direction only, usually paired with a
 
 An Arterial where cars travel in one direction only, usually paired with a nearby street that carries the other direction.
 
-<PatternViewer image={fm.image} title={fm.title} classification="arterial" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="arterial" />
 
 <RelatedMedia id={fm.patternId} />
 

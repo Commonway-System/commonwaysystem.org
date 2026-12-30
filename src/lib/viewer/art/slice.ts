@@ -27,7 +27,7 @@ export interface SliceColumn {
   /** Items' x positions, the same as in the section above. */
   items: { type: ItemType, x: number }[]
   /** Who's on this strip in the section, so the slice shows the same people and vehicles. */
-  users?: { kind: 'pedestrians', variants: PedestrianVariant[] } | { kind: 'vehicle', variant: VehicleVariant, toward: boolean } | { kind: 'cyclist', variant: CyclistVariant, toward: boolean }
+  users?: { kind: 'pedestrians', variants: PedestrianVariant[] } | { kind: 'vehicle', variant: VehicleVariant, toward: boolean, rider?: CyclistVariant } | { kind: 'cyclist', variant: CyclistVariant, toward: boolean }
 }
 
 export interface SliceBox {
@@ -359,6 +359,9 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
         for (let a2 = Math.floor(a0 / 40) * 40; a2 < a0 + L; a2 += 40)
           s += run(x, Y(a2), Y(a2 + 10), 'p-white')
     }
+    else if ((a.type === 'parking' && a.marking === 'none') || (c.type === 'parking' && c.marking === 'none')) {
+      // Parking with no painted line (a yield street).
+    }
     else if ((lane(a.type) && !isRaisedSegment(c)) || (lane(c.type) && !isRaisedSegment(a))) {
       s += broken(lane(a.type) ? x - mw : x + mw, 'p-white', gaps)
     }
@@ -430,6 +433,8 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     const after = roadAfter(segments, idx(c))
     const ends = c.s.bays.map(bay => [bay.at - bay.length / 2, bay.at + bay.length / 2]).filter(([d0, d1]) => d1 > a0 && d0 < a0 + L)
     if (c.s.betweenBays === 'street') {
+      if (c.s.marking === 'none')
+        continue
       for (const d of ends.flat())
         s += `<path class="mkl" d="M${r2(c.x0)} ${r2(Y(d))}H${r2(c.x1)}" stroke-width="${r2(mw)}" style="stroke:var(--pvx-p-white)"/>`
       continue
@@ -616,6 +621,14 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
         const spot = bayLayout(bay, u.variant, (c.x1 - c.x0) / b.S)
         const after = roadAfter(segments, idx(c))
         const vx = spot.aisle ? (after ? c.x1 - (BAY_CAR_WIDTH * b.S) / 2 : c.x0 + (BAY_CAR_WIDTH * b.S) / 2) : cx
+        // Unmarked parking (a yield street) is a row of cars: show the ones near the cut, where the top-down view has them.
+        if (c.s.marking === 'none' && bay.use === 'parking') {
+          for (let ft = bay.at - bay.length / 2 + STALL_LENGTH / 2; ft < bay.at + bay.length / 2; ft += STALL_LENGTH) {
+            if (Math.abs(ft - b.at) < (L + len) / 2)
+              users += place(vx, Y(ft), b.S, vehicleTop(u.variant, seedOf(c.s.id, 'car'), u.toward))
+          }
+          continue
+        }
         users += place(vx, Y(spot.vehicle), b.S, vehicleTop(u.variant, seedOf(c.s.id, 'car'), u.toward))
         // The marking, in the part of the bay the slice shows.
         const [m0, m1] = [Math.max(spot.mark[0], a0 + 0.5), Math.min(spot.mark[1], a0 + L) - 0.5]
@@ -624,6 +637,21 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
           bayMarks += place(spot.aisle ? (after ? c.x0 : c.x1) + ((after ? 1 : -1) * (c.x1 - c.x0 - BAY_CAR_WIDTH * b.S)) / 2 : cx, spot.aisle ? Y(bay.at) : Y((m0 + m1) / 2), b.S, accessibleSymbol())
         else if (word && m1 - m0 > 5)
           bayMarks += place(cx, Y((m0 + m1) / 2), b.S, bayWord(word, Math.min(3, (m1 - m0) / (word.length * 0.72 + 0.7)), true))
+      }
+      else if (u.rider) {
+        // A wide shared lane: a rider toward the reader in the left half, a
+        // car the other way in the right, each with its sharrow if there's room.
+        const q = (c.x1 - c.x0) / 4
+        const car = findSpot(cx + q, len, crossings, `${c.s.id}|veh`, true)
+        const bike = findSpot(cx - q, 6.5, [], `${c.s.id}|rider`, false, true)
+        if (car !== null)
+          users += place(cx + q, Y(car), b.S, vehicleTop(u.variant, seedOf(c.s.id, 'car'), u.toward))
+        if (bike !== null)
+          users += place(cx - q, Y(bike), b.S, cyclistTop(seedOf(c.s.id, 'rider'), true, u.rider))
+        const mark = findSpot(cx - q, 9.5, bike === null ? [] : [[bike - 3.25, bike + 3.25]], `${c.s.id}|arrow`)
+        if (mark !== null)
+          users += place(cx - q, Y(mark), b.S, sharrow(true))
+        continue
       }
       else if (VEHICLE_WIDTH[u.variant] * b.S <= c.x1 - c.x0 + 2 * b.S) {
         // A car in a marked parking lane sits in the stall nearest the cut.

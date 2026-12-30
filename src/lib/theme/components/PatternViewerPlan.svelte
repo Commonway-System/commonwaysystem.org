@@ -215,6 +215,9 @@
           return [{ d: off(-1.6), cls: 'mk-yellow', dash: '' }, { d: off(1.6), cls: 'mk-yellow', dash: '' }]
         return [{ d: edge, cls: 'mk-white', dash: `${10 * scale} ${30 * scale}` }]
       }
+      // Parking with no painted line (a yield street).
+      if ((s.type === 'parking' && s.marking === 'none') || (next.type === 'parking' && next.marking === 'none'))
+        return []
       if ([s.type, next.type].some(t => LANES.has(t)) && [s.type, next.type].some(t => t === 'bike-lane' || t === 'parking'))
         return [{ d: gaps.length ? piece(0, gaps, false) : edge, cls: 'mk-white', dash: '' }]
       if (pair('bike-lane', 'parking'))
@@ -309,7 +312,9 @@
     const arrowStep = Math.min(80, Math.max(30, length - firstArrow - 10))
     const arrows = bands.filter(b => ARROWED.has(b.s.type) && !(LANES.has(b.s.type) && b.s.marking === 'none')).flatMap((b) => {
       const out = []
-      for (let ft = firstArrow; ft < length - 10; ft += arrowStep) {
+      // Sharrows sit 100 to 250 ft apart (NACTO), not at the arrows' closer step.
+      const step = markingOf(b.s) === 'sharrow' ? Math.max(100, arrowStep) : arrowStep
+      for (let ft = firstArrow; ft < length - 10; ft += step) {
         const band = bandAt(b.i, ft)
         const bh = band.bottom - band.top
         // No bike lane symbol on a driveway's conflict marking.
@@ -392,6 +397,12 @@
         const band = bandAt(b.i, bay.at)
         const wd = (band.bottom - band.top) / scale
         const after = roadAfter(config.segments, b.i)
+        // With no paint at all (a yield street) the parked cars themselves show where people park.
+        if (b.s.marking === 'none' && bay.use === 'parking') {
+          for (let ft = bay.at - bay.length / 2 + STALL_LENGTH / 2; ft < bay.at + bay.length / 2; ft += STALL_LENGTH)
+            art += turn(X(ft), (band.top + band.bottom) / 2, vehicleTop('sedan', seedOf(b.s.id, `car${Math.round(ft)}`), after))
+          continue
+        }
         if (b.s.betweenBays === 'street')
           bayLines.push(...[bay.at - bay.length / 2, bay.at + bay.length / 2].map(d => ({ key: `${b.s.id}-${d}`, d: `M ${X(d)} ${bandAt(b.i, d).top} V ${bandAt(b.i, d).bottom}` })))
         if (bay.use === 'parking')

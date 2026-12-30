@@ -9,7 +9,14 @@ paths:
 
 # Pattern viewer
 
-**Next up (2026.12.26):** drawings for four Collectors, which need new strip types (path, verge, ditch, boarding island). See `docs/engineering/collector-buildout.md`.
+**What is left to draw (2026.12.30),** by the viewer work each group needs. Take widths from the live page and `docs/decisions.md`; section 4 of the research notes is older and sometimes overruled (Default Arterial's median).
+- Boarding island or platform: Collector Transit (`docs/engineering/collector-buildout.md`), Arterial Transit.
+- Shared surface, people in the roadway, event stalls, open and closed states: Living Street, Alley, Festival Street, Pedestrian Street, School Street.
+- Path, verge, ditch, rumble strip, a road crossing the path: Shared-Use Path, Bike Highway, Multi-Use Trail, Rural Collector, Scenic Highway, Parkway.
+- Turning circle: Cul-de-sac.
+- More research first (no sourced lane, shoulder or median widths): Default Freeway, Beltway, Expressway, and the freeway around Freeway-scale Transit.
+
+**Added with the seven streets drawn on 2026.12.30:** a two-way `travel-lane` with `marking: 'sharrow'`, 16 ft or wider, shows a rider and a car (zone band "Bicycle and vehicle"); a `parking` strip with `marking: 'none'` has no painted lines, and its `bays` of use `parking` draw the parked cars in the top-down view (Yield Street); sharrows sit at least 100 ft apart. A `median` or `furnishing` strip is always drawn as grass, whatever its `surface`: for a paved strip at sidewalk level use a `buffer` with `level: 'sidewalk'` (the drivable edge on Boulevard and Frontage Road). Signals and beacons show in the top-down view only as posts. `arterialSide()` in `art-def-01.ts` is shared by One-Way Street and Frontage Road.
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 

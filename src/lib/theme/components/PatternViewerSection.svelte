@@ -349,6 +349,16 @@
       else if (t === 'travel-lane' || t === 'turn-lane' || t === 'parking' || t === 'transit-lane') {
         const seed = seedOf(c.s.id, 'car')
         const v: VehicleVariant = c.s.vehicle ?? (t === 'transit-lane' ? 'bus' : laneVehicle(seed))
+        // A two-way shared lane shows who it's for: a rider coming toward the
+        // reader in the left half, a car going away in the right.
+        const rider = c.s.marking === 'sharrow' && c.s.direction === 'both' && c.wd >= 16 ? cyclistFor(seedOf(c.s.id, 'rider'), c.wd / 2) : undefined
+        if (rider) {
+          const q = (c.x1 - c.x0) / 4
+          sc.users = { kind: 'vehicle', variant: v, toward: false, rider }
+          put(c.cx - q, c.y, cyclist(seedOf(c.s.id, 'rider'), true, rider), plainCyclist(rider))
+          put(c.cx + q, c.y, vehicle(v, seed, false), plainVehicle(v))
+          return
+        }
         const toward = t === 'parking' ? laneDir(i) : c.s.direction !== 'outbound'
         sc.users = { kind: 'vehicle', variant: v, toward }
         // In a bay wider than a car, it parks on the travel lane's side and
