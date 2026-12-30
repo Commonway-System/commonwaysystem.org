@@ -16,7 +16,9 @@ Converts an existing on-street parking lane to another use: a bike lane, a trans
 
 ## Overview
 
-A parking lane is curb space, not travel-lane space, so reallocating it changes the curb's function rather than the roadway's through capacity. This makes it a distinct retrofit strategy from a road diet or lane diet, even though it's often executed alongside one. Common outcomes include a painted or protected bike lane, a peak-hour or full-time bus lane, or a parklet occupying what was previously one or two parking spaces.
+A parking lane is curb space, not travel-lane space, so reallocating it changes the curb's function rather than the roadway's through capacity. This makes it a distinct retrofit strategy from a road diet or lane diet, even though it's often executed alongside one. Common outcomes include a protected bike lane, a peak-hour or full-time bus lane, or a parklet in one or two former parking spaces.
+
+A painted bike lane is only a temporary step toward a protected one, and only up to 25 mph and 3,000 vehicles a day. A parklet goes only on a street posted at 25 mph or less, where drivers are measured keeping to it, and by default not where the bike lane runs next to the sidewalk. Both are the Commonway System's own rules; see [Conventional Bike Lane](/patterns/elements/conventional-bike-lane/) and [Plaza / Parklet](/patterns/facilities/plaza-parklet/).
 
 <RelatedMedia id={fm.patternId} />
 

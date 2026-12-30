@@ -102,7 +102,7 @@ The design side is less tidy. A federal research project found no reliable link 
 
 **Design speed always equals the posted speed limit.**
 
-On every Local, Collector, and Arterial pattern in this guidebook, the speed on the sign is the speed the street is built for and the speed people are meant to drive, all at once, by design. It is not a target to work toward. The street's lanes, curves, and sight lines make any faster speed feel wrong to drive.<Citation index={12} /><Citation index={13} />
+On every Local, Collector, and Arterial pattern in this guidebook, the speed on the sign is the speed the street is built for and the speed people are meant to drive, all at once, by design. It is not a target to work toward. The street's lanes, curves, and sight lines make any faster speed feel wrong to drive.<Citation index={12} /><Citation index={13} /> There is one exception, for three Local patterns in states that don't allow a low enough limit; see [Local](#local-20-mph-no-exceptions) below.
 
 | Classification | Speed rule |
 | --- | --- |
@@ -114,6 +114,8 @@ On every Local, Collector, and Arterial pattern in this guidebook, the speed on 
 ### Local: 20 mph, no exceptions
 
 The Stockholm Declaration, agreed at the 2020 global ministerial conference on road safety, calls for a 30 km/h (about 20 mph) maximum where people walking or biking mix often with traffic, except where strong evidence shows a higher speed is safe.<Citation index={16} /> CS holds Local streets to 20 mph with no exception clause, a stricter rule. A struck pedestrian's risk of severe injury reaches 10 percent at 16 mph, and risk of death reaches 10 percent at 23 mph.<Citation index={11} /> Local geometry must make 20 mph the comfortable speed, and no Local pattern may be designed to a higher inferred speed. See [Default Local Street (LOC-DEF-01)](/patterns/local-streets/default/).
+
+Three Local patterns go slower, because people share the space with cars. [Living Street](/patterns/local-streets/living-street-woonerf/) and [Alley](/patterns/local-streets/alley/) are 10 mph. [Festival Street](/patterns/local-streets/festival-street/) is 15 mph without curbs and 20 mph with them. Where state law doesn't allow a limit that low, design the street for the lower speed anyway, post the lowest limit the law allows, add an advisory sign showing the design speed, and ask the state to allow the lower limit. The design speed is never above the posted one.
 
 ### Collector: 30 mph, or 35 with rigid separation
 
@@ -160,6 +162,8 @@ No existing framework sets Arterial design speed the way CS needs, so this is or
 
 Core's baseline meets Collector's ceiling by design. In CS's densest tier, an Arterial's surroundings are closer to a Collector's than to a rural Arterial's, even though it still carries through traffic.
 
+Two scenic patterns run slower than the 55 mph rural baseline. A [Parkway](/patterns/arterials/parkway/) is 45 mph at most. A [Scenic Highway / Byway](/patterns/arterials/scenic-highway-byway/) is 45 mph, or 55 only with wide shoulders or a separate path and a cleared or protected roadside. Both drop below 45 through villages and busy stops.
+
 <div class="cw-options cw-options--pair">
 
 **Noise modifier: minus 5 mph.** Where an Arterial segment runs within the noise zone (defined below) of homes, schools, or healthcare, subtract 5 mph from the baseline. Both sides of the Atlantic treat lower speed as a noise tool. Until 2024, the Dutch Noise Abatement Act (Wet geluidhinder) set road-noise limits and required abatement where they were exceeded.<Citation index={22} /> The N325 Pleyroute in Arnhem is reported to carry its 80 km/h limit for environmental and noise reasons.<Citation index={23} /> In the U.S., 23 CFR 772, the federal noise rule behind every state DOT's noise policy, lists modified speed limits among the traffic management measures eligible for noise abatement.<Citation index={24} /> AASHTO's environmental guidance adds that a speed cut of about 20 mph is needed for a readily noticeable drop in noise.<Citation index={25} /> CS's 5 mph step is smaller because it is one of two contributing modifiers, not a standalone noise fix.
@@ -190,7 +194,7 @@ CS takes the Dutch rule over the federal standard on purpose. The law-and-econom
 
 CS's noise and access modifiers are not independent. Both stand in for the same thing: how much a road's surroundings, not its through-traffic job, should pull its speed down. Applying only the larger follows the same conservative logic safety practice already uses.
 
-**Floor: 30 mph.** The result never drops below 30 mph except through a documented exception, the same default-plus-documented-exception structure CS uses for roundabout-first intersection control and its crash-investigation process. Because Core's baseline is already 30 mph, a Core Arterial that qualifies for either modifier needs a documented exception to go lower.
+**Floor: 30 mph.** The result never drops below 30 mph except through a documented exception, the same default-plus-documented-exception structure CS uses for roundabout-first intersection control and its crash-investigation process. Because Core's baseline is already 30 mph, a Core Arterial that qualifies for either modifier needs a documented exception to go lower. One pattern has its own lower speeds: a [One-Way Street](/patterns/arterials/one-way-street/) is 30 mph in Compact places and 25 in Urban and Core.
 
 ## References
 

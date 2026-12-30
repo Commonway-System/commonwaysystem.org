@@ -48,7 +48,7 @@ FHWA identifies planned road diets and similar retrofits of higher-speed roads a
 
 ## Getting it built
 
-Restriping-based, so it can move through the full construction spectrum starting from paint and flexible delineators at the demonstration or pilot stage, before committing to permanent curb or planter-based separation. See [Construction Methodology & The Build Spectrum](/guide/construction-methodology-spectrum/).
+Restriping-based, so it can move through the full construction spectrum starting from paint and flexible delineators at the demonstration or pilot stage, before the finished lane goes in: raised, or behind a continuous curb or concrete barrier. Paint and bendable posts are only a temporary step, because they don't stop a car. See [Construction Methodology & The Build Spectrum](/guide/construction-methodology-spectrum/).
 
 </div>
 <div class="cw-fact">

@@ -1,8 +1,8 @@
-# Pattern research: handoff
+# Pattern research and rewrites: handoff
 
-Every pattern outside the seven Collectors (105) was researched on 2026.12.29. Kevin answered all 161 decisions the same day: **D1 to D161 are locked**, recorded in `docs/decisions.md` and marked ANSWERED in `decisions-for-kevin.md`. Next is page work. Some live pages changed as decisions locked (badges, density tags, order of priority, page names, PROWAG wording); no guidance table or Pattern viewer was changed. The Collectors have their own handoff, `collector-buildout.md`.
+Every pattern outside the seven Collectors (105) was researched on 2026.12.29, Kevin locked all 161 decisions (D1 to D161, in `docs/decisions.md`), and **all 105 pages were rewritten the same day** (103 rewritten, two only checked: INT-GSW-16 and INT-OVP-17). 35 of them gained the five-column guidance table. The Collectors have their own handoff, `collector-buildout.md`.
 
-**Git:** the research, decisions and first page changes were committed to local `main` on 2026.12.29 (`91ab5ba`), not pushed, along with three older commits; check `git log origin/main..HEAD` and `git status`. The changelog has no entry for any of this yet, so add one before publishing. The repo is public, so a push makes the notes public.
+**Git:** the research, decisions and first page changes were committed to local `main` on 2026.12.29 (`91ab5ba`), not pushed, along with three older commits; check `git log origin/main..HEAD` and `git status`. The changelog's 2026.12.29 entry covers the live page fixes only; add lines for `91ab5ba`'s page changes (badges, density tags, order of priority, page names, PROWAG wording) before publishing, and move the unpublished 2026.12.26 entries to the publish date. The repo is public, so a push makes the notes public.
 
 ## Where things are (`docs/review/patterns/`)
 
@@ -13,17 +13,14 @@ Every pattern outside the seven Collectors (105) was researched on 2026.12.29. K
 - `sources/`: NACTO and Dutch digests, and `cache.md` (manual addresses, and hosts that block automated reading).
 - `README.md` (the researchers' brief and label meanings), `families.md`, `tracker.md` (rebuild with `make-tracker.py`).
 
-## Next session: start here
+- `rewrites/`: the writers' brief (`BRIEF.md`), a checker (`lint.py`) and one log per group (B1, L1 to L3, G1, I1 to I4, T1, P1, C1, A1, A2, S1, V1) saying what was rechecked, corrected and dropped, and what could not be opened.
 
-**Kevin's next task (set 2026.12.29): fix the wrong or outdated facts on live pages.** Work through `docs/review/patterns/live-page-problems.md`, which has the steps at the top: Group A (speeds), then Group B (plain corrections), then bring Group C to Kevin. Fix the wrong fact only; don't rewrite whole pages in this pass.
+## What is left
 
-## After that: page rewrites
-
-1. Rewrite pages from the locked decisions, a family at a time. Local streets first was suggested to Kevin; he hasn't confirmed it.
-2. Where a note's proposal and `docs/decisions.md` differ, `docs/decisions.md` wins; many answers changed the proposal.
-3. Before a figure goes on a page, open its source and check it. Weak, secondhand and abstract-only sources are labeled in the notes.
-4. Rules that say "the page says..." are part of the decision: carry the caveat onto the page.
-5. Decisions that also touch the Collectors include the bike lane beside a boarding island (D18), bus thresholds (D33), bike lane protection (D135) and island width (D142). Apply them when building Collector Transit.
+1. **Questions for Kevin** from the rewrites: all 25 answered 2026-12-29, in `docs/review/patterns/rewrites/questions-for-kevin.md`. One thing waits on him: a new Yield Street picture (`docs/review/patterns/yield-street-picture.md`).
+2. **Retrofit Strategy pages:** the 11 with known conflicts, and four Collectors, were fixed on 2026.12.29. The same file lists what was found along the way.
+3. **Pattern viewer drawings** exist only for Default Local, Boulevard, Stroad, three Collectors and the road diet.
+4. The Collector decisions that came out of this work (D18, D33, D135, D142): apply them when building Collector Transit.
 
 **Recheck before the related figure is published:** PROWAG's legal status, how Wisconsin and Minnesota count the 25,000 vehicles, FHWA's 55 mph path distance, the NCHRP 737 table, FHWA's newer crosswalk lighting guidance, the 2.4 in edge study, San Francisco's garage code, state stop-as-yield laws, NCHRP 1043, and the claim that the 10-20-30 tree rule was never proven.
 

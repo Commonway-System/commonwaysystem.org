@@ -90,6 +90,10 @@
     margin-top: 0;
   }
 
+  .speed-limit-section__text :global(p + p) {
+    margin-top: 0.6rem;
+  }
+
   .speed-limit-section__guide-link {
     margin: 0.6rem 0 0;
   }

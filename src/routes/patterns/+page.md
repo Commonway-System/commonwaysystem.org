@@ -37,7 +37,7 @@ Corridor patterns describe a linear stretch of the network connecting two places
 
 ## Local street patterns
 
-Local streets have many access points and short trips, so keeping speeds under 20 mph, no exceptions, matters more than moving vehicles quickly. Walking and biking come first, then transit, then vehicles and freight.
+Local streets have many access points and short trips, so holding speeds to 20 mph or less matters more than moving vehicles quickly. Walking and biking come first, then transit, then vehicles and freight.
 
 <div class="pattern-index-grid">
   <PatternIndexCard href="/patterns/local-streets/default/" id="LOC-DEF-01" title="Default (Standard Local Street)" classification="local" />
@@ -85,7 +85,7 @@ Arterials move higher volumes of through traffic over longer distances, so the c
 
 ## Freeway patterns
 
-Freeways sit outside the Commonway System's detailed design scope entirely. They're listed here for completeness, not because the system sets rules for them: no modal hierarchy, no speed regulation.
+Freeways are for long trips between cities, and are discouraged inside a city or built-up area. These pages say where one belongs and what it does to the streets around it. Lane widths, curves and ramp layouts are outside the Commonway System's scope.
 
 <div class="pattern-index-grid">
   <PatternIndexCard href="/patterns/freeways/default/" id="FRE-DEF-01" title="Default (Freeway)" classification="freeway" ratings={[{ status: 'recommended', where: 'between cities' }, { status: 'situational', where: 'in cities and built-up areas' }]} />
@@ -96,7 +96,7 @@ Freeways sit outside the Commonway System's detailed design scope entirely. They
 
 ## Intersections and crossings
 
-Intersections aren't tied to one Functional Classification, since any two street types can meet at a corner. The default is a roundabout where two Collector-or-larger streets meet, stepping up to a turbo-roundabout at busy Arterial-to-Arterial junctions. Signals are a documented last resort, and where a quiet Local street meets a Collector, the default is a continuous sidewalk.
+Intersections aren't tied to one Functional Classification, since any two street types can meet at a corner. The default is a one-lane roundabout where two Collector-or-larger streets meet. A very busy Arterial-to-Arterial intersection starts from a turbo-roundabout. Signals are a documented last resort, and where a quiet Local street meets a Collector, the default is a continuous sidewalk.
 
 <div class="pattern-index-grid">
   <PatternIndexCard href="/patterns/intersections/roundabout/" id="INT-RAB-01" title="Roundabout (Single/Multi-Lane)" classification="intersections" />

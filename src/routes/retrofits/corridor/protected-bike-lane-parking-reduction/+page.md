@@ -16,7 +16,7 @@ Installs a physically separated bike lane by removing or reconfiguring on-street
 
 ## Overview
 
-This is the parking-specific case of Parking-Lane Reallocation, applied to bike facilities. A common configuration keeps some parking but moves it away from the curb, using the parked cars themselves as part of the physical buffer protecting the bike lane between the parking lane and the sidewalk.
+This is the parking-specific case of Parking-Lane Reallocation, applied to bike facilities. A common configuration keeps some parking but moves it away from the curb, using the parked cars themselves as part of the physical buffer protecting the bike lane between the parking lane and the sidewalk. Parked cars alone don't count as protection, because a space can be empty. The finished lane is also raised or behind a continuous curb, with at least 3 ft kept clear for opening doors.
 
 <RelatedMedia id={fm.patternId} />
 

@@ -208,6 +208,8 @@ A two-way bike lane on one side is a discouraged fallback, for the reasons given
 
 General parking isn't part of this street by default. Downtown curb space has better uses, in this order: clear views at crosswalks, bus stops, accessible spaces and drop-off, loading, bike parking, dining and greenery, and only then short-stay parking.
 
+**Dining at the curb.** Tables in a parking space make a [parklet](/patterns/facilities/plaza-parklet/), and everyone using it would have to cross the bike lane that runs next to the sidewalk. So there is none by default: outdoor dining goes along the buildings instead. A written exception needs a marked crossing, level with the sidewalk and the parklet, and no table service across the bike lane.
+
 **Loading.** In downtown Seattle, 54% of commercial vehicles stopped for 15 minutes or less.<Citation index={26} /> Short bays suit them: Denver recommends 40 ft for most loading zones.<Citation index={25} /> Bays need managing too: 52% of the vehicles seen in Seattle's commercial loading zones were passenger vehicles, some of which may have had permits.<Citation index={26} />
 
 **Accessible spaces.** A parallel accessible space is 13 ft wide and 24 ft long, so it takes 5 ft from the furnishing zone, and no trees stand beside it.<Citation index={14} /> In most of the country, the federal guidelines that set this size are still best practice for city sidewalks rather than an enforceable rule.<Citation index={14} />

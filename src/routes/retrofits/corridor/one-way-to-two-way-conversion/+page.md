@@ -16,7 +16,7 @@ Converts a one-way street back to two-way operation, typically reducing lane wid
 
 ## Overview
 
-Many one-way streets were converted from an original two-way configuration in the mid 20th century, aimed at speeding vehicle throughput through downtowns. Converting back to two-way slows traffic (drivers on a one-way street tend to travel faster and pay less attention, since they only need to watch one direction) and restores each direction's visibility to passing traffic, which research links to improved business exposure.
+Many one-way streets were converted from an original two-way configuration in the mid 20th century, aimed at speeding vehicle throughput through downtowns. Converting back to two-way slows traffic (one-way streets tend to have higher speeds<Citation index={4} />) and lets people reach shops and homes from both directions.
 
 <RelatedMedia id={fm.patternId} />
 
@@ -35,14 +35,16 @@ Many one-way streets were converted from an original two-way configuration in th
 
 ## Applicability and thresholds
 
-Most commonly applied to downtown one-way pairs originally converted for vehicle throughput. A feasibility study is typically warranted first, since delivery access, transit routing, and turn restrictions all need re-evaluation under two-way operation.
+Most commonly applied to downtown one-way pairs originally converted for vehicle throughput. A feasibility study is typically warranted first,<Citation index={1} /> since delivery access, transit routing, and turn restrictions all need re-evaluation under two-way operation.
 
 </div>
 <div class="cw-fact">
 
 ## Evidence and effectiveness
 
-Documented average speeds on one-way streets have measured roughly double those on comparable two-way streets in the same neighborhood.<Citation index={1} /> Separately, Louisville, Kentucky recorded a 23 percent decline in crime and a 42 percent reduction in robberies following conversion of a one-way pair to two-way, a result researchers attribute in part to slower speeds and increased pedestrian and cyclist presence.<Citation index={2} /><Citation index={3} />
+The best-known result is one city. In Louisville, Kentucky, two one-way streets went back to two-way in 2011. Crashes there fell by about 49 percent and crime by 23 percent, while on two nearby streets that stayed one-way crashes rose 10 percent and crime 3 percent.<Citation index={2} /><Citation index={3} /><Citation index={5} /> Two streets are too few to promise the same elsewhere.
+
+The wider evidence is mixed. A federal guide says changing a street to one-way generally reduces pedestrian crashes, because people crossing look one way.<Citation index={4} /> So the case for two-way is slower traffic and easier access, not a proven drop in crashes. No US study measuring speeds before and after a conversion was found. See [One-Way Street](/patterns/arterials/one-way-street/) <IdPill id="ART-OWS-06" />.
 
 </div>
 <div class="cw-fact">
@@ -70,5 +72,7 @@ None currently cataloged.
 ## References
 
 1. <span id="ref-1"></span><EvidenceChip tier="evidence" /> [Ayres Associates, "One-Way or the Other? Two-Way Traffic Conversion Requires Study."](https://www.ayresassociates.com/one-way-or-the-other-two-way-traffic-conversion-requires-study/)
-2. <span id="ref-2"></span><EvidenceChip tier="precedent" /> ["Student Corner: The State of the Debate: Two-Way Street Conversion," Community and Economic Development, UNC School of Government.](https://ced.sog.unc.edu/2018/12/06/the-state-of-the-debate-two-way-street-conversion/)
+2. <span id="ref-2"></span><EvidenceChip tier="precedent" /> ["Student Corner: The State of the Debate: Two-Way Street Conversion," Community and Economic Development, UNC School of Government.](https://ced.sog.unc.edu/2018/12/06/the-state-of-the-debate-two-way-street-conversion/) The page could not be opened to recheck it.
 3. <span id="ref-3"></span><EvidenceChip tier="precedent" /> [Steuteville, R., "Cities Benefit from Restoring Two-Way Traffic," Congress for the New Urbanism.](https://www.cnu.org/publicsquare/2019/07/09/cities-benefit-one-way-two-way-conversions)
+4. <span id="ref-4"></span><EvidenceChip tier="legal" /> [FHWA, *PEDSAFE: Pedestrian Safety Guide and Countermeasure Selection System* (2004), Chapter 5, page 66, from a regional agency's copy.](https://www.r2ctpo.org/wp-content/uploads/pedsafe_ch5.pdf)
+5. <span id="ref-5"></span><EvidenceChip tier="evidence" /> [Riggs, W. and Gilderbloom, J., "Two-Way Street Conversion: Evidence of Increased Livability in Louisville," *Journal of Planning Education and Research* 36(1), 2016.](https://www.urbanismnext.org/resources/two-way-street-conversion-evidence-of-increased-livability-in-louisville) Only the abstract was read.

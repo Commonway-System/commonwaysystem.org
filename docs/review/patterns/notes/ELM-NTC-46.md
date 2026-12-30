@@ -82,7 +82,7 @@ Washington's 6,000 is for state routes; Minnesota's 15,000 is a level below whic
 
 - **Speed, circles:** no primary study could be opened. A University of California before-and-after study of 33 Los Angeles intersections and Portland's older reports were found but blocked: GAP, worth opening by hand.
 - **Crashes, circles:** Seattle 1997, unverified [S4]. The article says the city looked for two crashes in three years when choosing sites; the city's current page says typically five or more [S5].
-- **Crashes, minis:** two-way or one-way stop before, 14 sites, Empirical Bayes: total 0.83 (0.67 to 0.98), fatal and injury 0.41 (0.23 to 0.59), damage-only 1.09, not significant [S6]. Sixteen of its 25 sites were urban or suburban (`rural-collector.md`).
+- **Crashes, minis:** two-way or one-way stop before, 15 sites (corrected from 14 on 2026-12-29), Empirical Bayes: total 0.83 (0.67 to 0.98), fatal and injury 0.41 (0.23 to 0.59), damage-only 1.09, not significant [S6]. Sixteen of its 25 sites were urban or suburban (`rural-collector.md`).
 - **Noise:** Boulder, 1997: usual level 60 to 64 decibels at a circle, 66 to 67 at an all-way stop, 68 to 69 with nothing, at three nearby corners, not before and after [S14].
 
 ### Cost

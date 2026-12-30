@@ -47,8 +47,8 @@ import type { ConfigEntry, Segment, StreetConfig, ViewerData } from '$lib/viewer
 // parking, the 10 ft raised brick parking lane and an empty 3 ft brick door
 // buffer, raised with it, protect the bike lane (about 4 m of setback), and
 // the 5 ft planting strip moves between the sidewalk and the bike lane, so
-// the street keeps its trees. Parking, as on Collector Default, is brick or
-// permeable pavers raised partway behind a mountable curb with a white brick
+// the street keeps its trees. Parking, as on Collector Default, is brick
+// (not paving that drains, wrong for loading areas) raised partway behind a mountable curb with a white brick
 // T at each stall line; the tan brick is only an illustration. A two-way
 // bike lane is a strongly discouraged fallback here. Every combination is
 // built from the side() parts below; segment ids are the same in all of
@@ -239,7 +239,7 @@ function describe(rung: Rung, p: Parking, c: StreetConfig, bikeway: Bikeway): { 
     }
   }
   const parkingDetail = parked
-    ? ` On-street parking and loading is discouraged on this street; off-street is always preferred. Where it happens anyway, it is a 10 ft lane ${where(p)}, brick or permeable pavers raised partway to sidewalk height behind a mountable curb, with a white brick T at each stall line, as on Default (Standard Collector); the tan brick is only an illustration. Parking and loading stop 30 ft before the crosswalk on both approaches, where a planted curb extension takes their place, with a walkway through it to the sidewalk.`
+    ? ` On-street parking and loading is discouraged on this street; off-street is always preferred. Where it happens anyway, it is a 10 ft lane ${where(p)}, brick raised partway to sidewalk height behind a mountable curb, with a white brick T at each stall line, as on Default (Standard Collector); the tan brick is only an illustration. Parking and loading stop 30 ft before the crosswalk on both approaches, where a planted curb extension takes their place, with a walkway through it to the sidewalk.`
     : ''
   return {
     description: `${LANES} 6 ft sidewalks, with a 0.5 ft frontage zone at the property line (drawn together, 6.5 ft). ${bk.text}${parkingDetail} ${dw.text} This layout is a Commonway System decision. ${rightOfWay(c)}`,

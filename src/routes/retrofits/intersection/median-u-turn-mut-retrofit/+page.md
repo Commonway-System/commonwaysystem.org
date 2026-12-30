@@ -33,21 +33,31 @@ Also known as a Michigan U-turn, this retrofit removes direct and unprotected le
 
 ## Applicability and thresholds
 
-Requires a wide enough median, or the ability to widen one, to accommodate the U-turn movement, sized to the corridor's design vehicle. Most commonly applied on divided arterials and highways with four or more lanes, where a conventional left turn from the minor approach would otherwise cross multiple lanes of opposing traffic at once.<Citation index={2} />
+A [roundabout](/patterns/intersections/roundabout/) is the default where bigger roads meet. This design is an exception, and only when all of these are true. The list is the Commonway System's own rule:
+
+- The road already exists, and is already wide and divided.
+- Written reasons show why a roundabout won't work there.
+- Nothing is widened to fit it.
+- Few people cross on foot or by bike.
+- If it has traffic signals, the reasons any [signal](/patterns/intersections/signal/) needs are written down too.
+
+The existing median has to be wide enough for the vehicles that will turn there. Most commonly applied on divided arterials and highways with four or more lanes, where a conventional left turn from the minor approach would otherwise cross multiple lanes of opposing traffic at once.<Citation index={2} />
 
 </div>
 <div class="cw-fact">
 
 ## Evidence and effectiveness
 
-State DOT data (Indiana) shows a MUT-style retrofit improving traffic capacity by 20 to 50 percent at the retrofitted intersection, through more efficient signal phasing, timing, and progression with adjacent intersections, and reduces stops by a third or more.<Citation index={1} /><Citation index={3} />
+Mainly, it moves more cars. Indiana expects 20 to 50 percent more traffic capacity and about a third fewer stops.<Citation index={1} /><Citation index={3} /> The Commonway System counts added capacity as a cost to weigh, not a benefit, because it tends to bring more driving. See [Induced Demand](/guide/induced-demand/).
+
+It also takes away the left turns that cause many head-on and side crashes. The crash studies are on [Median U-Turn (MUT)](/patterns/intersections/median-u-turn/) <IdPill id="INT-MUT-12" />. Nothing found shows whether it is safer for people walking or biking.
 
 </div>
 <div class="cw-fact">
 
 ## Getting it built
 
-Cannot be piloted informally. Retrofitting a standard intersection to this geometry costs from a few hundred thousand dollars to more than a million, and requires real median construction and, often, signal relocation. This strategy effectively starts at Permanent on the construction spectrum. See [Construction Methodology & The Build Spectrum](/guide/construction-methodology-spectrum/).
+Cannot be piloted informally. Retrofitting a standard intersection to this geometry costs from a few hundred thousand dollars to more than a million, and takes real construction in the median and, often, signal relocation. This strategy effectively starts at Permanent on the construction spectrum. See [Construction Methodology & The Build Spectrum](/guide/construction-methodology-spectrum/).
 
 An Intersection Control Evaluation is standard practice, comparing this geometry against a conventional signal or other alternative intersection designs using safety and operational data. See [Decision & Evaluation Processes](/guide/decision-evaluation-processes/).
 
@@ -72,6 +82,6 @@ Typically a state DOT capital project, given the scale of median reconstruction 
 
 ## References
 
-1. <span id="ref-1"></span><EvidenceChip tier="precedent" /> [Indiana Department of Transportation, "Median U-turns."](https://www.in.gov/indot/traffic-engineering/median-u-turns/)
+1. <span id="ref-1"></span><EvidenceChip tier="precedent" /> [Indiana Department of Transportation, "Median U-turns."](https://www.in.gov/indot/traffic-engineering/median-u-turn/)
 2. <span id="ref-2"></span><EvidenceChip tier="legal" /> [Federal Highway Administration, "Chapter 2. Intersections," *Handbook for Designing Roadways for the Aging Population*.](https://highways.dot.gov/safety/other/older-road-user/handbook-designing-roadways-aging-population/chapter-2-intersections)
 3. <span id="ref-3"></span><EvidenceChip tier="evidence" /> ["Evaluating the Operational Features of an Unconventional Dual-Bay U-Turn Design for Intersections."](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0158914)

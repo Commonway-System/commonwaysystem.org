@@ -50,7 +50,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 <div class="cw-links">
 
 - [Local Transit](/patterns/local-streets/local-transit/) <IdPill id="LOC-LTR-10" />
-- [Arterial Transit (BRT/LRT)](/patterns/arterials/arterial-transit/) <IdPill id="ART-ATR-04" /> (this pattern's siblings across Functional Classification, per this page's own Design notes)
+- [Arterial Transit (BRT/LRT)](/patterns/arterials/arterial-transit/) <IdPill id="ART-ATR-04" /> (what a Local street and an Arterial look like with transit)
 
 </div>
 

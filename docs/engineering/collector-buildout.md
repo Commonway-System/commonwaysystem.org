@@ -93,7 +93,7 @@ Two CROW-written documents hosted elsewhere carry much of the Dutch column: the 
 - **Industrial Collector, lane width, NACTO cell:** says NACTO's 10 ft advice doesn't apply because truck *volumes* exceed the threshold. The threshold is speed (35 mph or less) and the page is 30 mph. Keep 12 ft on the freight sources and rewrite the reason.
 - **Industrial Collector, Dutch cell:** one-way cycle track of 2.00 m looks outdated: CROW raised its minimum from 2.00 to 2.30 m. That was read on CROW's own site before the decision, so find a permitted source first.
 - **Rural Collector:** misquotes FHWA's path threshold (it is "6,000 or 7,000" a day); also the 4 ft shoulder, 2+1 advice and mini-roundabout scope.
-- **2+1 road retrofit:** reference 1 is a dead link; the 77% and 51% figures are unverified.
+- **DONE 2026.12.29 (source and figures replaced).** **2+1 road retrofit:** reference 1 was a dead link; the 77% and 51% figures were unverified.
 - **One-way to two-way retrofit:** the Louisville figures rest on a working paper marked withdrawn, and the page doesn't mention that Oregon DOT and FHWA sources favor one-way on crashes, as Downtown Thoroughfare now does.
 - **Kennisbank links** on five live pages: Street Types, Default Collector, Industrial Collector, Grade-Separated Walk and Bike Crossing, Walk and Bike Overpass. They predate the decision. Keep or replace?
 

@@ -48,7 +48,7 @@ FHWA reports crash reductions of up to 29 percent on road diet conversions gener
 
 ## Getting it built
 
-Can move through the construction spectrum the same way a standard road diet does, restriping first, with a protected lane's physical separation elements (curbs, planters, or flexible posts) added at the quick-build stage before permanent construction. See [Construction Methodology & The Build Spectrum](/guide/construction-methodology-spectrum/).
+Can move through the construction spectrum the same way a standard road diet does, restriping first. Paint and bendable posts can come next, but only as a temporary step: they mark the edge and don't stop a car. The finished lane is raised, or sits behind a continuous curb or concrete barrier, with a crash-tested barrier on faster or truck-heavy streets. This is the Commonway System's own rule; [Protected Bike Lane / Cycle Track](/patterns/elements/protected-bike-lane-cycle-track/) <IdPill id="ELM-PBL-37" /> covers it in full. See [Construction Methodology & The Build Spectrum](/guide/construction-methodology-spectrum/).
 
 </div>
 <div class="cw-fact">

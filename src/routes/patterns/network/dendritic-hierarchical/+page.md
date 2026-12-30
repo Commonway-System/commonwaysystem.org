@@ -1,18 +1,18 @@
 ---
 title: "Dendritic / Hierarchical"
-description: "A tree-like network topology where local streets feed into collectors, which feed into arterials, minimizing through-connections at lower tiers and concentrating traffic onto a smaller number of higher-order routes. Historically progressed through increasingly branch-heavy, cul-de-sac-dominated forms over the 20th century, documented as an internal four-stage spectrum: Fragmented Parallel (c. 1950), Warped Parallel (c. 1960), Loops and Lollipops (c. 1970), and Lollipops on a Stick (c. 1980)."
+description: "A street layout shaped like a tree: small local streets, many of them dead ends, feed bigger collector streets, which feed a few large arterials."
 patternId: NET-DEN-02
 status: situational
 date: 2026-08-31
 image: /patterns/net-den-02-dendritic-hierachical.png
-llms: "A tree-like network topology where local streets feed into collectors, which feed into arterials, minimizing through-connections at lower tiers and concentrating traffic onto a smaller number of higher-order routes. Historically progressed through increasingly branch-heavy, cul-de-sac-dominated forms over the 20th century, documented as an internal four-stage spectrum: Fragmented Parallel (c. 1950), Warped Parallel (c. 1960), Loops and Lollipops (c. 1970), and Lollipops on a Stick (c. 1980)."
+llms: "A street layout shaped like a tree: small local streets, many of them dead ends, feed bigger collector streets, which feed a few large arterials. Acceptable only with a walking and biking link about every 330 ft where streets don't connect. The streets are quiet, and the crash record is mixed."
 ---
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-A tree-like network topology where local streets feed into collectors, which feed into arterials, minimizing through-connections at lower tiers and concentrating traffic onto a smaller number of higher-order routes. Historically progressed through increasingly branch-heavy, cul-de-sac-dominated forms over the 20th century, documented as an internal four-stage spectrum: Fragmented Parallel (c. 1950), Warped Parallel (c. 1960), Loops and Lollipops (c. 1970), and Lollipops on a Stick (c. 1980).
+A street layout shaped like a tree: small local streets, many of them dead ends, feed bigger collector streets, which feed a few large arterials.
 
 <PatternViewer image={fm.image} title={fm.title} classification="network" />
 
@@ -20,19 +20,62 @@ A tree-like network topology where local streets feed into collectors, which fee
 
 ## Why this pattern exists
 
-Dendritic/Hierarchical networks reduce through-traffic on local streets by design, which is genuinely valuable for neighborhood quiet and safety, but the same branching structure that filters traffic also reduces route choice and increases circuity for everyone, including people walking and biking. This pattern documents both the topology and its historical sub-stages together, since the four named stages are not separate topologies but points along one continuous progression toward heavier branching and fewer through-connections.<Citation index={1} /><Citation index={2} />
+A tree layout keeps through traffic off home streets, so those streets are quiet. The cost is distance. With few connections, a short trip as the crow flies can be a long one by street, and every car ends up on the same few arterials.<Citation index={1} /><Citation index={2} />
+
+The layout is acceptable only where walking and biking links join the dead ends, so the long way around applies to cars alone.
 
 ## Key considerations
 
-- The four historical sub-stages (Fragmented Parallel, Warped Parallel, Loops and Lollipops, Lollipops on a Stick) represent increasing degrees of branching and decreasing route choice, not four separate patterns; later stages have progressively fewer access points, intersections, and lineal feet of street per unit area
-- Pedestrian and bicycle cut-throughs at cul-de-sac heads meaningfully mitigate the circuity penalty for people not in cars, and should be a standard companion treatment rather than an afterthought
-- Independent research has found residents of tree-like/dendritic networks drive measurably more than residents of grid networks, a consideration worth weighing against the traffic-reduction benefit this pattern provides
+### Links for walking and biking
+
+There must be a link about every 330 ft where streets don't connect. The figure is Portland, Oregon's, and [Grid](/patterns/network/grid/) <IdPill id="NET-GRD-01" /> has the full spacing rule. Clackamas County, Oregon, uses the same 330 ft. It asks for an 8 ft hard surface on 15 ft of public land, as straight as practicable, easy to see from nearby buildings and lit, with removable posts where needed to keep cars out.<Citation index={3} />
+
+[Cul-de-sac](/patterns/local-streets/cul-de-sac/) <IdPill id="LOC-CDS-03" /> covers how long a dead end may be, how many homes it serves and how the end works.
+
+### Sparse for cars, dense for bikes
+
+Houten, a Dutch town of about 47,000, shows a tree layout can work well for people biking. Drivers going from one neighborhood to another must use the ring road. Bikes go straight across on about 80 mi (130 km) of bike paths. Of trips within town, 34% are by bike, 14% on foot and 46% by car.<Citation index={4} /> Houten was planned this way and has two train stations, so the layout alone doesn't explain those numbers.
+
+### What the evidence shows
+
+Home streets are quieter. The crash record is mixed:
+
+- **For:** a review reports three studies where layouts of loops and dead ends had fewer crashes in all than grids.<Citation index={5} />
+- **Against:** in Calgary, crashes involving people walking were more severe on loops and dead ends than on the grid.<Citation index={6} />
+- **Where the risk goes:** in San Antonio, each added mile of arterial went with about 10% more crashes among older drivers and 28% more among older people walking.<Citation index={7} /> A tree layout leans on its arterials.
+
+### How the layout changed over time
+
+One history of American street layouts describes four steps, each with more dead ends and fewer ways through:<Citation index={1} />
+
+1. Fragmented Parallel (about 1950)
+2. Warped Parallel (about 1960)
+3. Loops and Lollipops (about 1970)
+4. Lollipops on a Stick (about 1980)
+
+These are stages of one pattern, not four patterns.
 
 ## Related patterns
 
-[Grid](/patterns/network/grid/) <IdPill id="NET-GRD-01" /> (contrasting topology); Superblock/Cellular (a [Grid](/patterns/network/grid/) <IdPill id="NET-GRD-01" /> modifier addressing a similar through-traffic concern by a different mechanism); Marshall’s D-type/Distributory
+<div class="cw-links">
+
+- [Grid](/patterns/network/grid/) <IdPill id="NET-GRD-01" /> (the opposite layout, and the spacing rule; its superblock section keeps through cars out another way)
+- [Cul-de-sac](/patterns/local-streets/cul-de-sac/) <IdPill id="LOC-CDS-03" /> (the dead end itself)
+- [Modal Filter](/patterns/elements/modal-filter-point-closure/) <IdPill id="ELM-MFP-44" /> (closing a street to cars but not to people walking and biking)
+- [Default Arterial](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> (where the traffic ends up)
+
+</div>
+
+## Getting there: Retrofit path options
+
+[Barrier-crossing / network reconnection retrofit](/retrofits/network/barrier-crossing-network-reconnection-retrofit/) <IdPill id="RFT-NET-03" /> adds walking and biking links between dead ends.
 
 ## References
 
-1. <span id="ref-1"></span><EvidenceChip tier="precedent" /> Southworth, Michael, and Eran Ben-Joseph. *Streets and the Shaping of Towns and Cities*. Rev. ed. Washington, DC: Island Press, 2003. Chapter 5, "Streets for Living," pp. 105-107. Print/ebook source, no persistent URL to monitor.
-2. <span id="ref-2"></span><EvidenceChip tier="precedent" /> Marshall, Stephen. *Streets and Patterns*. London: Spon Press, 2005. Chapter 4, "Pattern Type," "Developing Typologies of Pattern" (ABCD typology, D-type/Distributory), pp. 83-96. Print/ebook source, no persistent URL to monitor.
+1. <span id="ref-1"></span><EvidenceChip tier="precedent" /> [Southworth, Michael, and Eran Ben-Joseph, *Streets and the Shaping of Towns and Cities*, revised edition (Island Press, 2003), Chapter 5, pp. 105-107.](https://openlibrary.org/isbn/9781559639163) The book was not reread for this page.
+2. <span id="ref-2"></span><EvidenceChip tier="precedent" /> [Marshall, Stephen, *Streets and Patterns* (Spon Press, 2005), Chapter 4, pp. 83-96.](https://www.routledge.com/Streets-and-Patterns/Marshall/p/book/9780415317504) The book was not reread for this page.
+3. <span id="ref-3"></span><EvidenceChip tier="legal" /> [Clackamas County, Oregon, *Zoning and Development Ordinance*, Section 1007, accessway standards.](https://www.clackamas.us/planning/zdo1007)
+4. <span id="ref-4"></span><EvidenceChip tier="evidence" /> [Hickman et al., "The discourse of cycling in Houten," *Journal of Urban Design* (2025), PDF pp. 8-10 and 12.](https://discovery.ucl.ac.uk/id/eprint/10203045/1/Hickman%20et%20al.%202025.%20The%20discourse%20of%20cycling%20in%20Houten.JUD.pdf)
+5. <span id="ref-5"></span><EvidenceChip tier="evidence" /> [An, Xie and Liu, "No street is an island: Street network morphologies and traffic safety," *Transport Policy* 141 (2023), accepted version, Section 2.1.](https://eprints.whiterose.ac.uk/id/eprint/202160/3/No%20Street%20is%20an%20Island%2C%20Street%20Network%20Morphologies%20and%20Traffic%20Safety.pdf) A review of earlier studies, which were not read.
+6. <span id="ref-6"></span><EvidenceChip tier="evidence" /> [Rifaat, Tay and de Barros, "Urban Street Pattern and Pedestrian Traffic Safety," *Journal of Urban Design* 17(3) (2012).](https://ideas.repec.org/a/taf/cjudxx/v17y2012i3p337-352.html) Only the abstract was read.
+7. <span id="ref-7"></span><EvidenceChip tier="evidence" /> [Dumbaugh et al., report on community design and the safety of older road users, Texas Transportation Institute, project 11-03-67, PDF pp. 29-30.](https://utcm.tti.tamu.edu/publications/final_reports/Dumbaugh_11-03-67.pdf)

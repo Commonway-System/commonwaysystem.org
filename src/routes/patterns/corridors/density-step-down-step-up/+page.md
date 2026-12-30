@@ -1,17 +1,17 @@
 ---
 title: "Density Step-Down / Step-Up"
-description: "The pattern governing how a road’s cross-section, speed, and character adjust where the surrounding density tier changes along its length."
+description: "How a street changes, in width, speed and character, where the places along it change from one density tier to another."
 patternId: CDR-DSD-01
 status: recommended
 date: 2026-08-31
-llms: "The pattern governing how a road’s cross-section, speed, and character adjust where the surrounding density tier changes along its length."
+llms: "How a street changes, in width, speed and character, where the places along it change from one density tier to another. It covers the roadway, not zoning. Leaving town, a road adds no lanes, and its lanes widen only where the higher speed is posted."
 ---
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-The pattern governing how a road’s cross-section, speed, and character adjust where the surrounding density tier changes along its length.
+How a street changes, in width, speed and character, where the places along it change from one density tier to another.
 
 <PatternViewer image={fm.image} title={fm.title} classification="corridor" />
 
@@ -19,23 +19,55 @@ The pattern governing how a road’s cross-section, speed, and character adjust 
 
 ## Why this pattern exists
 
-A road built to Urban-tier standards does not automatically become wrong when the buildings around it thin out, but it does need to change; a road that ignores the transition sends the wrong signal to drivers about what kind of place they are in. Density tiers already carry design implications (speed, cross-section, access spacing) at the Segment/Intersection scale; this pattern is what governs the handoff between two tiers along one continuous route, so the transition itself gets designed rather than left as an arbitrary jurisdictional boundary or abrupt lane-width jump.<Citation index={1} />
+A road that looks the same through farmland, suburbs and a town center tells drivers nothing about where they are. Drivers read a road and act on what it seems to ask for,<Citation index={1} /> so the road should change where the place changes.
+
+This page is about the roadway. In zoning, "step-down" can mean lower buildings next to a lower-density area. That is a different subject.
 
 ## Key considerations
 
-- The transition point should be marked by a deliberate, legible design change, not just a sign
-- Direction of change matters: stepping down (Urban to Rural) generally means widening/simplifying; stepping up (Rural to Urban) means narrowing/adding modal infrastructure
-- Transition length should scale with the speed differential between the two tiers (a bigger speed drop needs a longer, more gradual transition zone)
+### Stepping up: into a denser place
+
+Going from Rural toward Core, speeds come down, lanes get narrower, and space for walking, biking and trees grows. The street changes in stages: warn, slow, then hold the new speed with features that continue inside the denser place. A new sign alone is not a design change.
+
+At the edge of a town, use [Rural-to-Town Gateway](/patterns/corridors/rural-to-town-gateway/) <IdPill id="CDR-RTG-02" />. Its table gives the shortest slowing zone for each pair of speeds. That table covers rural roads entering towns. No source was found for the length of a speed change inside a town, such as from Suburban to Compact.
+
+### Stepping down: out of town
+
+Adding lanes or width on the way out invites speed before the town ends. So:
+
+- **Lanes:** a road leaving town adds none.
+- **Lane width:** lanes widen only where the higher speed is posted, to the width that speed calls for. [Default Arterial](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> has the widths.
+- **The town street:** stays narrow to the last building or crossing.
+
+Town features then end in this order:
+
+1. Parking
+2. Closely spaced trees and lights
+3. Curbs
+
+Walking and biking space carries on to the next place people go. The order is the Commonway System's own judgment.
+
+### Short gaps between towns
+
+Where the gap between two towns or villages is under about half a mile, the slower speed carries through it. [Character Transect](/patterns/corridors/character-transect/) <IdPill id="CDR-CTR-03" /> explains why.
+
+### What the evidence shows
+
+State practice supports designing by place. Florida gives state roads a different range of design speeds in each setting, such as 55 to 70 mph in rural areas and 25 to 45 mph in rural towns, and asks for a designed zone between them.<Citation index={2} /><Citation index={3} /> No study was found that tests changing a street from one density tier to the next. [Rural-to-Town Gateway](/patterns/corridors/rural-to-town-gateway/) <IdPill id="CDR-RTG-02" /> has the speed and crash results for town edges, which are mixed.
 
 ## Related patterns
 
 <div class="cw-links">
 
-- [Rural-to-Town Gateway](/patterns/corridors/rural-to-town-gateway/) <IdPill id="CDR-RTG-02" /> (a special case of stepping down at a jurisdictional/settlement edge specifically, rather than a general tier change)
-- relevant Segment-scale patterns at each density tier
+- [Rural-to-Town Gateway](/patterns/corridors/rural-to-town-gateway/) <IdPill id="CDR-RTG-02" /> (the special case at the edge of a town)
+- [Character Transect](/patterns/corridors/character-transect/) <IdPill id="CDR-CTR-03" /> (where along a road the changes belong)
+- [Default Arterial](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> (lane widths by speed)
+- [Default Local](/patterns/local-streets/default/) <IdPill id="LOC-DEF-01" /> (slowing features on Local streets)
 
 </div>
 
 ## References
 
-1. <span id="ref-1"></span><EvidenceChip tier="evidence" /> [Theeuwes, J. and Godthelp, H. (1995), "Self-explaining roads," and Theeuwes, J. (2021), "Self-explaining roads: What does visual cognition tell us about designing safer roads?", *Cognitive Research: Principles and Implications* 6(1).](https://cognitiveresearchjournal.springeropen.com/articles/10.1186/s41235-021-00281-6)
+1. <span id="ref-1"></span><EvidenceChip tier="evidence" /> [Theeuwes, "Self-explaining roads: What does visual cognition tell us about designing safer roads?" *Cognitive Research: Principles and Implications* 6 (2021).](https://pmc.ncbi.nlm.nih.gov/articles/PMC8030273/) It builds on Theeuwes and Godthelp, "Self-explaining roads" (1995), which was not read.
+2. <span id="ref-2"></span><EvidenceChip tier="legal" /> [Florida DOT, *Context Classification Guide* (2025), Table 9, page 55.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/webfiles/context-driven-network-design/context-classification-guide-2025a.pdf)
+3. <span id="ref-3"></span><EvidenceChip tier="legal" /> [Florida DOT, *FDOT Design Manual*, Section 202.4, "Transition Zones" (2022 edition).](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/fdm/2022/2022fdm202speedmgmt.pdf)

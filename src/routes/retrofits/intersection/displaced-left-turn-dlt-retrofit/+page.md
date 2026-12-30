@@ -33,14 +33,18 @@ Also known as a continuous flow intersection, this retrofit resolves the same un
 
 ## Applicability and thresholds
 
-Requires substantial additional right-of-way width upstream of the main intersection to build the displaced left-turn crossing, which is this retrofit's primary limitation compared to Median U-Turn or RCUT.<Citation index={2} /> Most viable at high-volume urban or suburban intersections where a grade-separated interchange isn't justified but conventional signal delay from protected left-turn phasing is severe.
+It takes more land than a conventional intersection, which is this retrofit's main limitation.<Citation index={2} /> It belongs only in Suburban places, at very busy intersections, and in place of something bigger such as an interchange.
+
+A [roundabout](/patterns/intersections/roundabout/) is still the default. Because this design needs signals, it needs what any [signal](/patterns/intersections/signal/) needs: at least one federal warrant met, and written reasons why a roundabout won't work. It is a poor fit where many people walk or bike.
 
 </div>
 <div class="cw-fact">
 
 ## Evidence and effectiveness
 
-DLT is documented as a faster, lower-cost alternative to a grade-separated interchange at high-volume intersections, resolving left-turn and through-movement conflicts without the cost of a flyover or underpass, though at higher construction cost and impact than Median U-Turn or RCUT.<Citation index={1} />
+It costs less than a grade-separated interchange and is faster to build.<Citation index={1} /><Citation index={2} /> Its main purpose is to move more cars, which the Commonway System counts as a cost, because it tends to bring more driving. See [Induced Demand](/guide/induced-demand/).
+
+The crash studies conflict. A North Carolina study of 16 sites found 12 percent fewer crashes. The same report describes an earlier study that found 11 percent more.<Citation index={3} /> Nothing reliable was found on people walking or biking.
 
 </div>
 <div class="cw-fact">
@@ -66,11 +70,12 @@ Typically a state DOT or large-city capital project, given the cost and right-of
 <div class="cw-links">
 
 - [Median U-Turn (MUT) retrofit](/retrofits/intersection/median-u-turn-mut-retrofit/) <IdPill id="RFT-INT-02" />
-- [Restricted Crossing U-Turn (RCUT) retrofit](/retrofits/intersection/restricted-crossing-u-turn-rcut-retrofit/) <IdPill id="RFT-INT-03" /> (the two lower-cost alternatives addressing the same underlying unprotected-left-turn problem)
+- [Restricted Crossing U-Turn (RCUT) retrofit](/retrofits/intersection/restricted-crossing-u-turn-rcut-retrofit/) <IdPill id="RFT-INT-03" /> (the two alternatives addressing the same underlying unprotected-left-turn problem)
 
 </div>
 
 ## References
 
 1. <span id="ref-1"></span><EvidenceChip tier="evidence" /> ["Unconventional Arterial Intersection Designs under Connected and Automated Vehicle Environment: A Survey," on Displaced Left-turn Intersection design and cost tradeoffs relative to grade-separated interchanges.](https://arxiv.org/abs/1811.03074)
-2. <span id="ref-2"></span><EvidenceChip tier="legal" /> [U.S. Patent 7,135,989, "Parallel flow vehicle turn system for traffic intersections," on displaced left-turn retrofit considerations and right-of-way impacts.](https://patents.google.com/patent/US7135989B2/en)
+2. <span id="ref-2"></span><EvidenceChip tier="evidence" /> [Federal Highway Administration, *Alternative Intersections/Interchanges: Informational Report (AIIR)*, FHWA-HRT-09-060 (2010), Chapter 2. Land, construction cost, and comparison with a grade-separated interchange.](https://www.fhwa.dot.gov/publications/research/safety/09060/09060.pdf)
+3. <span id="ref-3"></span><EvidenceChip tier="evidence" /> [North Carolina Department of Transportation, project 2020-29, final report on continuous flow intersection safety, FHWA/NC/2020-29 (August 2022), PDF pages 3 to 6, 20 to 22, 43 to 47 and 52.](https://connect.ncdot.gov/projects/research/RNAProjDocs/2020-29%20Final%20Report.pdf)

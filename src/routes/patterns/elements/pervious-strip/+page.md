@@ -1,18 +1,18 @@
 ---
 title: "Pervious Strip"
-description: "A linear strip of permeable surface (gravel, permeable pavers, or open-graded aggregate), allowing stormwater to infiltrate directly into the ground rather than running off to a drain, typically installed within a parking lane, shoulder, or buffer zone."
+description: "A long, narrow strip of planting or permeable paving that lets rain soak into the ground beside a street."
 patternId: ELM-PVS-21
 status: situational
 date: 2026-08-31
 image: /patterns/elm-pvs-21-pervious-strip.png
-llms: "A linear strip of permeable surface (gravel, permeable pavers, or open-graded aggregate), allowing stormwater to infiltrate directly into the ground rather than running off to a drain, typically installed within a parking lane, shoulder, or buffer zone."
+llms: "A long, narrow strip of planting or permeable paving that lets rain soak into the ground beside a street. A cheap first step that is unlikely to treat a full design storm."
 ---
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-A linear strip of permeable surface (gravel, permeable pavers, or open-graded aggregate), allowing stormwater to infiltrate directly into the ground rather than running off to a drain, typically installed within a parking lane, shoulder, or buffer zone.
+A long, narrow strip of planting or permeable paving that lets rain soak into the ground beside a street.
 
 <PatternViewer image={fm.image} title={fm.title} classification="element" />
 
@@ -20,27 +20,31 @@ A linear strip of permeable surface (gravel, permeable pavers, or open-graded ag
 
 ## Why this pattern exists
 
-A conventional impervious strip in this same location contributes runoff volume with no infiltration benefit; converting it to a pervious surface reduces runoff at a relatively low cost compared to a full bioswale or planter, without requiring a change in the strip’s basic use. This pattern exists to document that lower-intervention infiltration option.<Citation index={1} />
+Where there is no room for a swale, a narrow strip can still take in some rain. NACTO calls it a cheap first step, and says it is unlikely to treat the full storm that water quality rules design for.<Citation index={1} />
 
 ## Key considerations
 
-- Underlying soil infiltration rate needs to be verified before installation; a pervious surface over poorly-draining soil underperforms significantly
-- Surface material should be selected for the loads it will bear; a parking-lane application needs a different specification than a pedestrian-only buffer strip<Citation index={2} />
-- Periodic maintenance (removing sediment buildup) is required to keep the surface functioning as intended over time
+- **Run it long:** continuous runs, with street furniture and utility boxes grouped out of the way.<Citation index={1} />
+- **Keep it nearly level across:** side slopes of 2% at most. A planted "green gutter" form is at most 3 ft wide and holds up to 4 in of water.<Citation index={1} />
+- **Check the soil:** add an underdrain, a pipe that carries water away, where it drains too slowly, and protect buried utilities.<Citation index={1} />
+- **Choose the surface for the load:** a paved strip in a parking lane must carry vehicles, and follows the rules on [Pervious Pavement](/patterns/elements/pervious-pavement/) <IdPill id="ELM-PVP-22" />. A planted strip that takes in street water has the edge rules on [Stormwater Planter](/patterns/elements/flow-through-planter/) <IdPill id="ELM-FTP-20" />.
+- **Keep loose gravel off walking routes:** walking surfaces must be firm, stable and slip resistant.<Citation index={2} /> A Dutch guide also says to avoid loose or wide-jointed paving where many people walk or ride bikes.<Citation index={3} />
+- **Clean it:** sediment builds up and has to be removed.
+
+No study of how well strips perform on their own was found.
 
 ## Related patterns
 
 <div class="cw-links">
 
-- [Pervious Pavement](/patterns/elements/pervious-pavement/) <IdPill id="ELM-PVP-22" /> (a related but distinct full-surface treatment)
-- [Bioswale](/patterns/elements/bioswale/) <IdPill id="ELM-BIO-19" />
-- [Stormwater Planter](/patterns/elements/flow-through-planter/) <IdPill id="ELM-FTP-20" /> (higher-intervention alternatives)
+- [Pervious Pavement](/patterns/elements/pervious-pavement/) <IdPill id="ELM-PVP-22" /> (the paving, its upkeep and where it may go)
+- [Bioswale](/patterns/elements/bioswale/) <IdPill id="ELM-BIO-19" /> (where there is more room)
+- [Stormwater Planter](/patterns/elements/flow-through-planter/) <IdPill id="ELM-FTP-20" />
 
 </div>
 
 ## References
 
-1. <span id="ref-1"></span><EvidenceChip tier="legal" /> [U.S. Environmental Protection Agency, National Menu of Best Management Practices, "Permeable Pavements" fact sheet.](https://www.epa.gov/system/files/documents/2021-11/bmp-permeable-pavements.pdf)
-2. <span id="ref-2"></span><EvidenceChip tier="precedent" /> [National Association of City Transportation Officials, *Urban Street Stormwater Guide*.](https://nacto.org/publication/urban-street-design-guide/street-design-elements/stormwater-management/pervious-strips/)
-
-*"Legal / regulatory" here refers to the EPA guidance that municipal NPDES stormwater permits are legally built around, not a single mandatory design spec like MUTCD.*
+1. <span id="ref-1"></span><EvidenceChip tier="precedent" /> [NACTO, *Urban Street Design Guide*, "Pervious Strips."](https://nacto.org/publication/urban-street-design-guide/street-design-elements/stormwater-management/pervious-strips/)
+2. <span id="ref-2"></span><EvidenceChip tier="legal" /> [PROWAG (U.S. Access Board guideline, 2023; law today for transit stops and federal property, not yet for ordinary streets), Section R302.6, "Surfaces."](https://www.access-board.gov/prowag/complete.html)
+3. <span id="ref-3"></span><EvidenceChip tier="precedent" /> [STOWA and Stichting RIONED (Netherlands), guidance on infiltration facilities, STOWA 2026-03 (in Dutch).](https://www.stowa.nl/sites/default/files/assets/PUBLICATIES/Publicaties%202026/STOWA-2026-03-Infiltratievoorzieningen.pdf)

@@ -1,10 +1,10 @@
 ---
 title: Freeway-scale Transit (Commuter / Heavy Rail)
-description: The one Freeway-scale Typology that gets more typical as density rises, since commuter and heavy rail exist to move volume into dense cores.
+description: Commuter or heavy rail that moves people at Freeway scale without the freeway.
 patternId: FRE-FTR-04
 status: recommended
 date: 2026-08-29
-llms: A Freeway-scale transit typology, commuter or heavy rail, the one Freeway-scale pattern that becomes more typical as density rises rather than less.
+llms: Commuter or heavy rail that moves people at Freeway scale without the freeway. Heavy rail is always fully separated from streets. Commuter rail may keep the street-level crossings it has, but gets no new ones.
 ---
 
 <script>
@@ -27,17 +27,68 @@ Rural is an edge case. Undeveloped is an unlikely pairing.
 
 ## Design notes
 
-This is the mirror image of the other three Freeway entries. Default, Expressway, and Beltway/Ring Road all taper off as density rises, while commuter and heavy rail exist specifically to move volume into dense cores, so this Typology becomes more typical, not less, as density increases.
+The other Freeway patterns fit best between towns and fade as places get denser. This one is the reverse. Commuter and heavy rail exist to bring large numbers of people into busy centers, so they fit better as density rises.
+
+### Two kinds of rail
+
+- **Heavy rail** is a subway or metro: frequent electric trains, high platforms, and tracks that no street, path or other train crosses.<Citation index={1} />
+- **Commuter rail** links a central city with its outlying towns, often on ordinary railroad tracks.<Citation index={1} /> Stations are far apart. Southern California's operator suggests about five miles,<Citation index={2} /> and the Minneapolis–Saint Paul region averages seven or more.<Citation index={3} />
+
+Light rail and bus rapid transit in the street belong to [Arterial Transit](/patterns/arterials/arterial-transit/) <IdPill id="ART-ATR-04" />.
+
+### Where it makes sense
+
+Both need many people living and working near the stations. A UC Berkeley study found that heavy rail needed about 45 residents per gross acre near its stations to rank among the most cost-effective quarter of US rail projects.<Citation index={4} /> [Transit Alignment Corridor](/patterns/corridors/transit-alignment-corridor/) <IdPill id="CDR-TAC-06" /> has more on density along a line.
+
+### Crossing the tracks
+
+Heavy rail never crosses a street at street level. Commuter rail may keep the crossings it has, but gets no new ones. "No new crossings" is the Commonway System's own judgment. Federal track rules go only this far: they ban road crossings where trains run faster than 125 mph, and ask for federal approval of the barriers between 110 and 125.<Citation index={5} /><Citation index={6} />
+
+Tracks without crossings can cut a town in two. So where people need a new way across, build a walking and biking link over or under the tracks:
+
+- **Underpass first,** then a bridge. Southern California's commuter railroad also prefers underpasses at stations, because elevators are hard to keep running, and it allows no new street-level walking crossings to its platforms.<Citation index={7} />
+- **How often:** the usual spacing for walking and biking links, about every 330 ft, is a goal here rather than a rule.
+- **What comes first:** stations, schools, and paths people already use.
+
+[Railroad Grade Crossing](/patterns/intersections/railroad-grade-crossing/) <IdPill id="INT-RGC-15" /> covers the crossings that stay, and when one can close. [Grade-Separated Walk and Bike Crossing](/patterns/intersections/grade-separated-walk-bike-crossing/) <IdPill id="INT-GSW-16" /> covers the links.
+
+### Stations in the middle of a freeway
+
+These are discouraged. They are cheaper to build, because less land has to be bought and there is less traffic to cross.<Citation index={8} /> Riders pay for it:
+
+- **Noise:** the 16 stations in Los Angeles County's highway medians averaged from the high 70s to the high 80s in decibels, like standing close to a passing truck.<Citation index={9} />
+- **Dirty air:** on 17 Los Angeles light rail platforms, those in a freeway median had about 35,100 tiny particles per cubic centimeter of air, against 20,000 on those in a city street. They were louder too, at 83 decibels against 62.<Citation index={8} />
+- **Long walks and lost land:** at Racine station in Chicago, riders walk more than 300 ft just to cross the freeway. The road takes about 1.2 million square feet within a quarter mile that could hold homes and shops.<Citation index={10} />
+
+The noise and air figures come from Los Angeles only. No study was found comparing ridership at these stations with ridership elsewhere, though the noise study's authors warn that lost riders could cancel the savings.<Citation index={9} />
+
+Where a line has no other route, the station needs enclosed waiting areas, sound walls, and short covered walks from both sides. An open concrete canopy isn't enough: it reflects noise back onto the platform.<Citation index={9} />
+
+### Getting to the station
+
+People arrive on foot first, then by bike, bus, drop-off, and park and ride, in that order. [Transit Hub / Station](/patterns/facilities/transit-hub-station/) <IdPill id="FAC-THS-03" /> covers the building and its connections. A path along the tracks follows [Rail-with-Trail Corridor](/patterns/corridors/rail-with-trail-corridor/) <IdPill id="CDR-RWT-04" />.
 
 ## Related patterns
 
 <div class="cw-links">
 
-- [Arterial Transit (BRT/LRT)](/patterns/arterials/arterial-transit/) <IdPill id="ART-ATR-04" /> (the Arterial-scale equivalent transit pattern)
-- [Transit Hub/Station](/patterns/facilities/transit-hub-station/) <IdPill id="FAC-THS-03" /> (the Facility pattern where riders interface with this rail scale)
+- [Arterial Transit (BRT/LRT)](/patterns/arterials/arterial-transit/) <IdPill id="ART-ATR-04" /> (transit in its own lanes, in the street)
+- [Transit Alignment Corridor](/patterns/corridors/transit-alignment-corridor/) <IdPill id="CDR-TAC-06" /> (planning a whole transit line that runs in the street)
+- [Transit Hub / Station](/patterns/facilities/transit-hub-station/) <IdPill id="FAC-THS-03" /> (where riders reach the train)
+- [Railroad Grade Crossing](/patterns/intersections/railroad-grade-crossing/) <IdPill id="INT-RGC-15" /> (existing street-level crossings)
+- [Rail-with-Trail Corridor](/patterns/corridors/rail-with-trail-corridor/) <IdPill id="CDR-RWT-04" /> (a path beside the tracks)
 
 </div>
 
 ## References
 
 1. <span id="ref-1"></span><EvidenceChip tier="legal" /> [FTA, National Transit Database Glossary.](https://www.transit.dot.gov/ntd/national-transit-database-ntd-glossary)
+2. <span id="ref-2"></span><EvidenceChip tier="precedent" /> [Southern California Regional Rail Authority (Metrolink), *Design Criteria Manual* (March 2024), Chapter 7, station spacing, PDF page 56.](https://metrolinktrains.com/globalassets/about/engineering/scrra_design_criteria_manual.pdf)
+3. <span id="ref-3"></span><EvidenceChip tier="precedent" /> [Metropolitan Council, *Regional Transitway Guidelines*, Chapter 3, Table 3-1.](https://metrocouncil.org/Transportation/Publications-And-Resources/Regional-Transitway-Guidelines-Chapter-3-Station-S.aspx)
+4. <span id="ref-4"></span><EvidenceChip tier="evidence" /> [Guerra, E., and Cervero, R., *Urban Densities and Transit: A Multi-Dimensional Perspective* (UC Berkeley Institute of Transportation Studies, 2011).](https://its.berkeley.edu/publications/urban-densities-and-transit-multi-dimensional-perspective) Only the abstract was read.
+5. <span id="ref-5"></span><EvidenceChip tier="legal" /> [49 CFR § 213.347, automotive or railroad crossings at grade.](https://www.law.cornell.edu/cfr/text/49/213.347)
+6. <span id="ref-6"></span><EvidenceChip tier="legal" /> [49 CFR § 213.307, speed limits by class of track.](https://www.law.cornell.edu/cfr/text/49/213.307)
+7. <span id="ref-7"></span><EvidenceChip tier="precedent" /> [Southern California Regional Rail Authority (Metrolink), *Design Criteria Manual* (March 2024), Chapter 7, platforms and crossings, PDF pages 59 and 60.](https://metrolinktrains.com/globalassets/about/engineering/scrra_design_criteria_manual.pdf)
+8. <span id="ref-8"></span><EvidenceChip tier="evidence" /> [D. Houston et al., "The cost of convenience: Air pollution and noise on freeway and arterial light rail station platforms in Los Angeles," *Transportation Research Part D* 49 (2016).](https://www.worldtransitresearch.info/research/6106) Only the abstract was read.
+9. <span id="ref-9"></span><EvidenceChip tier="evidence" /> [A. Schaffer, "Passenger Exposure to Noise at Transit Platforms in Los Angeles" (2012), UCLA policy brief by N. Holmes.](https://www.lewis.ucla.edu/wp-content/uploads/sites/17/2018/09/Cant-Hear-the-Train-Comin_-Passenger-Exposure-to-Noise-at-Los-Angeles-Transit-Platforms.pdf) The brief was read, not the full study.
+10. <span id="ref-10"></span><EvidenceChip tier="evidence" /> [Y. Freemark, "Transit Stations along Highways Expose Riders to Pollution and Limit Development Opportunities," Urban Institute (July 2024), a commentary.](https://www.urban.org/urban-wire/transit-stations-along-highways-expose-riders-pollution-and-limit-development)

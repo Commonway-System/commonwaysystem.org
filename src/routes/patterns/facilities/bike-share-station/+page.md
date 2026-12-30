@@ -1,17 +1,17 @@
 ---
 title: "Bike-Share Station"
-description: "A docking location for a shared-bike program, where users check out and return bikes from a fixed station, either dock-based (physical docking points) or hybrid/dockless with a designated parking zone."
+description: "A fixed place where riders in a shared-bike program pick up and return bikes, usually with docks that hold them."
 patternId: FAC-BSS-09
 status: situational
 date: 2026-08-31
-llms: "A docking location for a shared-bike program, where users check out and return bikes from a fixed station, either dock-based (physical docking points) or hybrid/dockless with a designated parking zone."
+llms: "A fixed place where riders in a shared-bike program pick up and return bikes, usually with docks that hold them. As a target, stations are about 1,000 ft apart at most across the whole area served."
 ---
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-A docking location for a shared-bike program, where users check out and return bikes from a fixed station, either dock-based (physical docking points) or hybrid/dockless with a designated parking zone.
+A fixed place where riders in a shared-bike program pick up and return bikes, usually with docks that hold them.
 
 <PatternViewer image={fm.image} title={fm.title} classification="facility" />
 
@@ -19,24 +19,69 @@ A docking location for a shared-bike program, where users check out and return b
 
 ## Why this pattern exists
 
-A shared-bike system depends on station siting decisions (density, spacing, proximity to transit and destinations) that determine whether the system actually gets used; this pattern exists to document those siting and sizing considerations as their own facility type, separate from the bike parking infrastructure a station physically resembles.<Citation index={1} />
+Shared bikes are useful only when a station is a short walk from where a trip starts and ends. A model built on Paris data found that each extra meter of walking to a station lowered the chance of using it by about 0.2%, more beyond 300 m (984 ft), and estimated that almost 80% of use came from within that distance.<Citation index={1} />
 
 ## Key considerations
 
-- Station spacing and density should reflect the service area’s trip-length expectations; stations too far apart undermine the system’s utility for short trips<Citation index={2} />
-- Proximity to transit stops strengthens first/last-mile connections and should be prioritized in siting
-- Rebalancing access (space for a service vehicle to reach and restock the station) needs to be planned into the site, not assumed
+### Spacing
+
+As a target, stations are about 1,000 ft apart at most, across the whole area served. NACTO puts that at about 28 stations per square mile, and says to change the size of stations, not the spacing, to suit each neighborhood.<Citation index={2} />
+
+A place that can't afford full coverage serves a smaller area well instead of scattering stations. That is the Commonway System's own advice. The evidence here is from dense cities such as Paris and New York.
+
+NACTO also argues that thin coverage in low-income neighborhoods gives the people there a poor service.<Citation index={2} />
+
+### Where it goes
+
+- Near transit stops and visible from them, in an area well served by bike lanes.<Citation index={3} />
+- Where crews and service vehicles can reach it to move bikes and make repairs, on firm, level ground.<Citation index={3} />
+- Clear of hydrants, bus stops and loading docks, with no station plate over a utility cover.<Citation index={3} />
+- Stations are lower than parked cars, and New York approves them as a way to keep the space near crossings open to view.<Citation index={3} />
+
+### Near a corner
+
+[Clear corners](/patterns/elements/curb-extension/) keep parked cars at least 20 ft from a crossing, or 30 ft at 26 to 35 mph. A station may use that space, as New York allows, on these terms:
+
+- The docks are low and protected by posts, and local law allows it.
+- The kiosk and any tall map panel go at the end farthest from the crossing, outside the 20 or 30 ft, so they don't block the view.
+- The station stays at least 3 ft from the crosswalk.
+
+The kiosk rule is the Commonway System's own. No study of the effect on crashes was found.
+
+### Size
+
+| Part | Dimension |
+| --- | --- |
+| Station in a parking lane | Lane 8 ft wide or more; angled docks for narrower lanes<Citation index={3} /> |
+| Room behind the bikes to pull them out | 1 to 3 ft; at least 3 ft toward a raised curb<Citation index={3} /> |
+| Gap to curb cuts | 2 to 3 ft, common practice<Citation index={3} /> |
+| Gap to crosswalks | At least 3 ft, the top of the 2 to 3 ft common practice<Citation index={3} /> |
+| Walking space left on a sidewalk | At least 6 ft; 7 ft where busy (Boston)<Citation index={4} /> |
+
+In the street, wheel stops about 3 ft from the end of a station, used with flexible posts, protect it where cars park alongside.<Citation index={3} />
+
+### Bikes without docks
+
+Dockless bikes belong in marked parking areas, never in the walking space. That is the Commonway System's advice. The spacing evidence above comes from bikes with docks.
+
+### Safety
+
+Comparing cities with and without bike share, the arrival of a program went with a lower risk of cycling injury. Per distance ridden, shared-bike riders were also less likely to crash, fatally or not, than riders on their own bikes.<Citation index={5} /> That is a link, not proof of the cause.
 
 ## Related patterns
 
 <div class="cw-links">
 
-- [Secure Bike Parking / Bike Station](/patterns/facilities/secure-bike-parking-bike-station/) <IdPill id="FAC-SBP-10" /> (a related but distinct higher-security facility type)
-- [Transit Hub/Station](/patterns/facilities/transit-hub-station/) <IdPill id="FAC-THS-03" /> (a common co-location site)
+- [Secure Bike Parking / Bike Station](/patterns/facilities/secure-bike-parking-bike-station/) <IdPill id="FAC-SBP-10" /> (guarded parking for riders' own bikes)
+- [Bike Parking / Rack](/patterns/elements/bike-parking-rack/) <IdPill id="ELM-BPR-40" /> (racks for short stops)
+- [Transit Hub / Station](/patterns/facilities/transit-hub-station/) <IdPill id="FAC-THS-03" /> (a common place for a station)
 
 </div>
 
 ## References
 
-1. <span id="ref-1"></span><EvidenceChip tier="precedent" /> [NACTO, *Bike Share Station Siting Guide*. Station placement principles.](https://nacto.org/publication/bike-share-station-siting-guide/)
-2. <span id="ref-2"></span><EvidenceChip tier="evidence" /> [NACTO, "Walkable Station Spacing is Key to Successful, Equitable Bike Share." Approximately 28 stations per square mile, a station every 1,000 ft.](https://nacto.org/publication/walkable-station-spacing-is-key-to-successful-equitable-bike-share/)
+1. <span id="ref-1"></span><EvidenceChip tier="evidence" /> [Ashish Kabra, Elena Belavina and Karan Girotra, "Bike-Share Systems: Accessibility and Availability," *Management Science* 66 (2020).](https://econpapers.repec.org/RePEc:inm:ormnsc:v:66:y:2020:i:9:p:3803-3824) Only the abstract was read.
+2. <span id="ref-2"></span><EvidenceChip tier="precedent" /> [NACTO, *Walkable Station Spacing is Key to Successful, Equitable Bike Share* (2015), copy hosted by Little Rock, Arkansas.](https://www.littlerock.gov/media/6921/nacto_walkable-station-spacing.pdf)
+3. <span id="ref-3"></span><EvidenceChip tier="precedent" /> [NACTO, *Bike Share Station Siting Guide*, copy hosted by Little Rock, Arkansas.](https://www.littlerock.gov/media/2440/nacto-bike-share-siting-guide_final.pdf)
+4. <span id="ref-4"></span><EvidenceChip tier="precedent" /> [City of Boston, *Bike Parking Guidelines*, Version 2.1 (2022), bikeshare station clearances.](https://www.boston.gov/sites/default/files/file/2022/02/Bike%20Parking%20Guidelines_v2.1_0.pdf)
+5. <span id="ref-5"></span><EvidenceChip tier="evidence" /> [Elliot Fishman and Paul Schepers, "Global bike share: What the data tells us about road safety," *Journal of Safety Research* 56 (2016): 41-45.](https://doi.org/10.1016/j.jsr.2015.11.007) Only the abstract was read.

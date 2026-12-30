@@ -55,7 +55,7 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 - Don't commit or push until Kevin asks. He often answers "Not yet" and keeps adding work; keep it uncommitted and add each piece to the same day's changelog entry.
 - Verify UI changes in a real browser (light, dark, a narrow width) before calling them done; `check` won't catch visual problems.
 - Verify a claim (a spec's, a spoken one, or your own memory) against the current files or sources before acting on it.
-- Links: report 403s, timeouts and dead links as findings; never swap a link silently. Curl 403s from NACTO, AASHTO, SWOV and highways.dot.gov are bot walls; confirm in the Browser pane, or for NACTO in Kevin's Chrome (Claude in Chrome), where its pages opened with no check on 2026.12.26. Never get past a bot check.
+- Links: report 403s, timeouts and dead links as findings; never swap a link silently. Curl 403s from NACTO, AASHTO, SWOV and highways.dot.gov are bot walls; confirm in the Browser pane, or for NACTO in Kevin's Chrome (Claude in Chrome), where its pages opened with no check on 2026.12.26 but showed one on 2026.12.29. Never get past a bot check.
 - Fix genuine bugs and contrast failures directly; flag content and design judgment calls to Kevin.
 - After drafting content from any written instructions, re-read the rendered page for sentences addressed to Claude rather than to a reader (leaked meta-notes).
 - Work now arrives as direct requests or through `/guide-page`, not as tickets from a separate chat. Past ticket lessons are in `docs/engineering/history.md`.
@@ -74,11 +74,11 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Next task (set by Kevin 2026.12.29): fix the wrong or outdated facts on live pattern pages.** The checklist, with steps, page paths and line numbers, is `docs/review/patterns/live-page-problems.md`. Background and what comes after: `docs/engineering/pattern-research.md`.
+**Pattern pages outside the Collectors:** all 105 match the locked decisions (rewritten 2026.12.29). The Retrofit and Collector pages that conflicted with a decision are fixed too. Kevin answered all 25 open questions on 2026.12.29 (`docs/review/patterns/rewrites/questions-for-kevin.md`). Waiting: his new Yield Street picture (`docs/review/patterns/yield-street-picture.md`).
 
-**Collector build-out, also waiting:** four Collector patterns are researched and waiting to be built, **starting with Collector Transit** (Downtown Thoroughfare is done). Read `docs/engineering/collector-buildout.md` first, from "Collector Transit: start here": status, steps, open decisions, what worked last time, viewer gaps, and corrections waiting on live pages. The research is in `docs/review/collectors/`.
+**Collector build-out, waiting:** four Collector patterns are researched and waiting to be built, **starting with Collector Transit** (Downtown Thoroughfare is done). Read `docs/engineering/collector-buildout.md` first, from "Collector Transit: start here": status, steps, open decisions, what worked last time, viewer gaps, and corrections waiting on live pages. The research is in `docs/review/collectors/`.
 
-**The other 105 patterns are researched too** (2026.12.29), and all 161 decisions are locked; most of their pages still need rewriting to match. Read `docs/engineering/pattern-research.md` first: where the notes are, Kevin's 161 decisions (all locked), the live page fixes, and next steps. Before working on any of these pattern pages, read its notes in `docs/review/patterns/notes/<PATTERN-ID>.md`, and recheck a figure at its source before publishing it.
+Before editing any rewritten pattern page, read `docs/engineering/pattern-research.md`, the page's notes in `docs/review/patterns/notes/<PATTERN-ID>.md` and its log in `docs/review/patterns/rewrites/`, and recheck a figure at its source before publishing it.
 
 ## The `guide-page` skill
 
@@ -99,7 +99,7 @@ Locked decisions and source rules: `docs/decisions.md` (imported above). Open it
 - `website-audit.md`: the specification.website audit, headers and CSP, no cookies or consent banner, head metadata, endpoints, robots policy, 404, performance, schemamap/OKF/AI catalog, Cloudflare settings.
 - `google-analytics-rollback.md`: how to switch back from Umami to Google Analytics and the cookie banner (removed 2026.12.06), if Kevin ever asks.
 - `collector-buildout.md`: the handoff for the remaining Collector guidance tables and Pattern viewers (remove when done).
-- `pattern-research.md`: the handoff for the researched patterns outside the Collectors: files, next steps, what to recheck.
+- `pattern-research.md`: the handoff for the patterns outside the Collectors, researched and rewritten: files, what is left, what to recheck.
 - `known-gaps.md`: deliberately unresolved items; raise them with Kevin rather than deciding.
 - `conventions.md`: working conventions in full.
 - `history.md`: dated session notes and past ticket lessons, including the old Roadmap sync note.

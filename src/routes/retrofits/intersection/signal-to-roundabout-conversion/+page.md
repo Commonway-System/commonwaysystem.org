@@ -25,7 +25,7 @@ A signal manages conflict by separating movements in time; a roundabout manages 
 <div class="cw-links">
 
 - [Roundabout (Single/Multi-Lane)](/patterns/intersections/roundabout/) <IdPill id="INT-RAB-01" />
-- [Turbo-Roundabout](/patterns/intersections/turbo-roundabout/) <IdPill id="INT-TRB-02" /> at the highest-volume Arterial-to-Arterial locations
+- [Turbo-Roundabout](/patterns/intersections/turbo-roundabout/) <IdPill id="INT-TRB-02" /> (where two Arterials meet and more than 25,000 vehicles a day pass through)
 
 </div>
 
@@ -34,14 +34,24 @@ A signal manages conflict by separating movements in time; a roundabout manages 
 
 ## Applicability and thresholds
 
-Applicable at nearly any signalized intersection where right-of-way exists or can be acquired for the roundabout's circular footprint. Volume alone rarely disqualifies a location, since multi-lane and turbo-roundabout designs scale to high-volume conditions, but right-of-way constraints and adjacent property impacts are the most common practical limits.<Citation index={3} />
+Fits most intersections with signals where two Collector or Arterial streets meet. The most common limits are land and the effect on the properties beside it.<Citation index={3} />
+
+One lane is the default. Its planning limit is about 25,000 vehicles a day through the intersection.<Citation index={4} /> Two or more lanes, turbo-roundabouts included, need written reasons, and a crossing on every leg that is raised, has a flashing beacon and has a refuge island. Never add a red light. Above 25,000 vehicles a day where two Arterials meet, start from a [turbo-roundabout](/patterns/intersections/turbo-roundabout/).
+
+These intersections are not converted by default:
+
+- **Transit or rail through the middle.** A line in its own lanes or tracks needs a signal.
+- **A tight downtown corner** on a [Downtown Thoroughfare](/patterns/collectors/downtown-thoroughfare/), where even a mini-roundabout won't fit.
+- **Coordinated signals on a major Arterial,** meaning more than 25,000 vehicles a day. They may stay. On a Collector or smaller Arterial, they should probably become roundabouts.
+
+A signal that stays is rebuilt as a [protected intersection](/patterns/intersections/protected-intersection/). An all-way stop that already works well is also left alone.
 
 </div>
 <div class="cw-fact">
 
 ## Evidence and effectiveness
 
-FHWA reports roundabouts reduce overall crashes by 35 percent, injury crashes by 76 percent, and fatal crashes by 90 to 100 percent compared to the signals or stop signs they replace.<Citation index={1} /> An Insurance Institute for Highway Safety empirical Bayes study of U.S. roundabout conversions found a crash modification factor of 0.801, an approximately 20 percent reduction in crashes overall.<Citation index={2} />
+Across 44 studies, replacing another kind of intersection with a roundabout cut fatal crashes by about 65% and injury crashes by about 40%.<Citation index={5} /> At 24 American intersections, injury crashes fell 76%.<Citation index={6} /> A US study by the Insurance Institute for Highway Safety found about 20% fewer crashes of all kinds.<Citation index={2} /> These results cover stop signs as well as signals, so a signal's own result may differ. The Federal Highway Administration lists roundabouts as a proven safety countermeasure.<Citation index={1} />
 
 </div>
 <div class="cw-fact">
@@ -71,3 +81,6 @@ None currently cataloged.
 1. <span id="ref-1"></span><EvidenceChip tier="evidence" /> [Federal Highway Administration, "Roundabouts," Intersection Safety.](https://highways.dot.gov/safety/proven-safety-countermeasures/roundabouts)
 2. <span id="ref-2"></span><EvidenceChip tier="evidence" /> [Persaud, B. et al., "Safety Effect of Roundabout Conversions in the United States: Empirical Bayes Observational Before-After Study," Insurance Institute for Highway Safety, 2001.](https://journals.sagepub.com/doi/abs/10.3141/1751-01)
 3. <span id="ref-3"></span><EvidenceChip tier="legal" /> [Rodegerdts, L. et al., *Roundabouts: An Informational Guide*, 2nd ed., NCHRP Report 672, Transportation Research Board, 2010.](https://nap.nationalacademies.org/catalog/22914/roundabouts-an-informational-guide-second-edition)
+4. <span id="ref-4"></span><EvidenceChip tier="legal" /> [Missouri Department of Transportation, *Engineering Policy Guide*, 905.3, "Transportation Impact Analysis" (the same planning figures, stated as total daily traffic entering from all legs).](https://epg.modot.org/index.php/905.3_Transportation_Impact_Analysis)
+5. <span id="ref-5"></span><EvidenceChip tier="evidence" /> [Elvik, R., "Road safety effects of roundabouts: A meta-analysis" (2017), in the CMF Clearinghouse.](https://cmfclearinghouse.fhwa.dot.gov/study_detail.php?stid=510) Only the abstract was read.
+6. <span id="ref-6"></span><EvidenceChip tier="evidence" /> [Retting, R. et al., "Crash and injury reduction following installation of roundabouts in the United States," *American Journal of Public Health* (2001).](https://www.iihs.org/topics/bibliography/ref/1248) Only the abstract was read.

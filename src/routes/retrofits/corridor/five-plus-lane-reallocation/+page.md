@@ -3,7 +3,7 @@ title: "Five-plus lane reallocation"
 description: "Reduces the through-lane count on a roadway of five or more lanes, applying road diet principles at a larger scale than the standard four-to-three conversion."
 patternId: RFT-CDR-02
 date: 2026-09-03
-llms: "Reduces the through-lane count on a roadway of five or more lanes, applying road diet principles at a larger scale, adding or widening a center turn lane and requiring more careful traffic analysis than a standard four-to-three conversion."
+llms: "Reduces the through-lane count on a roadway of five or more lanes, applying road diet principles at a larger scale, ending with a raised median and at most two through lanes each way, and requiring more careful traffic analysis than a standard four-to-three conversion."
 ---
 
 <script>
@@ -16,7 +16,9 @@ Reduces the through-lane count on a roadway of five or more lanes, applying road
 
 ## Overview
 
-Wider roadways, five lanes and up, carry enough volume and turning complexity that a straightforward four-to-three conversion doesn't apply directly. This strategy still removes excess through capacity and adds or widens a center turn lane, but requires more careful traffic analysis and often a phased approach, since five-lane-and-larger corridors typically carry higher volumes and more conflicting turning movements than the classic road diet case.
+Wider roadways, five lanes and up, carry enough volume and turning complexity that a straightforward four-to-three conversion doesn't apply directly. This strategy still removes excess through lanes, but requires more careful traffic analysis and often a phased approach, since five-lane-and-larger corridors typically carry higher volumes and more conflicting turning movements than the classic road diet case.
+
+**On an Arterial, a center turn lane is only a step along the way.** The finished street has a raised median, with one through lane each way as the normal street and two each way as the most. Any lane beyond that is for transit.
 
 <RelatedMedia id={fm.patternId} />
 
