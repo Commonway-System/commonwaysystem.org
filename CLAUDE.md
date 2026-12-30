@@ -21,7 +21,7 @@ pnpm run preview    # serve build/ locally to sanity-check the static output
 pnpm run check      # svelte-kit sync && svelte-check --tsconfig ./tsconfig.json
 pnpm run thumbs     # make the small copies (160px and 480px WebP) of any new or changed content image, then COMMIT them
 node scripts/qa/netlify-like.mjs build 5180          # serve the BUILT site like Netlify, on 127.0.0.1 only (applies static/_headers incl. CSP, gzip, 404.html); also preview_start "commonway-build"
-node scripts/qa/clicks.mjs                           # click-through of the built site on :5180 (search, directory, media filters, Pattern viewer, Back); PASS/FAIL per check
+node scripts/qa/clicks.mjs                           # click-through of the built site on :5180 (search, directory, media filters, Pattern viewer, Back); PASS/FAIL per check. Not finished after 110 seconds in one go (2026.12.30): run its groups side by side (`clicks.mjs search`, `dialog`, `agencies`, `media`, `viewer`, `nav`)
 node scripts/qa/qa.mjs http://localhost:5180 / /about/   # axe + console warnings (CSP, hydration) in light/dark at 1280 and 375; see the file header for --modes/--storage/--setup
 node scripts/qa/viewer-shots.mjs --out=<scratch dir> --pages=col,colplan   # Pattern viewer screenshots per drawing style, theme and width (dev server by default; --base for the built site); see the file header
 python3 scripts/qa/check-headers.py                  # after a build: flags any header two _headers rules both set (Netlify merges them into invalid values)
@@ -31,6 +31,7 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 - **No test suite, no lint.** `pnpm run check` is the only automated check; it passes with zero errors and zero warnings as of 2026.11.10, so any error is new. It doesn't catch visual regressions or broken internal links: run a real `pnpm run build` (adapter-static `strict: true` fails on any dead `#id` or route) after adding cross-linked pages.
 - **To verify without publishing,** run the build's steps without the version stamp, so `package.json` stays clean: `pnpm exec vite build && node scripts/generate-text-pages.mjs && node scripts/generate-agent-files.mjs && node scripts/build-search-index.mjs && node scripts/make-thumbs.mjs --check`. Use the real `pnpm run build` only on the day of a push. **Never run `pnpm run check` and `pnpm run build` at the same time:** after the version stamp both reinstall packages, collide, and the build fails (2026.12.30; `pnpm install` fixes it).
 - **Passing checks are not proof for interactive pages.** Check, build and axe all passed on 2026.11.10 with the search page stuck in an endless URL loop. After a dependency upgrade or any change to navigation or URL-synced state, run `clicks.mjs` as well.
+- **`qa.mjs` and `clicks.mjs` may not exit after printing their totals** ("axe violations: N", "N failing"): run them in the background, wait for that line in the log, then stop the process. A log without the line is an unfinished run, not a pass.
 - `qa.mjs` borrows puppeteer-core and axe-core from `/Users/kevinyoung/Documents/pro-how-com/scripts/qa/node_modules` and runs light and dark at 1280 and 375 by default. Lighthouse recipe and caveats: `docs/engineering/accessibility.md`.
 - `pnpm run build` stops the dev server; `preview_start` again before browser checks. The shell is zsh: quote separators (`echo "---"`), no `timeout`, unmatched globs abort the command.
 - **Images:** any time an image is added or replaced (`static/patterns/`, `static/media-assets/`, `static/photos/`, `static/diagrams/`, or a local `image:` in frontmatter), run `pnpm run thumbs` and commit the `thumbs/` files in the same session. Details: `docs/engineering/search-and-text-pages.md`.
@@ -74,7 +75,7 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, end of 2026.12.30:** published up to commit `f1d4581` (v2026.12.30). Local `main` is ahead of `origin/main` with the finished street drawings, **not pushed**; the 17 intersection drawings and last two guidance tables come after them, committed too. No other branch or worktree is waiting.
+**Status, end of 2026.12.30:** published up to commit `f1d4581` (v2026.12.30). Local `main` is ahead of `origin/main` with finished work, all committed and **not pushed**: the street drawings, the 17 intersection drawings, the last two guidance tables, and a turbo-roundabout fix and Driveway / Curb Cut redraw after Kevin's review (`39a8c5d`). `git log origin/main..HEAD` lists it. No other branch or worktree is waiting, and no question to Kevin is open on this work.
 
 **When Kevin says publish:** those commits' changelog lines sit in the 2026.12.30 entry of `releases.ts`, which is already partly live. If the push is on a later day, move only the unpublished lines (`git diff f1d4581 -- src/lib/data/releases.ts`) to a new entry with that day's date.
 

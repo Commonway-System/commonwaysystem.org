@@ -10,6 +10,8 @@ Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "be
 - **Homepage weight:** `diffEntries()` moved to `src/lib/viewer/diff.ts`, because through `geometry.ts` the junction code had added 25 KB to the homepage.
 - **Older bug found and fixed:** card grids used `minmax(18rem, 1fr)`, which is wider than a phone at the largest text size. They now use `minmax(min(18rem, 100%), 1fr)`; do the same in any new grid.
 - **What review caught that the builders didn't:** slices that left out the bike path a walker crosses, trees standing in a continuous sidewalk, a "2 ft parking lane", a green ring on red Dutch roundabouts, and versions drawn for sources that don't cover the pattern.
+- **What Kevin caught that review didn't (commit `39a8c5d`):** stray shapes on the turbo-roundabout's splitter islands, and a Driveway / Curb Cut drawing he couldn't make sense of, because it stopped at the property line and never showed the driveway, lot or shop. Look at each finished drawing as a first-time reader: can you tell what the thing is and where it leads?
+- **Not checked on the intersection drawings:** a screen reader, a full keyboard walk, and Simplified view. On phones, Driveway / Curb Cut's "Sidewalk carries on" label can sit far from its spot, joined by a long line.
 
 ## Pattern viewer build-out, finished 2026.12.30
 
