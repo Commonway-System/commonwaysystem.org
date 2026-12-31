@@ -9,12 +9,13 @@ llms: "A raised island between a bike lane and the travel lane at a transit stop
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-tbi-41'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A raised island between a bike lane and the travel lane at a transit stop, so buses stop without crossing the bike lane and riders cross it at marked crossings. People biking yield to them.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

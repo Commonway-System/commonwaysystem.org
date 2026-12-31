@@ -48,6 +48,8 @@
     oncut?: (id: string) => void
     /** Offer the top-down slice toggle (cross-section view). */
     sliceOption?: boolean
+    /** The view has sizes, so the Dimensions and unit choices do something. */
+    measured?: boolean
   }
 
   const {
@@ -79,6 +81,7 @@
     cut,
     oncut,
     sliceOption = false,
+    measured = true,
   }: Props = $props()
 
   const all = $derived([...ladder, ...references])
@@ -304,7 +307,7 @@
       <input type="checkbox" checked={annotations.labels} onchange={e => onannotation('labels', e.currentTarget.checked)} />
       <span>Labels</span>
     </label>
-    <label class="pvc__check">
+    <label class="pvc__check" style:display={measured ? undefined : 'none'}>
       <input type="checkbox" checked={annotations.dimensions} onchange={e => onannotation('dimensions', e.currentTarget.checked)} />
       <span>Dimensions</span>
     </label>
@@ -320,7 +323,7 @@
         <span>Highlight changes</span>
       </label>
     {/if}
-    <span class="pvc__units" role="radiogroup" aria-label="Units">
+    <span class="pvc__units" role="radiogroup" aria-label="Units" style:display={measured ? undefined : 'none'}>
       <label class="pvc__unit">
         <input type="radio" name="{idPrefix}-units" value="ft" checked={units === 'ft'} onchange={() => onunits('ft')} />
         <span>ft</span>

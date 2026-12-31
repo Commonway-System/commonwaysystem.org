@@ -9,12 +9,13 @@ llms: "The soil space under and around a street tree in a sidewalk, either a pit
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-tpt-29'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 The soil space under and around a street tree in a sidewalk, either a pit for one tree or a trench shared by several.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

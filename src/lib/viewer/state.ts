@@ -231,5 +231,9 @@ export function entryForView(entry: ConfigEntry | undefined, kind: ViewKind): Co
     return { ...entry, config: entry.profile }
   if (kind === 'cutaway')
     return { ...entry, config: entry.cutaway }
+  if (kind === 'site-close')
+    return { ...entry, config: entry.close }
+  if (kind === 'faces')
+    return { ...entry, config: entry.faces }
   return entry
 }

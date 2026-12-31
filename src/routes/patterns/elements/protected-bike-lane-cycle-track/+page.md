@@ -9,12 +9,13 @@ llms: "A bike lane kept apart from moving cars and trucks by a solid divider, su
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-pbl-37'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A bike lane kept apart from moving cars and trucks by a solid divider, such as a raised lane, a curb or a concrete barrier, not by paint alone.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

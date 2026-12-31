@@ -5,7 +5,9 @@ import type { P, SiteArea, SiteConfig, SiteThing } from './types'
 import { formatLength } from '../state'
 import { routeLength } from './compile'
 import { walkText } from './labels'
-import { boundsOf, planRow, pointsOf, shapeOf } from './plan'
+import { formatInches } from '../junction/inches'
+import { planRamp } from './corners'
+import { boundsOf, planFilter, planRow, pointsOf, shapeOf } from './plan'
 
 interface Item { /** What it is matched by. */ key: string, marks: string[], label: string, moved?: string, /** What it is measured by: a size, a count. */ size?: string, spot: string, order: number }
 
@@ -22,12 +24,32 @@ const at = (p: P) => p.map(round).join()
 /** Rows and things that share a label in one version are told as one: "Parking: 36 to 46 spaces". */
 const shared = (...lists: ({ label?: string }[] | undefined)[]) => new Set(lists.flatMap(l => (l ?? []).map(x => x.label).filter((x, i, a): x is string => !!x && a.indexOf(x) !== i)))
 
-function items(cfg: SiteConfig, units: Units, together: Set<string>): Map<string, Item> {
+function items(cfg: SiteConfig, units: Units, together: Set<string>, painted: boolean): Map<string, Item> {
   const out = new Map<string, Item>()
   const put = (i: Omit<Item, 'key' | 'marks'> & { mark: string }, key = i.mark) => out.set(key, { ...i, key, marks: [i.mark] })
   for (const a of cfg.areas ?? []) {
     if (a.label)
       put({ mark: `area:${a.id}`, label: a.label, moved: a.moved, size: sizeOf(a, units), spot: at(boundsOf(shapeOf(a)).slice(0, 2) as P), order: a.type === 'building' ? 0 : 1 })
+  }
+  for (const c of cfg.corners ?? []) {
+    if (c.label)
+      put({ mark: `corner:${c.id}`, label: c.label, moved: c.moved, spot: at(c.at), order: 1 })
+    if (c.measure || c.label)
+      put({ mark: `corner:${c.id}`, label: 'Corner radius', size: formatLength(c.radius, units), spot: '', order: 1 }, `radius:${c.id}`)
+    if (c.apron?.label)
+      put({ mark: `apron:${c.id}`, label: c.apron.label, spot: '', order: 1 })
+  }
+  for (const r of cfg.ramps ?? []) {
+    if (!r.label)
+      continue
+    const key = `ramp:${together.has(r.label) ? r.label : r.id}`
+    const q = out.get(key)
+    if (q && together.has(r.label)) {
+      q.marks.push(`ramp:${r.id}`)
+      q.size = `${Number.parseInt(q.size!) + 1}`
+      continue
+    }
+    put({ mark: `ramp:${r.id}`, label: r.label, moved: r.moved, size: together.has(r.label) ? '1' : `${Math.round(planRamp(r).slope * 10) / 10}% slope`, spot: `${at(r.at)}${r.up}`, order: 2 }, key)
   }
   for (const r of cfg.rows ?? []) {
     if (r.label) {
@@ -56,10 +78,16 @@ function items(cfg: SiteConfig, units: Units, together: Set<string>): Map<string
       put({ mark: `thing:${t.id}`, label: t.label, moved: t.moved, size: size ?? '1', spot: pointsOf(t).map(at).join(';'), order: 4 }, key)
     }
   }
+  for (const f of cfg.filters ?? []) {
+    if (f.label)
+      put({ mark: `filter:${f.id}`, label: f.label, moved: f.moved, size: `${f.count}`, spot: at(f.from), order: 3 })
+    if (f.label || f.measure)
+      put({ mark: `filter:${f.id}`, label: f.measure || 'Clear gap', size: formatLength(round(planFilter(f).gap), units), spot: '', order: 3 }, `gap:${f.id}`)
+  }
   for (const s of cfg.streets ?? []) {
     for (const f of s.features ?? []) {
       if (f.label)
-        put({ mark: `feature:${s.id}.${f.id}`, label: f.label, size: f.length ? formatLength(f.length, units) : undefined, spot: '', order: 3 })
+        put({ mark: `feature:${s.id}.${f.id}`, label: f.label, size: [f.length && formatLength(f.length, units), painted && (f.marking?.style === 'lines' ? 'two lines' : 'bars')].filter(Boolean).join(' of ') || undefined, spot: '', order: 3 })
     }
     for (const q of s.segments) {
       if (q.label && q.width > 0.05)
@@ -78,8 +106,10 @@ export function diffSites(current: SiteConfig, previous: SiteConfig, units: Unit
     else
       lines.push({ kind, text, marks, order })
   }
-  const together = shared(current.rows, previous.rows, current.things, previous.things)
-  const [now, was] = [items(current, units, together), items(previous, units, together)]
+  const together = shared(current.rows, previous.rows, current.ramps, previous.ramps, current.things, previous.things)
+  /** Whether how crosswalks are painted is part of the story. */
+  const painted = [current, previous].some(c => c.streets?.some(s => s.features?.some(f => f.marking)))
+  const [now, was] = [items(current, units, together, painted), items(previous, units, together, painted)]
   /** How many places a new row brings is worth saying; a new thing's size or number is not. */
   const tail = (i: Item) => i.size && i.key.startsWith('row:') ? `, ${i.size}` : ''
   for (const i of now.values()) {
@@ -110,7 +140,7 @@ export function diffSites(current: SiteConfig, previous: SiteConfig, units: Unit
   }
   for (const s of current.spans ?? []) {
     const q = previous.spans?.find(x => x.id === s.id)
-    const [a, b] = [q, s].map(x => x && formatLength(round(Math.hypot(x.to[0] - x.from[0], x.to[1] - x.from[1])), units))
+    const [a, b] = [q, s].map(x => x && (x.inches ? formatInches(Math.hypot(x.to[0] - x.from[0], x.to[1] - x.from[1]), units) : formatLength(round(Math.hypot(x.to[0] - x.from[0], x.to[1] - x.from[1])), units)))
     if (s.label && a && b && a !== b)
       put(4.5, 'changed', `${s.label}: ${fromTo(a, b)}`, `span:${s.id}`)
   }

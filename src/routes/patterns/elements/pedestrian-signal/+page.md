@@ -8,12 +8,13 @@ llms: "The walking figure, raised hand and countdown that tell people when to cr
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-pds-15'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 The walking figure, raised hand and countdown that tell people when to cross at a signal, with sound and vibration for people who can't see them.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

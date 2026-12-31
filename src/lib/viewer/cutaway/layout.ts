@@ -7,7 +7,7 @@ import { spread } from '../geometry'
 import { layoutAnnotations } from '../section-layout'
 import type { AnnotationLayout, LayoutColumn } from '../section-layout'
 import type { Change, Segment, Units } from '../types'
-import { ceilingAt, floorAt, formatHeight, formatSpan, linerSpan, SLAB } from './compile'
+import { bedsOf, ceilingAt, channelFloor, floorAt, formatHeight, formatSpan, formatVolume, heightAt, isPanel, linerSpan, signalOf, SLAB, slopeOf, slopeText, volumeOf } from './compile'
 import type { CutawayGeometry, Extent } from './compile'
 
 /** What a scene is drawn through: feet to pixels, and the part of the place that shows. */
@@ -57,6 +57,8 @@ export interface CutawayLayout {
 
 /** The most px a foot may take, as in the cross-section, so a 25 ft cut isn't gigantic. */
 const WIDEST_SCALE = 24
+/** A piece of a curb or a ramp, under 25 ft across, may grow to twice that: its heights are inches. */
+const widestScale = (width: number) => width >= 25 ? WIDEST_SCALE : Math.min(2 * WIDEST_SCALE, (25 * WIDEST_SCALE) / width)
 const SHORT: Record<string, string> = { 'road': 'Lane', 'parking': 'Parking', 'bike-lane': 'Bike lane', 'walk': 'Walk', 'platform': 'Platform', 'deck': 'Deck', 'planting': 'Planting', 'grass': 'Grass', 'track': 'Track', 'floor': 'Floor' }
 
 interface Options {
@@ -72,7 +74,7 @@ interface Options {
 }
 
 export function layoutCutaway(o: Options): CutawayLayout {
-  const byWidth = Math.min(WIDEST_SCALE, (o.w - (o.w < 480 ? 12 : 20)) / Math.max(o.g.width, 1))
+  const byWidth = Math.min(widestScale(o.g.width), (o.w - (o.w < 480 ? 12 : 20)) / Math.max(o.g.width, 1))
   if (o.availH === null)
     return roomy(o, byWidth)
   // Full view: as big as fits the height.
@@ -132,6 +134,8 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
   // ---- The inset: in the sky, over the place where the least stands, with
   // its own measurements written on either side of the circle.
   const d = g.config.detail
+  /** The circle's middle in the ground it shows: the drawing's own, or another cut's. */
+  const c = d?.cut ?? d
   const r = narrow ? Math.min(60, w * 0.17) : Math.max(72, Math.min(100, w * 0.125))
   const insetFont = narrow ? 10.5 : 12
   const sideWords = (d && o.dimensions ? [...(d.heights ?? []).map((h, i) => ({ i, span: false, x: h.x, z: (h.from + h.to) / 2, value: formatHeight(Math.abs(h.to - h.from), units), label: o.labels ? h.label : undefined })), ...(d.spans ?? []).map((s, i) => ({ i, span: true, x: (s.from + s.to) / 2, z: s.z, value: formatSpan(Math.abs(s.to - s.from), units), label: o.labels ? s.label : undefined }))] : []).map((q) => {
@@ -141,7 +145,7 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
   })
   // Left and right by where they are measured, evened out so neither side is crowded.
   sideWords.sort((a, b) => a.x - b.x || b.z - a.z)
-  const cutAt = d ? sideWords.filter(q => q.x < d.x - 1e-6).length : 0
+  const cutAt = c ? sideWords.filter(q => q.x < c.x - 1e-6).length : 0
   const nLeft = sideWords.length > 1 ? Math.max(1, Math.min(sideWords.length - 1, cutAt)) : cutAt
   const sides = { l: sideWords.slice(0, nLeft), r: sideWords.slice(nLeft) }
   const caption = d && o.labels ? wrap(d.label ?? 'Closer look', 2 * r + 40, insetFont, 700, measure, 2) : []
@@ -166,7 +170,7 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
   const need = Math.max(zTop * S + sky, insetTop)
   const y0 = need + spare
   const Y = (z: number) => y0 - z * S
-  const cutBottom = Y(g.lowest) + cutH
+  const cutBottom = Y(g.deepest) + cutH
   const view: View = { X, Y, S, left: 0, right: w, cutBottom }
   const ay = cutBottom
   const H = ay + annH
@@ -183,7 +187,7 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
     const cy = y0 - place.up
     const k = r / d.radius
     const { cx } = place
-    const [IX, IY] = [(ft: number) => cx + (ft - d.x) * k, (z: number) => cy - (z - d.z) * k]
+    const [IX, IY] = [(ft: number) => cx + (ft - c!.x) * k, (z: number) => cy - (z - c!.z) * k]
     const [sx, sy, sr] = [X(d.x), Y(d.z), Math.max(d.radius * S, 7)]
     inset = { X: IX, Y: IY, S: k, left: cx - r - 1, right: cx + r + 1, cutBottom: cy + r + 24, cx, cy, r, sx, sy, sr, join: tangents(sx, sy, sr, cx, cy, r) }
     hard.push({ x0: cx - r - 3, x1: cx + r + 3, y0: cy - r - 3 - caption.length * (insetFont + 3), y1: cy + r + 3 })
@@ -225,7 +229,17 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
     ...g.buildings.map(b => ({ b: { x0: X(b.x0), x1: X(b.x1), y0: Y(b.top), y1: Y(b.z) }, k: 0.15 })),
     ...g.buildings.flatMap(b => b.levels.map(l => ({ b: { x0: X(b.x0), x1: X(b.x1), y0: Y(floorAt(b, l, b.x0)) - 1, y1: Y(floorAt(b, l, b.x0)) + SLAB * S }, k: 0.8 }))),
   ]
+  // A sign's panel and a signal's housing are what the drawing is about.
+  for (const t of g.things) {
+    if (t.t.type === 'signal' || (t.t.type === 'sign' && isPanel(t.t))) {
+      const high = t.t.type === 'signal' ? signalOf(t.t).high - signalOf(t.t).low : t.t.size ?? 2.5
+      const at = t.t.type === 'signal' ? t.x + (t.t.facing === 'left' ? -1 : 1) * signalOf(t.t).arm : t.x
+      const low = t.z + (t.t.type === 'signal' ? signalOf(t.t).low : t.t.mount ?? 7)
+      soft.push({ b: { x0: X(at - high / 2), x1: X(at + high / 2), y0: Y(low + high), y1: Y(low) }, k: 5 })
+    }
+  }
   // Names on the soil itself read badly; the sky is better.
+  const beds = bedsOf(g.pieces)
   for (const p of g.pieces)
     soft.push({ b: { x0: X(p.x0), x1: X(p.x1), y0: Y(p.g.z) - 2, y1: cutBottom }, k: 0.9 })
   if (inset)
@@ -242,8 +256,18 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
       if (kind === 'ground') {
         const p = g.pieces.find(q => q.g.id === id)
         if (p) {
-          strips.push({ x0: X(p.x0) + 1, x1: X(p.x1) - 1, y0: Y(p.g.z) - 3, y1: cutBottom - 3 })
+          strips.push({ x0: X(p.x0) + 1, x1: X(p.x1) - 1, y0: Y(Math.max(p.g.z, p.g.zEnd ?? p.g.z) + (p.g.hump?.height ?? 0)) - 3, y1: cutBottom - 3 })
           inGround.push({ n: c.n, x: X((p.x0 + p.x1) / 2) })
+        }
+        continue
+      }
+      if (kind === 'layer') {
+        const q = beds.find(q => q.id === id)
+        if (q) {
+          strips.push({ x0: X(q.x0) + 1, x1: X(q.x1) - 1, y0: Y(q.top) + 1, y1: Y(q.bottom) - 1 })
+          // On the edge away from the names, which start at the other one.
+          badges.push({ n: c.n, x: Math.max(12, X(q.x0) + 4), y: Y((q.top + q.bottom) / 2) })
+          hard.push({ x0: X(q.x0) - 7, x1: X(q.x0) + 15, y0: Y((q.top + q.bottom) / 2) - 10.5, y1: Y((q.top + q.bottom) / 2) + 10.5 })
         }
         continue
       }
@@ -348,6 +372,78 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
     return out
   }
 
+  // ---- Under the ground: each layer's name and depth beside or inside it,
+  // then the pipe, the liner and the water. They have the soil to themselves.
+  const below: { id: string, texts: Words['lines'][], x0: number, x1: number, y: number, tall: number, to?: readonly [number, number] }[] = []
+  for (const q of beds) {
+    if (!q.l.label || !(o.labels || o.dimensions))
+      continue
+    const depth = formatHeight(q.l.depth, units)
+    const [x0, x1, y0, y1] = [X(q.x0), X(q.x1), Y(q.top), Y(q.bottom)]
+    below.push({ id: `layer-${q.id}`, texts: o.dimensions ? says(q.l.label, depth) : [[{ text: q.l.label, num: false }]], x0, x1, y: (y0 + y1) / 2, tall: y1 - y0 })
+    if (o.dimensions && y1 - y0 > 7) {
+      const x = x1 - Math.min(9, (x1 - x0) * 0.12)
+      lines.push({ d: `M ${x} ${y0} V ${y1}`, cls: 'dim cw-dim' }, { d: `${hTick(x, y0)} ${hTick(x, y1)}`, cls: 'dim dim--tick cw-dim' })
+      soft.push({ b: { x0: x - 3, x1: x + 3, y0, y1 }, k: 5 })
+    }
+  }
+  for (const p of g.pieces) {
+    const { pipe, water, linerLabel, liner } = p.g
+    const deep = beds.filter(q => q.piece === p.g.id)
+    const [x0, x1] = deep.length ? [X(deep[0].x0), X(deep[0].x1)] : [X(p.x0), X(p.x1)]
+    if (pipe && deep.length) {
+      const [cx, cy, r] = [X(p.x0 + (pipe.x ?? p.g.width / 2)), Y(deep.at(-1)!.bottom + (pipe.up ?? 0.15) + pipe.size / 2), Math.max((pipe.size / 2) * S, 3)]
+      hard.push({ x0: cx - r - 2, x1: cx + r + 2, y0: cy - r - 2, y1: cy + r + 2 })
+      if (pipe.label && (o.labels || o.dimensions))
+        below.push({ id: `pipe-${p.g.id}`, texts: o.dimensions ? says(pipe.label, formatHeight(pipe.size, units)) : [[{ text: pipe.label, num: false }]], x0: cx - r, x1: cx + r, y: cy, tall: 0, to: [cx, cy] })
+    }
+    if (water?.label && (o.labels || o.dimensions)) {
+      const y = Y(p.base + water.depth)
+      below.push({ id: `water-${p.g.id}`, texts: o.dimensions ? says(water.label, formatHeight(water.depth, units)) : [[{ text: water.label, num: false }]], x0: X(p.x0), x1: X(p.x1), y: Y(p.base + water.depth / 2), tall: 0, to: [X((p.x0 + p.x1) / 2), (y + Y(p.base)) / 2] })
+    }
+    if (liner && linerLabel && o.labels && deep.length)
+      below.push({ id: `liner-${p.g.id}`, texts: [[{ text: linerLabel, num: false }]], x0, x1, y: Y(deep.at(-1)!.bottom + 0.25), tall: 0, to: [x1 - 2, Y(deep.at(-1)!.bottom + 0.3)] })
+  }
+  for (const v of g.config.volumes ?? []) {
+    const q = beds.find(k => k.id === v.of[0])
+    if (q && o.dimensions)
+      below.push({ id: `volume-${v.id}`, texts: says(v.label ?? 'Soil', formatVolume(volumeOf(beds, v), units)), x0: X(q.x0), x1: X(q.x1), y: Y((q.top + q.bottom) / 2), tall: Y(q.bottom) - Y(q.top) })
+  }
+  for (const q of below) {
+    const mid = (q.x0 + q.x1) / 2
+    const spots: Spot[] = []
+    // Inside it where it is thick enough, else out to one side at its own height.
+    for (const k of q.to ? [] : [0, -0.25, 0.25, -0.4, 0.4]) {
+      for (const f of [0.5, 0.3, 0.7])
+        spots.push({ x: q.x0 + (q.x1 - q.x0) * f, y: q.y + k * q.tall, at: 0.5, c: Math.abs(k) * 8 + Math.abs(f - 0.5) * 6 })
+    }
+    for (const dy of [0, -9, 9, -18, 18, -30, 30, -44, 44, -58, 58]) {
+      for (const dx of [12, 30, 56])
+        spots.push({ x: q.x1 + dx, y: q.y + dy, at: 0, c: 4 + Math.abs(dy) * 0.12 + dx * 0.03 }, { x: q.x0 - dx, y: q.y + dy, at: 1, c: 4.5 + Math.abs(dy) * 0.12 + dx * 0.03 })
+    }
+    if (q.to) {
+      for (const dy of [-20, 20, -32, 32, -46, 46])
+        spots.push({ x: mid, y: q.y + dy, at: 0.5, c: 6 + Math.abs(dy) * 0.12 })
+    }
+    else {
+      // Straight under its own column, for a narrow screen where the sides belong to the neighbors.
+      const deep = Math.max(...beds.filter(k => X(k.x0) < mid && X(k.x1) > mid).map(k => Y(k.bottom)), q.y)
+      for (const dy of [14, 30, 46])
+        spots.push({ x: mid, y: deep + dy, at: 0.5, c: 9 + dy * 0.12 })
+    }
+    /** Over or under a neighbor's own layers, a name reads as theirs. */
+    const strange = (b: PxBox) => beds.some(k => (X(k.x0) >= q.x1 - 1 || X(k.x1) <= q.x0 + 1) && (b.x0 + b.x1) / 2 > X(k.x0) && (b.x0 + b.x1) / 2 < X(k.x1)) ? 14 : 0
+    const others = (b: PxBox) => strange(b) + (beds.some(k => X(k.x0) > q.x1 - 1 || X(k.x1) < q.x0 + 1 ? hits(b, { x0: X(k.x0), x1: X(k.x1), y0: Y(k.top), y1: Y(k.bottom) }) : false) ? 30 : 0)
+    // Inside means wholly inside: a name half over the next layer would be read as that one's.
+    const fits = (b: PxBox) => others(b) + (q.to || b.x0 >= q.x1 || b.x1 <= q.x0 ? 0 : b.y0 < q.y - q.tall / 2 - 1 || b.y1 > q.y + q.tall / 2 + 1 || b.x0 < q.x0 || b.x1 > q.x1 ? 60 : 0)
+    const b = put(q.id, q.texts, spots, undefined, fits)
+    if (b && (q.to || b.x0 >= q.x1 || b.x1 <= q.x0 || b.y0 > q.y + q.tall / 2)) {
+      const right = b.x0 >= mid
+      const [tx, ty] = q.to ?? [b.x0 < mid && b.x1 > mid ? mid : right ? q.x1 - 3 : q.x0 + 3, q.y]
+      lines.push({ d: lead(b, tx, ty), cls: 'cw-lead' }, { d: `M ${tx - 2} ${ty} a 2 2 0 1 0 4 0 a 2 2 0 1 0 -4 0`, cls: 'cw-lead cw-lead--end' })
+    }
+  }
+
   if (o.dimensions) {
     const byRank = <T extends { rank?: 1 | 2 }>(list: T[] = []) => [...list].sort((a, b) => (a.rank ?? 2) - (b.rank ?? 2))
     // The lines themselves are drawn always; keep words off all of them first.
@@ -362,6 +458,39 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
       const x = X(h.x)
       lines.push({ d: `M ${x} ${lo} V ${hi}`, cls: 'dim cw-dim' }, { d: `${hTick(x, lo)} ${hTick(x, hi)}`, cls: 'dim dim--tick cw-dim' })
       soft.push({ b: { x0: x - 3, x1: x + 3, y0: hi - 5, y1: lo + 5 }, k: 6 })
+    }
+    // Slopes: an arrow over the surface, pointing downhill.
+    const slopes = byRank(g.config.slopes).flatMap((s) => {
+      const p = g.pieces.find(q => q.g.id === s.on)
+      const steep = p && slopeOf(p.g)
+      if (!p || steep === undefined)
+        return []
+      const ramp = p.g.hump ? p.g.hump.ramp ?? 6 : p.g.channel ? channelFloor(p.g)[0] : p.g.width
+      // Of a table's two ramps, the one with less standing on it.
+      const busy = (a: number, z: number) => solids.reduce((n, q) => n + Math.max(0, Math.min(q.x1, z) - Math.max(q.x0, a)), 0)
+      const far = (!!p.g.hump || !!p.g.channel) && busy(p.x1 - ramp, p.x1) < busy(p.x0, p.x0 + ramp)
+      const at = (k: number) => {
+        const u = far ? p.g.width - ramp * k : ramp * k
+        return [X(p.x0 + u), Y(heightAt(p.g, u)) - 9] as const
+      }
+      const [a, b] = (p.g.zEnd ?? p.g.z + (p.g.channel ? -1 : 1)) > p.g.z ? [at(0.86), at(0.14)] : [at(0.14), at(0.86)]
+      const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
+      const [ux, uy] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
+      const wing = (k: number) => `M ${b[0] - ux * 7 - k * uy * 4.5} ${b[1] - uy * 7 + k * ux * 4.5} L ${b[0]} ${b[1]}`
+      lines.push({ d: `M ${a[0]} ${a[1]} L ${b[0]} ${b[1]} ${wing(1)} ${wing(-1)}`, cls: 'dim cw-dim' })
+      soft.push({ b: { x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), y0: Math.min(a[1], b[1]) - 4, y1: Math.max(a[1], b[1]) + 4 }, k: 6 })
+      return [{ s, steep: slopeText(p.g)!, a, b }]
+    })
+    for (const { s, steep, a, b } of slopes) {
+      const [m, y] = [(a[0] + b[0]) / 2, Math.min(a[1], b[1])]
+      const spots: Spot[] = []
+      for (const up of [0.8, 1.6, 2.4, 3.4]) {
+        for (const x of [m, m - 24, m + 24, m - 50, m + 50])
+          spots.push({ x, y: y - lineH * up - 2, at: 0.5, c: up * 4 + Math.abs(x - m) * 0.08 })
+      }
+      const box = put(`slope-${s.id}`, says(s.label ?? 'Slope', steep), spots)
+      if (box && box.y1 < y - 14)
+        lines.push({ d: lead(box, m, (a[1] + b[1]) / 2), cls: 'cw-lead' })
     }
     for (const s of byRank(g.config.spans)) {
       const [a, b] = [X(Math.min(s.from, s.to)), X(Math.max(s.from, s.to))]
@@ -387,7 +516,7 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
         }
       }
       spots.push({ x, y: hi - lineH, at: 0.5, c: 2 }, { x, y: hi - 1.8 * lineH, at: 0.5, c: 3 }, { x, y: hi - 2.4 * lineH, at: 0.5, c: 4 })
-      const b = put(`height-${h.id}`, says(h.label, formatHeight(Math.abs(h.to - h.from), units)), spots)
+      const b = put(`height-${h.id}`, says(h.label, formatHeight(Math.abs(h.to - h.from), units, h.inches)), spots)
       // Words that ended up away from their line get a leader.
       if (b && (b.y0 > lo + 2 || b.y1 < hi - 2 || b.x0 > x + 14 || b.x1 < x - 14))
         lines.push({ d: lead(b, x, Math.max(hi, Math.min(lo, m))), cls: 'cw-lead' })

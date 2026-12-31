@@ -9,12 +9,13 @@ llms: "A shallow, planted channel with a gentle downhill slope that carries runo
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-bio-19'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A shallow, planted channel with a gentle downhill slope that carries runoff from a street and filters it through plants and soil on the way.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

@@ -13,12 +13,13 @@ llms: "A small round island in the middle of a minor intersection that drivers g
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-ntc-46'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A small round island in the middle of a minor intersection that drivers go around: a raised circle added for slowing, or a mini-roundabout whose center trucks and buses can drive over.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

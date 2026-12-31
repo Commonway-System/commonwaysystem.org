@@ -9,12 +9,13 @@ llms: "A crossing light that stays dark until someone wants to cross, then shows
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-phb-18'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A crossing light that stays dark until someone wants to cross, then shows drivers a red light. Also called a HAWK.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

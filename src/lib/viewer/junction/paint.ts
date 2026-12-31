@@ -188,7 +188,7 @@ export function paintLines(b: Draw, st: Strand, u0: number, u1: number, i0: numb
   }
   // Buffers: white diagonals, every 8 ft.
   st.segs.forEach((s, i) => {
-    if (s.type !== 'buffer' || isRaisedBuffer(s) || (s.items ?? []).some(it => RUN_ITEMS.has(it.type)) || i < i0 || i > i1)
+    if (s.type !== 'buffer' || s.marking === 'none' || isRaisedBuffer(s) || (s.items ?? []).some(it => RUN_ITEMS.has(it.type)) || i < i0 || i > i1)
       return
     for (let u = u0 + 4; u < u1 - 4; u += 8) {
       const x = st.bands(u)[i]

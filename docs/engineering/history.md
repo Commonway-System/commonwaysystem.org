@@ -2,6 +2,17 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## Element drawings, 2026.12.31
+
+- All 46 Elements drawn, which finishes the Pattern viewers. Kevin's answers, the plan and the lessons: `docs/review/patterns/viewer-inputs/elements/BRIEF.md`.
+- **How it ran:** four multiple-choice questions; the first ten, then Kevin looked and asked for raised crosswalks by default; then the other 36 by several agents at once, each with its own files and port. Shared drawing code was built first, in its own step.
+- **Review caught** a car on a crosswalk, people standing outside one, labels pointing at the wrong thing, and hatched stop lines. The three signal pages' street views were redone from the finished junction drawings.
+- **Checks:** `check` clean, test build clean, axe 0 on all 46 pages (light, dark, 1280, 375, as each page opens), click-through 0 failing.
+- **Raised or flat at small signal corners** (Kevin, last request of the day): a switch, raised by default, on Protected Intersection, Traffic Signal and Pedestrian Signal; the bike crossing rises too. Signal and Bicycle Signal (35 mph Arterial) stay flat, and so do Bike Box and Two-Stage Turn Box. Rechecked: `check`, test build, axe 0 on 54 page addresses including both switch settings, click-through 0 failing.
+- **Signs and signals** were checked against the MUTCD 11th Edition of December 2023; Revision 1 (December 2025) was not read.
+- **Not checked:** a screen reader, the largest text size, Safari and Firefox, axe on every other choice.
+- **Known weak spots:** 18 change numbers crowd Bicycle Signal at 375; rigid and bendable posts look alike; the fountain shows no knee room; barriers are plain from above.
+
 ## The last six retrofit drawings, 2026.12.31
 
 - Signal-to-roundabout, Median U-Turn, Restricted Crossing U-Turn, Displaced Left-Turn, Freeway cap and Freeway removal drawn, which finishes the Retrofit Strategies. Kevin's answers and the plan: `docs/review/patterns/viewer-inputs/retrofits-last-six/BRIEF.md`.

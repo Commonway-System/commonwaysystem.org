@@ -14,7 +14,8 @@ import dthData from './col-dth-07'
 // yield space of 6 to 16.5 ft and 6 ft island [19]; MUTCD 4 ft stop line [11].
 // Commonway (docs/decisions.md): 10 ft radius; the `corner` choice of 10 ft
 // setback with the full sidewalk (default), 14 ft with the corner cut back, or
-// 14 ft with a narrower sidewalk (Kevin, 2026.12.30).
+// 14 ft with a narrower sidewalk (Kevin, 2026.12.30); crosswalks raised by
+// default, with a switch to flat ones (Kevin, 2026.12.31).
 //
 // The Baseline street has no bike lane, so one is added as a state example
 // where a separated lane exists: 7 ft with a 3 ft buffer (both typical).
@@ -64,7 +65,7 @@ function junction(street: Segment[], setback: number, radius: number, stopLine: 
 }
 
 /** The cross-section: the W leg at its crosswalk, the island filling the setback. */
-function section(street: Segment[], setback: number, near: Record<string, number> = {}): StreetConfig {
+function section(street: Segment[], setback: number, near: Record<string, number> = {}, raised = false): StreetConfig {
   const segs = street.map(s => near[s.id] === undefined ? s : { ...s, width: near[s.id] })
   const [a, z] = segs.flatMap((s, i) => s.type === 'protected-bike-lane' ? [i] : [])
   const lanes = segs.filter(s => s.type === 'travel-lane')
@@ -73,7 +74,7 @@ function section(street: Segment[], setback: number, near: Record<string, number
     kind: 'street',
     frontage: { left: 'buildings', right: 'buildings' },
     segments: [...segs.slice(0, a + 1), island('isl-l'), ...lanes, island('isl-r'), ...segs.slice(z)].filter(s => s.width > 0).map(({ items, ...s }) => s),
-    features: [{ id: 'xw', type: 'crosswalk', at: 60, length: 10, detectableWarnings: true }],
+    features: [{ id: 'xw', type: raised ? 'raised-crosswalk' : 'crosswalk', at: 60, length: 10, detectableWarnings: true }],
     sections: [{ id: 'crossing', label: 'At the crosswalk', at: 60 }],
     length: 120,
   }
@@ -112,10 +113,13 @@ const county: ConfigEntry = {
 
 const HOW = 'A person crosses the bike lane to a raised corner island, waits for the walk light, which comes every cycle with sound and vibration, crosses two 10 ft lanes, 20 ft, then the far bike lane. Drivers obey the light, with no turn on red. People walking and biking get a head start. People biking yield to walkers, ride behind the island and cross on a green crossing beside the crosswalk.'
 
-function commonway(corner: 'ten' | 'cut' | 'narrow'): ConfigEntry {
+const RAISED = 'The crossings for walking and biking are raised level with the sidewalk, and drivers climb a ramp on each side. That fits streets of 30 mph or less, with two or three lanes and under 9,000 vehicles a day.'
+const FLAT = 'The crossings are flat, at street level, for a street that is too fast, wide or busy for raised ones.'
+
+function commonway(corner: 'ten' | 'cut' | 'narrow', raised: boolean): ConfigEntry {
   const setback = corner === 'ten' ? 10 : 14
   const near = corner === 'narrow' ? NARROW : undefined
-  const sect = section(cwStreet, setback, near)
+  const sect = section(cwStreet, setback, near, raised)
   const cost = corner === 'ten'
     ? `The crossing sits 10 ft back from the car lane. The sidewalk keeps its full 10 ft and 2 ft frontage, so the corner needs 4 ft more land on each side. A turning car gets 10 ft to wait in, shorter than a 15 ft car, so its tail stays in the lane it left.`
     : corner === 'cut'
@@ -123,10 +127,10 @@ function commonway(corner: 'ten' | 'cut' | 'narrow'): ConfigEntry {
       : `The crossing sits 14 ft back from the car lane, about one car length, so a turning car can wait clear of the lane it left. No more land is needed, but at the corner the sidewalk narrows from 10 ft to 5 ft and loses its 2 ft frontage and the 1 ft detectable edge. That is below downtown walking widths, so the Commonway System discourages it.`
   return {
     id: 'commonway',
-    description: `${cost} ${HOW} Corner radius 10 ft, 7 ft bike lanes, ladder crosswalks 10 ft, stop lines 8 ft back. ${across(sect, total(cwStreet))}`,
+    description: `${raised ? RAISED : FLAT} ${cost} ${HOW} Corner radius 10 ft, 7 ft bike lanes, ladder crosswalks 10 ft, stop lines 8 ft back. ${across(sect, total(cwStreet))}`,
     cite: [5, 10],
-    when: { corner },
-    config: junction(cwStreet, setback, 10, 8, near),
+    when: { corner, level: raised ? 'raised' : 'flat' },
+    config: junction(cwStreet, setback, 10, 8, near, { crosswalk: { width: 10, raised } }),
     section: sect,
   }
 }
@@ -139,6 +143,15 @@ const data: ViewerData = {
   ],
   facets: [
     {
+      id: 'level',
+      label: 'Crosswalks',
+      default: 'raised',
+      options: [
+        { id: 'raised', label: 'Raised', advice: 'preferred', note: 'Raised fits streets of 30 mph or less, with two or three lanes and under 9,000 vehicles a day.' },
+        { id: 'flat', label: 'At street level' },
+      ],
+    },
+    {
       id: 'corner',
       label: 'Tight corner',
       default: 'ten',
@@ -150,7 +163,7 @@ const data: ViewerData = {
       why: { href: '#how-far-to-set-it-back', label: 'More on the setback' },
     },
   ],
-  configs: [base, nacto, county, commonway('ten'), commonway('cut'), commonway('narrow')],
+  configs: [base, nacto, county, ...(['ten', 'cut', 'narrow'] as const).flatMap(c => [commonway(c, true), commonway(c, false)])],
 }
 
 export default data

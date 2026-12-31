@@ -59,7 +59,9 @@
   const layoutAt = (width: number, availH: number | null) => g && layoutCutaway({ g, w: width, availH, units, labels: annotations.labels, dimensions: annotations.dimensions, changes, measure })
   const L = $derived(layoutAt(w, expanded ? h : null))
   const art = $derived(g && L ? drawCutaway(makeIds(uid), g, L.view, L.H) : undefined)
-  const close = $derived(g && L?.inset ? drawCutaway(makeIds(`${uid}-d`), g, L.inset, L.H) : undefined)
+  /** What the inset shows: the same cut, or one of its own (`detail.cut`). */
+  const inner = $derived(config?.detail?.cut ? compileCutaway({ kind: 'cutaway', ground: config.detail.cut.ground }) : g)
+  const close = $derived(inner && L?.inset ? drawCutaway(makeIds(`${uid}-d`), inner, L.inset, L.H) : undefined)
   const A = $derived(L?.ann)
 
   const tick = (x: number, y: number) => `M ${x - 3.5} ${y + 3.5} L ${x + 3.5} ${y - 3.5} M ${x} ${y - 5} V ${y + 5}`

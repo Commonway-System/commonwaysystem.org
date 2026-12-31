@@ -9,12 +9,13 @@ llms: "A physical closure at one point on a street that stops through car traffi
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-mfp-44'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A physical closure at one point on a street that stops through car traffic while people walking and biking pass freely. It can be built from posts, planters, a curbed island or a curb extension.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

@@ -8,12 +8,13 @@ llms: "A public water fountain on a street or in a space beside it, offering fre
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-drf-33'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A public water fountain on a street or in a space beside it, offering free drinking water.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

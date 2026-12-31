@@ -9,12 +9,13 @@ llms: "A bike lane marked on the roadway with a painted line and bike symbols, w
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-cbl-34'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A bike lane marked on the roadway with a painted line and bike symbols, with nothing physical between it and traffic.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

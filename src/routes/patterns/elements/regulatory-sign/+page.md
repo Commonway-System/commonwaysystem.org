@@ -8,12 +8,13 @@ llms: "A sign that gives notice of a traffic law or rule, such as a stop sign, a
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-rgs-11'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A sign that gives notice of a traffic law or rule, such as a stop sign, a speed limit or a turn restriction.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

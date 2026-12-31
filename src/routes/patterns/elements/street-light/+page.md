@@ -8,12 +8,13 @@ llms: "A lamp on a tall pole that lights the roadway, intersections and crosswal
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-stl-26'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A lamp on a tall pole that lights the roadway, intersections and crosswalks so people can see and be seen at night.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

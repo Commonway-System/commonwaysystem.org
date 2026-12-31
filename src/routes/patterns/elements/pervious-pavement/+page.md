@@ -8,12 +8,13 @@ llms: "Paving that lets rain drain straight through it into a bed of crushed sto
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-pvp-22'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Paving that lets rain drain straight through it into a bed of crushed stone below, instead of running off.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

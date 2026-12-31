@@ -9,12 +9,13 @@ llms: "A bike lane with a painted strip of extra space between it and moving tra
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-bbl-35'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A bike lane with a painted strip of extra space between it and moving traffic, parked cars, or both.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

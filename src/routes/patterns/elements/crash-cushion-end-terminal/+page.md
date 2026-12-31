@@ -8,12 +8,13 @@ llms: "A device at the end of a traffic barrier, or in front of a fixed object, 
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-cct-24'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A device at the end of a traffic barrier, or in front of a fixed object, that slows a vehicle gradually instead of stopping it all at once.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

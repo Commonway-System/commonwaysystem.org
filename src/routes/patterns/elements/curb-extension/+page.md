@@ -8,12 +8,13 @@ llms: "A stretch of curb pushed out into the parking lane or shoulder, which sho
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-cbe-02'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A stretch of curb pushed out into the parking lane or shoulder, which shortens the crossing and lets people waiting to cross see and be seen.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

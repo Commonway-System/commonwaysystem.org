@@ -157,3 +157,58 @@ export function roofUnit(seed: number): string {
 
 /** A painted arrow, 10 ft long. */
 export const paintedArrow = (): string => path('M-0.35 -5H0.35V1.6H1.5L0 5L-1.5 1.6H-0.35Z', 'p-white')
+
+// ---------------------------------------------------------------------------
+// Humps, tables and cushions: `w` ft across the lane, `d` ft along the street
+
+/** White triangles on a slope `len` ft long whose high side is +y, their points uphill, as many as fit in `w`. */
+function climb(w: number, y: number, len: number, up: 1 | -1): string {
+  const n = Math.max(1, Math.round(w / 5))
+  const half = Math.min(0.9, (w / n) * 0.3)
+  const reach = Math.min(len * 0.34, 1.8)
+  return Array.from({ length: n }, (_, i) => {
+    const x = -w / 2 + ((i + 0.5) * w) / n
+    return `M${r2(x - half)} ${r2(y - up * reach)}H${r2(x + half)}L${r2(x)} ${r2(y + up * reach)}Z`
+  }).join('')
+}
+const raised = (w: number, d: number) => rect(-w / 2 + 0.25, -d / 2 + 0.25, w, d, 'shadow') + `<rect x="${r2(-w / 2)}" y="${r2(-d / 2)}" width="${r2(w)}" height="${r2(d)}" style="fill:var(--pvj-table);${LINE}"/>`
+/** Slopes drawn as thin lines closing up toward the top, so the shape shows without color. */
+const contours = (w: number, ys: number[]) => `<path d="${ys.map(y => `M${r2(-w / 2)} ${r2(y)}H${r2(w / 2)}`).join('')}" style="fill:none;stroke:var(--pvs-contour);stroke-width:1;vector-effect:non-scaling-stroke"/>`
+
+/** Rises and falls over its whole length. */
+export const speedHumpTop = (w: number, d: number): string =>
+  raised(w, d) + contours(w, [-0.36, -0.2, 0.2, 0.36].map(k => k * d)) + `<path d="${climb(w, -d * 0.28, d * 0.4, 1)}${climb(w, d * 0.28, d * 0.4, -1)}" style="fill:var(--pvx-p-white)"/>`
+
+/** A flat top between two ramps. */
+export const speedTableTop = (w: number, d: number, ramp: number): string =>
+  raised(w, d) + `<rect x="${r2(-w / 2)}" y="${r2(-d / 2 + ramp)}" width="${r2(w)}" height="${r2(d - 2 * ramp)}" style="fill:var(--pvs-table-top)"/>` + contours(w, [-d / 2 + ramp, d / 2 - ramp])
+  + `<path d="${climb(w, -d / 2 + ramp / 2, ramp, 1)}${climb(w, d / 2 - ramp / 2, ramp, -1)}" style="fill:var(--pvx-p-white)"/>`
+
+/** One cushion: a small raised pad with sloped sides all round. */
+export function speedCushionTop(w: number, d: number): string {
+  const [ix, iy] = [Math.min(1, w * 0.18), Math.min(2, d * 0.22)]
+  const [x, y] = [w / 2, d / 2]
+  return raised(w, d) + `<rect x="${r2(-x + ix)}" y="${r2(-y + iy)}" width="${r2(w - 2 * ix)}" height="${r2(d - 2 * iy)}" style="fill:var(--pvs-table-top)"/>`
+    + `<path d="M${r2(-x)} ${r2(-y)}l${r2(ix)} ${r2(iy)}h${r2(w - 2 * ix)}l${r2(ix)} ${r2(-iy)}M${r2(-x)} ${r2(y)}l${r2(ix)} ${r2(-iy)}h${r2(w - 2 * ix)}l${r2(ix)} ${r2(iy)}M${r2(-x + ix)} ${r2(-y + iy)}V${r2(y - iy)}M${r2(x - ix)} ${r2(-y + iy)}V${r2(y - iy)}" style="fill:none;stroke:var(--pvs-contour);stroke-width:1;vector-effect:non-scaling-stroke"/>`
+    + `<path d="${climb(w * 0.6, -y + iy + 0.9, 3, 1)}${climb(w * 0.6, y - iy - 0.9, 3, -1)}" style="fill:var(--pvx-p-white)"/>`
+}
+
+/** Around a post that lifts out: a dashed ring, dark on pale, so it shows on asphalt and paving alike. */
+export function liftRing(size: number, S: number): string {
+  const r = r2(Math.max(size / 2 + 0.7, 9 / S))
+  const ring = (color: string, w: number, more: string) => `<circle cx="0" cy="0" r="${r}" style="fill:none;stroke:var(--${color});stroke-width:${w}px;vector-effect:non-scaling-stroke${more}"/>`
+  return ring('pvx-text-bg', 4.2, '') + ring('pvx-text', 1.8, ';stroke-dasharray:4 3')
+}
+
+/** A crash cushion: folding bays that narrow toward a striped nose at +y. No maker's shape. */
+export function cushionTop(len: number): string {
+  const [n, y0] = [Math.max(3, Math.round(len / 3.2)), -len / 2]
+  const w = (y: number) => 1.3 - (0.35 * (y - y0)) / len
+  let s = `<path d="M${r2(-w(y0))} ${r2(y0)} H${r2(w(y0))} L${r2(w(-y0))} ${r2(-y0)} H${r2(-w(-y0))} Z" style="fill:var(--pvs-cushion);${LINE}"/>`
+  for (let k = 1; k < n; k++) {
+    const y = y0 + (len * k) / n
+    s += limb([[-w(y) - 0.1, y], [w(y) + 0.1, y]], 'furn-metal', 0.18)
+  }
+  const e = -y0
+  return `${s}<rect x="-1.1" y="${r2(e - 0.9)}" width="2.2" height="0.9" style="fill:var(--pvx-p-yellow);${LINE}"/>${limb([[-0.7, e - 0.1], [-0.1, e - 0.8]], 'furn-sign-ink', 0.25)}${limb([[0.2, e - 0.1], [0.8, e - 0.8]], 'furn-sign-ink', 0.25)}`
+}

@@ -189,7 +189,7 @@
     const features = config.features ?? []
     const openings = (idx: number) => drivewaysBeside(features, config.segments, idx).map(({ f }) => drivewaySpan(f))
     const curbDiff = (a: Segment, b: Segment) => !config.curbless && levelOf(a) !== levelOf(b)
-    const markings: { d: string, cls: string, dash: string, style?: string, w?: number }[] = runs.flatMap(({ i, j, k0, k1 }) => {
+    const markings: { d: string, cls: string, dash: string, style?: string, w?: number, over?: boolean }[] = runs.flatMap(({ i, j, k0, k1 }) => {
       const s = config.segments[i]
       const next = config.segments[j]
       const pair = (a: Segment['type'], b: Segment['type']) => (s.type === a && next.type === b) || (s.type === b && next.type === a)
@@ -242,7 +242,7 @@
       if (s.type === 'divider' || next.type === 'divider')
         return [{ d: edge, cls: 'edge', dash: '' }]
       if ((s.line === 'dashed' || next.line === 'dashed') && (LANES.has(s.type) || LANES.has(next.type)))
-        return [{ d: edge, cls: 'mk-white', dash: `${3 * scale} ${3 * scale}` }]
+        return [{ d: edge, cls: 'mk-white', dash: `${3 * scale} ${3 * scale}`, over: true }]
       // A road's edge line, beside its shoulder: yellow on a divided road's median side.
       if ((s.type === 'shoulder' && LANES.has(next.type)) || (next.type === 'shoulder' && LANES.has(s.type)))
         return [{ d: edge, cls: [s, next].some(q => q.type === 'shoulder' && q.variant === 'inside') ? 'mk-yellow' : 'mk-white', dash: '' }]
@@ -1145,6 +1145,12 @@
           <polygon class="hl" points={b.points} clip-path={P.circle ? `url(#${uid}-stem)` : undefined} />
         {/if}
       {/each}
+      <!-- A dashed bike lane line lies right under the highlight's edge: drawn again on top, or it would vanish. -->
+      {#if badgeForSeg.size}
+        {#each P.markings.filter(m => m.over) as m, i (i)}
+          <path class={m.cls} d={m.d} stroke-dasharray={m.dash} />
+        {/each}
+      {/if}
       {#each P.segBadges as b, k (b.s.id)}
         {@const by = P.badgeY[k]}
         {@const bx = P.m + 9 + (k % 2) * P.badgeStagger}

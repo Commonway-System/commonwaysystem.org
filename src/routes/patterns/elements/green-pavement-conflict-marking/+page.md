@@ -9,12 +9,13 @@ llms: "Colored paving, usually green, that marks where people biking cross paths
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-gpm-38'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Colored paving, usually green, that marks where people biking cross paths with turning or crossing cars.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

@@ -9,12 +9,13 @@ llms: "The red, yellow and green lights at an intersection, with the poles, bord
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-tfs-14'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 The red, yellow and green lights at an intersection, with the poles, borders and power that keep them visible and working.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

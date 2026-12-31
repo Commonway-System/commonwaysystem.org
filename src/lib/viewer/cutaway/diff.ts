@@ -1,5 +1,5 @@
 import type { Change, Units } from '../types'
-import { formatHeight, formatSpan } from './compile'
+import { bedsOf, compileCutaway, formatHeight, formatSpan, formatVolume, slopeText, volumeOf } from './compile'
 import type { CutawayConfig, CutawayThing, GroundPiece, Structure } from './types'
 
 // What changed between two side views, by id, for everything with a label:
@@ -13,10 +13,12 @@ type Floor = Structure['floors'][number]
 /** Lower case for use inside a sentence, but "ADA space" stays. */
 const lower = (s: string) => /^[A-Z][^A-Z]*(?:\s|$)/.test(s) || s.length === 1 ? s.charAt(0).toLowerCase() + s.slice(1) : s
 const GROUND_WORDS: Record<GroundPiece['type'], string> = { 'road': 'roadway', 'parking': 'parking', 'bike-lane': 'a bike lane', 'walk': 'sidewalk', 'platform': 'a platform', 'deck': 'a deck', 'planting': 'planting', 'grass': 'grass', 'track': 'a track', 'floor': 'floor' }
+const HUMP_WORDS = { smooth: 'a smooth hump', round: 'a round-topped hump', table: 'a flat-topped table' }
 const USE_WORDS: Record<string, string> = { shop: 'shops', home: 'homes', office: 'offices', parking: 'parking', bikes: 'bike parking', open: 'open space' }
 const PANEL_WORDS = { 'back': 'a back panel to the ground', 'back-gap': 'a gap under the back panel', 'none': 'no panels' }
+const END_WORDS = { blunt: 'a blunt end', buried: 'buried in a slope', terminal: 'an end whose posts snap', cushion: 'a cushion of folding bays' }
 /** What a thing's `size` measures. */
-const SIZE_WORDS: Partial<Record<CutawayThing['type'], [string, 'height' | 'span']>> = { 'shelter': ['depth', 'span'], 'canopy': ['width', 'span'], 'railing': ['height', 'height'], 'tree': ['height', 'height'], 'planter': ['width', 'span'], 'barrier-block': ['width', 'span'] }
+const SIZE_WORDS: Partial<Record<CutawayThing['type'], [string, 'height' | 'span']>> = { 'shelter': ['depth', 'span'], 'canopy': ['width', 'span'], 'railing': ['height', 'height'], 'tree': ['height', 'height'], 'planter': ['width', 'span'], 'barrier-block': ['width', 'span'], 'wheel-stop': ['height', 'height'], 'street-light': ['height', 'height'], 'sign': ['panel height', 'height'], 'guardrail': ['height', 'height'], 'concrete-barrier': ['height', 'height'], 'cable-barrier': ['height', 'height'], 'grasses': ['height', 'height'] }
 
 export function diffCutaways(current: CutawayConfig, previous: CutawayConfig, units: Units): Change[] {
   const out: { kind: Change['kind'], text: string, marks: string[] }[] = []
@@ -54,18 +56,68 @@ export function diffCutaways(current: CutawayConfig, previous: CutawayConfig, un
       parts.push(`height: ${fromTo(high(q.z), high(p.z))}`)
     if (p.type !== q.type || (p.surface ?? '') !== (q.surface ?? ''))
       parts.push(p.type !== q.type ? `now ${GROUND_WORDS[p.type]}, was ${GROUND_WORDS[q.type]}` : `now ${p.surface ? p.surface.replace('-', ' ') : 'its usual surface'}`)
+    const [sp, sq] = [slopeText(p), slopeText(q)]
+    if (p.hump?.shape !== q.hump?.shape)
+      parts.push(p.hump ? `now ${HUMP_WORDS[p.hump.shape]}` : 'now flat')
+    else if (p.hump && q.hump && Math.abs(p.hump.height - q.hump.height) > 0.004)
+      parts.push(`height: ${fromTo(formatHeight(q.hump.height, units), formatHeight(p.hump.height, units))}`)
+    if (sp !== sq && !(p.hump && !q.hump))
+      parts.push(sp && sq ? `slope: ${fromTo(sq, sp)}` : sp ? `now sloped ${sp}, was flat` : 'now flat, was sloped')
+    const edges = (x: GroundPiece) => [...new Set([x.curb?.left ?? 'upright', x.curb?.right ?? 'upright'])].filter(s => s !== 'upright').join(' and ')
+    if (edges(p) !== edges(q))
+      parts.push(edges(p) ? `now a ${edges(p)} edge` : 'now an upright edge')
+    if (p.rumble?.kind !== q.rumble?.kind)
+      parts.push(p.rumble ? `now ${p.rumble.kind} grooves` : 'loses its grooves')
     if (!!p.warning !== !!q.warning)
       parts.push(p.warning ? 'adds a warning strip' : 'loses its warning strip')
+    else if (p.warning && (p.warningDepth ?? 2) !== (q.warningDepth ?? 2))
+      parts.push(`warning strip: ${fromTo(formatSpan(q.warningDepth ?? 2, units), formatSpan(p.warningDepth ?? 2, units))}`)
+    if (p.channel?.depth !== q.channel?.depth)
+      parts.push(!q.channel ? `now a channel ${formatHeight(p.channel!.depth, units)} deep` : !p.channel ? 'now flat, not a channel' : `depth: ${fromTo(formatHeight(q.channel.depth, units), formatHeight(p.channel.depth, units))}`)
+    if (p.channel && q.channel && p.channel.bottom !== q.channel.bottom)
+      parts.push(`bottom: ${fromTo(formatSpan(q.channel.bottom, units), formatSpan(p.channel.bottom, units))}`)
+    if (p.liner !== q.liner && (p.layers && q.layers))
+      parts.push(p.liner ? `adds a liner${p.liner === 'sides' ? ' at its sides' : ''}` : 'loses its liner')
+    if (p.pipe && q.pipe && p.pipe.size !== q.pipe.size)
+      parts.push(`pipe: ${fromTo(formatHeight(q.pipe.size, units), formatHeight(p.pipe.size, units))}`)
+    else if (!!p.pipe !== !!q.pipe)
+      parts.push(p.pipe ? 'adds a drain pipe' : 'loses its drain pipe')
+    if (!!p.soaks !== !!q.soaks)
+      parts.push(p.soaks ? 'water now soaks into the ground' : 'water no longer soaks into the ground')
     if (!!p.drain !== !!q.drain)
       parts.push(p.drain ? 'adds a drain channel' : 'loses its drain channel')
     if (parts.length) {
       const [first, ...rest] = parts
-      add('changed', `${p.label}${/^(?:width|height):/.test(first) ? ` ${first}` : `: ${first}`}${rest.map(t => `, ${t.replace(':', '')}`).join('')}`, mark)
+      add('changed', `${p.label}${/^(?:width|height|slope):/.test(first) ? ` ${first}` : `: ${first}`}${rest.map(t => `, ${t.replace(':', '')}`).join('')}`, mark)
     }
   }
   for (const q of gb.values()) {
     if (q.label && !ga.has(q.id))
       add('removed', `Removed: ${lower(q.label)}, ${formatSpan(q.width, units)} wide`)
+  }
+
+  // ---- Layers under the ground, by piece and id.
+  const [na, nb] = [current, previous].map(c => new Map(bedsOf(compileCutaway(c).pieces).map(b => [b.id, b] as const)))
+  for (const b of na.values()) {
+    const was = nb.get(b.id)
+    if (!b.l.label)
+      continue
+    if (!was)
+      add('added', `Added: ${lower(b.l.label)}, ${formatHeight(b.l.depth, units)} deep`, `layer:${b.id}`)
+    else if (was.l.what !== b.l.what || was.l.label !== b.l.label)
+      add('changed', `${was.l.label ?? 'Layer'}: now ${lower(b.l.label)}${Math.abs(was.l.depth - b.l.depth) > 0.004 ? `, ${fromTo(formatHeight(was.l.depth, units), formatHeight(b.l.depth, units))} deep` : ''}`, `layer:${b.id}`)
+    else if (Math.abs(was.l.depth - b.l.depth) > 0.004)
+      add('changed', `${b.l.label} depth: ${fromTo(formatHeight(was.l.depth, units), formatHeight(b.l.depth, units))}`, `layer:${b.id}`)
+  }
+  for (const b of nb.values()) {
+    if (b.l.label && !na.has(b.id))
+      add('removed', `Removed: ${lower(b.l.label)}, ${formatHeight(b.l.depth, units)} deep`)
+  }
+  for (const v of current.volumes ?? []) {
+    const was = previous.volumes?.find(q => q.id === v.id)
+    const [a, b] = [was && formatVolume(volumeOf([...nb.values()], was), units), formatVolume(volumeOf([...na.values()], v), units)]
+    if (a && a !== b)
+      add('changed', `${v.label ?? 'Soil'}: ${fromTo(a, b)}`, ...v.of.map(id => `layer:${id}`))
   }
 
   // ---- Buildings
@@ -176,6 +228,16 @@ export function diffCutaways(current: CutawayConfig, previous: CutawayConfig, un
         const say = (n: number) => size[1] === 'height' ? formatHeight(n, units) : formatSpan(n, units)
         add('changed', `${label} ${size[0]}: ${fromTo(say(was.size), say(t.size))}`, `thing:${t.id}`)
       }
+      if (t.mount !== was.mount && t.mount && was.mount)
+        add('changed', `${label}, height of the bottom: ${fromTo(formatHeight(was.mount, units), formatHeight(t.mount, units))}`, `thing:${t.id}`)
+      if (!!t.lowerRail !== !!was.lowerRail)
+        add('changed', `${label}: ${t.lowerRail ? 'adds' : 'loses'} a lower rail`, `thing:${t.id}`)
+      if (t.end !== was.end && t.end && was.label === t.label)
+        add('changed', `${label}: now ${END_WORDS[t.end]}`, `thing:${t.id}`)
+      if (!!t.bottle !== !!was.bottle)
+        add('changed', `${label}: ${t.bottle ? 'adds' : 'loses'} a bottle filler`, `thing:${t.id}`)
+      if ((t.spouts?.length ?? 2) !== (was.spouts?.length ?? 2))
+        add('changed', `${label}: ${was.spouts?.length ?? 2} to ${t.spouts?.length ?? 2} spout heights`, `thing:${t.id}`)
       if (t.type === 'shelter' && (t.panels ?? 'back') !== (was.panels ?? 'back'))
         add('changed', `${label}: now has ${PANEL_WORDS[t.panels ?? 'back']}`, `thing:${t.id}`)
       if (t.floor !== undefined && was.floor !== undefined && Math.abs(t.floor - was.floor) > 0.004)
@@ -184,13 +246,13 @@ export function diffCutaways(current: CutawayConfig, previous: CutawayConfig, un
   }
 
   // ---- Measurements with a name, where the figures aren't given above.
-  for (const [now, was, kind, say] of [[current.heights, previous.heights, 'height', formatHeight], [current.spans, previous.spans, 'span', formatSpan]] as const) {
+  for (const [now, was, kind, say] of [[current.heights, previous.heights, 'height', formatHeight], [current.spans, previous.spans, 'span', (ft: number, u: Units) => formatSpan(ft, u)]] as const) {
     const old = byId<{ id: string, from: number, to: number, label?: string }>(was)
-    for (const m of (now ?? []) as { id: string, from: number, to: number, label?: string }[]) {
+    for (const m of (now ?? []) as { id: string, from: number, to: number, label?: string, inches?: boolean }[]) {
       const q = old.get(m.id)
       if (!q || !m.label)
         continue
-      const [a, b] = [say(Math.abs(q.to - q.from), units), say(Math.abs(m.to - m.from), units)]
+      const [a, b] = [say(Math.abs(q.to - q.from), units, m.inches), say(Math.abs(m.to - m.from), units, m.inches)]
       if (a !== b && !said.has(`${a}|${b}`))
         add('changed', `${m.label}: ${a} to ${b}`, `${kind}:${m.id}`)
     }

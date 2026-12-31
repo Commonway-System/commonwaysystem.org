@@ -7,11 +7,15 @@
 import type { CyclistVariant, Ids, PedestrianVariant } from '../art'
 import { artScale, cyclist, cyclistSide, ellipse, fillOf, groundCut, laneVehicle, patternDefs, pedestrian, pedestrianSide, place, plainCyclist, plainCyclistSide, plainPedestrian, plainPedestrianSide, plainVehicle, r2, rect, rng, seatedSide, seedOf, sky, vehicle } from '../art'
 import { cutawayItem, room } from '../art/cutaway-front'
+import { sideOn, wheelStopEnd } from '../art/elements-front'
+import { lowPlants, roadside } from '../art/roadside'
+import { cutFade, surfacePaint } from '../art/scene'
 import type { Segment } from '../types'
-import { ceilingAt, floorAt, linerSpan, PARAPET, ROOF_EDGE, SLAB, WALL } from './compile'
+import { armOf, bedsOf, ceilingAt, faceWidth, floorAt, grooveAt, heightAt, isBent, isSideOn, linerSpan, PARAPET, ROOF_EDGE, SLAB, stations, WALL } from './compile'
 import type { Building, CutawayGeometry, Level, Piece } from './compile'
 import type { View } from './layout'
 import type { GroundPiece } from './types'
+import { drawBeds, drawRoots, materials } from './underground'
 
 export interface CutawayScene { scene: string, objects: string, plain: string }
 
@@ -50,6 +54,12 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
   const px = (i: number): [number, number] => [i === 0 ? v.left : X(g.pieces[i].x0), i === last ? v.right : X(g.pieces[i].x1)]
   const surface = (p: Piece) => p.g.type === 'track' ? p.base - RAIL : p.base
 
+  /** With layers under some pieces, the others keep the depth of ground they always have, over more plain soil. */
+  const beds = bedsOf(g.pieces)
+  const shallow = cutBottom - (Y(g.deepest) - Y(g.lowest))
+  const under = shallow < cutBottom - 0.5
+  const mats = materials(ids)
+
   let s = `<g transform="translate(${r2(v.left)} 0)">${sky(ids, { w, left: 0, right: w, road: Y(g.lowest) + 1, curbH: 0, cutBottom, S, gs: S }, seedOf('sky', g.width))}</g>`
 
   // ---- Buildings, behind: what is inside each room.
@@ -64,32 +74,103 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
   for (const b of g.buildings.filter(b => shows(b.x0 - 5, b.x1 + 5)))
     s += rooms(b)
 
+  // ---- The raised ends of an island, beyond the path cut through it.
+  const islands = g.things.filter(t => t.t.type === 'island-end' && shows(t.box.x0, t.box.x1))
+  for (const q of islands) {
+    const high = q.t.size ?? 0.5
+    if (high <= q.z + 0.02)
+      continue
+    const [xa, xb, y] = [X(q.box.x0), X(q.box.x1), Y(high)]
+    // The curb round its end, stone by stone, under a paler top edge.
+    const n = Math.max(3, Math.round((q.box.x1 - q.box.x0) / 2))
+    s += rect(xa, y, xb - xa, Y(q.z) - y + 2, 'cw-end', O.trim()) + stroke(Array.from({ length: n - 1 }, (_, i) => `M${r2(xa + ((i + 1) * (xb - xa)) / n)} ${r2(y)} V${r2(Y(q.z))}`).join(''), 'cw-end-side', 1.2) + rect(xa - 1, y - 1, xb - xa + 2, Math.max(0.12 * S, 2.5), 'curb', O.trim())
+      + stroke(`M${r2(xa)} ${r2(Y(q.z))} V${r2(y - 1)} H${r2(xb)} V${r2(Y(q.z))}`, 'cut-line', 1.2)
+  }
+
   // ---- The cut ground.
+  /** Heights at a piece's two ends, and how wide its curb faces are there (0 unless `curb` shapes them). */
+  const ends = g.pieces.map((p) => {
+    const rail = p.g.type === 'track' ? RAIL : 0
+    return p.g.type === 'deck' || rail ? [surface(p), surface(p)] : [heightAt(p.g, 0), heightAt(p.g, p.g.width)]
+  })
+  const face = (i: number, side: 'left' | 'right') => {
+    const [mine, q] = side === 'left' ? [ends[i][0], ends[i - 1]?.[1]] : [ends[i][1], ends[i + 1]?.[0]]
+    return q === undefined || mine - q < 0.02 ? 0 : faceWidth(g.pieces[i].g.curb?.[side], mine - q)
+  }
+  /** The line along a piece's top, left to right, px: its slope, hump, grooves and curb faces. */
+  const topLine = (i: number): string[] => {
+    const p = g.pieces[i]
+    const [a, b] = px(i)
+    const [fl, fr] = [face(i, 'left'), face(i, 'right')]
+    const at = (x: number, z: number) => `${r2(x)} ${r2(Y(z))}`
+    const out: string[] = [at(a, fl ? ends[i - 1][1] : ends[i][0])]
+    if (fl)
+      out.push(at(X(p.x0 + fl), heightAt(p.g, fl)))
+    if (isBent(p.g))
+      stations(p.g).filter(u => u > fl + 1e-6 && u < p.g.width - fr - 1e-6 && shows(p.x0 + u - 0.1, p.x0 + u + 0.1)).forEach(u => out.push(at(X(p.x0 + u), heightAt(p.g, u) - grooveAt(p.g, u))))
+    if (fr)
+      out.push(at(X(p.x1 - fr), heightAt(p.g, p.g.width - fr)))
+    out.push(at(b, fr ? ends[i + 1][0] : ends[i][1]))
+    return out
+  }
+  const shaped = (i: number) => !!g.pieces[i].g.rumble || face(i, 'left') > 0 || face(i, 'right') > 0
   g.pieces.forEach((p, i) => {
     if (!shows(i === 0 ? f0 : p.x0, i === last ? f1 : p.x1))
       return
     const [a, b] = px(i)
     const y = Y(surface(p))
+    if (p.g.layers || p.g.channel || p.g.water) {
+      s += drawBeds(mats, p, beds, v, a, b)
+      return
+    }
+    if (under)
+      s += rect(a - 0.3, shallow - 1, b - a + 0.6, cutBottom - shallow + 1, 'soil')
     const clip = ids.next('gc')
-    s += `<defs><clipPath id="${clip}"><rect x="${r2(a - 0.3)}" y="0" width="${r2(b - a + 0.6)}" height="${r2(H)}"/></clipPath></defs><g clip-path="url(#${clip})">${groundCut(ids, [{ s: strip(p.g), x0: a, x1: b }], { w: v.right, left: a, right: b, road: y, curbH: 0, cutBottom, S, gs: S })}</g>`
+    s += `<defs><clipPath id="${clip}">${shaped(i) ? `<path d="M${r2(a - 0.3)} ${r2(H)} L${topLine(i).join(' L')} L${r2(b + 0.3)} ${r2(H)} Z"/>` : `<rect x="${r2(a - 0.3)}" y="0" width="${r2(b - a + 0.6)}" height="${r2(H)}"/>`}</clipPath></defs><g clip-path="url(#${clip})">${groundCut(ids, [{ s: strip(p.g), x0: a, x1: b }], { w: v.right, left: a, right: b, road: y, curbH: 0, cutBottom: shallow, S, gs: S, deeper: under })}</g>`
   })
+  // Ramps and humps: more of the same paving on top.
+  g.pieces.forEach((p, i) => {
+    if (p.g.zEnd === undefined && !p.g.hump)
+      return
+    const [a, b] = px(i)
+    const d = `M${r2(a)} ${r2(Y(p.base) + 0.5)} L${topLine(i).join(' L')} L${r2(b)} ${r2(Y(p.base) + 0.5)} Z`
+    const paving = surfacePaint(strip(p.g))
+    s += at(d, paving)
+    if (paving === 'brick' || paving === 'brick-red')
+      s += at(d, fillOf(ids, 'hatch'), ' class="only-ink"')
+  })
+  s += drawRoots(g, v)
+  if (under || beds.length)
+    s += `<g transform="translate(${r2(v.left)} 0)">${cutFade(ids, { w, left: 0, right: w, road: Y(g.lowest), curbH: 0, cutBottom, S, gs: S }, cutBottom - 26)}</g>`
   // Curbs, or a platform's wall, wherever the ground steps.
   const curbW = Math.max(0.5 * S, 3)
   let profile = ''
   g.pieces.forEach((p, i) => {
     const [a, b] = px(i)
-    profile += `${i ? 'L' : 'M'}${r2(a)} ${r2(Y(surface(p)))} L${r2(b)} ${r2(Y(surface(p)))} `
+    profile += `${i ? 'L' : 'M'}${topLine(i).join(' L')} `
     const q = g.pieces[i + 1]
-    if (!q || Math.abs(surface(p) - surface(q)) < 0.02 || !shows(p.x1 - 1, p.x1 + 1))
+    const [zp, zq] = [ends[i][1], ends[i + 1]?.[0]]
+    if (!q || Math.abs(zp - zq) < 0.02 || !shows(p.x1 - 1, p.x1 + 1))
       return
-    const high = surface(p) > surface(q)
-    const [top, low] = [Y(Math.max(surface(p), surface(q))), Y(Math.min(surface(p), surface(q)))]
-    const soft = [p, q].find(k => surface(k) === Math.max(surface(p), surface(q)))!.g.type
+    const high = zp > zq
+    const [top, low] = [Y(Math.max(zp, zq)), Y(Math.min(zp, zq))]
+    const soft = (high ? p : q).g.type
     // Grass and planting meet lower ground at a curb too, but never beside open ballast.
     if (soft === 'grass' && [p, q].some(k => k.g.type === 'track'))
       return
+    // A planter's own wall is concrete already.
+    if ((high ? p : q).g.layers?.[0]?.what === 'concrete')
+      return
     const x = high ? b - curbW : b
-    const deep = Math.min(low + Math.max(1.2 * S, 8), cutBottom - 4)
+    const deep = Math.min(low + Math.max(1.2 * S, 8), shallow - 4)
+    const run = (high ? face(i, 'right') : face(i + 1, 'left')) * S
+    if (run) {
+      // A shaped face, on a curb a little wider than it.
+      const dir = high ? -1 : 1
+      const back = b + dir * (run + curbW)
+      s += `<path d="M${r2(b)} ${r2(low)} L${r2(b + dir * run)} ${r2(top)} H${r2(back)} V${r2(deep)} H${r2(b)} Z" style="fill:var(--pvx-curb);stroke:var(--pvx-cut-line);stroke-width:0.75"/>`
+      return
+    }
     s += `<path d="M${r2(x)} ${r2(top)} H${r2(x + curbW)} V${r2(deep)} H${r2(x)} Z" style="fill:var(--pvx-curb);stroke:var(--pvx-cut-line);stroke-width:0.75"/>`
   })
   s += stroke(profile.trim(), 'cut-line', 1)
@@ -97,15 +178,61 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
     if (shows(p.x0, p.x1))
       s += dressing(p, i)
   })
+  // What the path hides of an island's ends: dashed, as a hidden edge is drawn.
+  for (const q of islands) {
+    const high = q.t.size ?? 0.5
+    const [xa, xb] = [X(q.box.x0) + 1, X(q.box.x1) - 1]
+    if (q.z > 0.02) {
+      const d = `M${r2(xa)} ${r2(Y(Math.min(q.z, high)) + 2)} V${r2(Y(0))} H${r2(xb)} V${r2(Y(Math.min(q.z, high)) + 2)}`
+      s += `<path d="${d}" style="fill:none;stroke:var(--pvx-text-bg);stroke-width:3.4;opacity:0.55"/><path d="${d}" style="fill:none;stroke:var(--pvx-text);stroke-width:1.6;stroke-dasharray:6 4"/>`
+    }
+  }
   for (const b of g.buildings.filter(b => shows(b.x0 - 5, b.x1 + 5)))
     s += shell(b)
+  // Light, behind everything that stands in it.
+  for (const q of g.things) {
+    if (q.t.type !== 'street-light' || !q.t.size || !q.t.cone)
+      continue
+    const at = q.x + (q.t.facing === 'left' ? -1 : 1) * armOf(q.t)
+    const [xa, xb] = [at - q.t.cone[0], at + q.t.cone[1]]
+    const ground = (x: number) => {
+      const p = g.pieces.find(k => x >= k.x0 && x <= k.x1)
+      return p ? heightAt(p.g, x - p.x0) : 0
+    }
+    const foot = g.pieces.flatMap(p => [p.x0 + 0.01, p.x1 - 0.01]).filter(x => x > xa && x < xb)
+    const lamp = q.z + q.t.size
+    const d = `M${r2(X(at - 0.5))} ${r2(Y(lamp))} L${[xa, ...foot, xb].map(x => `${r2(X(x))} ${r2(Y(ground(x)))}`).join(' L')} L${r2(X(at + 0.5))} ${r2(Y(lamp))} Z`
+    s += `<path d="${d}" style="fill:var(--pvx-cw-light)"/><path d="M${r2(X(xa))} ${r2(Y(ground(xa)))} L${r2(X(at - 0.5))} ${r2(Y(lamp))} M${r2(X(at + 0.5))} ${r2(Y(lamp))} L${r2(X(xb))} ${r2(Y(ground(xb)))}" style="fill:none;stroke:var(--pvx-cw-light-edge);stroke-width:1.4;stroke-dasharray:7 5"/>`
+  }
 
   // ---- What stands there: big things behind, people in front.
-  const depth: Record<string, number> = { 'canopy': 0, 'tree': 1, 'street-light': 1, 'shelter': 2, 'sign': 2, 'kiosk': 2 }
+  const depth: Record<string, number> = { 'canopy': 0, 'island-end': 0, 'tree': 1, 'signal': 1, 'street-light': 1, 'shelter': 2, 'sign': 2, 'kiosk': 2 }
   const things = g.things.filter(t => shows(t.box.x0 - 1, t.box.x1 + 1)).sort((a, b) => (depth[a.t.type] ?? 3) - (depth[b.t.type] ?? 3))
   for (const q of things) {
     const { t } = q
     const seed = seedOf(t.id, t.type)
+    if (isSideOn(t)) {
+      const d = sideOn(t.type as 'car', seed, t.facing !== 'left')
+      put(X(q.x), Y(q.z), d.art, d.plain, q.tip)
+      continue
+    }
+    if (t.type === 'wheel-stop' && t.size) {
+      const d = wheelStopEnd(t.size)
+      put(X(q.x), Y(q.z), d.art, d.plain)
+      continue
+    }
+    if (t.type === 'island-end') {
+      if (t.planted) {
+        const d = lowPlants(q.box.x1 - q.box.x0 - 1.2, seed)
+        put(X(q.x), Y(Math.max(q.z, t.size ?? 0.5)), d.art, d.plain)
+      }
+      continue
+    }
+    const road = roadside(t, seed)
+    if (road) {
+      put(X(q.x), Y(q.z), road.art, road.plain)
+      continue
+    }
     if (t.type === 'car' || t.type === 'truck') {
       const kind = t.type === 'truck' ? 'truck' : laneVehicle(seed)
       put(X(q.x), Y(q.z), vehicle(kind, seed, t.facing !== 'left'), plainVehicle(kind))
@@ -130,7 +257,7 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
       put(x, y, q.side ? pedestrianSide(who, seed, right) : pedestrian(who, seed), q.side ? plainPedestrianSide(who, right) : plainPedestrian(who))
     }
   }
-  return { scene: s + defs + patternDefs(ids), objects, plain }
+  return { scene: mats.defs() + s + defs + patternDefs(ids), objects, plain }
 
   // -------------------------------------------------------------------------
 
@@ -170,14 +297,26 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
         joints += `M${r2(x)} ${r2(y)} V${r2(y + board)}`
       out += stroke(joints, 'cw-joint', Math.max(0.03 * S, 0.7))
     }
-    if (p.g.warning) {
-      const d = Math.min(2 * S, b - a)
-      const x0 = p.g.warning === 'right' ? X(p.x1) - d : X(p.x0)
-      const t = Math.max(0.08 * S, 2)
-      out += rect(x0, y - t * 0.55, d, t, 'p-dw', 'class="o"')
-      const n = Math.max(4, Math.round(d / Math.max(0.2 * S, 4)))
-      for (let k = 0; k < n; k++)
-        out += ellipse(x0 + ((k + 0.5) * d) / n, y - t * 0.55, d / n * 0.28, Math.max(0.035 * S, 0.9), 'p-dw-dome')
+    for (const side of p.g.warning === 'both' ? ['left', 'right'] as const : p.g.warning ? [p.g.warning] : []) {
+      const d = Math.min((p.g.warningDepth ?? 2) * S, b - a)
+      const x0 = side === 'right' ? X(p.x1) - d - face(i, 'right') * S : X(p.x0) + face(i, 'left') * S
+      const turn = p.g.zEnd === undefined ? '' : ` transform="rotate(${r2(-Math.atan((p.g.zEnd - p.g.z) / p.g.width) * (180 / Math.PI))} ${r2(X(p.x0))} ${r2(y)})"`
+      let strip = ''
+      if (S >= 90) {
+        // Close up, at true size: a thin tile let into the paving, and domes 0.2 in high, 0.9 in across, 2.35 in apart.
+        const [h, r, gap] = [(0.2 / 12) * S, (0.45 / 12) * S, (2.35 / 12) * S]
+        strip += rect(x0, y - 0.5, d, 0.03 * S, 'p-dw', 'class="o"')
+        for (let c = x0 + gap / 2; c < x0 + d; c += gap)
+          strip += `<path d="M${r2(c - r)} ${r2(y)} C${r2(c - r * 0.75)} ${r2(y - h * 1.3)} ${r2(c + r * 0.75)} ${r2(y - h * 1.3)} ${r2(c + r)} ${r2(y)} Z" style="fill:var(--pvx-p-dw);stroke:var(--pvx-p-dw-dome);stroke-width:1.2"/>`
+      }
+      else {
+        const t = Math.max(0.08 * S, 2)
+        strip += rect(x0, y - t * 0.55, d, t, 'p-dw', 'class="o"')
+        const n = Math.max(4, Math.round(d / Math.max(0.2 * S, 4)))
+        for (let k = 0; k < n; k++)
+          strip += ellipse(x0 + ((k + 0.5) * d) / n, y - t * 0.55, d / n * 0.28, Math.max(0.035 * S, 0.9), 'p-dw-dome')
+      }
+      out += turn ? `<g${turn}>${strip}</g>` : strip
     }
     return out
   }

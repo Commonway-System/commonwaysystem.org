@@ -8,12 +8,13 @@ llms: "A strip of small raised domes, in a color that stands out, that tells peo
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-dws-10'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A strip of small raised domes, in a color that stands out, that tells people who are blind or have low vision that they have reached the edge of the street or a platform.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

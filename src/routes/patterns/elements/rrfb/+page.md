@@ -8,12 +8,13 @@ llms: "A Rectangular Rapid Flashing Beacon: bright yellow lights below a crossin
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-rrf-17'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A Rectangular Rapid Flashing Beacon: bright yellow lights below a crossing sign that flash fast when someone wants to cross, to warn drivers to yield.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

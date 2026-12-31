@@ -8,12 +8,13 @@ llms: "A short, sturdy post that keeps motor vehicles out of a space while peopl
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-bol-25'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A short, sturdy post that keeps motor vehicles out of a space while people walk or bike through.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

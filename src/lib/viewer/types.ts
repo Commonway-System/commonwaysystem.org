@@ -24,10 +24,11 @@ import type { NetworkConfig } from './network/types'
 import type { ProfileConfig } from './profile/types'
 import type { CutawayConfig } from './cutaway/types'
 import type { SiteConfig } from './site/types'
+import type { FacesConfig } from './faces/types'
 import type { Ids } from './art/core'
 import type { SceneBox, SceneColumn } from './art/scene'
 
-export type { CorridorConfig, CutawayConfig, IntersectionConfig, NetworkConfig, ProfileConfig, SiteConfig }
+export type { CorridorConfig, CutawayConfig, FacesConfig, IntersectionConfig, NetworkConfig, ProfileConfig, SiteConfig }
 
 /** Pattern IDs of the Element patterns, e.g. "ELM-PBL-37". Not checked against the routes here. */
 export type ElementId = string
@@ -556,7 +557,7 @@ export interface StreetConfig {
 // The model and its comments live in junction/types.ts (top-down junctions)
 // and profile/types.ts (side views along a path that goes under or over).
 
-export type Configuration = StreetConfig | IntersectionConfig | NetworkConfig | CorridorConfig | ProfileConfig | SiteConfig | CutawayConfig
+export type Configuration = StreetConfig | IntersectionConfig | NetworkConfig | CorridorConfig | ProfileConfig | SiteConfig | CutawayConfig | FacesConfig
 
 // ---------------------------------------------------------------------------
 // Facets: other ways the same configuration can vary (on-street parking,
@@ -591,6 +592,8 @@ export interface Facet {
   default?: string
   /** Where a note links for the full reasoning (a heading on the page). */
   why?: { href: string, label: string }
+  /** The one view (its id) this choice changes: it is offered only there. Omit when it matters in every view. */
+  view?: string
 }
 
 /**
@@ -619,6 +622,10 @@ export interface ConfigEntry {
   profile?: ProfileConfig
   /** Facilities: the side view, for a view of kind 'cutaway'; `config` is the site from above. */
   cutaway?: CutawayConfig
+  /** Elements: a second top-down drawing, a few feet across, for a view of kind 'site-close' ("Up close") beside the 'site-plan' one that `config` fills. */
+  close?: SiteConfig
+  /** Signals, beacons and signs: what people see, step by step, for a view of kind 'faces' (faces/types.ts). */
+  faces?: FacesConfig
   /** Overrides CONFIG_LABELS[id]. */
   label?: string
   /** Overrides the short name on the ladder button when `label` is set (the full label stays the tooltip). */
@@ -633,7 +640,7 @@ export interface ConfigEntry {
   when?: Record<string, string>
 }
 
-export type ViewKind = 'cross-section' | 'plan' | 'perspective' | 'intersection-plan' | 'profile' | 'network-map' | 'corridor-strip' | 'site-plan' | 'cutaway' | 'image'
+export type ViewKind = 'cross-section' | 'plan' | 'perspective' | 'intersection-plan' | 'profile' | 'network-map' | 'corridor-strip' | 'site-plan' | 'site-close' | 'cutaway' | 'faces' | 'image'
 
 export interface ViewSpec {
   /** Used in the URL (?view=plan), so keep it short and stable. */

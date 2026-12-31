@@ -8,12 +8,13 @@ llms: "A sign that gives notice of a situation that might not be obvious, such a
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-wns-12'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A sign that gives notice of a situation that might not be obvious, such as a sharp curve, a crossing or a stop ahead.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

@@ -5,7 +5,7 @@
 import type { PedestrianVariant } from '../art/people'
 import type { Units } from '../types'
 import { formatLength } from '../state'
-import type { CutawayConfig, CutawayPerson, CutawayThing, GroundPiece, Structure } from './types'
+import type { CutawayConfig, CutawayPerson, CutawayThing, CurbShape, GroundLayer, GroundPiece, Structure } from './types'
 
 export interface Piece { g: GroundPiece, x0: number, x1: number, /** Height of the solid ground (a deck stands above it). */ base: number }
 export type Floor = Structure['floors'][number]
@@ -13,7 +13,7 @@ export interface Level { f: Floor, i: number, /** Floor and ceiling at the struc
 export interface Building { s: Structure, x0: number, x1: number, z: number, top: number, levels: Level[] }
 /** Left, right, bottom and top, ft. */
 export interface Extent { x0: number, x1: number, z0: number, z1: number }
-export interface Placed { t: CutawayThing, x: number, z: number, box: Extent, /** For a bus or train: which side its door is on. */ door?: 1 | -1, floor?: number }
+export interface Placed { t: CutawayThing, x: number, z: number, box: Extent, /** For a bus or train: which side its door is on. */ door?: 1 | -1, floor?: number, /** Seen from the side: degrees it tips, clockwise. */ tip?: number }
 export interface Stander { p: CutawayPerson, x: number, z: number, box: Extent, /** Seen from the side rather than from the front. */ side: boolean, n: number }
 
 export interface CutawayGeometry {
@@ -26,7 +26,12 @@ export interface CutawayGeometry {
   /** The tallest thing drawn, ft. */
   tallest: number
   lowest: number
+  /** The bottom of the deepest layer, root or pipe: `lowest` where there are none. */
+  deepest: number
 }
+
+/** A layer under a piece, in the drawing's feet. */
+export interface Bed { id: string, l: GroundLayer, piece: string, x0: number, x1: number, top: number, bottom: number }
 
 /** Thickness of a floor, roof or deck slab, and of a solid outer wall, ft. */
 export const SLAB = 0.8
@@ -40,9 +45,149 @@ export const DEFAULT_FLOOR = { bus: 14 / 12, train: 3.25 }
 
 export const isVehicle = (t: CutawayThing): boolean => t.type === 'bus' || t.type === 'train' || t.type === 'car' || t.type === 'truck'
 
+// ---------------------------------------------------------------------------
+// Ground that isn't flat
+
+// Kept here, not beside the art: "What changed" loads this file on pages with no side view.
+/** What a side-on vehicle measures, ft: nose and tail to the axles, wheel radius, and the lowest part of the body over the road. */
+export const SIDE_ON = {
+  car: { length: 15, front: 3, rear: 3.3, wheel: 1.08, clear: 0.55, height: 4.8 },
+  bus: { length: 40, front: 7.5, rear: 9.5, wheel: 1.6, clear: 0.95, height: 10.5 },
+} as const
+
+/** Where a side-on vehicle's axles are, ft along its own length from the middle, front one first. */
+export function axles(t: CutawayThing): [number, number] {
+  const s = SIDE_ON[t.type as 'car']
+  const k = t.facing === 'left' ? -1 : 1
+  return [k * (s.length / 2 - s.front), -k * (s.length / 2 - s.rear)]
+}
+export const isSideOn = (t: CutawayThing): boolean => !!t.side && (t.type === 'car' || t.type === 'bus')
+
+/** Where a channel's flat bottom starts and ends, ft from the piece's left end. */
+export const channelFloor = (g: GroundPiece): [number, number] => [(g.width - g.channel!.bottom) / 2, (g.width + g.channel!.bottom) / 2]
+/** How high a signal hangs and how far out, with the defaults filled in. */
+export function signalOf(t: CutawayThing): { kind: NonNullable<CutawayThing['head']>, arm: number, low: number, high: number } {
+  const kind = t.head ?? 'cars'
+  const arm = t.arm ?? 0
+  const low = t.mount ?? (arm ? 17 : kind === 'people' ? 8 : 10)
+  return { kind, arm, low, high: low + { cars: 3.6, bikes: 2.6, people: 1.5, hybrid: 2.5, flashing: 0.55 }[kind] }
+}
+export const spoutsOf = (t: CutawayThing): number[] => t.spouts ?? [2.75, 3.4]
+/** A light drawn to a given height, rather than the plain one of the street drawings. */
+export const armOf = (t: CutawayThing): number => t.arm ?? ((t.size ?? 0) > 20 ? 6 : 0)
+export const isBarrier = (t: CutawayThing): boolean => t.type === 'guardrail' || t.type === 'concrete-barrier' || t.type === 'cable-barrier' || t.type === 'barrier-end'
+export const lengthOf = (t: CutawayThing): number => t.length ?? ({ 'barrier-end': t.end === 'cushion' ? 20 : t.end === 'terminal' || t.end === 'buried' ? 25 : 12, 'wave-rack': 6, 'grasses': 3, 'island-end': 8 } as Record<string, number>)[t.type] ?? 25
+
+/** A piece's height `u` ft from its left end, without its grooves or curb faces. */
+export function heightAt(g: GroundPiece, u: number): number {
+  const w = g.width || 1
+  const k = Math.max(0, Math.min(1, u / w))
+  let z = g.zEnd === undefined ? g.z : g.z + (g.zEnd - g.z) * k
+  if (g.channel) {
+    const [a] = channelFloor(g)
+    z -= a > 0 ? g.channel.depth * Math.min(1, Math.min(u, w - u) / a) : g.channel.depth
+  }
+  if (g.hump) {
+    const { shape, height } = g.hump
+    const ramp = g.hump.ramp ?? 6
+    z += shape === 'smooth' ? height * (1 - Math.cos(2 * Math.PI * k)) / 2 : shape === 'round' ? height * (1 - (2 * k - 1) ** 2) : height * Math.min(1, (k * w) / ramp, ((1 - k) * w) / ramp)
+  }
+  return z
+}
+/** How far below the surface a groove reaches `u` ft from the piece's left end. */
+export function grooveAt(g: GroundPiece, u: number): number {
+  const r = g.rumble
+  if (!r || u <= r.from || u >= r.to)
+    return 0
+  const wavy = r.kind === 'wavy'
+  const depth = r.depth ?? (wavy ? 3 / 8 : 1 / 2) / 12
+  if (r.cut !== 'along') {
+    // Milled by a drum lying across the road: a flat bottom with short ends.
+    return depth * Math.min(1, (u - r.from) / 0.06, (r.to - u) / 0.06)
+  }
+  const pitch = r.pitch ?? (wavy ? 14 / 12 : 1)
+  const s = (u - r.from) % pitch
+  if (wavy)
+    return depth * (1 - Math.cos((2 * Math.PI * s) / pitch)) / 2
+  const long = r.length ?? 7 / 12
+  const k = (s - (pitch - long) / 2) / long
+  return k > 0 && k < 1 && Math.floor((u - r.from) / pitch) * pitch + pitch <= r.to - r.from + 0.001 ? depth * (1 - (2 * k - 1) ** 2) : 0
+}
+export const isBent = (g: GroundPiece): boolean => g.zEnd !== undefined || !!g.hump || !!g.rumble || !!g.channel
+/** Distances to draw a piece's top through, ft from its left end. */
+export function stations(g: GroundPiece): number[] {
+  const out = new Set([0, g.width])
+  const over = (a: number, b: number, n: number) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n).forEach(u => u >= 0 && u <= g.width && out.add(u))
+  if (g.channel)
+    channelFloor(g).forEach(u => out.add(u))
+  if (g.hump?.shape === 'table')
+    [g.hump.ramp ?? 6, g.width - (g.hump.ramp ?? 6)].forEach(u => out.add(u))
+  else if (g.hump)
+    over(0, g.width, 40)
+  if (g.rumble) {
+    const r = g.rumble
+    over(r.from, r.to, r.cut === 'along' ? Math.min(1200, Math.ceil((r.to - r.from) * 24)) : 1)
+    if (r.cut !== 'along')
+      over(r.from + 0.06, r.to - 0.06, 1)
+  }
+  return [...out].sort((a, b) => a - b)
+}
+/** How steep it is, percent: a ramp, or a table's ramps. */
+export function slopeOf(g: GroundPiece): number | undefined {
+  if (g.zEnd !== undefined && g.zEnd !== g.z)
+    return (Math.abs(g.zEnd - g.z) / g.width) * 100
+  if (g.channel && g.channel.bottom < g.width)
+    return (g.channel.depth / channelFloor(g)[0]) * 100
+  return g.hump?.shape === 'table' ? (g.hump.height / (g.hump.ramp ?? 6)) * 100 : undefined
+}
+export const formatSlope = (percent: number): string => `${trim(percent, 1)}%`
+/** As it is said of each: a channel's side as 4:1 (4 ft across for 1 ft down), anything else in percent. */
+export function slopeText(g: GroundPiece): string | undefined {
+  const s = slopeOf(g)
+  return s === undefined ? undefined : g.channel ? `${trim(100 / s, 1)}:1` : formatSlope(s)
+}
+/** How wide the face of a curb `rise` ft high is. */
+export const faceWidth = (shape: CurbShape | undefined, rise: number): number => shape === 'sloped' ? rise : shape === 'low' ? rise * 3 : 0
+
+/** A sign with a panel, rather than the plain one of the street drawings. */
+export const isPanel = (t: CutawayThing): boolean => t.mount !== undefined || t.panel !== undefined || t.size !== undefined
+
+/** Every layer under the ground, top to bottom, piece by piece. */
+export function bedsOf(pieces: Piece[]): Bed[] {
+  return pieces.flatMap((p) => {
+    const [a, b] = p.g.channel ? channelFloor(p.g) : [0, p.g.width]
+    let z = p.base
+    return (p.g.layers ?? []).map((l) => {
+      z -= l.depth
+      return { id: `${p.g.id}/${l.id}`, l, piece: p.g.id, x0: p.x0 + a, x1: p.x0 + b, top: z + l.depth, bottom: z }
+    })
+  })
+}
+/** Cubic feet of soil for each tree. */
+export function volumeOf(beds: Bed[], v: NonNullable<CutawayConfig['volumes']>[number]): number {
+  return (v.of.reduce((t, id) => t + beds.filter(b => b.id === id).reduce((n, b) => n + (b.x1 - b.x0) * b.l.depth, 0), 0) * v.along) / (v.trees ?? 1)
+}
+/** Rounded as such figures are: to the nearest 10 once past 100. */
+export function formatVolume(cuft: number, u: Units): string {
+  const n = u === 'm' ? cuft * 0.0283168 : cuft
+  return `${(u === 'm' ? +n.toFixed(1) : n >= 100 ? Math.round(n / 10) * 10 : Math.round(n)).toLocaleString('en-US')} ${u === 'm' ? 'm³' : 'cu ft'}`
+}
+
 /** Width and height of each kind of thing, ft. */
 function sizeOf(t: CutawayThing): [number, number] {
+  if (isSideOn(t))
+    return [SIDE_ON[t.type as 'car'].length, SIDE_ON[t.type as 'car'].height]
   switch (t.type) {
+    case 'signal': return [{ cars: 1.4, bikes: 1, people: 1.5, hybrid: 2.6, flashing: 2.4 }[t.head ?? 'cars'], signalOf(t).high + (t.arm ? 0.9 : 0.2)]
+    case 'guardrail':
+    case 'concrete-barrier':
+    case 'cable-barrier':
+    case 'barrier-end': return [t.type === 'barrier-end' || t.side ? lengthOf(t) : t.type === 'cable-barrier' ? 0.6 : 2, (t.size ?? (t.type === 'concrete-barrier' ? 32 / 12 : t.type === 'cable-barrier' ? 2.9 : 31 / 12)) + (t.end === 'buried' ? 0.8 : t.end === 'terminal' ? 0.25 : 0)]
+    case 'bin': return [2.1, t.size ?? 3.4]
+    case 'fountain': return [spoutsOf(t).length > 1 ? 3.4 : 1.6, Math.max(...spoutsOf(t)) + (t.bottle ? 1.4 : 0.4)]
+    case 'wave-rack': return [lengthOf(t) + 1, 3.5]
+    case 'grasses': return [lengthOf(t), t.size ?? 2.5]
+    case 'island-end': return [lengthOf(t), Math.max(0.1, (t.size ?? 0.5) + (t.planted ? 0.6 : 0))]
     case 'bus': return [8.5, 10.5]
     case 'train': return [8.8, 12]
     case 'car': return [6, 4.8]
@@ -52,16 +197,16 @@ function sizeOf(t: CutawayThing): [number, number] {
     case 'barrier-block': return [t.size ?? 2, 2.7]
     case 'flex-post': return [0.6, 3]
     case 'bollard': return [0.8, 3.3]
-    case 'wheel-stop': return [0.8, 0.5]
-    case 'street-light': return [1, 17.7]
-    case 'sign': return [2, 9.6]
+    case 'wheel-stop': return [0.8, t.size ?? 0.5]
+    case 'street-light': return t.size ? [2, t.size + 0.8] : [1, 17.7]
+    case 'sign': return isPanel(t) ? [t.facing ? 0.4 : (t.size ?? 2.5) * (t.panel === 'wide' ? 1.6 : t.panel === 'tall' || !t.panel ? 0.8 : t.panel === 'triangle' ? 1.12 : 1), (t.mount ?? 7) + (t.size ?? 2.5)] : [2, 9.6]
     case 'bench': return [1.8, 2.9]
     case 'table': return [5.4, 4.8]
     case 'railing': return [0.6, t.size ?? 3]
     case 'kiosk': return [2.6, 7]
     case 'shelter': return [t.size ?? 5, 8.7]
     case 'canopy': return [t.size ?? 12, 11.6]
-    case 'bike-rack': return [5.8, 3.6]
+    case 'bike-rack': return t.bike === 'cargo' ? [8.3, 3.6] : t.bike === 'none' ? [2.4, 3] : [5.8, 3.6]
     case 'bike-dock': return [6.4, 3.8]
     case 'two-tier': return [6.8, 8]
     case 'locker': return [6.6, 4.4]
@@ -103,7 +248,7 @@ export function compileCutaway(config: CutawayConfig): CutawayGeometry {
   const pieces = config.ground.map((g): Piece => {
     const x0 = x
     x += g.width
-    return { g, x0, x1: x, base: g.z }
+    return { g, x0, x1: x, base: Math.min(g.z, g.zEnd ?? g.z) - (g.channel?.depth ?? 0) }
   })
   // A deck stands on whatever is beside it that is lower: the roadway.
   pieces.forEach((p, i) => {
@@ -114,18 +259,42 @@ export function compileCutaway(config: CutawayConfig): CutawayGeometry {
   /** Height of whatever `on` names, at x. */
   const standAt = (on: string, at: number): number => {
     const [id, floor] = on.split('/')
-    if (floor === undefined)
-      return pieces.find(p => p.g.id === id)?.g.z ?? 0
+    if (floor === undefined) {
+      const p = pieces.find(p => p.g.id === id)
+      return p ? heightAt(p.g, at - p.x0) : 0
+    }
     const b = buildings.find(q => q.s.id === id)
     const l = b?.levels.find(q => q.f.id === floor) ?? b?.levels.find(q => q.f.id === b.s.liners?.find(n => n.id === floor)?.floor)
     return b && l ? floorAt(b, l, at) : 0
   }
   const groundAt = (at: number) => pieces.find(p => at >= p.x0 && at < p.x1)
 
+  const surfaceAt = (at: number) => {
+    const p = groundAt(at)
+    return p && heightAt(p.g, at - p.x0)
+  }
+
   const things = (config.things ?? []).map((t): Placed => {
     const z = standAt(t.on, t.x)
     const [w, h] = sizeOf(t)
+    if (isSideOn(t)) {
+      // Each axle stands on what is under it, so the car tips on a hump.
+      const [a, b] = axles(t).map(u => [t.x + u, surfaceAt(t.x + u) ?? z] as const).sort((p, q) => p[0] - q[0])
+      const lean = (b[1] - a[1]) / (b[0] - a[0])
+      const mid = a[1] + lean * (t.x - a[0])
+      return { t, x: t.x, z: mid, tip: -Math.atan(lean) * (180 / Math.PI), box: { x0: t.x - w / 2, x1: t.x + w / 2, z0: Math.min(a[1], b[1]), z1: mid + h + Math.abs(lean) * w / 2 } }
+    }
     const out: Placed = { t, x: t.x, z, box: { x0: t.x - w / 2, x1: t.x + w / 2, z0: z, z1: z + h } }
+    if (t.type === 'signal' || (t.type === 'street-light' && t.size)) {
+      const arm = t.type === 'signal' ? signalOf(t).arm : armOf(t)
+      if (t.facing === 'left')
+        out.box.x0 -= arm
+      else
+        out.box.x1 += arm
+    }
+    // Measured from the road, whatever height the path runs at.
+    if (t.type === 'island-end')
+      out.box.z1 = Math.max(z, t.size ?? 0.5) + (t.planted ? 0.6 : 0.02)
     if (t.type === 'bus' || t.type === 'train') {
       // The door is on the side of the higher ground, where people wait, unless `facing` says.
       const [l, r] = [groundAt(out.box.x0 - 2.5), groundAt(out.box.x1 + 2.5)]
@@ -144,7 +313,8 @@ export function compileCutaway(config: CutawayConfig): CutawayGeometry {
   })
   const tallest = Math.max(7, ...things.map(t => t.box.z1), ...people.map(p => p.box.z1), ...buildings.map(b => b.top), ...(config.heights ?? []).map(h => Math.max(h.from, h.to)), ...(config.spans ?? []).map(s => s.z + 1))
   const lowest = Math.min(0, ...pieces.map(p => p.base))
-  return { config, width: x, pieces, buildings, things, people, tallest, lowest }
+  const deepest = Math.min(lowest, ...bedsOf(pieces).map(b => b.bottom), ...things.map(t => t.t.roots ? t.z - t.t.roots.depth : 0))
+  return { config, width: x, pieces, buildings, things, people, tallest, lowest, deepest }
 }
 
 // ---------------------------------------------------------------------------
@@ -157,6 +327,9 @@ function inches(ft: number): string {
   const n = ft * 12
   if (n >= 3)
     return `${trim(Math.round(n * 2) / 2, 1)} in`
+  // 2.4 in and 0.2 in are nobody's eighths.
+  if (Math.abs(n * 8 - Math.round(n * 8)) > 0.08 && Math.abs(n * 10 - Math.round(n * 10)) < 0.02)
+    return `${trim(n, 1)} in`
   const e = Math.round(n * 8)
   if (e > 0 && e < 8) {
     const k = e % 4 === 0 ? 4 : e % 2 === 0 ? 2 : 1
@@ -175,8 +348,8 @@ const length = (ft: number, u: Units): string => {
   return u === 'ft' && Math.abs(q - Math.round(q)) < 0.02 && Math.round(q) % 2 ? `${trim(Math.round(q) / 4, 2)} ft` : formatLength(Math.round(ft * 10) / 10, u)
 }
 
-/** A height: inches (or centimeters) under 2 ft, feet (or meters) above. */
-export const formatHeight = (ft: number, u: Units): string => ft < 1.995 ? (u === 'm' ? cm(ft) : inches(ft)) : length(ft, u)
+/** A height: inches (or centimeters) under 2 ft or when `small`, feet (or meters) above. */
+export const formatHeight = (ft: number, u: Units, small = false): string => small || ft < 1.995 ? (u === 'm' ? cm(ft) : inches(ft)) : length(ft, u)
 /** A length along the drawing: feet, except a gap of under a foot. */
 export const formatSpan = (ft: number, u: Units): string => ft < 0.995 ? (u === 'm' ? cm(ft) : inches(ft)) : length(ft, u)
 
@@ -200,8 +373,84 @@ export function checkCutaway(config: CutawayConfig): string[] {
     unique('ground', p.id)
     if (p.width <= 0)
       out.push(`ground "${p.id}" has no width`)
+    if (p.zEnd !== undefined && p.hump)
+      out.push(`ground "${p.id}" has both zEnd and a hump: make them two pieces`)
+    if ((p.zEnd !== undefined || p.hump) && ['planting', 'track', 'deck', 'grass'].includes(p.type))
+      out.push(`ground "${p.id}" is ${p.type}, which can't slope: only paved pieces do${p.type === 'planting' || p.type === 'grass' ? ', or use a channel' : ''}`)
+    const ls = p.layers ?? []
+    ls.forEach(l => unique(`layer in "${p.id}"`, l.id))
+    if (ls.some(l => l.depth <= 0))
+      out.push(`a layer under "${p.id}" has no depth`)
+    if (ls.length && (p.zEnd !== undefined || p.hump || p.rumble || p.type === 'deck' || p.type === 'track' || p.type === 'floor'))
+      out.push(`ground "${p.id}" has layers, but only flat ground and channels can`)
+    if (!ls.length && (p.liner || p.pipe || p.soaks))
+      out.push(`ground "${p.id}" has a liner, a pipe or \`soaks\`, but no layers to put it in`)
+    if (p.liner === 'all' && p.soaks)
+      out.push(`water can't soak through the liner under "${p.id}": use liner 'sides', or drop \`soaks\``)
+    if (p.pipe && ls.length) {
+      const [up, deep] = [p.pipe.up ?? 0.15, ls.reduce((t, l) => t + l.depth, 0)]
+      const x = p.pipe.x ?? p.width / 2
+      if (up < 0 || up + p.pipe.size > deep || x - p.pipe.size / 2 < 0 || x + p.pipe.size / 2 > p.width)
+        out.push(`the pipe under "${p.id}" doesn't fit in its layers (${trim(deep, 2)} ft deep)`)
+    }
+    if (p.channel) {
+      if (p.type !== 'planting' && p.type !== 'grass')
+        out.push(`ground "${p.id}" is ${p.type}: only planting or grass can be a channel`)
+      if (p.channel.bottom > p.width - 0.2)
+        out.push(`the channel in "${p.id}" has no room for its sides: a bottom of ${p.channel.bottom} ft in ${p.width} ft`)
+    }
+    if (p.hump && p.hump.shape === 'table' && 2 * (p.hump.ramp ?? 6) > p.width)
+      out.push(`the ramps of "${p.id}" (${p.hump.ramp ?? 6} ft each) don't fit in its ${p.width} ft`)
+    if (p.rumble && (p.rumble.from < 0 || p.rumble.to > p.width || p.rumble.to <= p.rumble.from))
+      out.push(`the rumble strip on "${p.id}" runs from ${p.rumble.from} to ${p.rumble.to} ft, but the piece is ${p.width} ft wide`)
+    if (p.rumble && (p.type !== 'road' || p.hump || p.zEnd !== undefined))
+      out.push(`the rumble strip on "${p.id}" needs a flat road piece`)
+    const strips = (p.warningDepth ?? 2) * (p.warning === 'both' ? 2 : 1)
+    if (p.warning && p.warningDepth !== undefined && p.warningDepth > p.width)
+      out.push(`the warning strip on "${p.id}" (${p.warningDepth} ft) is deeper than the piece`)
+    else if (p.warning === 'both' && strips > p.width + 0.01)
+      out.push(`the two warning strips on "${p.id}" run into each other`)
     if (p.drain && (p.type !== 'deck' || p.drain.size > p.z))
       out.push(p.type === 'deck' ? `the drain under "${p.id}" is taller than the deck is high` : `"${p.id}" has a drain, but only a deck can`)
+  }
+  const beds = bedsOf(g.pieces)
+  g.pieces.forEach((p, i) => {
+    if (!p.g.water)
+      return
+    // Water as deep as this would run over the lower side.
+    const rim = p.g.channel ? p.g.channel.depth : Math.min(...[g.pieces[i - 1], g.pieces[i + 1]].map((q, k) => q ? heightAt(q.g, k ? 0 : q.g.width) - p.g.z : 9))
+    if (p.g.water.depth <= 0 || p.g.water.depth > rim + 0.001)
+      out.push(`the water on "${p.g.id}" (${formatHeight(p.g.water.depth, 'ft')} deep) runs over its edge, ${formatHeight(Math.max(0, rim), 'ft')} high`)
+  })
+  for (const v of config.volumes ?? []) {
+    unique('volume', v.id)
+    for (const id of v.of) {
+      if (!beds.some(b => b.id === id))
+        out.push(`volume "${v.id}" counts "${id}", which isn't a layer: write 'piece/layer'`)
+    }
+    if (!(v.along > 0))
+      out.push(`volume "${v.id}" needs \`along\`: how far the soil runs along the street`)
+  }
+  g.pieces.forEach((p, i) => {
+    for (const [side, n] of [['left', i - 1], ['right', i + 1]] as const) {
+      const q = g.pieces[n]
+      const shape = p.g.curb?.[side]
+      if (!shape)
+        continue
+      const rise = q ? heightAt(p.g, side === 'left' ? 0 : p.g.width) - heightAt(q.g, side === 'left' ? q.g.width : 0) : 0
+      if (rise < 0.02)
+        out.push(`ground "${p.g.id}" has a ${shape} curb on its ${side}, but isn't higher than what is there`)
+      else if (faceWidth(shape, rise) > p.g.width * 0.6)
+        out.push(`the ${shape} curb on the ${side} of "${p.g.id}" takes most of its width`)
+    }
+  })
+  for (const s of config.slopes ?? []) {
+    unique('slope', s.id)
+    const p = config.ground.find(q => q.id === s.on)
+    if (!p)
+      out.push(`slope "${s.id}" is on "${s.on}", which isn't a ground piece`)
+    else if (slopeOf(p) === undefined)
+      out.push(`slope "${s.id}" is on "${s.on}", which has no even slope to measure`)
   }
   for (const b of g.buildings) {
     const s = b.s
@@ -255,8 +504,87 @@ export function checkCutaway(config: CutawayConfig): string[] {
   for (const t of g.things) {
     unique('thing', t.t.id)
     footing(`${t.t.type} "${t.t.id}"`, t.t.on, t.x)
+    if (t.t.side && !isSideOn(t.t) && !isBarrier(t.t))
+      out.push(`"${t.t.id}": only a car, a bus or a barrier can be seen from the side`)
+    checkRoadside(t)
+    if (isSideOn(t.t)) {
+      const { wheel, clear } = SIDE_ON[t.t.type as 'car']
+      const lean = Math.tan(-(t.tip ?? 0) * (Math.PI / 180))
+      const top = (x: number) => {
+        const p = g.pieces.find(q => x >= q.x0 && x < q.x1)
+        return p ? heightAt(p.g, x - p.x0) : -9
+      }
+      for (const u of axles(t.t)) {
+        // A step up closer than the tire is wide would be inside it.
+        const at = t.x + u
+        const under = top(at)
+        if ([-0.8, 0.8].some(k => top(at + k * wheel) - under > 0.3))
+          out.push(`a wheel of "${t.t.id}" is inside a curb at ${at.toFixed(1)} ft`)
+        for (const s of g.things.filter(q => q.t.type === 'wheel-stop')) {
+          const h = s.t.size ?? 0.5
+          if (Math.abs(s.x - at) < 0.2 + Math.sqrt(Math.max(0, wheel ** 2 - (wheel - h) ** 2)) - 0.05)
+            out.push(`a wheel of "${t.t.id}" (at ${at.toFixed(1)} ft) is on top of wheel stop "${s.t.id}"`)
+        }
+      }
+      for (let x = Math.max(0, t.box.x0) + 0.05; x < Math.min(W, t.box.x1); x += 0.25) {
+        if (top(x) > t.z + lean * (x - t.x) + clear - 0.02) {
+          out.push(`the underside of "${t.t.id}" scrapes the ground at ${x.toFixed(1)} ft`)
+          break
+        }
+      }
+    }
     if (t.t.type !== 'tree' && t.x >= 0 && t.x <= W && (t.box.x0 < -0.3 || t.box.x1 > W + 0.3))
       out.push(`${t.t.type} "${t.t.id}" reaches past the drawing's edge (${t.box.x0.toFixed(1)} to ${t.box.x1.toFixed(1)} ft of ${W})`)
+  }
+  function checkRoadside({ t, x, z }: Placed) {
+    const what = `${t.type} "${t.id}"`
+    const under = (at: number) => g.pieces.find(q => at >= q.x0 && at < q.x1)
+    const walked = (at: number) => ['walk', 'platform', 'floor'].includes(under(at)?.g.type ?? '')
+    const [left, right] = [t.facing === 'left' ? -1 : 0, t.facing === 'left' ? 0 : 1]
+    if (t.type === 'sign' && t.mount !== undefined && t.mount < 7 - 0.01 && walked(x))
+      out.push(`the bottom of ${what} is ${formatHeight(t.mount, 'ft')} up, and people walk there: 7 ft at least`)
+    if (t.type === 'signal') {
+      const { arm, low, kind } = signalOf(t)
+      const at = x + (left + right) * arm
+      if (under(at)?.g.type === 'road' && low + z - (under(at)?.g.z ?? 0) < 15)
+        out.push(`${what} hangs ${formatHeight(low, 'ft')} over the roadway: 15 ft at least`)
+      else if (walked(at) && low < 7 && kind !== 'bikes')
+        out.push(`${what} hangs under 7 ft over a walkway`)
+    }
+    if (t.type === 'street-light' && t.size && t.cone) {
+      const at = x + (left + right) * armOf(t)
+      if (t.cone[0] < 0 || t.cone[1] < 0)
+        out.push(`the light of ${what} ends on the wrong side of its lamp`)
+      else if (at - t.cone[0] < -0.01 || at + t.cone[1] > W + 0.01)
+        out.push(`the light of ${what} runs past the drawing's edge`)
+    }
+    else if (t.cone) {
+      out.push(`${what} has a cone of light, but only a street-light with a \`size\` can`)
+    }
+    if ((t.panel || (t.mount !== undefined && t.type !== 'signal')) && t.type !== 'sign')
+      out.push(`${what} has a sign's \`panel\` or \`mount\``)
+    if (t.type === 'barrier-end' && !t.end)
+      out.push(`${what} doesn't say how it ends: \`end\``)
+    if (t.type === 'fountain' && spoutsOf(t).length > 1 && spoutsOf(t)[0] > 3.001)
+      out.push(`the low spout of ${what} is ${formatHeight(spoutsOf(t)[0], 'ft')} up: 36 in at most for someone in a wheelchair`)
+    if (t.type === 'island-end') {
+      const p = under(x)
+      if (p && (Math.abs(p.x1 - p.x0 - lengthOf(t)) > 0.3 || Math.abs((p.x0 + p.x1) / 2 - x) > 0.2))
+        out.push(`${what} is ${lengthOf(t)} ft wide in the middle of "${p.g.id}" (${p.g.width} ft): an island and its path are the same width`)
+    }
+    if (t.roots) {
+      if (t.type !== 'tree')
+        out.push(`${what} has roots, but isn't a tree`)
+      for (const at of [x - t.roots.left, x, x + t.roots.right]) {
+        const soil = beds.filter(b => at >= b.x0 - 0.01 && at <= b.x1 + 0.01)
+        if (beds.length && !soil.some(b => b.l.what === 'soil' || b.l.what === 'soil-paved')) {
+          out.push(`the roots of ${what} reach ${at.toFixed(1)} ft, where there is no soil layer`)
+          break
+        }
+        if (at === x && soil.length && z - t.roots.depth < Math.min(...soil.filter(b => b.l.what.startsWith('soil')).map(b => b.bottom)) - 0.01)
+          out.push(`the roots of ${what} go deeper than its soil`)
+      }
+    }
   }
   const vehicles = g.things.filter(t => isVehicle(t.t))
   vehicles.forEach((a, i) => {
@@ -266,7 +594,7 @@ export function checkCutaway(config: CutawayConfig): string[] {
     }
     for (const p of g.pieces) {
       const over = Math.min(a.box.x1, p.x1) - Math.max(a.box.x0, p.x0)
-      if (p.g.z > a.z + 0.05 && over > 0.02 && !a.t.on.includes('/'))
+      if (!isSideOn(a.t) && p.g.z > a.z + 0.05 && over > 0.02 && !a.t.on.includes('/'))
         out.push(`"${a.t.id}" runs ${over.toFixed(1)} ft into "${p.g.id}", which is higher than the ground it stands on`)
       // The platform it stops at: beside the door, within reach.
       const gap = a.door === 1 ? p.x0 - a.box.x1 : a.box.x0 - p.x1
@@ -297,12 +625,20 @@ export function checkCutaway(config: CutawayConfig): string[] {
       out.push('the detail is outside the drawing')
     if (d.radius > 2.5)
       out.push(`a detail with a radius of ${d.radius} ft is hardly magnified: 1 to 2 ft works best`)
+    // In a cut of its own, the circle's middle counts there.
+    const c = d.cut ?? d
+    if (d.cut) {
+      out.push(...checkCutaway({ kind: 'cutaway', ground: d.cut.ground }).map(m => `in the detail's own cut: ${m}`))
+      const wide = d.cut.ground.reduce((t, p) => t + p.width, 0)
+      if (c.x - d.radius < 0 || c.x + d.radius > wide)
+        out.push(`the detail's own cut is ${wide} ft long, too short to fill its circle`)
+    }
     for (const h of d.heights ?? []) {
-      if ([h.from, h.to].some(z => Math.hypot(h.x - d.x, z - d.z) > d.radius))
+      if ([h.from, h.to].some(z => Math.hypot(h.x - c.x, z - c.z) > d.radius))
         out.push(`the height "${h.label ?? h.x}" in the detail runs out of its circle: move the middle, or widen the radius`)
     }
     for (const s of d.spans ?? []) {
-      if ([s.from, s.to].some(x => Math.hypot(x - d.x, s.z - d.z) > d.radius))
+      if ([s.from, s.to].some(x => Math.hypot(x - c.x, s.z - c.z) > d.radius))
         out.push(`the length "${s.label ?? s.z}" in the detail runs out of its circle`)
     }
   }

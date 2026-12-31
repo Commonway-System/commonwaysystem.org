@@ -8,12 +8,13 @@ llms: "A low lamp, about 12 to 20 ft tall, that lights a sidewalk or path for th
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-psl-27'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A low lamp, about 12 to 20 ft tall, that lights a sidewalk or path for the people walking on it.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

@@ -9,12 +9,13 @@ llms: "The raised edge between the roadway and the sidewalk, median or roadside,
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-crb-01'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 The raised edge between the roadway and the sidewalk, median or roadside, which holds water in the gutter and marks where vehicles belong.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

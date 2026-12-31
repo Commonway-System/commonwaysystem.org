@@ -8,12 +8,13 @@ llms: "A sign that helps people find their way, on foot, by bike or driving, wit
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-gds-13'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A sign that helps people find their way, on foot, by bike or driving, with street names, destinations, directions, distances and route numbers.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

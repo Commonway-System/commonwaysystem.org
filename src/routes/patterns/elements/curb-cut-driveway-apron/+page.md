@@ -9,12 +9,13 @@ llms: "The gap in a curb and the short ramp that let vehicles climb from the str
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-cca-04'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 The gap in a curb and the short ramp, called an apron, that let vehicles climb from the street to a driveway, shaped so the sidewalk stays flat. Whether a driveway belongs there, and where, is covered on [Driveway / Curb Cut](/patterns/intersections/driveway-curb-cut/) <IdPill id="INT-DCC-09" />.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

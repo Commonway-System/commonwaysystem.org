@@ -8,12 +8,13 @@ llms: "A traffic light with bicycle symbols that gives people biking their own s
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-bcs-16'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A traffic light with bicycle symbols that gives people biking their own signal, separate from the ones for drivers and people walking.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

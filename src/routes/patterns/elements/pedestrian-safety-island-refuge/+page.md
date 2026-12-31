@@ -9,12 +9,13 @@ llms: "A raised island in the middle of the street where people can stop and wai
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-psi-09'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A raised island in the middle of the street where people can stop and wait, so they cross one direction of traffic at a time.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -41,7 +42,7 @@ Crossing a wide street in one go means judging traffic from both sides at once. 
 
 ### Shape
 
-- **A level path through.** Cut the path through the island at street level, so nobody has to climb. On a median wider than 17 ft, ramps up and over work better.<Citation index={3} />
+- **A level path through.** Cut the path through the island at street level, so nobody has to climb. On a median wider than 17 ft, ramps up and over work better.<Citation index={3} /> Where the crosswalk is raised, the Commonway System's default on slower two- and three-lane streets, the path runs at the crosswalk's height instead, so the whole walk stays level.
 - **In line with the crosswalk.** The path goes straight across by default. [Midblock Pedestrian Crossing](/patterns/intersections/midblock-crossing/) <IdPill id="INT-MPC-08" /> covers the few places a bent path is an option.
 - **A nose past the crosswalk.** Carry the end of the island beyond the crosswalk, with curbs or posts, to shield people waiting.<Citation index={3} />
 - **Warning strips at both edges.** Each is 24 in deep and as wide as the path, with at least 24 in of plain surface between them.<Citation index={2} /> See [Detectable Warning Surface](/patterns/elements/detectable-warning-surface/).

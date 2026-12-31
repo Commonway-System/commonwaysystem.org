@@ -5,6 +5,7 @@ import type { Change, Units } from '../types'
 import type { Measure } from '../art'
 import type { Fact, Part, Scene } from './scene'
 import { formatLength } from '../state'
+import { formatInches } from './inches'
 import { factText } from './diff'
 import { inside, type P } from './geom'
 
@@ -113,8 +114,10 @@ export function layoutLabels(scene: Scene, f: Frame, opt: Options): Layout {
   const dims: Measured[] = []
   let bar: Layout['bar']
   if (opt.dimensions) {
-    const ft = units === 'm' ? [32.8084, 65.6168, 164.042, 328.084] : [20, 50, 100, 200]
-    const bft = ft.find(n => n * f.S > (small ? 28 : 44)) ?? ft[3]
+    // Only a site drawn up close is this small: it gets a short bar.
+    const tiny = Math.max(f.w, f.h) / f.S <= 45 ? units === 'm' ? [1.64042, 3.28084, 6.56168, 16.4042] : [2, 5, 10] : []
+    const ft = tiny.length ? tiny : units === 'm' ? [32.8084, 65.6168, 164.042, 328.084] : [20, 50, 100, 200]
+    const bft = ft.find(n => n * f.S > (small ? 28 : 44)) ?? ft[ft.length - 1]
     const text = formatLength(bft, units)
     bar = { x: 10, y: f.h - 12, len: bft * f.S, text }
     const room = bar.len + wide(text) + 22
@@ -131,7 +134,8 @@ export function layoutLabels(scene: Scene, f: Frame, opt: Options): Layout {
       if (!shown(a, 0) || !shown(b, 0))
         continue
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
-      const text2 = d.label ? `${d.label} ${formatLength(d.ft, units)}` : formatLength(d.ft, units)
+      const size = d.inches ? formatInches(d.ft, units) : formatLength(d.ft, units)
+      const text2 = d.label ? `${d.label} ${size}` : size
       const u: P = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
       const n: P = [-u[1], u[0]]
       const w = wide(text2) + 6
@@ -139,7 +143,8 @@ export function layoutLabels(scene: Scene, f: Frame, opt: Options): Layout {
       const m: P = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]
       const fits = l > along + 10
       const push = fits ? 0 : (Math.abs(n[0]) * w + Math.abs(n[1]) * 17) / 2 + 5
-      const box = [1, -1].map(k => ({ x: m[0] + n[0] * push * k - w / 2, y: m[1] + n[1] * push * k - 8.5, w, h: 17 })).find(q => !taken.some(t => hits(t, q, 1)) && q.x > 0 && q.x + q.w < f.w)
+      const beyond = (Math.abs(u[0]) * w + Math.abs(u[1]) * 17) / 2 + 6
+      const box = [...(d.past ? [{ x: b[0] + u[0] * beyond - w / 2, y: b[1] + u[1] * beyond - 8.5, w, h: 17 }] : []), ...[1, -1].map(k => ({ x: m[0] + n[0] * push * k - w / 2, y: m[1] + n[1] * push * k - 8.5, w, h: 17 }))].find(q => !taken.some(t => hits(t, q, 1)) && q.x > 0 && q.x + q.w < f.w)
       if (!box)
         continue
       taken.push(box)

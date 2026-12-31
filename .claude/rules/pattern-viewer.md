@@ -9,18 +9,40 @@ paths:
 
 # Pattern viewer
 
-**Every Network, Corridor, Local, Collector, Arterial, Freeway, Intersections & Crossings and Facilities pattern is drawn, and every Retrofit Strategy (2026.12.31).** Only Elements are left. Streets have five versions (Stroad two, on purpose); intersections have only the versions a source gives a real layout for. Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
+**Every pattern is drawn, the 46 Elements included, and every Retrofit Strategy (2026.12.31).** Method and lessons for the Elements: `docs/review/patterns/viewer-inputs/elements/BRIEF.md`. Streets have five versions (Stroad two, on purpose); intersections have only the versions a source gives a real layout for. Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
 
 **Parts added for the last 20 (the comments in `types.ts` are the manual):**
 - Strips `platform`, `shared-zone` and `path` (who is on them: `mix`; `mix: []` draws nobody), `verge`, `ditch`, `divider` (give it a `label`), `shoulder` (`variant: 'inside'`, `rumble`), `transit-lane` with `variant: 'rail'`. A `path` whose `mix` is only cyclists is bike space in the zone band.
 - Items `median-barrier`, `guardrail` (also stands in for cable barrier), `sound-wall`, `fence`, `utility-pole`, `market-stall`. Features `cross-street` and `closure`. A `modal-filter` or `closure` takes `gap`; name its strips in `across`.
 - Config: `curbless`, `turnaround` (a circle, or a T-shaped hammerhead with `bar` and `corner`), `undrawn: [left, right]` for right of way too wide to draw. Frontage `woods` and `field`.
 - **Bridges** (`bridge: true`, `art/bridge.ts`, first used on `rft-cdr-12.ts`): the strips are the deck from railing to railing, and the total reads "Between railings". Put a `railing` item just outside each outer strip (`offset: -0.5`, and its width + 0.5). No frontage, trees or planting. The girders, pier and water are typical, so say so in the file header.
-- **A facet with one version left under the other choices** is turned off, with a note (`facetApplies()` with the chosen values, `facetBlocked`). Leave its key out of that entry's `when`; put the deciding facet first in `facets`.
+- **A facet with one version left under the other choices** is turned off, with a note (`facetApplies()` with the chosen values, `facetBlocked`). Leave its key out of that entry's `when`; put the deciding facet first in `facets`. A facet with `view: '<view id>'` is offered only on that view (Traffic Signal, Pedestrian Signal).
 - **Gravel lanes** (`surface: 'gravel'` on a lane, `isUnpaved` in `geometry.ts`) get no lines, arrows or symbols on or beside them. Give them a label that says gravel, so color isn't the only sign.
 - A `detectable-edge` strip is drawn as ribs, never domes (a decision). Don't cut a section on a `cross-street`.
 - Streets under about 26 ft stop growing at 24 px a foot (`WIDEST_SCALE`) and sit in the middle. Many "What changed" numbers on a phone stagger in two rows.
 - **A street drawing can't show** bends, ramps, interchanges, roundabouts or U-turn openings (use a junction config, next section), rows of square-on parking, a broken yellow center line, a mailbox, a barrier attendant.
+
+**Parts added for the Elements (2026.12.31; manuals: `cutaway/types.ts`, `site/types.ts`).** Views: `cutaway` or `site-close` ("Up close", the entry's `close`, a second `SiteConfig`), then `site-plan` (`config`).
+- **Side view:** ground `zEnd` (ramp), `hump` (smooth, round, table), `curb` (sloped, low), `rumble`, `warning: 'both'`, `warningDepth`; config `slopes`; things `side: true` (car, bus); wheel stop `size` is its height; `detail.cut` magnifies a cut in the other direction. Under 25 ft across, the scale grows by itself.
+- **Top down:** `corners` (radius, `extension`, `apron`, `cutBack`), `ramps` (`straight`, `along`, `both`; `turn: 45` for diagonal; `by: 'cars'` for driveways), areas `island` (`cut`), `rumble` (`gaps`), `apron`; things `speed-table`, `speed-cushion`, and `depth` on `speed-hump`; crosswalk `marking`, `warningDepth`, `inset`, `bikes` (a bike crossing beside it, on its right or lower side); street `tireTracks`; span `inches`.
+- **Side view, second round:** under a ground piece `layers`, `liner`, `pipe`, `water`, `soaks`, `channel` (bioswale), config `volumes` (cubic feet of soil), a tree's `roots`; things `island-end` (behind a cut-through path; `planted`), `signal`, `sign` with `panel`/`mount`, `street-light` with `size`/`cone`, barriers and `barrier-end`, `bin`, `fountain`, `wave-rack`, `grasses`.
+- **Top down, second round:** areas `bike-box`, `turn-box`, `conflict` (`facing`, `turn`, `color`); `filters` (posts, clear gap worked out); things `sharrow`, `bike-symbol`, `signal`, `beacon`, `stop-sign`, `yield-sign`, `guardrail`, `cushion`; `pool` on a street light. A `raised-crosswalk` runs through an `island` with a `cut`.
+- **Traps:**
+  - Domes show at true size only in a `detail` of 0.55 ft radius or less, or in a site 45 ft long or less.
+  - A corner lies on `ground: 'paving'`: stop both streets at the curb lines and give them roadway strips only.
+  - A big radius needs `cutBack`, or a diagonal ramp's landing runs off the sidewalk. A diagonal ramp's `at` is on the curve: (1 - 0.7071) x radius in from both curb lines.
+  - Put a crosswalk past the end of a truck apron's curve. Don't give a crosswalk `warningDepth` where `ramps` already bring strips.
+  - Keep a hump's `label` the same in both versions ("Hump"); "What changed" names the shape.
+  - A painted strip under an island: `buffer` with `surface: 'asphalt', marking: 'none'`.
+- Side-on vehicle art is in `art/elements-front.ts`; never export it from `art/index.ts` (the homepage loads that).
+
+**Signals, beacons and signs, face on (2026.12.31).** View kind `faces` ("What people see"), config `kind: 'faces'` in the entry's `faces`: `src/lib/viewer/faces/` (manual: `types.ts`), `PatternViewerFaces.svelte`, `viewer-faces.css`.
+- `faces` (who sees what: `who`, `shows`) and `steps` (`title`, `means`, and `now`, each light's state by device id: `'red'`, `'green-right flashing'`, `'hand flashing 12'`, `{ first, then }`). One step means no buttons.
+- The words under each light, the step list in "All configurations, in words" (what the text-only and markdown copies get) and "What changed" all come from `words.ts`. Never repeat the steps in `description`.
+- Keep face, device and step ids the same in every version. Steps are compared only when both versions have two or more.
+- Nothing may flash or move: a flashing light is a dashed ring, rays and the word. Real sign and lamp colors stay in every style and theme; the style changes the heads, posts and panel.
+- It is HTML with small SVGs that scale down, no measuring. Every step is in the markup; `@media (scripting: enabled)` hides all but one, so no JS and print show them all. The chosen step is in `faces/step.ts` (shared by Compare and full view), not in the URL.
+- Dimensions and ft/m are hidden on this view (`measured`). Heights above the ground go in a `cutaway`.
 
 **Junctions and side views (2026.12.30).** Two more renderers sit beside the street ones. Design: `docs/review/patterns/viewer-inputs/junctions/ENGINE.md`; brief and settled questions: `BUILD.md` there; the types' comments are the manual.
 - `intersection-plan` view: `src/lib/viewer/junction/`, `PatternViewerJunction.svelte`, `viewer-junction.css`. A config is `form: 'legs'` (two streets' own segment lists), `'circle'` (one-lane, turbo, teardrop) or `'layout'` (ribbons, for the big ones). `trips` are the numbered arrows, `break` the zigzags.

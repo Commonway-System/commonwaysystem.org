@@ -1,10 +1,11 @@
 // A site worked out in its own feet, before anything is painted: where every
 // row's places lie, what surface is at a point, and the mistakes in the data.
 import type { Segment } from '../types'
-import type { AreaType, Box, Facing, P, SiteArea, SiteConfig, SiteRow, SiteStreet, SiteThing } from './types'
+import type { AreaType, Box, Facing, P, SiteArea, SiteConfig, SiteFilter, SiteRow, SiteStreet, SiteThing } from './types'
 import { isVehicle, VEHICLE_LENGTH, VEHICLE_WIDTH } from '../art'
 import { isGrassed, levelOf } from '../geometry'
 import { inside, roundCorners } from '../junction/geom'
+import { type CornerPlan, planCorner, planIsland, planRamp, type RampPlan } from './corners'
 import { axisOf, isLane, straight, type Strand } from '../junction/strand'
 
 export const DIR: Record<Facing, P> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }
@@ -181,10 +182,24 @@ export function planStreet(s: SiteStreet, size: P): StreetPlan {
 
 /** What someone would stand on: raised paving, planting, asphalt, a building, or open ground. */
 export type Ground = 'walk' | 'soft' | 'road' | 'building'
-const KIND: Partial<Record<AreaType, Ground>> = { building: 'building', paving: 'road', walk: 'walk', plaza: 'walk', planting: 'soft', grass: 'soft', deck: 'walk', track: 'soft', room: 'walk' }
+const KIND: Partial<Record<AreaType, Ground>> = { building: 'building', paving: 'road', walk: 'walk', plaza: 'walk', planting: 'soft', grass: 'soft', deck: 'walk', track: 'soft', room: 'walk', apron: 'road', island: 'walk' }
 /** The order kinds of area lie in, lowest first. Grass and paving go under the streets, the rest on top. */
-export const LAYERS: AreaType[] = ['grass', 'paving', 'room', 'track', 'planting', 'walk', 'plaza', 'deck', 'marked', 'building', 'canopy']
+export const LAYERS: AreaType[] = ['grass', 'paving', 'room', 'track', 'planting', 'walk', 'plaza', 'deck', 'apron', 'island', 'rumble', 'conflict', 'bike-box', 'turn-box', 'marked', 'building', 'canopy']
 export const underStreets = (t: AreaType) => t === 'grass' || t === 'paving'
+
+/** Paint only: nobody has to keep off it but parked cars. */
+export const isPaint = (t: AreaType) => t === 'conflict' || t === 'bike-box' || t === 'turn-box'
+
+export const POST: Record<NonNullable<SiteFilter['type']>, number> = { 'bollard': 0.7, 'flex-post': 0.35, 'planter': 4 }
+/** Where a filter's posts stand and the clear gap between them, ft. */
+export function planFilter(f: SiteFilter): { spots: P[], gap: number, size: number, gaps: [P, P][] } {
+  const long = Math.hypot(f.to[0] - f.from[0], f.to[1] - f.from[1])
+  const size = f.size ?? POST[f.type ?? 'bollard']
+  const gap = (long - f.count * size) / (f.count + 1)
+  const at = (s: number): P => [f.from[0] + ((f.to[0] - f.from[0]) * s) / long, f.from[1] + ((f.to[1] - f.from[1]) * s) / long]
+  const ks = Array.from({ length: f.count + 1 }, (_, k) => k)
+  return { gap, size, spots: ks.slice(1).map(k => at(k * gap + (k - 0.5) * size)), gaps: ks.map(k => [at(k * (gap + size)), at(k * (gap + size) + gap)]) }
+}
 
 export interface SitePlan {
   cfg: SiteConfig
@@ -192,7 +207,10 @@ export interface SitePlan {
   h: number
   streets: StreetPlan[]
   rows: RowPlan[]
+  /** The data's own, and the ones its corners are made of. */
   areas: { a: SiteArea, pts: P[] }[]
+  corners: CornerPlan[]
+  ramps: RampPlan[]
   /** The surface at a point, leaving out one area. */
   ground: (p: P, but?: SiteArea) => { kind: Ground, area?: SiteArea, strip?: Segment, street?: StreetPlan }
   /** Boxes nobody walks, drives or plants a street tree through. */
@@ -206,7 +224,9 @@ export function planSite(cfg: SiteConfig): SitePlan {
     return done
   const streets = (cfg.streets ?? []).map(s => planStreet(s, cfg.size))
   const rows = (cfg.rows ?? []).map(planRow)
-  const areas = (cfg.areas ?? []).map(a => ({ a, pts: shapeOf(a) })).filter(x => x.pts.length > 2).sort((p, q) => LAYERS.indexOf(p.a.type) - LAYERS.indexOf(q.a.type))
+  const corners = (cfg.corners ?? []).map(c => planCorner(c, cfg.size))
+  const ramps = (cfg.ramps ?? []).map(r => planRamp(r, corners.map(c => ({ center: c.center, r: Math.max(c.c.radius, c.c.apron?.radius ?? 0) }))))
+  const areas = [...cfg.areas ?? [], ...corners.flatMap(c => c.areas)].map(a => ({ a, pts: shapeOf(a) })).filter(x => x.pts.length > 2).sort((p, q) => LAYERS.indexOf(p.a.type) - LAYERS.indexOf(q.a.type))
   const top = [...areas].reverse().filter(x => KIND[x.a.type])
   const teeth = rows.filter(r => r.row.type === 'sawtooth').map(r => ({ r, teeth: Array.from({ length: r.row.count }, (_, k) => bayOf(r, k).tooth) }))
   const ground: SitePlan['ground'] = (p, but) => {
@@ -234,11 +254,17 @@ export function planSite(cfg: SiteConfig): SitePlan {
     return { kind: cfg.ground === 'paving' ? 'road' : cfg.ground === 'walk' ? 'walk' : 'soft' }
   }
   const blocks: Box[] = [
-    ...areas.filter(x => !underStreets(x.a.type) && x.a.type !== 'canopy' && x.a.type !== 'walk' && x.a.type !== 'plaza').map(x => boundsOf(x.pts)),
+    ...areas.filter(x => !underStreets(x.a.type) && x.a.type !== 'canopy' && x.a.type !== 'walk' && x.a.type !== 'plaza' && x.a.type !== 'rumble' && x.a.type !== 'conflict').map(x => boundsOf(x.pts)),
     // Raised paving laid over a street (a curb extension) stops cars there, not people.
     ...rows.map(r => r.box),
+    ...(cfg.filters ?? []).flatMap(f => planFilter(f).spots.map(([x, y]): Box => [x - 4, y - 4, 8, 8])),
     ...(cfg.things ?? []).filter(t => t.type !== 'arrow' && t.type !== 'tree').flatMap(t => pointsOf(t).map((p): Box => {
-      const r = t.type === 'shelter' ? (t.size ?? 11) / 2 : t.type === 'speed-hump' ? (t.size ?? 24) / 2 : t.type === 'barrier-block' || t.type === 'wheel-stop' ? (t.size ?? 6) / 2 : 2
+      const r = t.type === 'shelter' ? (t.size ?? 11) / 2 : t.type === 'speed-hump' || t.type === 'speed-table' ? (t.size ?? 24) / 2 : t.type === 'speed-cushion' ? (t.size ?? 7) / 2 : t.type === 'barrier-block' || t.type === 'wheel-stop' ? (t.size ?? 6) / 2 : 2
+      if (t.type === 'guardrail' || t.type === 'cushion' || t.type === 'sharrow' || t.type === 'bike-symbol') {
+        // Paint keeps a car's length clear, so the street's own cars don't stop on it.
+        const l = t.type === 'sharrow' || t.type === 'bike-symbol' ? 14 : (t.size ?? (t.type === 'cushion' ? 20 : 30)) / 2
+        return t.facing === 'left' || t.facing === 'right' ? [p[0] - l, p[1] - 2, 2 * l, 4] : [p[0] - 2, p[1] - l, 4, 2 * l]
+      }
       return [p[0] - r, p[1] - r, 2 * r, 2 * r]
     })),
     ...(cfg.figures ?? []).map((f): Box => {
@@ -249,7 +275,7 @@ export function planSite(cfg: SiteConfig): SitePlan {
       return [f.at[0] - a, f.at[1] - b, 2 * a, 2 * b]
     }),
   ]
-  const plan = { cfg, w: cfg.size[0], h: cfg.size[1], streets, rows, areas, ground, blocks }
+  const plan = { cfg, w: cfg.size[0], h: cfg.size[1], streets, rows, areas, corners, ramps, ground, blocks }
   plans.set(cfg, plan)
   return plan
 }
@@ -268,7 +294,7 @@ export function checkSite(cfg: SiteConfig): string[] {
   const off = (q: P, pad = 0.5) => q[0] < -pad || q[1] < -pad || q[0] > w + pad || q[1] > h + pad
   const offBox = (b: Box) => off([b[0], b[1]]) || off([b[0] + b[2], b[1] + b[3]])
 
-  const ids = [...cfg.streets ?? [], ...cfg.areas ?? [], ...cfg.rows ?? [], ...cfg.things ?? [], ...cfg.routes ?? [], ...cfg.spans ?? []].map(x => x.id)
+  const ids = [...cfg.streets ?? [], ...cfg.areas ?? [], ...cfg.rows ?? [], ...cfg.things ?? [], ...cfg.filters ?? [], ...cfg.corners ?? [], ...cfg.ramps ?? [], ...cfg.routes ?? [], ...cfg.spans ?? []].map(x => x.id)
     .concat((cfg.streets ?? []).flatMap(s => (s.features ?? []).map(f => `${s.id}.${f.id}`)))
   for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) out.push(`Two things have the id "${id}".`)
 
@@ -334,6 +360,8 @@ export function checkSite(cfg: SiteConfig): string[] {
         out.push(`Cars in "${r.row.id}" can't get in or out: there is no paving behind the spaces at ${near(mouth)}.`)
     }
   })
+  checkSmall()
+  checkPaint()
   for (const t of cfg.things ?? []) {
     for (const q of pointsOf(t)) {
       if (off(q)) {
@@ -373,7 +401,183 @@ export function checkSite(cfg: SiteConfig): string[] {
       out.push(`Measured line "${s.id}" leaves the drawing.`)
   }
   return out
+
+  /** Bike boxes, turn boxes, conflict markings, sharrows, rows of posts and pools of light. */
+  function checkPaint() {
+    for (const { a, pts } of p.areas) {
+      if (!isPaint(a.type)) {
+        if (a.facing || a.turn || a.color)
+          out.push(`"${a.id}" has \`facing\`, \`turn\` or \`color\`, but only bike paint can.`)
+        continue
+      }
+      if (!a.box) {
+        out.push(`"${a.id}" (${a.type}) needs a box.`)
+        continue
+      }
+      const [x, y, bw, bh] = a.box
+      const mid: P = [x + bw / 2, y + bh / 2]
+      if (a.type !== 'conflict' && !a.facing)
+        out.push(`"${a.id}" (${a.type}) needs \`facing\`: the way riders head.`)
+      if (a.type === 'conflict' && a.facing && (bw >= bh) !== (a.facing === 'left' || a.facing === 'right'))
+        out.push(`Conflict marking "${a.id}" runs one way and its riders face another.`)
+      if (a.turn && a.type !== 'turn-box')
+        out.push(`"${a.id}" has a \`turn\`, but only a turn box can.`)
+      if (a.color && a.type !== 'conflict')
+        out.push(`"${a.id}" has a \`color\`, but only a conflict marking can.`)
+      if (a.type === 'conflict')
+        continue
+      if (p.ground(mid).kind !== 'road')
+        out.push(`"${a.id}" (${a.type}) is not on a roadway.`)
+      if (Math.min(bw, bh) < 5)
+        out.push(`"${a.id}" (${a.type}) is under 5 ft deep: a bike doesn't fit.`)
+      for (const s of p.streets) {
+        for (const f of s.s.features ?? []) {
+          const l = f.length ?? 10
+          const walk: Box = s.s.along === 'x' ? [f.at - l / 2, s.box[1], l, s.box[3]] : [s.box[0], f.at - l / 2, s.box[2], l]
+          if (f.type !== 'driveway' && crossing(pts, boxPoints(walk)))
+            out.push(`"${a.id}" (${a.type}) lies in crosswalk "${f.id}": riders would wait where people walk.`)
+        }
+      }
+    }
+    for (const f of cfg.filters ?? []) {
+      const q = planFilter(f)
+      if (off(f.from) || off(f.to))
+        out.push(`Row of posts "${f.id}" leaves the drawing.`)
+      if (!(f.count >= 1) || !Number.isInteger(f.count))
+        out.push(`Row of posts "${f.id}" needs a whole \`count\` of 1 or more.`)
+      else if (!(q.gap > 0))
+        out.push(`The posts of "${f.id}" don't fit between its ends.`)
+      if (f.removable !== undefined && !(f.removable >= 0 && f.removable < f.count))
+        out.push(`"${f.id}" has no post number ${f.removable} (they count from 0).`)
+      if (q.spots.some(s => p.ground(s).kind === 'building'))
+        out.push(`Row of posts "${f.id}" runs into a building.`)
+    }
+    for (const t of cfg.things ?? []) {
+      if (t.pool !== undefined && t.type !== 'street-light')
+        out.push(`"${t.id}" has a \`pool\`, but only a street light can.`)
+      if (t.type === 'sharrow' || t.type === 'bike-symbol') {
+        for (const q of pointsOf(t)) {
+          if (!off(q) && p.ground(q).kind !== 'road' && !(t.type === 'bike-symbol' && isBikeStrip(p.ground(q).strip)))
+            out.push(`"${t.id}" at ${near(q)} is not painted on a roadway.`)
+        }
+      }
+    }
+  }
+
+  /** Corners, ramps, islands, crosswalk paint, humps and rumble strips. */
+  function checkSmall() {
+    const n1 = (n: number) => Math.round(n * 10) / 10
+    /** Every crosswalk, as a box. */
+    const walks = p.streets.flatMap(s => (s.s.features ?? []).filter(f => f.type !== 'driveway').map((f): { id: string, x: boolean, box: Box } => {
+      const l = f.length ?? 10
+      return { id: f.id, x: s.s.along === 'x', box: s.s.along === 'x' ? [f.at - l / 2, s.box[1], l, s.box[3]] : [s.box[0], f.at - l / 2, s.box[2], l] }
+    }))
+    for (const s of p.streets) {
+      for (const f of s.s.features ?? []) {
+        const m = f.marking
+        if (m && f.type === 'driveway')
+          out.push(`Driveway "${f.id}" has crosswalk markings.`)
+        if (m?.style === 'lines' && (m.gap !== undefined || m.clear))
+          out.push(`Crosswalk "${f.id}" is two lines, so \`gap\` and \`clear\` do nothing.`)
+        if (m?.clear && m.gap !== undefined)
+          out.push(`Crosswalk "${f.id}" sets both \`clear\` and \`gap\`: \`clear\` finds its own gaps.`)
+      }
+    }
+    for (const c of p.corners) {
+      const { radius, apron, extension: e } = c.c
+      if (off(c.c.at))
+        out.push(`Corner "${c.c.id}" is outside the drawing.`)
+      if (apron && apron.radius <= radius)
+        out.push(`The apron of corner "${c.c.id}" (${apron.radius} ft) has to be larger than its curb radius (${radius} ft).`)
+      if (apron && e)
+        out.push(`Corner "${c.c.id}" has both an apron and a curb extension: draw one.`)
+      for (const [k, x] of [['x', e?.x], ['y', e?.y]] as const) {
+        const other = k === 'x' ? e?.y : e?.x
+        if (x && x.length + (other?.depth ?? 0) < radius)
+          out.push(`The curb extension along ${k} of corner "${c.c.id}" is shorter than its curve: make it at least ${n1(radius - (other?.depth ?? 0))} ft.`)
+      }
+      if (c.apron) {
+        for (const w of walks) {
+          // Reaching 3 ft past both curbs, where people wait.
+          const [x, y, bw, bh] = w.box
+          const wait: Box = w.x ? [x + 0.3, y - 3, bw - 0.6, bh + 6] : [x - 3, y + 0.3, bw + 6, bh - 0.6]
+          if (c.apron.some(q => within(wait, q, 0)))
+            out.push(`The truck apron of corner "${c.c.id}" lies in crosswalk "${w.id}": people would wait on it.`)
+        }
+        for (const q of p.ramps) {
+          if (crossing(c.apron, q.outline) || c.apron.some(m => inside(q.outline, m)))
+            out.push(`The truck apron of corner "${c.c.id}" lies in ramp "${q.r.id}".`)
+        }
+      }
+    }
+    for (const q of p.ramps) {
+      const { r } = q
+      const what = `Ramp "${r.id}"`
+      if (off(r.at)) {
+        out.push(`${what} is outside the drawing.`)
+        continue
+      }
+      const [street, land] = [p.ground(q.at(0, r.turn ? -2 : -0.6)), p.ground(q.at(0, r.turn ? 2 : 0.6))]
+      if (street.kind !== 'road')
+        out.push(`${what} does not start at a curb: there is no roadway below ${near(r.at)}. Check \`at\` and \`up\`.`)
+      else if (land.kind === 'road')
+        out.push(`${what} at ${near(r.at)} climbs onto the roadway, not a sidewalk.`)
+      if (r.by !== 'cars') {
+        if (q.slope > 8.4)
+          out.push(`${what} is too steep: ${n1(q.slope)}%, and 8.3% (1 in 12) is the most. Make it longer.`)
+        if ((r.width ?? 4) < 4)
+          out.push(`${what} is under 4 ft wide.`)
+        if ((r.landing ?? 4) < 4)
+          out.push(`The landing of ${what.toLowerCase()} is under 4 ft deep.`)
+        const top = r.shape === 'straight' ? q.at(0, (r.length ?? 6) + (r.landing ?? 4) - 0.3) : undefined
+        if (top && !off(top) && p.ground(top).kind !== 'walk')
+          out.push(`The landing of ${what.toLowerCase()} runs off the sidewalk at ${near(top)}.`)
+      }
+    }
+    for (const { a, pts } of p.areas) {
+      if (a.type === 'island') {
+        if (!a.box) {
+          out.push(`Island "${a.id}" needs a box.`)
+          continue
+        }
+        const [x, y, iw, ih] = a.box
+        const [from, to] = iw >= ih ? [x, x + iw] : [y, y + ih]
+        if (a.cut && (a.cut[0] < from + 1 || a.cut[1] > to - 1 || a.cut[1] <= a.cut[0]))
+          out.push(`The path through island "${a.id}" (${a.cut.join(' to ')}) has to lie inside it (${from} to ${to}), with some island left at each end.`)
+        if (a.cut && 2 * (a.warningDepth ?? 2) > Math.min(iw, ih) - 0.01)
+          out.push(`The warning strips on island "${a.id}" run into each other.`)
+        if (planIsland(a).parts.some(q => p.ground([(q[0][0] + q[Math.floor(q.length / 2)][0]) / 2, (q[0][1] + q[Math.floor(q.length / 2)][1]) / 2], a).kind !== 'road'))
+          out.push(`Island "${a.id}" is not in a roadway.`)
+        if (!a.cut) {
+          for (const w of walks) {
+            if (crossing(pts, boxPoints(w.box)))
+              out.push(`Crosswalk "${w.id}" runs into island "${a.id}", which has no path through it (\`cut\`).`)
+          }
+        }
+      }
+      else if (a.cut) {
+        out.push(`"${a.id}" has a \`cut\`, but only an island can.`)
+      }
+      if (a.type === 'rumble' && !a.box)
+        out.push(`Rumble strip "${a.id}" needs a box.`)
+      if (a.type !== 'rumble' && (a.kind || a.gaps))
+        out.push(`"${a.id}" has \`kind\` or \`gaps\`, but only a rumble strip can.`)
+    }
+    for (const t of cfg.things ?? []) {
+      if (t.type !== 'speed-table' && t.ramp !== undefined)
+        out.push(`"${t.id}" has a \`ramp\`, but only a speed table can.`)
+      if (t.type === 'speed-table' && 2 * (t.ramp ?? 6) >= (t.depth ?? 22))
+        out.push(`The ramps of speed table "${t.id}" leave no flat top.`)
+      if (t.type === 'speed-table' || t.type === 'speed-cushion') {
+        for (const q of pointsOf(t)) {
+          if (!off(q) && p.ground(q).kind !== 'road')
+            out.push(`"${t.id}" at ${near(q)} is not on a roadway.`)
+        }
+      }
+    }
+  }
 }
+const isBikeStrip = (s?: Segment) => s?.type === 'bike-lane' || s?.type === 'protected-bike-lane'
 /** Whether two shapes share ground (not only an edge). */
 function crossing(a: P[], b: P[]): boolean {
   const [x, y, w, h] = boundsOf(a)

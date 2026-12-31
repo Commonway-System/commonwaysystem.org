@@ -13,12 +13,13 @@ llms: "A raised island along the center of a roadway that controls left turns, s
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-mdi-45'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A raised island along the center of a roadway that controls left turns, separates the two directions and can narrow the lanes, without being built as a crossing.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

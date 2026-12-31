@@ -7,6 +7,7 @@
   import PatternViewerJunction from './PatternViewerJunction.svelte'
   import PatternViewerCorridor from './PatternViewerCorridor.svelte'
   import PatternViewerCutaway from './PatternViewerCutaway.svelte'
+  import PatternViewerFaces from './PatternViewerFaces.svelte'
   import PatternViewerSite from './PatternViewerSite.svelte'
   import PatternViewerNetwork from './PatternViewerNetwork.svelte'
   import PatternViewerProfile from './PatternViewerProfile.svelte'
@@ -54,7 +55,9 @@
     'network-map': PatternViewerNetwork,
     'corridor-strip': PatternViewerCorridor,
     'site-plan': PatternViewerSite,
+    'site-close': PatternViewerSite,
     'cutaway': PatternViewerCutaway,
+    'faces': PatternViewerFaces,
   }
 
   // Canvas/3D renderers: loaded only when that view is opened, so their

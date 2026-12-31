@@ -85,8 +85,8 @@ export interface Part {
   rank: number
 }
 
-/** `label` is written before the length (site plans). */
-export interface Dim { a: P, b: P, ft: number, rank: number, label?: string }
+/** `label` is written before the length, and `inches` writes it in inches (site plans). */
+export interface Dim { a: P, b: P, ft: number, rank: number, label?: string, inches?: boolean, /** Written past `b` if there is room: a corner's radius. */ past?: boolean }
 export interface Trip { id: string, n: number, label: string, line: P[] }
 
 export interface Scene {

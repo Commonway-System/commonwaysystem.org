@@ -9,12 +9,13 @@ llms: "Dashed bike lanes on both edges of a narrow two-way street with no center
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-abl-36'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Dashed bike lanes on both edges of a narrow two-way street with no center line, which drivers may pull into to pass oncoming cars when no one is biking there.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

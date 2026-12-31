@@ -9,12 +9,13 @@ llms: "A strip of planting between the roadway and the sidewalk that sets people
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-lbs-30'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A strip of planting between the roadway and the sidewalk that sets people walking back from traffic.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

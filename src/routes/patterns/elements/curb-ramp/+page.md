@@ -9,12 +9,13 @@ llms: "A short slope that connects the sidewalk to the street at a crossing, so 
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-crp-03'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A short slope that connects the sidewalk to the street at a crossing, so people using wheelchairs, strollers or walkers don't have to go over a curb.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

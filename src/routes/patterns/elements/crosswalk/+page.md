@@ -9,12 +9,13 @@ llms: "White markings that show where people cross the street and tell drivers t
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-crw-08'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 White markings that show where people cross the street and tell drivers to expect them, at a corner or between intersections.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -23,6 +24,10 @@ White markings that show where people cross the street and tell drivers to expec
 Markings guide people to the best place to cross and warn drivers that a crossing is there. Between intersections, they are also what makes the crossing a legal one.<Citation index={1} /> They don't stop a car. On a wide or fast street, a crosswalk needs more than paint.
 
 ## Key considerations
+
+### Raised by default
+
+The Commonway System's normal crosswalk is raised to the height of the sidewalk, so people walk straight across and cars go up and over. It goes on streets of 30 mph or less with two or three lanes and under 9,000 vehicles a day, and on every leg of a roundabout. On other streets the crosswalk is flat, with whatever else that street needs. Raising a crosswalk doesn't by itself make drivers yield. [Vertical Speed Control](/patterns/elements/vertical-speed-control/) <IdPill id="ELM-VSC-06" /> has the sizes and the evidence.
 
 ### Bars, not two lines
 

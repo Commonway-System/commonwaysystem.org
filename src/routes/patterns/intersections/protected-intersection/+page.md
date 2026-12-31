@@ -117,7 +117,7 @@ More is not always better. On a tight corner, Ottawa's guide says the benefit fa
 
 ### Signals
 
-Where there is a signal, it runs by the rules on [Signal](/patterns/intersections/signal/): a walk phase every cycle, short cycles, a head start for people walking, and no turn on red. The corner island slows turning cars but doesn't stop them, so busy turns get their own light. See [Bicycle Signal](/patterns/elements/bicycle-signal/).
+Where there is a signal, it runs by the rules on [Signal](/patterns/intersections/signal/): a walk phase every cycle, short cycles, a head start for people walking, and no turn on red. The drawing opens on raised crossings, which slow drivers and suit streets of 30 mph or less, with two or three lanes and under 9,000 vehicles a day. The corner island slows turning cars but doesn't stop them, so busy turns get their own light. See [Bicycle Signal](/patterns/elements/bicycle-signal/).
 
 ### Access for blind people and wheelchair users
 

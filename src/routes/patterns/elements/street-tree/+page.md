@@ -9,12 +9,13 @@ llms: "A tree planted beside a street, in a planted strip or a pit in the sidewa
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-stt-28'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A tree planted beside a street, in a planted strip or a pit in the sidewalk, that shades the people using it and is given enough soil to grow.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

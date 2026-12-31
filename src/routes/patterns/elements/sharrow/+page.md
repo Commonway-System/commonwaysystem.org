@@ -9,12 +9,13 @@ llms: "A bike symbol with two arrows painted in an ordinary travel lane, showing
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-shr-39'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A bike symbol with two arrows painted in an ordinary travel lane, showing that people biking share the lane and about where to ride.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

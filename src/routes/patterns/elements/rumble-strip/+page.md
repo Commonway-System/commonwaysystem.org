@@ -9,12 +9,13 @@ llms: "Grooves or raised bars in the pavement that warn a driver with noise and 
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-rms-07'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Grooves or raised bars in the pavement that warn a driver with noise and vibration.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

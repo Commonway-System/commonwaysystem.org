@@ -9,12 +9,13 @@ llms: "A raised section of roadway, such as a speed hump, speed table, speed cus
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-vsc-06'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A raised section of roadway, such as a speed hump, speed table, speed cushion or raised crosswalk, that makes drivers slow down.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

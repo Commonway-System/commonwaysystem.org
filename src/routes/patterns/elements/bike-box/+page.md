@@ -9,12 +9,13 @@ llms: "A marked space ahead of the stop line at a traffic signal, where people b
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-bkb-42'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A marked space ahead of the stop line at a traffic signal, where people biking wait in front of cars on red so drivers can see them.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

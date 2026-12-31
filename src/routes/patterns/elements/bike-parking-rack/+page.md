@@ -9,12 +9,13 @@ llms: "A fixed metal rack that holds a bike upright so it can be locked, usually
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-bpr-40'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A fixed metal rack that holds a bike upright so it can be locked, usually an upside-down U on a sidewalk.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

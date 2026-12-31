@@ -1,5 +1,7 @@
 # Element drawings: where to start (written 2026-12-31)
 
+**Superseded 2026-12-31:** Kevin settled the questions below; see `BRIEF.md`. All 46 are drawn. The page list at the end is still the index.
+
 The Elements are the only patterns left without drawings (46 pages, `src/routes/patterns/elements/`). Nothing is built, and Kevin has not chosen this batch or agreed to anything below: it is a first proposal, made from the page titles only. Read the pages first, then ask him as multiple choice with a recommendation, in rounds of up to four.
 
 ## Questions Kevin will probably need to settle

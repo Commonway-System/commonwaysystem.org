@@ -9,12 +9,13 @@ llms: "A marked box at the far side of an intersection where people biking wait,
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-tsq-43'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A marked box at the far side of an intersection where people biking wait, so they can turn left in two straight crossings instead of merging across car traffic.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

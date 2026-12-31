@@ -4,6 +4,7 @@
   import type { Annotations, ArtStyle, Change, CompareTarget, ConfigEntry, ConfigId, Units, ViewerData, ViewSpec } from '$lib/viewer/types'
   import { CONFIG_LABELS, CONFIG_SHORT_LABELS } from '$lib/viewer/types'
   import { diffEntries } from '$lib/viewer/diff'
+  import { facesInWords } from '$lib/viewer/faces/words'
   import {
     artStyle,
     configIds,
@@ -111,6 +112,8 @@
   const config = $derived(chosenConfig && allIds.includes(chosenConfig) ? chosenConfig : baseConfig)
 
   let chosenFacets = $state<Record<string, string>>({})
+  /** A choice that changes only one view is offered only there. */
+  const facetInView = (f?: { view?: string }) => !f?.view || f.view === view.id
   const facetValues = $derived({ ...facetDefaults(data?.facets), ...chosenFacets })
 
   // Compare against another configuration, or against this one with one
@@ -122,7 +125,7 @@
     const opt = parseOptionTarget(compare)
     if (opt) {
       const facet = data.facets?.find(f => f.id === opt.facet)
-      const ok = facet?.options.some(o => o.id === opt.option) && opt.option !== facetValues[opt.facet] && facetApplies(data, opt.facet, config, facetValues)
+      const ok = facet?.options.some(o => o.id === opt.option) && opt.option !== facetValues[opt.facet] && facetInView(facet) && facetApplies(data, opt.facet, config, facetValues)
       return ok ? compare : undefined
     }
     return compare !== config && allIds.includes(compare as ConfigId) ? compare : undefined
@@ -136,7 +139,7 @@
 
   // The other choices compare mode can show for the configuration on show.
   const optionTargets = $derived((data?.facets ?? [])
-    .filter(f => data && facetApplies(data, f.id, config, facetValues))
+    .filter(f => data && facetInView(f) && facetApplies(data, f.id, config, facetValues))
     .flatMap(f => f.options.filter(o => o.id !== facetValues[f.id]).map(o => ({ value: `${f.id}:${o.id}` as CompareTarget, label: `${f.label}: ${o.label}` }))))
   const facetApplicable = (facetId: string) => Boolean(data && facetApplies(data, facetId, config, facetValues))
   /** The configuration has this facet, but not with the other choices made. */
@@ -429,7 +432,7 @@
             oncompare={(id) => { compare = id }}
             compareDefault={data ? defaultCompare(data, config) : undefined}
             {optionTargets}
-            facets={data?.facets ?? []}
+            facets={(data?.facets ?? []).filter(facetInView)}
             {facetApplicable}
             {facetBlocked}
             {facetValues}
@@ -444,6 +447,7 @@
             {cuts}
             {cut}
             sliceOption={view.kind === 'cross-section'}
+            measured={view.kind !== 'faces'}
             oncut={(id) => { chosenCut = id }}
           />
         </div>
@@ -483,7 +487,13 @@
   </div>
 
   {#snippet allText(entry: ConfigEntry)}
-    {entry.description}{#each entry.cite ?? [] as n (n)}<Citation index={n} />{/each}{#if entry.link}{' '}<a href={entry.link.href}>{entry.link.label}</a>{/if}
+    {entry.description}{#each entry.cite ?? [] as n (n)}<Citation index={n} />{/each}{#if entry.link}{' '}<a href={entry.link.href}>{entry.link.label}</a>{/if}{#if entry.faces}
+      <ul class="pv__variants">
+        {#each facesInWords(entry.faces) as step, i (i)}
+          <li>{#if step.head}<strong>{step.head}.</strong>{' '}{/if}{step.text}</li>
+        {/each}
+      </ul>
+    {/if}
   {/snippet}
 
   {#if describedGroups.length}

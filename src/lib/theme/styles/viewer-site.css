@@ -19,6 +19,19 @@
   --pvs-locker: #d3d2cc;
   --pvs-floor: #e9e6de;
   --pvs-wall: #33383d;
+  --pvs-table-top: #a39a8e;
+  --pvs-contour: rgba(255, 255, 255, 0.45);
+  --pvs-ramp: #c3b8a4;
+  --pvs-ramp-s: #d6cdbd;
+  --pvs-ramp-l: #ebe6da;
+  --pvs-ramp-e: #7d7565;
+  --pvs-fall: #1f2327;
+  --pvs-groove: #26282b;
+  --pvs-wave: #303337;
+  --pvs-tire: rgba(0, 0, 0, 0.3);
+  --pvs-cushion: #c9c6bc;
+  --pvs-light: rgba(255, 214, 110, 0.42);
+  --pvs-light-e: #7a5200;
   --pvs-canopy: rgba(118, 148, 165, 0.36);
   --pvs-canopy-e: #3f5a69;
 }
@@ -38,6 +51,19 @@
   --pvs-locker: #8d8b83;
   --pvs-floor: #5c5a54;
   --pvs-wall: #e4e0d6;
+  --pvs-table-top: #756d63;
+  --pvs-contour: rgba(255, 255, 255, 0.3);
+  --pvs-ramp: #857a68;
+  --pvs-ramp-s: #6c6356;
+  --pvs-ramp-l: #575148;
+  --pvs-ramp-e: #c5bba8;
+  --pvs-fall: #ffffff;
+  --pvs-groove: #0b0c0d;
+  --pvs-wave: #17191b;
+  --pvs-tire: rgba(0, 0, 0, 0.42);
+  --pvs-cushion: #8b877d;
+  --pvs-light: rgba(255, 214, 110, 0.3);
+  --pvs-light-e: #ffd566;
   --pvs-canopy: rgba(140, 175, 195, 0.3);
   --pvs-canopy-e: #b3cddb;
 }
@@ -58,6 +84,19 @@ html[data-art='print'] .pvx {
   --pvs-locker: var(--pvx-paper);
   --pvs-floor: var(--pvx-paper);
   --pvs-wall: var(--pvx-ink);
+  --pvs-table-top: var(--pvx-paper);
+  --pvs-contour: var(--pvx-ink);
+  --pvs-ramp: color-mix(in srgb, var(--pvx-ink) 20%, var(--pvx-paper));
+  --pvs-ramp-s: color-mix(in srgb, var(--pvx-ink) 9%, var(--pvx-paper));
+  --pvs-ramp-l: var(--pvx-paper);
+  --pvs-ramp-e: var(--pvx-ink);
+  --pvs-fall: var(--pvx-ink);
+  --pvs-groove: var(--pvx-ink);
+  --pvs-wave: var(--pvx-ink-soft);
+  --pvs-tire: color-mix(in srgb, var(--pvx-ink) 30%, transparent);
+  --pvs-cushion: var(--pvx-paper);
+  --pvs-light: color-mix(in srgb, var(--pvx-accent) 24%, transparent);
+  --pvs-light-e: var(--pvx-ink);
   --pvs-canopy: color-mix(in srgb, var(--pvx-accent) 16%, transparent);
   --pvs-canopy-e: var(--pvx-ink);
 }
@@ -82,8 +121,39 @@ html[data-art='print'] .pvx {
 html[data-art='ink'] .pvx .j-sj,
 html[data-art='print'] .pvx .j-sj { opacity: 0.55; }
 
+/* Print's roadway is solid ink on light paper, so marks on it take the paint color. */
+html[data-art='print'] .pvx {
+  --pvs-table-top: color-mix(in srgb, var(--pvx-p-white) 24%, var(--pvj-table));
+  --pvs-contour: var(--pvx-p-white);
+  --pvs-groove: var(--pvx-p-white);
+  --pvs-wave: color-mix(in srgb, var(--pvx-p-white) 70%, transparent);
+  --pvs-tire: color-mix(in srgb, var(--pvx-p-white) 26%, transparent);
+  --pvs-cushion: var(--pvx-p-white);
+  --pvs-light: color-mix(in srgb, var(--pvx-p-white) 26%, transparent);
+}
+
+/* Pools of light, and the dotted edges of a conflict marking. */
+.pvx .j-u-light { fill: var(--pvs-light); }
+.pvx .j-u-light-e { stroke: var(--pvs-light-e); stroke-dasharray: 6 4; }
+.pvx .j-u-dots { stroke: var(--pvx-p-white); }
+
+/* Curb ramps, rumble strips, tire tracks and warning domes. */
+.pvx .j-u-ramp { fill: var(--pvs-ramp); }
+.pvx .j-u-ramp-s { fill: var(--pvs-ramp-s); }
+.pvx .j-u-ramp-l { fill: var(--pvs-ramp-l); }
+.pvx .j-u-ramp-e { stroke: var(--pvs-ramp-e); }
+.pvx .j-u-fall { stroke: var(--pvs-fall); stroke-linecap: round; }
+.pvx .j-u-groove { stroke: var(--pvs-groove); }
+.pvx .j-u-wave-b { stroke: var(--pvs-wave); opacity: 0.35; }
+.pvx .j-u-wave { stroke: var(--pvs-wave); }
+.pvx .j-u-tire { fill: var(--pvs-tire); }
+.pvx .j-dome { stroke: var(--pvx-p-dw-dome); stroke-linecap: round; }
+
 html[data-contrast='high'] .pvx.pvx {
+  --pvs-ramp-e: var(--cw-ink);
+  --pvs-fall: var(--cw-ink);
   --pvs-roof-e: var(--cw-ink);
   --pvs-wall: var(--cw-ink);
   --pvs-canopy-e: var(--cw-ink);
+  --pvs-light-e: var(--cw-ink);
 }

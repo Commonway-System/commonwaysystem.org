@@ -1,0 +1,356 @@
+/* Signals, beacons and signs face on (PatternViewerFaces.svelte). Site-only
+   colors. Sign and lamp colors are the real ones in every drawing style and
+   theme, because their color is part of what they say; the style changes what
+   is around them (heads, posts, unlit lamps, the panel behind). Contrast was
+   computed with the WCAG formula: words on signs 4.5:1 or more, shapes 3:1. */
+
+.pvx.pvf {
+  --pvx-f-panel: #e9eeef;
+  --pvx-f-edge: #3b4248;
+  --pvx-f-plate: #14181b;
+  --pvx-f-house: #22282d;
+  --pvx-f-ring-off: #8f989f;
+  --pvx-f-post: #7b838a;
+  --pvx-f-dim-red: #5a2e2b;
+  --pvx-f-dim-yellow: #57491f;
+  --pvx-f-dim-green: #21493a;
+  --pvx-f-seg-off: #3d444a;
+  --pvx-f-knob: #d5d9dc;
+
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+  padding: 0.25rem;
+  color: var(--pvx-text);
+  font-size: var(--cw-text-sm);
+}
+
+[data-theme='dark'] .pvx.pvf {
+  --pvx-f-panel: #2a2f32;
+  --pvx-f-edge: #b4bbc0;
+  --pvx-f-post: #8f979d;
+}
+
+html[data-art='ink'] .pvx.pvf,
+html[data-art='print'] .pvx.pvf {
+  --pvx-f-panel: var(--pvx-paper);
+  --pvx-f-edge: var(--pvx-ink);
+  --pvx-f-dim-red: var(--pvx-f-house);
+  --pvx-f-dim-yellow: var(--pvx-f-house);
+  --pvx-f-dim-green: var(--pvx-f-house);
+}
+
+/* Heads stay dark in dark mode too, where the ink itself turns light. */
+html[data-art='ink'] .pvx.pvf {
+  --pvx-f-plate: #1a1a1a;
+  --pvx-f-house: #1a1a1a;
+  --pvx-f-ring-off: #c9c4b8;
+  --pvx-f-post: var(--pvx-paper);
+}
+
+html[data-art='print'] .pvx.pvf {
+  --pvx-f-plate: #00382f;
+  --pvx-f-house: #00382f;
+  --pvx-f-ring-off: #7fd0c4;
+  --pvx-f-seg-off: #1f5a50;
+  --pvx-f-post: var(--pvx-print-1);
+}
+
+html[data-contrast='high'] .pvx.pvf {
+  --pvx-f-panel: var(--cw-paper-raised);
+  --pvx-f-edge: var(--cw-ink);
+}
+
+/* ---- Layout ------------------------------------------------------------ */
+
+.pvf p { margin: 0; }
+
+.pvf__nav {
+  display: none;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.6rem;
+}
+
+.pvf__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--cw-ink-faint);
+  border-radius: var(--cw-radius-md);
+  background: var(--cw-paper-raised);
+  color: var(--cw-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pvf__btn--n { gap: 0; }
+
+.pvf__btn:hover { border-color: var(--cw-primary); }
+
+.pvf__btn[aria-current='step'] {
+  border-color: var(--cw-primary);
+  background: var(--cw-primary);
+  color: var(--cw-paper);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Still focusable at either end, so the keyboard doesn't lose its place. */
+.pvf__btn[aria-disabled='true'] {
+  border-style: dashed;
+  color: var(--cw-ink-faint);
+  cursor: default;
+}
+
+.pvf__btn:focus-visible {
+  outline: 3px solid var(--cw-primary);
+  outline-offset: 2px;
+}
+
+.pvx .pvf__btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* A narrow viewer shows the numbers and the two chevrons; the names stay for screen readers. */
+@container pv (max-width: 559px) {
+  .pvf__word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@container pv (max-width: 359px) {
+  .pvf__nav { gap: 0.25rem; }
+  .pvf__btn { min-width: 2rem; padding: 0.3rem; }
+}
+
+.pvf__step + .pvf__step { margin-top: 1.25rem; }
+
+/* One step at a time only where scripts run, and never on paper. */
+@media screen and (scripting: enabled) {
+  .pvf__nav { display: flex; }
+  .pvf__step:not(.pvf__step--on) { display: none; }
+  .pvf__step + .pvf__step { margin-top: 0; }
+}
+
+/* Browsers that don't know `scripting` switch over once the page is running. */
+@media screen {
+  .pvf--live .pvf__nav { display: flex; }
+  .pvf--live .pvf__step:not(.pvf__step--on) { display: none; }
+  .pvf--live .pvf__step + .pvf__step { margin-top: 0; }
+}
+
+.pvf .pvf__head {
+  margin-bottom: 0.4rem;
+  font-size: var(--cw-text-base, 1rem);
+  font-weight: 700;
+}
+
+.pvf__faces {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: 0.5rem;
+}
+
+.pvf__face {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 0.6rem;
+  border: 1px solid var(--cw-hairline-strong);
+  border-radius: var(--cw-radius-md);
+  background: var(--pvx-f-panel);
+  text-align: center;
+}
+
+/* A wide sign takes two places where there are two. */
+@container pv (min-width: 16.25rem) {
+  .pvf__face--wide { grid-column: span 2; }
+}
+
+/* Full view: a tall set of faces scrolls beside the controls; on a phone the
+   drawing takes the height it needs and the whole view scrolls. */
+.pv-dialog .pvx.pvf {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+@container pv (max-width: 559px) {
+  .pv-dialog .pvx.pvf { height: auto; overflow: visible; }
+  .pv-dialog .pv__box.pv__box--expanded .pv__stage.pv__stage:has(.pvf) { height: auto; }
+}
+
+.pvf__face--changed {
+  border-color: var(--pvx-highlight);
+  box-shadow: 0 0 0 2px var(--pvx-highlight);
+}
+
+.pvf__who { font-weight: 700; }
+
+.pvf__badge {
+  display: inline-block;
+  min-width: 1.35rem;
+  margin-left: 0.35rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--cw-ink-fixed);
+  border-radius: 999px;
+  background: var(--pvx-highlight);
+  color: var(--pvx-badge-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  text-align: center;
+}
+
+.pvf__art {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pvx .pvf__art svg {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.pvf .pvf__says {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pvf .pvf__says li { margin: 0; }
+.pvf .pvf__says li + li { margin-top: 0.25rem; }
+.pvf__name { display: block; }
+
+.pvf .pvf__means {
+  margin-top: 0.6rem;
+  font-size: var(--cw-text-base, 1rem);
+}
+
+/* ---- Paint ------------------------------------------------------------- */
+
+.pvf .pvf-e { stroke: var(--pvx-f-edge); stroke-width: 2; }
+.pvf .pvf-in { fill: none; stroke: #16130e; stroke-width: 2; }
+.pvf .pvf-in-w { fill: none; stroke: #ffffff; stroke-width: 2; }
+.pvf .pvf-white { fill: #ffffff; }
+.pvf .pvf-red { fill: #b3202c; }
+.pvf .pvf-yellow { fill: #fcc917; }
+.pvf .pvf-lime { fill: #cde52b; }
+.pvf .pvf-green { fill: #00694e; }
+.pvf .pvf-blue { fill: #1d4f91; }
+.pvf .pvf-k { fill: #16130e; }
+.pvf .pvf-w { fill: #ffffff; }
+.pvf .pvf-r { fill: #b3202c; }
+
+.pvf [class^='pvf-l-'] { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.pvf .pvf-l-k { stroke: #16130e; }
+.pvf .pvf-l-w { stroke: #ffffff; }
+.pvf .pvf-butt { stroke-linecap: butt; }
+
+.pvf .pvf-plate { fill: var(--pvx-f-plate); }
+.pvf .pvf-house { fill: var(--pvx-f-house); }
+/* The head shows on its back plate by its outline where both are one ink. */
+html[data-art='ink'] .pvf .pvf-house:not(.pvf-e),
+html[data-art='print'] .pvf .pvf-house:not(.pvf-e) { stroke: var(--pvx-f-ring-off); stroke-width: 1; }
+.pvf .pvf-border { fill: none; stroke: #ffd21f; stroke-width: 6; }
+.pvf .pvf-glass { fill: #0b0d0f; }
+.pvf .pvf-post { fill: var(--pvx-f-post); stroke: var(--pvx-f-edge); stroke-width: 1; }
+.pvf .pvf-knob { fill: var(--pvx-f-knob); stroke: #ffffff; stroke-width: 2; }
+
+.pvf .pvf-lamp-red { fill: #ff5b4d; }
+.pvf .pvf-lamp-yellow { fill: #ffc629; }
+.pvf .pvf-lamp-green { fill: #35d68a; }
+.pvf .pvf-dim-red { fill: var(--pvx-f-dim-red); }
+.pvf .pvf-dim-yellow { fill: var(--pvx-f-dim-yellow); }
+.pvf .pvf-dim-green { fill: var(--pvx-f-dim-green); }
+.pvf .pvf-l-lamp-red { stroke: #ff5b4d; }
+.pvf .pvf-l-lamp-yellow { stroke: #ffc629; }
+.pvf .pvf-l-lamp-green { stroke: #35d68a; }
+/* An unlit arrow or bicycle is an outline in the ring's gray. */
+.pvf .pvf-l-dim-red,
+.pvf .pvf-l-dim-yellow,
+.pvf .pvf-l-dim-green { stroke: var(--pvx-f-ring-off); }
+.pvf path.pvf-dim-red,
+.pvf path.pvf-dim-yellow,
+.pvf path.pvf-dim-green { fill: none; stroke: var(--pvx-f-ring-off); stroke-width: 5; }
+
+.pvf .pvf-ring { fill: none; stroke: #ffffff; stroke-width: 3; }
+.pvf .pvf-dash { stroke-dasharray: 5 4; }
+.pvf .pvf-ring-off { fill: none; stroke: var(--pvx-f-ring-off); stroke-width: 1.5; }
+.pvf .pvf-ray { fill: none; stroke: #ffffff; stroke-width: 2.25; stroke-linecap: round; }
+.pvf .pvf-glow { opacity: 0.28; }
+html[data-art='ink'] .pvf .pvf-glow,
+html[data-art='print'] .pvf .pvf-glow,
+html[data-contrast='high'] .pvf .pvf-glow,
+html[data-view='simple'] .pvf .pvf-glow { display: none; }
+
+.pvf .pvf-walk { fill: #ffffff; }
+.pvf .pvf-l-walk { stroke: #ffffff; }
+.pvf .pvf-hand { fill: #ff9a3d; }
+.pvf .pvf-l-hand { stroke: #ff9a3d; }
+.pvf .pvf-seg { fill: none; stroke: #ff9a3d; stroke-width: 6.5; stroke-linecap: round; }
+.pvf .pvf-seg-off { fill: none; stroke: var(--pvx-f-seg-off); stroke-width: 5; stroke-linecap: round; }
+
+.pvf .pvf-sound,
+.pvf .pvf-to { fill: none; stroke: var(--pvx-text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.pvf .pvf-then { fill: var(--pvx-text); font-weight: 600; }
+.pvf .pvf-none { fill: none; stroke: var(--pvx-f-edge); stroke-width: 2; stroke-dasharray: 7 6; }
+
+/* Words on signs keep one font whatever the reading font: each is sized to
+   fit its sign, and the same words are under the picture. */
+.pvf .pvf-w,
+.pvf text { letter-spacing: 0; }
+.pvf text.pvf-w { font-family: 'Inter Variable', Inter, ui-sans-serif, system-ui, sans-serif; font-weight: 700; }
+.pvf text.pvf-w.pvf-k { fill: #16130e; }
+.pvf text.pvf-w.pvf-r { fill: #b3202c; }
+
+/* ---- Paper and forced colors -------------------------------------------- */
+
+@media print {
+  .pvf__nav { display: none; }
+  .pvf__step,
+  .pvf__face { break-inside: avoid; }
+  .pvf__art svg { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
+
+@media (forced-colors: active) {
+  .pvx.pvf {
+    --pvx-f-edge: CanvasText;
+    --pvx-text: CanvasText;
+  }
+
+  /* A sign keeps its own black, white and red words. */
+  .pvf text.pvf-w { forced-color-adjust: none; }
+
+  .pvf__btn[aria-current='step'] {
+    forced-color-adjust: none;
+    border-color: Highlight;
+    background: Highlight;
+    color: HighlightText;
+  }
+
+  .pvf__btn[aria-disabled='true'] { color: GrayText; }
+  .pvf__face--changed { outline: 3px solid Highlight; }
+}

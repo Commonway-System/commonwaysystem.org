@@ -4,6 +4,7 @@
 
 import { diffCorridors } from './corridor/diff'
 import { diffCutaways } from './cutaway/diff'
+import { diffFaces } from './faces/diff'
 import { diffStreets } from './geometry'
 import { diffJunctions } from './junction/diff'
 import { diffNetworks } from './network/diff'
@@ -29,5 +30,7 @@ export function diffEntries(current: ConfigEntry | undefined, previous: ConfigEn
     return diffSites(a, b, units)
   if (a?.kind === 'cutaway' && b?.kind === 'cutaway')
     return diffCutaways(a, b, units)
+  if (a?.kind === 'faces' && b?.kind === 'faces')
+    return diffFaces(a, b)
   return []
 }

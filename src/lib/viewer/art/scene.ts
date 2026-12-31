@@ -41,6 +41,8 @@ export interface SceneBox {
   gs: number
   /** On a bridge: a slab on girders over water instead of ground. */
   bridge?: boolean
+  /** Leaves out the fade at the bottom: more ground follows below (a side view with layers). */
+  deeper?: boolean
 }
 
 /** Strips above the road surface (sidewalk level or a step below it). */
@@ -313,18 +315,22 @@ export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox, carved = '
   })
   d += `${b.bridge ? ` L${r2(b.right)} ${r2(top)}` : ''} L${r2(d1)} ${r2(top)}`
   s += `<path d="${d}" style="fill:none;stroke:var(--pvx-cut-line);stroke-width:1"/>`
+  return b.deeper ? s + patternDefs(ids) : `${s}${cutFade(ids, b, top)}${patternDefs(ids)}`
+}
+
+/** The ground's lower edge: a fade into the page, or rows of halftone in print. */
+export function cutFade(ids: Ids, b: SceneBox, top: number): string {
   const fade = ids.next('fade')
   const fh = Math.min(16, (b.cutBottom - top) * 0.6)
-  s += `<defs><linearGradient id="${fade}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pvx-paper);stop-opacity:0"/><stop offset="1" style="stop-color:var(--pvx-paper);stop-opacity:1"/></linearGradient></defs>`
+  let s = `<defs><linearGradient id="${fade}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pvx-paper);stop-opacity:0"/><stop offset="1" style="stop-color:var(--pvx-paper);stop-opacity:1"/></linearGradient></defs>`
   s += rect(0, b.cutBottom - fh, b.w, fh, `url(#${fade})`, 'class="no-print"')
   if (b.bridge)
-    return s + patternDefs(ids)
+    return s
   const rh = Math.max(3, Math.min(7, (b.cutBottom - top) * 0.2))
   const y0 = b.cutBottom - 3 * rh
   s += `<g class="only-print">${rect(0, y0, b.w, 3 * rh + 1, 'paper')}`
   s += (['ht-c3', 'ht-c2', 'ht-c1'] as const).map((p, k) => rect(0, y0 + k * rh, b.w, rh, fillOf(ids, p))).join('')
-  s += '</g>'
-  return s + patternDefs(ids)
+  return `${s}</g>`
 }
 
 // ---------------------------------------------------------------------------

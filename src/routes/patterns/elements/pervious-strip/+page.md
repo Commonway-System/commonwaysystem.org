@@ -9,12 +9,13 @@ llms: "A long, narrow strip of planting or permeable paving that lets rain soak 
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-pvs-21'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A long, narrow strip of planting or permeable paving that lets rain soak into the ground beside a street.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

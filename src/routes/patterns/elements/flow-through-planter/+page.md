@@ -8,12 +8,13 @@ llms: "A walled planting box that takes in runoff from the street or sidewalk an
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-ftp-20'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A walled planting box that takes in runoff from the street or sidewalk and filters it through soil, then drains it through a pipe or lets it soak into the ground.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 

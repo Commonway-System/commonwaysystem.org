@@ -9,12 +9,13 @@ llms: "A short, low block fixed at the end of a parking space to stop a car's ti
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/elm-whs-05'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A short, low block fixed at the end of a parking space to stop a car's tires before the car reaches a walkway or hits something.
 
-<PatternViewer image={fm.image} title={fm.title} classification="element" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
 
 <RelatedMedia id={fm.patternId} />
 
