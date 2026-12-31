@@ -3,7 +3,7 @@
   import type { Measure } from '$lib/viewer/art'
   import { makeIds, measureText, measureWith } from '$lib/viewer/art'
   import { compileNetwork } from '$lib/viewer/network/compile'
-  import { BADGE, FONT, layoutNetwork, SWATCH, TRIP_FONT } from '$lib/viewer/network/layout'
+  import { BADGE, FONT, layoutNetwork, STATION, SWATCH, TRIP_FONT } from '$lib/viewer/network/layout'
   import { r1 as r } from '$lib/viewer/network/plane'
   import { drawLegend, drawNetwork, tripLine } from '$lib/viewer/network/scene'
   import type { RendererProps } from '$lib/viewer/types'
@@ -91,6 +91,15 @@
         {/each}
       </g>
       <rect class="n-frame" x={r(L.map.x + 0.5)} y={r(L.map.y + 0.5)} width={r(L.map.w - 1)} height={r(L.map.h - 1)} rx="4" />
+
+      <!-- Stations, over the routes that end at them -->
+      {#each L.stations as s (s.station.id)}
+        {#if s.lit}
+          <rect class="n-station-lit" x={r(s.at[0] - STATION - 2)} y={r(s.at[1] - STATION - 2)} width={2 * STATION + 4} height={2 * STATION + 4} rx="5" />
+        {/if}
+        <rect class="n-station" x={r(s.at[0] - STATION)} y={r(s.at[1] - STATION)} width={2 * STATION} height={2 * STATION} rx="3.5" />
+        <text class="t t--num" x={r(s.at[0])} y={r(s.at[1] + 4.4)} text-anchor="middle" font-size={TRIP_FONT}>{s.station.name}</text>
+      {/each}
 
       {#each L.labels as t (t.key)}
         <text class="t t--label n-name" x={r(t.at[0])} y={r(t.at[1])} dy="4.2" text-anchor="middle" font-size={FONT} letter-spacing="0.01em" transform={t.turn ? `rotate(${r(t.turn)} ${r(t.at[0])} ${r(t.at[1])})` : undefined}>{t.text}</text>

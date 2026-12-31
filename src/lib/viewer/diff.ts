@@ -2,6 +2,7 @@
 // Kept out of geometry.ts on purpose: the homepage loads geometry.ts, and the
 // junction, side view and network map code would come with it.
 
+import { diffCorridors } from './corridor/diff'
 import { diffStreets } from './geometry'
 import { diffJunctions } from './junction/diff'
 import { diffNetworks } from './network/diff'
@@ -20,5 +21,7 @@ export function diffEntries(current: ConfigEntry | undefined, previous: ConfigEn
     return diffProfiles(a, b, units)
   if (a?.kind === 'network' && b?.kind === 'network')
     return diffNetworks(a, b, units)
+  if (a?.kind === 'corridor' && b?.kind === 'corridor')
+    return diffCorridors(a, b, units)
   return []
 }

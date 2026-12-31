@@ -9,12 +9,13 @@ llms: "The place where a fast rural road enters a town, with a slowing zone befo
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/cdr-rtg-02'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 The place where a fast rural road enters a town, with a slowing zone before it and changes to the road itself that tell drivers to slow down.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" />
 
 <RelatedMedia id={fm.patternId} />
 

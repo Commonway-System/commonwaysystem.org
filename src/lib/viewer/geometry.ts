@@ -3,7 +3,7 @@
 // "what changed" comparison. Pure functions, no DOM, so they run during
 // prerendering too.
 import { formatLength } from './state.js'
-import type { BayUse, Change, CurbBay, FeatureType, ItemType, Level, Marking, Segment, SegmentType, ShapeOverride, StreetConfig, StreetFeature, Surface, Units } from './types.js'
+import type { BayUse, Change, CurbBay, FeatureType, ItemType, Level, Marking, MeasuredSpan, Segment, SegmentType, ShapeOverride, StreetConfig, StreetFeature, Surface, Units } from './types.js'
 
 export const SEGMENT_LABELS: Record<SegmentType, string> = {
   'sidewalk': 'Sidewalk',
@@ -276,6 +276,25 @@ export const WALKWAY_CLEARANCE = 2
  */
 export function onWalkway(features: StreetFeature[] | undefined, at: number): boolean {
   return onCrosswalk(features, at - WALKWAY_CLEARANCE, at + WALKWAY_CLEARANCE)
+}
+
+/**
+ * A measured span's two ends, ft from the street's left edge, as the widths
+ * stand `at` feet along it. Undefined (with a console warning) if it names a
+ * segment the street doesn't have.
+ */
+export function spanEnds(config: StreetConfig, span: MeasuredSpan, at: number = span.at): [number, number] | undefined {
+  const widths = widthsAt(config, at)
+  const [a, b] = [span.from, span.to].map((end) => {
+    const i = config.segments.findIndex(s => s.id === end.segment)
+    if (i < 0) {
+      console.warn(`Pattern viewer: span "${span.id}" names an unknown segment, "${end.segment}".`)
+      return undefined
+    }
+    const share = end.edge === 'left' ? 0 : end.edge === 'right' ? 1 : 0.5
+    return widths.slice(0, i).reduce((t, w) => t + w, 0) + widths[i] * share
+  })
+  return a === undefined || b === undefined ? undefined : [a, b]
 }
 
 /** A cross street's edges, ft along the street. */

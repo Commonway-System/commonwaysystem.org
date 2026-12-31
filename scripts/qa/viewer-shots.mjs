@@ -124,6 +124,14 @@ const PAGES = {
   rad: '/patterns/network/radial/',
   org: '/patterns/network/organic-irregular/',
   barrier: '/retrofits/network/barrier-crossing-network-reconnection-retrofit/',
+  rag: '/patterns/corridors/road-adjacent-greenway/',
+  ragplan: '/patterns/corridors/road-adjacent-greenway/?view=plan',
+  rwt: '/patterns/corridors/rail-with-trail-corridor/',
+  rwtplan: '/patterns/corridors/rail-with-trail-corridor/?view=plan',
+  tac: '/patterns/corridors/transit-alignment-corridor/',
+  rtg: '/patterns/corridors/rural-to-town-gateway/',
+  dsd: '/patterns/corridors/density-step-down-step-up/',
+  ctr3: '/patterns/corridors/character-transect/',
   home: '/',
 }
 // A key may carry extra settings: --pages='art:config=dutch,artplan:config=nacto&lanes=two'

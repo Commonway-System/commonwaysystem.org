@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import { accessibleSymbol, APRON_FLARE, artScale, barrierTop, BAY_WORDS, bayLayout, bayWord, bayWordLength, bikeLaneSymbol, brickJoints, CONFLICT_DASH, CONFLICT_GAP, crosswalkRamp, diners, DINING_STEP, diningTop, drivewaysBeside, fillOf, isVehicle, laneArrow, makeIds, mixOf, ON_BIKE_STYLE, onBikePaint, makeStamps, PATH_CENTER_DASH, PATH_CENTER_STEP, patternDefs, bareTrack, railCrossing, rails, RAMP_LENGTH, RUMBLE_WIDTH, rumbleRuns, runTop, seedOf, sharrow, streetItemTop, userTop, vehicleTop } from '$lib/viewer/art'
-  import { BAY_CAR_WIDTH, barrierRuns, bayAt, bayLabel, blocksDriveway, surfaceOf, breakpoints, crossing, crossStreetSpan, crosswalkReaches, drivewaySpan, featureLabel, isBrick, isGrassed, isRail, isRaised, isRaisedBuffer, isSqueezed, levelOf, onCrossStreet, onWalkway, openCurbLabel, parkingBarred, resolveBays, RUN_ITEMS, roadAfter, STALL_LENGTH, markingOf, OVERRIDE_LABELS, segmentLabel, spread, widthsAt } from '$lib/viewer/geometry'
+  import { BAY_CAR_WIDTH, barrierRuns, bayAt, bayLabel, blocksDriveway, surfaceOf, breakpoints, crossing, crossStreetSpan, crosswalkReaches, drivewaySpan, featureLabel, isBrick, isGrassed, isRail, isRaised, isRaisedBuffer, isSqueezed, levelOf, onCrossStreet, onWalkway, openCurbLabel, parkingBarred, resolveBays, RUN_ITEMS, roadAfter, STALL_LENGTH, markingOf, OVERRIDE_LABELS, segmentLabel, spanEnds, spread, widthsAt } from '$lib/viewer/geometry'
   import { formatLength } from '$lib/viewer/state'
   import type { RendererProps, Segment, StreetConfig, StreetFeature } from '$lib/viewer/types'
 
@@ -556,6 +556,7 @@
       }
       return out
     })
+    const streetTopAt = y0
     // Roads crossing the drawing: the pavement edge to edge, the marked
     // crossing on every strip people walk or bike along, yield triangles, a
     // refuge island; a bridge is drawn last, over everything.
@@ -567,15 +568,21 @@
       const [xa, xb] = [X(d0), X(d1)]
       const xm = (xa + xb) / 2
       const road = (cs.carries ?? 'road') === 'road'
+      // The street's own sidewalks and bike lanes, along its two sides.
+      const walkW = road && grade === 'level' ? (cs.walk ?? 0) * scale : 0
+      const bikeW = road && grade === 'level' ? (cs.bike ?? 0) * scale : 0
+      const sides = walkW || bikeW
+      const walkX = sides ? [xa, xb - walkW] : []
+      const bikeX = bikeW ? [xa + walkW, xb - walkW - bikeW] : []
       const ways = grade === 'level' ? bands.filter(b => isWay(b.s)).map(b => ({ s: b.s, ...bandAt(b.i, f.at) })).filter(b => b.bottom - b.top > 1) : []
       // Bars run with the cars, so across the page's width: one every 4 ft of the road.
       const bars = ways.flatMap((wy) => {
         const out = []
-        for (let ft = d0 + 1; ft < d1 - 1; ft += 4)
+        for (let ft = d0 + walkW / scale + 1; ft < d1 - walkW / scale - 1; ft += 4)
           out.push({ x: X(ft), w: 2 * scale, y: wy.top + 0.4 * scale, h: wy.bottom - wy.top - 0.8 * scale })
         return out
       })
-      const dws = ways.filter(wy => !isBike(wy.s.type)).flatMap(wy => [xa - 2 * scale, xb].map(x => ({ x, w: 2 * scale, y: wy.top, h: wy.bottom - wy.top })))
+      const dws = ways.filter(wy => !isBike(wy.s.type)).flatMap(wy => [xa + walkW - 2 * scale, xb - walkW].map(x => ({ x, w: 2 * scale, y: wy.top, h: wy.bottom - wy.top })))
       const top = ways.length ? Math.min(...ways.map(wy => wy.top)) : 0
       const bottom = ways.length ? Math.max(...ways.map(wy => wy.bottom)) : 0
       // Yield triangles, points toward whoever gives way: on each approach of the road, or of each path.
@@ -583,7 +590,7 @@
       let teeth = ''
       if (ways.length && cs.yields !== 'path') {
         // Drivers keep right: coming down the page they are on its left half.
-        for (const [x0, x1, y, dir] of [[xa, xm, top - 5 * scale, -1], [xm, xb, bottom + 5 * scale, 1]] as const) {
+        for (const [x0, x1, y, dir] of [[xa + walkW, xm, top - 5 * scale, -1], [xm, xb - walkW, bottom + 5 * scale, 1]] as const) {
           for (let x = x0 + 1.5 * t; x < x1 - t; x += 2.6 * t)
             teeth += `M ${x - t} ${y} H ${x + t} L ${x} ${y + dir * 2 * t} Z `
         }
@@ -616,7 +623,39 @@
                 ...bandAt(b.i, f.at),
               })).filter(b => b.bottom - b.top > 0.5),
             }, ids.next('rr'))
-      return { f, grade, road, rail, raised: !!cs.raised, xa, xb, xm, ways, bars, dws, teeth, half, isle }
+      // Rail strips running on across this road: the crossing a 'rail' cross
+      // street draws, built in its own frame and turned a quarter turn, so
+      // the road runs down the page.
+      let across: { ground: string, over: string } | undefined
+      const tracksAt = cs.acrossTracks && road && grade === 'level'
+        ? config.segments.flatMap((s, i) => isRail(s) ? [(bandAt(i, f.at).top + bandAt(i, f.at).bottom) / 2] : [])
+        : []
+      if (tracksAt.length) {
+        const [walk, bike] = [cs.walk ?? 0, cs.bike ?? 0]
+        const lane = (d1 - d0 - 2 * walk - 2 * bike) / 2
+        // Left to right on the page; drivers heading down it keep to the left half.
+        let x = xa
+        const strips = ([['walk', walk, 'outbound'], ['bike', bike, 'outbound'], ['lane', lane, 'outbound'], ['lane', lane, 'inbound'], ['bike', bike, 'inbound'], ['walk', walk, 'inbound']] as const).flatMap(([kind, wd, direction]) => {
+          const x0 = x
+          x += wd * scale
+          return wd > 0 ? [{ kind, direction, top: -x, bottom: -x0 }] : []
+        }).reverse()
+        const centers = tracksAt.map(y => (y - streetTopAt) / scale)
+        const built = railCrossing({
+          cs: { ...cs, tracks: centers.length, spacing: centers.length > 1 ? centers[1] - centers[0] : undefined },
+          at: (centers[0] + centers.at(-1)!) / 2,
+          X: ft => streetTopAt + ft * scale,
+          scale,
+          // Ending at the tracks leaves out the pavement marking, which has no room here.
+          length: (centers[0] + centers.at(-1)!) / 2,
+          labelEnd: maxTotal,
+          bands: strips,
+          stipple: pat.stipple,
+          dots: pat.light,
+        }, ids.next('rr'))
+        across = { ground: `<g transform="rotate(90)">${built.ground}</g>`, over: `<g transform="rotate(90)">${built.over}</g>` }
+      }
+      return { f, grade, road, rail, raised: !!cs.raised, xa, xb, xm, ways, bars, dws, teeth, half, isle, walkW, bikeW, walkX, bikeX, across }
     })
     const feats = (config.features ?? []).filter(f => f.type !== 'cross-street').map((f) => {
       const len = (f.length ?? defaultLength(f)) * scale
@@ -716,7 +755,48 @@
       }
       return { walk: outline(walk), road: outline(0) }
     }
-    return { stripEnd, crossStreets, circle, cutLabels, pat, patDefs, m, font, scale, length, X, x0, inOpening, bricks, walks, aprons, conflicts, openingLines, bayLines, openingAsphalt, stalls, markRows, markBadges, bands, markings, arrows: arrows.filter(a => a.marking !== 'sharrow' && (a.dir === 'both' ? !(a.bike && a.marking === 'bike-symbol') : !a.bike)), feats, overrides, marks, markX, segBadges, badgeY, badgeStagger, streetTop, streetBottom, sections, barFt, art, joints }
+    // Measured spans: the line at its place, and a plate that keeps off the
+    // strip labels and the other spans (it may sit over a change ring).
+    type Box = { x0: number, x1: number, y0: number, y1: number }
+    const hits = (a: Box, b: Box) => a.x0 < b.x1 && b.x0 < a.x1 && a.y0 < b.y1 && b.y0 < a.y1
+    const taken: Box[] = (config.spans?.length && (annotations.labels || annotations.dimensions) ? bands : []).flatMap((b) => {
+      const text = bandLabel(b.s)
+      const mid = (b.base.top + b.base.bottom) / 2
+      return b.base.bottom - b.base.top >= font + 3 && text ? [{ x0: x0 + 4, x1: x0 + 12 + text.length * font * 0.56, y0: mid - font / 2 - 2, y1: mid + font / 2 + 2 }] : []
+    })
+    const spans = (annotations.dimensions ? config.spans ?? [] : []).flatMap((sp) => {
+      const ends = spanEnds(config, sp)
+      if (!ends)
+        return []
+      const total = widthsAt(config, sp.at).reduce((a, b) => a + b, 0)
+      const top = y0 + ((maxTotal - total) * scale) / 2
+      const [ya, yb] = ends.map(ft => top + ft * scale).sort((a, b) => a - b)
+      const value = formatLength(Math.round(Math.abs(ends[1] - ends[0]) * 10) / 10, units)
+      const text = sp.label ? `${sp.label}: ${value}` : value
+      const [pw, ph] = [text.length * font * 0.58 + 10, font + 7]
+      const x = X(sp.at)
+      // Beside the line, then just above or below it, then in open room with a leader back.
+      const box = (px: number, y: number) => ({ x0: px, x1: px + pw, y0: y - ph / 2, y1: y + ph / 2 })
+      const beside = (ys: number[]) => ys.flatMap(y => [box(x + 6, y), box(x - 6 - pw, y)])
+      const centered = Math.min(Math.max(x - pw / 2, m), w - m - pw)
+      const places = [
+        ...beside([(ya + yb) / 2, ya + ph / 2, yb - ph / 2]),
+        box(centered, yb + ph / 2 + 3),
+        box(centered, ya - ph / 2 - 3),
+        ...beside([streetBottom - ph / 2 - 2, streetTop + ph / 2 + 2]),
+        box(centered, streetBottom - ph / 2 - 2),
+      ]
+      const inside = places.filter(p => p.x0 >= m && p.x1 <= w - m)
+      const plate = inside.find(p => !taken.some(t => hits(p, t))) ?? inside[0] ?? box(centered, (ya + yb) / 2)
+      // The nearest point of the plate to the line's middle; a leader if they're apart.
+      const near = { x: Math.min(Math.max(x, plate.x0), plate.x1), y: Math.min(Math.max((ya + yb) / 2, plate.y0), plate.y1) }
+      const apart = Math.abs(near.x - x) > 9 || near.y < ya - 9 || near.y > yb + 9
+      const leader = apart ? `M ${x} ${(ya + yb) / 2} L ${near.x} ${near.y}` : ''
+      taken.push(plate, { x0: x - 5, x1: x + 5, y0: ya, y1: yb })
+      return [{ id: sp.id, x, ya, yb, text, plate, leader }]
+    })
+
+    return { spans, stripEnd, crossStreets, circle, cutLabels, pat, patDefs, m, font, scale, length, X, x0, inOpening, bricks, walks, aprons, conflicts, openingLines, bayLines, openingAsphalt, stalls, markRows, markBadges, bands, markings, arrows: arrows.filter(a => a.marking !== 'sharrow' && (a.dir === 'both' ? !(a.bike && a.marking === 'bike-symbol') : !a.bike)), feats, overrides, marks, markX, segBadges, badgeY, badgeStagger, streetTop, streetBottom, sections, barFt, art, joints }
   })
 
   function defaultLength(f: StreetFeature): number {
@@ -868,6 +948,17 @@
                 <path class="curb-line" d="M {c.xa} {wy.top} H {c.xb} M {c.xa} {wy.bottom} H {c.xb}" />
               {/if}
             {/each}
+            {#each c.walkX as sx, k (k)}
+              <rect class="s-sidewalk" x={sx} y={P.streetTop} width={c.walkW} height={P.streetBottom - P.streetTop} />
+              <path class="curb-line" d="M {k ? sx : sx + c.walkW} {P.streetTop} V {P.streetBottom}" />
+            {/each}
+            {#each c.bikeX as bx, k (k)}
+              <rect class="s-bike-lane sf-green" x={bx} y={P.streetTop} width={c.bikeW} height={P.streetBottom - P.streetTop} />
+              <path class="mk-white" stroke-width="1.5" d="M {k ? bx : bx + c.bikeW} {P.streetTop} V {P.streetBottom}" />
+            {/each}
+            {#if c.across}
+              <g aria-hidden="true">{@html c.across.ground}</g>
+            {/if}
             {#each c.isle as r, k (k)}
               <rect class="s-median" x={c.xm - c.half} y={r.y} width={2 * c.half} height={r.h} rx={Math.min(c.half, 6)} />
               <rect class="curb-line" x={c.xm - c.half} y={r.y} width={2 * c.half} height={r.h} rx={Math.min(c.half, 6)} />
@@ -937,6 +1028,9 @@
         {#each P.crossStreets as c (c.f.id)}
           {#if c.rail?.over}
             <g aria-hidden="true">{@html c.rail.over}</g>
+          {/if}
+          {#if c.across}
+            <g aria-hidden="true">{@html c.across.over}</g>
           {/if}
         {/each}
 
@@ -1043,6 +1137,20 @@
         <path class="leader" d="M {mk.bx} {by + 9} L {mk.x} {P.streetTop}" />
         <circle class="badge" cx={mk.bx} cy={by} r="9.5" />
         <text class="badge-t" x={mk.bx} y={by + 4} text-anchor="middle" font-size="11">{mk.n}</text>
+      {/each}
+
+      <!-- Measured spans -->
+      {#each P.spans as sp (sp.id)}
+        {@const d = `M ${sp.x} ${sp.ya} V ${sp.yb} M ${sp.x - 5} ${sp.ya} H ${sp.x + 5} M ${sp.x - 5} ${sp.yb} H ${sp.x + 5}`}
+        <path {d} style="fill:none;stroke:var(--pvx-text-bg);stroke-width:5" />
+        <path class="dim" {d} style="stroke-width:2" />
+        {#if sp.leader}
+          <path d={sp.leader} style="fill:none;stroke:var(--pvx-text-bg);stroke-width:3" />
+          <path class="leader" d={sp.leader} />
+        {/if}
+        <rect class="t-bg" x={sp.plate.x0} y={sp.plate.y0} width={sp.plate.x1 - sp.plate.x0} height={sp.plate.y1 - sp.plate.y0} rx="3" />
+        <rect class="dim" x={sp.plate.x0} y={sp.plate.y0} width={sp.plate.x1 - sp.plate.x0} height={sp.plate.y1 - sp.plate.y0} rx="3" />
+        <text class="t t--num" x={(sp.plate.x0 + sp.plate.x1) / 2} y={sp.plate.y1 - (sp.plate.y1 - sp.plate.y0 - P.font * 0.72) / 2} text-anchor="middle" font-size={P.font}>{sp.text}</text>
       {/each}
 
       {#if annotations.dimensions}

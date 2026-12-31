@@ -10,11 +10,12 @@ llms: "A street corridor planned from end to end around a transit line that runs
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/cdr-tac-06'
 </script>
 
 A street corridor planned from end to end around a transit line that runs in the street: light rail, streetcar, or buses in their own lanes.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" />
 
 <RelatedMedia id={fm.patternId} />
 
@@ -52,7 +53,7 @@ Place all the stations at once, as one sequence, with a signal-controlled crossi
 | Rapid bus on arterials, Minneapolis–Saint Paul | A quarter to half a mile on average<Citation index={1} /> |
 | Light rail, Minneapolis–Saint Paul, outside the two downtowns | One mile on average, never under half a mile<Citation index={1} /> |
 
-These are what other agencies use. The Commonway System sets no number of its own.
+For buses in their own lanes, the Commonway System uses the same range: a quarter to half a mile, and closer in Core and Urban places. A station may sit outside it for good reason; [Arterial Transit](/patterns/arterials/arterial-transit/#station-spacing) <IdPill id="ART-ATR-04" /> has the details. For rail, the Commonway System sets no number. The transit agency decides.
 
 ### Homes and jobs near stations
 

@@ -1,6 +1,6 @@
 # Corridor drawings: where to start (written 2026-12-30)
 
-Nothing is built yet. Kevin has not agreed to anything below; it is a first proposal, made from the six pages' summaries and headings, to turn into multiple-choice questions with a recommendation each (his preferred format).
+**Built the same day; `BRIEF.md` here has what was settled. Kept as a record.** Nothing was built when this was written. Kevin has not agreed to anything below; it is a first proposal, made from the six pages' summaries and headings, to turn into multiple-choice questions with a recommendation each (his preferred format).
 
 ## The six pages and what might draw them
 

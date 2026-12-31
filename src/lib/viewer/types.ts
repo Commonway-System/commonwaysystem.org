@@ -19,10 +19,11 @@
 // Lengths are always stored in feet; the reader's ft/m choice is display only.
 
 import type { IntersectionConfig } from './junction/types'
+import type { CorridorConfig } from './corridor/types'
 import type { NetworkConfig } from './network/types'
 import type { ProfileConfig } from './profile/types'
 
-export type { IntersectionConfig, NetworkConfig, ProfileConfig }
+export type { CorridorConfig, IntersectionConfig, NetworkConfig, ProfileConfig }
 
 /** Pattern IDs of the Element patterns, e.g. "ELM-PBL-37". Not checked against the routes here. */
 export type ElementId = string
@@ -318,6 +319,19 @@ export interface CrossStreet {
   gates?: 'drivers' | 'everyone' | 'none'
   /** Rail, level crossings: a train is passing, with the gates down and a car waiting each way where there's room behind the stop line. Otherwise a dashed line shows where each gate comes down. */
   train?: boolean
+  /**
+   * Level road crossings: the street's own sidewalk and one-way bike lane
+   * along each side, ft wide. The feature's `length` is the whole width,
+   * these included; what is left is its two car lanes.
+   */
+  walk?: number
+  bike?: number
+  /**
+   * Level road crossings over drawn rail strips (a railroad beside a trail):
+   * the rails run on across the road on crossing panels, with the warnings,
+   * stop lines, gates and lights a 'rail' crossing draws (`gates`, `train`).
+   */
+  acrossTracks?: boolean
 }
 
 export interface StreetFeature {
@@ -421,6 +435,30 @@ export interface Turnaround {
   link?: number
 }
 
+/** One end of a measured span: a segment's left edge, center (default) or right edge. */
+export interface SpanEnd {
+  segment: string
+  edge?: 'left' | 'center' | 'right'
+}
+
+/**
+ * A distance across the strips, measured and drawn with end ticks and a plate
+ * (the number a drawing is about). The figure is worked out from the widths at
+ * `at`, overrides included, never typed, and shows with the Dimensions toggle.
+ * The top-down view draws it at `at`; the cross-section draws it when the
+ * distance at the cut is the same as at `at`. Not part of "What changed".
+ * In the top-down view, choose an `at` to the right of the strip labels.
+ */
+export interface MeasuredSpan {
+  id: string
+  /** Feet along the street. */
+  at: number
+  from: SpanEnd
+  to: SpanEnd
+  /** A few words before the figure ("Set back"). */
+  label?: string
+}
+
 export interface StreetConfig {
   kind: 'street'
   segments: Segment[]
@@ -433,6 +471,7 @@ export interface StreetConfig {
   undrawn?: [number, number]
   features?: StreetFeature[]
   overrides?: ShapeOverride[]
+  spans?: MeasuredSpan[]
   /** Length shown in plan views, feet (renderer default if omitted). */
   length?: number
   /** Cut points offered by the cross-section view; the first is the default. */
@@ -445,7 +484,7 @@ export interface StreetConfig {
 // The model and its comments live in junction/types.ts (top-down junctions)
 // and profile/types.ts (side views along a path that goes under or over).
 
-export type Configuration = StreetConfig | IntersectionConfig | NetworkConfig | ProfileConfig
+export type Configuration = StreetConfig | IntersectionConfig | NetworkConfig | CorridorConfig | ProfileConfig
 
 // ---------------------------------------------------------------------------
 // Facets: other ways the same configuration can vary (on-street parking,
@@ -520,7 +559,7 @@ export interface ConfigEntry {
   when?: Record<string, string>
 }
 
-export type ViewKind = 'cross-section' | 'plan' | 'perspective' | 'intersection-plan' | 'profile' | 'network-map' | 'image'
+export type ViewKind = 'cross-section' | 'plan' | 'perspective' | 'intersection-plan' | 'profile' | 'network-map' | 'corridor-strip' | 'image'
 
 export interface ViewSpec {
   /** Used in the URL (?view=plan), so keep it short and stable. */
@@ -576,7 +615,7 @@ export interface Change {
   text: string
   /** Segment ids the callout points at (empty for removals and along-street features). */
   segments: string[]
-  /** Feature or override ids, for the top-down view; on a network map, `way:`, `filter:`, `area:` and `trip:` ids. */
+  /** Feature or override ids, for the top-down view; on a network map, `way:`, `filter:`, `area:` and `trip:` ids; along a road, the ids in corridor/diff.ts. */
   marks: string[]
 }
 

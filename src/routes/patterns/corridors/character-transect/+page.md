@@ -9,11 +9,12 @@ llms: "A way to plan a long road that passes through different kinds of places: 
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/cdr-ctr-03'
 </script>
 
 A way to plan a long road that passes through different kinds of places: find where its surroundings change, then give each stretch the street that fits.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" />
 
 <RelatedMedia id={fm.patternId} />
 

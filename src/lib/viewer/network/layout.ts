@@ -10,10 +10,10 @@ import { add, dot, inside, len, mid, type P, right, sub, unit } from '../junctio
 import { formatDistance, formatLength } from '../state'
 import type { Change, Units } from '../types'
 import type { Network, Route } from './compile'
-import { cut, drives, pointAt, smooth } from './compile'
+import { cut, drives, nearest, pointAt, smooth } from './compile'
 import { AREA_WORDS, TRIP_WORDS, WAY_WORDS } from './diff'
 import { type Box, corners, Ground, onShape, overlap, shifted } from './plane'
-import type { Area, Place, Way, WayKind } from './types'
+import type { Area, Place, Station, Way, WayKind } from './types'
 
 export const FONT = 12
 export const TRIP_FONT = 13
@@ -27,6 +27,10 @@ export const CASE = 1.2
 const COVER: Record<WayKind, number> = { freeway: 14, arterial: 12, collector: 8, local: 4, living: 4, pedestrian: 4, path: 4, rail: 8 }
 export const BADGE = 9.5
 export const PIN = 10
+/** Half the side of a station's square. */
+export const STATION = 8.5
+/** How far along the street from a station its signal crossing is drawn. */
+export const SIGNAL_AT = STATION + 7
 
 export interface Road { way: Way, pts: P[], s: number[], width: number, half: number, lit: boolean }
 export interface Bridge { upper: Road, lower: Road, su: number, sl: number, at: P, lowerRouted: boolean, routes: { upper: TripKey[], lower: TripKey[] } }
@@ -49,8 +53,12 @@ export interface NetworkLayout {
   arrows: { at: P, dir: P }[]
   fires: P[]
   pins: { place: Place, at: P }[]
+  /** Stations on the line: `dir` is the street's direction, `across` the street's width with its sides. */
+  stations: { station: Station, at: P, dir: P, across: number, lit: boolean }[]
   routes: Partial<Record<TripKey, P[]>>
   buildings: P[][]
+  /** Footprints in areas of more homes and jobs. */
+  dense: P[][]
   trees: { at: P, r: number }[]
   spans: { a: P, b: P }[]
   spanLabels: { key: string, text: string, box: { x: number, y: number, w: number, h: number } }[]
@@ -141,7 +149,7 @@ export function layoutNetwork({ net, w, availH, units, labels: showLabels, dimen
   }
 
   // Before anything is placed, both trips might need the strip; allow for it in full view.
-  const strips: TripKey[] = tripOn ? ['car', 'walk'] : []
+  const strips: TripKey[] = !tripOn ? [] : config.trip?.walkOnly ? ['walk'] : ['car', 'walk']
   if (availH !== null) {
     const room = availH - below(w, narrow ? strips : []).h - 4
     S = Math.max(0.001, Math.min(S, room / fh))
@@ -231,6 +239,18 @@ export function layoutNetwork({ net, w, availH, units, labels: showLabels, dimen
   })
   for (const f of filters) taken.push(corners({ c: f.at, w: 11, h: f.across + 3, dir: f.dir }))
 
+  const stations = (config.stations ?? []).map((station) => {
+    const at = px(station.at)
+    const road = roads.filter(r => drives(r.way.kind)).map(r => ({ r, n: nearest(r, at) })).sort((a, b) => a.n.d - b.n.d)[0]
+    const dir = road ? unit(sub(pointAt(road.r, road.n.s + 3), pointAt(road.r, road.n.s - 3))) : [1, 0] as P
+    return { station, at, dir, across: (road?.r.width ?? 12) + 2 * CASE, lit: marks.has(`station:${station.id}`) }
+  })
+  for (const s of stations) {
+    taken.push(corners(flat(s.at, 2 * STATION + 2, 2 * STATION + 2)))
+    if (s.station.signal)
+      taken.push(corners({ c: add(add(s.at, s.dir, SIGNAL_AT), right(s.dir), -4), w: 11, h: s.across + 14, dir: s.dir }))
+  }
+
   const free = (q: P[]) => inFrame(q) && !taken.some(t => overlap(t, q))
   const cost = (q: P[]) => free(q) ? ground.cost(q) : Infinity
   /** The cheapest spot, or none under the limit. */
@@ -313,6 +333,7 @@ export function layoutNetwork({ net, w, availH, units, labels: showLabels, dimen
       const road = type === 'way' ? roads.find(r => r.way.id === id) : undefined
       const filter = type === 'filter' ? filters.find(f => f.id === id) : undefined
       const area = type === 'area' ? areas.find(a => a.area.id === id) : undefined
+      const stop = type === 'station' || type === 'signal' ? stations.find(s => s.station.id === id) : undefined
       if (road) {
         const total = road.s[road.s.length - 1]
         const on = [0.5, 0.42, 0.58, 0.34, 0.66, 0.25, 0.75, 0.16, 0.84].map(t => t * total).filter(s => seen(pointAt(road, s), -12))
@@ -328,15 +349,28 @@ export function layoutNetwork({ net, w, availH, units, labels: showLabels, dimen
         const n = right(filter.dir)
         at.push({ spots: [add(filter.at, n, d), add(filter.at, n, -d), add(add(filter.at, n, 8), filter.dir, 16), add(add(filter.at, n, -8), filter.dir, -16), add(filter.at, filter.dir, 19), add(filter.at, filter.dir, -19)], near: filter.at })
       }
+      else if (stop && seen(stop.at)) {
+        const mark = type === 'signal' ? add(stop.at, stop.dir, SIGNAL_AT) : stop.at
+        const n = right(stop.dir)
+        const d = stop.across / 2 + BADGE + (type === 'signal' ? 12 : 4)
+        at.push({ spots: [add(mark, n, d), add(mark, n, -d), add(add(mark, n, d), stop.dir, 14), add(add(mark, n, -d), stop.dir, -14)], near: mark })
+      }
       else if (area) {
         const c0 = centerOf(area.pts)
         at.push({ spots: [...area.pts.map(p => add(p, unit(sub(c0, p)), 20)), c0], near: c0 })
       }
     }
-    const most = narrow ? 2 : 4
+    // A corridor map changes many things at once, so each shows its number only once.
+    const most = config.stations ? 1 : narrow ? 2 : 4
     // Spread them out: each next one is the farthest from those already numbered.
     const chosen: typeof at = []
     while (at.length && chosen.length < most) {
+      // On a corridor map, each number goes to a station no other number is near.
+      if (config.stations && badges.length) {
+        const off = (a: typeof at[number]) => Math.min(...badges.map(b => len(sub(b.at, a.near))))
+        at.sort((a, b) => off(b) - off(a))
+        at.splice(1)
+      }
       const far = (a: typeof at[number]) => chosen.length ? Math.min(...chosen.map(b => len(sub(a.near, b.near)))) : -len(sub(a.near, [map.x + mw / 2, map.y + mh / 2]))
       const next = at.reduce((a, b) => far(b) > far(a) + 1e-6 ? b : a)
       at.splice(at.indexOf(next), 1)
@@ -367,7 +401,7 @@ export function layoutNetwork({ net, w, availH, units, labels: showLabels, dimen
   const spanLabels: NetworkLayout['spanLabels'] = []
   for (const { span, a, b } of spans) {
     const ft = len(sub(span.to, span.from))
-    const text = [span.label, ft > 2000 ? formatDistance(ft, units) : formatLength(Math.round(ft), units)].filter(Boolean).join(' ')
+    const text = [span.label, ft >= 1000 ? formatDistance(ft, units) : formatLength(Math.round(ft), units)].filter(Boolean).join(' ')
     const [tw, th] = [measure(text, LABEL) + 8, 17]
     const d = unit(sub(b, a))
     const n = right(d)
@@ -463,8 +497,26 @@ export function layoutNetwork({ net, w, availH, units, labels: showLabels, dimen
   }
 
   // ---- Buildings along the streets, and trees in the parks, in what's left.
-  const solid = areas.filter(a => a.area.kind !== 'cell').map(a => a.pts)
-  const buildings = config.buildings === 'none' ? [] : fill(roads, config.buildings === 'rows', S, k, q => seen(q[0], 12) && seen(q[2], 12) && !taken.some(t => overlap(t, q)) && ground.cost(q) === 0 && !solid.some(s => onShape(q, s)))
+  const solid = areas.filter(a => a.area.kind !== 'cell' && a.area.kind !== 'dense').map(a => a.pts)
+  const crowded = areas.filter(a => a.area.kind === 'dense').map(a => a.pts)
+  const open = (q: P[]) => seen(q[0], 12) && seen(q[2], 12) && !taken.some(t => overlap(t, q)) && ground.cost(q) === 0 && !solid.some(s => onShape(q, s))
+  const buildings = config.buildings === 'none' ? [] : fill(roads, config.buildings === 'rows', S, k, q => open(q) && !crowded.some(s => onShape(q, s)))
+  // Inside a dense area, footprints stand in rows, close together.
+  const dense: P[][] = []
+  if (config.buildings !== 'none') {
+    // Packed footprints over the whole area, wherever nothing else is.
+    const [fw, fh, step] = [5.2 * k, 4.4 * k, 1.8 * k]
+    for (const shape of crowded) {
+      const [xs, ys] = [shape.map(p => p[0]), shape.map(p => p[1])]
+      for (let x = Math.min(...xs) + step + fw / 2; x < Math.max(...xs) - fw / 2; x += fw + step) {
+        for (let y = Math.min(...ys) + step + fh / 2; y < Math.max(...ys) - fh / 2; y += fh + step) {
+          const q = corners(flat([x, y], fw, fh))
+          if (open(corners(flat([x, y], fw, fh), 0.8)))
+            dense.push(q)
+        }
+      }
+    }
+  }
   const trees: NetworkLayout['trees'] = []
   for (const { area, pts } of areas) {
     if (area.kind !== 'park')
@@ -503,10 +555,13 @@ export function layoutNetwork({ net, w, availH, units, labels: showLabels, dimen
     arrows,
     fires,
     pins,
+    stations,
     routes,
     buildings,
+    dense,
     trees,
-    spans,
+    // On a corridor map, a measured line whose number found no room is left out too.
+    spans: config.stations ? spans.filter(s => spanLabels.some(l => l.key === s.span.id)) : spans,
     spanLabels,
     labels,
     plates: [...plates, ...under.plates.map(p => ({ ...p, box: down(p.box) }))],
@@ -643,11 +698,21 @@ function legendItems(net: Network): { key: string, text: string }[] {
     out.push({ key: 'over', text: 'Bridge' })
   if (has(w => w.transit))
     out.push({ key: 'transit', text: 'Bus or train line' })
+  for (const mode of ['bus', 'train'] as const) {
+    if (has(w => w.inStreet === mode))
+      out.push({ key: `in-${mode}`, text: mode === 'bus' ? 'Bus lanes' : 'Train tracks' })
+    if (has(w => w.inStreet === `${mode}-shared`))
+      out.push({ key: `in-${mode}-shared`, text: mode === 'bus' ? 'Buses share with cars' : 'Trains share with cars' })
+  }
+  if (config.stations?.length)
+    out.push({ key: 'station', text: 'Station' })
+  if (config.stations?.some(s => s.signal))
+    out.push({ key: 'signal', text: 'Crossing with a signal' })
   if (has(w => w.fireRoute))
     out.push({ key: 'fire', text: 'Fire route' })
-  for (const kind of ['cell', 'square', 'park', 'water'] as const) {
+  for (const kind of ['dense', 'cell', 'square', 'park', 'water'] as const) {
     if (config.areas?.some(a => a.kind === kind))
-      out.push({ key: kind, text: kind === 'cell' ? 'No through cars' : cap(AREA_WORDS[kind][0]) })
+      out.push({ key: kind, text: kind === 'cell' ? 'No through cars' : kind === 'dense' ? 'More homes and jobs' : cap(AREA_WORDS[kind][0]) })
   }
   return out
 }

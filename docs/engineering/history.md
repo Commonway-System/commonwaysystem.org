@@ -2,6 +2,13 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## Corridor drawings, 2026.12.30
+
+- All six Corridor patterns drawn. Gateway, Step-Down and Transect share a new view kind, `corridor-strip` ("Along the road"); the two trail pages use the street drawings, and Transit Alignment Corridor the network map.
+- **How it ran:** eight multiple-choice questions to Kevin in two rounds, the data model and one brief (`docs/review/patterns/viewer-inputs/corridors/BRIEF.md`) written in the main session, one Opus agent for the renderer, three Sonnet agents for the pages.
+- **What review caught that the builders didn't:** the one number each trail drawing is about wasn't on it (now `spans` on a street config), rails that vanished under a crossing street, signs standing on the bike path, a green light on a hybrid beacon, parking drawn beside a farm field, and up to 14 change badges competing with the numbered steps.
+- **Left alone:** `junction/arms.ts` still draws a hybrid beacon with a green lamp; no page uses it. Fix it before one does.
+
 ## Network maps, 2026.12.30
 
 - The four Network patterns and three Network retrofits (RFT-NET-01, 02, 03) drawn with a new view kind, `network-map`. Freeway cap and freeway removal wait: they need different drawings.

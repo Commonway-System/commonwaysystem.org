@@ -71,7 +71,7 @@ export function laneSpan(segs: Segment[]): [number, number] {
 }
 
 /** Where the center line runs, from the left edge: the middle of whatever parts the two directions. */
-function axisOf(segs: Segment[], w: number[]): number {
+export function axisOf(segs: Segment[], w: number[]): number {
   const edge = (i: number) => w.slice(0, i).reduce((a, b) => a + b, 0)
   const travel = segs.flatMap((s, i) => s.type === 'travel-lane' ? [i] : [])
   const both = travel.filter(i => segs[i].direction === 'both')

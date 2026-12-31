@@ -1,0 +1,131 @@
+/* Roads that change as they go (PatternViewerCorridor.svelte): what the
+   junction drawings (viewer-junction.css) don't have. Same contract as
+   viewer.css ("Drawing styles"): Muted is the base, ink and print override,
+   all from tokens. Art classes are 'j-' plus the scene's own class. */
+
+.pvx {
+  --pvc-field: #dcd3a6;
+  --pvc-crop: #c0b275;
+  --pvc-woods: #a9bd98;
+  --pvc-drive: #b9b6ae;
+  --pvc-roof-0: #cdb7a0;
+  --pvc-roof-1: #d9cfbd;
+  --pvc-roof-2: #bcb9b4;
+  --pvc-roof-line: #7f7567;
+  --pvc-plate: #ffffff;
+  --pvc-plate-ink: #17191b;
+  --pvc-ahead: #f3c33c;
+  --pvc-town: #22695a;
+  --pvc-town-ink: #ffffff;
+  --pvc-mark: #a01f5c;
+  --pvc-mark-ink: #ffffff;
+}
+[data-theme='dark'] .pvx {
+  --pvc-field: #45412a;
+  --pvc-crop: #5e5838;
+  --pvc-woods: #2f4230;
+  --pvc-drive: #4a4945;
+  --pvc-roof-0: #5c4a3b;
+  --pvc-roof-1: #4e483e;
+  --pvc-roof-2: #45464a;
+  --pvc-roof-line: #a3988a;
+  --pvc-town: #9fdccd;
+  --pvc-town-ink: #10231f;
+  --pvc-mark: #ff9ecb;
+  --pvc-mark-ink: #17191b;
+}
+html[data-art='ink'] .pvx {
+  --pvc-field: var(--pvx-paper);
+  --pvc-crop: var(--pvx-ink-soft);
+  --pvc-woods: var(--pvx-wash);
+  --pvc-drive: var(--pvx-wash);
+  --pvc-roof-0: var(--pvx-paper);
+  --pvc-roof-1: var(--pvx-paper);
+  --pvc-roof-2: var(--pvx-wash);
+  --pvc-roof-line: var(--pvx-ink);
+  --pvc-plate: var(--pvx-paper);
+  --pvc-plate-ink: var(--pvx-ink);
+  --pvc-ahead: var(--pvx-paper);
+  --pvc-town: var(--pvx-ink);
+  --pvc-town-ink: var(--pvx-paper);
+  --pvc-mark: var(--pvx-ink);
+  --pvc-mark-ink: var(--pvx-paper);
+}
+html[data-art='print'] .pvx {
+  --pvc-field: var(--pvx-paper);
+  --pvc-crop: var(--pvx-print-2);
+  --pvc-woods: #a5dcd4;
+  --pvc-drive: var(--pvx-paper);
+  --pvc-roof-0: var(--pvx-print-2);
+  --pvc-roof-1: var(--pvx-paper);
+  --pvc-roof-2: #a5dcd4;
+  --pvc-roof-line: var(--pvx-print-1);
+  --pvc-plate: var(--pvx-paper);
+  --pvc-plate-ink: var(--pvx-ink);
+  --pvc-ahead: var(--pvx-paper);
+  --pvc-town: var(--pvx-print-1);
+  --pvc-town-ink: var(--pvx-paper);
+  --pvc-mark: var(--pvx-ink);
+  --pvc-mark-ink: var(--pvx-paper);
+}
+html[data-art='print'][data-theme='dark'] .pvx { --pvc-woods: #1f5a52; --pvc-roof-2: #1f5a52; }
+html[data-contrast='high'] .pvx.pvx { --pvc-roof-line: var(--cw-ink); }
+
+.pvc--scroll { overflow-y: auto; }
+.pvc--scroll:focus-visible { outline: 3px solid var(--cw-focus, currentColor); outline-offset: -3px; }
+
+.pvc .j-field { fill: var(--pvc-field); }
+.pvc .j-crop { stroke: var(--pvc-crop); }
+.pvc .j-woods { fill: var(--pvc-woods); }
+.pvc .j-c-drive { fill: var(--pvc-drive); }
+.pvc .j-roof.c-roof-0 { fill: var(--pvc-roof-0); }
+.pvc .j-roof.c-roof-1 { fill: var(--pvc-roof-1); }
+.pvc .j-roof.c-roof-2 { fill: var(--pvc-roof-2); }
+.pvc .j-roof-e { stroke: var(--pvc-roof-line); }
+.pvc .j-c-vent { fill: var(--pvc-roof-line); opacity: 0.45; }
+.pvc .j-c-gap { fill: var(--cw-paper-raised); }
+html[data-art='ink'] .pvc .j-c-gap,
+html[data-art='print'] .pvc .j-c-gap { fill: var(--pvx-paper); }
+
+.pvc .c-plate,
+.pvc .c-sign { fill: var(--pvc-plate); stroke: var(--pvc-plate-ink); stroke-width: 1.5; }
+.pvc .c-plate-t { fill: var(--pvc-plate-ink); font-weight: 700; }
+.pvc .c-sign--ahead { fill: var(--pvc-ahead); stroke-linejoin: round; }
+.pvc .c-sign-arrow { fill: none; stroke: var(--pvc-plate-ink); stroke-width: 2; }
+.pvc .c-ahead-t { fill: var(--pvc-plate-ink); font-weight: 700; }
+.pvc .c-sign--town { fill: var(--pvc-town); stroke: var(--pvc-town-ink); }
+.pvc .c-sign-lines { fill: none; stroke: var(--pvc-town-ink); stroke-width: 2; }
+.pvc .c-post { fill: none; stroke: var(--pvx-text); stroke-width: 2; }
+
+.pvc .c-dim { fill: none; stroke: var(--pvx-dim); stroke-width: 1.25; }
+.pvc .c-arrow { fill: none; stroke: var(--pvx-text); stroke-width: 1.75; }
+.pvc .c-part { fill: none; stroke: var(--pvx-edge); stroke-width: 1; }
+.pvc .c-fold { fill: none; stroke: var(--pvx-text); stroke-width: 1.75; stroke-linejoin: round; stroke-dasharray: 5 4; }
+.pvc .c-fold-head { fill: var(--pvx-text); }
+
+.pvc .c-mark-case { fill: none; stroke: var(--pvx-text-bg); stroke-width: 5; }
+.pvc .c-mark { fill: none; stroke: var(--pvc-mark); stroke-width: 2; stroke-dasharray: 7 4; }
+.pvc .c-num { fill: var(--pvc-mark); stroke: var(--pvc-mark-ink); stroke-width: 1.5; }
+.pvc .c-num-t { fill: var(--pvc-mark-ink); font-weight: 700; }
+
+.pvc .c-hl { vector-effect: non-scaling-stroke; }
+
+@media (forced-colors: active) {
+  .pvc .c-plate,
+  .pvc .c-sign { fill: Canvas; stroke: CanvasText; }
+  .pvc .c-plate-t,
+  .pvc .c-ahead-t { fill: CanvasText; }
+  .pvc .c-post,
+  .pvc .c-sign-arrow,
+  .pvc .c-sign-lines,
+  .pvc .c-dim,
+  .pvc .c-arrow,
+  .pvc .c-part,
+  .pvc .c-fold,
+  .pvc .c-mark { stroke: CanvasText; }
+  .pvc .c-mark-case { stroke: Canvas; }
+  .pvc .c-fold-head,
+  .pvc .c-num { fill: CanvasText; }
+  .pvc .c-num { stroke: Canvas; }
+  .pvc .c-num-t { fill: Canvas; }
+}

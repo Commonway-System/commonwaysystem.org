@@ -10,11 +10,12 @@ llms: "A walking and biking path, or a narrow park with a path in it, that runs 
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/cdr-rag-05'
 </script>
 
 A walking and biking path, or a narrow park with a path in it, that runs beside a road with space or a barrier between the two.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" />
 
 <RelatedMedia id={fm.patternId} />
 

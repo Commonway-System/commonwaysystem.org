@@ -29,6 +29,8 @@
   --pvn-water: #b3ccd4;
   --pvn-water-line: #3f6d7b;
   --pvn-square: #ead9c8;
+  --pvn-dense: #ddcfaa;
+  --pvn-bldg-dense: #a99c86;
   --pvn-cell: rgba(0, 168, 150, 0.13);
   --pvn-cell-line: #00705f;
   --pvn-fire: #a8391b;
@@ -62,6 +64,8 @@
   --pvn-water: #24404b;
   --pvn-water-line: #7fa9b7;
   --pvn-square: #4a3d33;
+  --pvn-dense: #45412f;
+  --pvn-bldg-dense: #6b6659;
   --pvn-cell: rgba(44, 196, 177, 0.13);
   --pvn-cell-line: #2cc4b1;
   --pvn-fire: #ff9a7d;
@@ -96,6 +100,8 @@ html[data-art='ink'][data-theme='dark'] .pvx {
   --pvn-water: var(--pvx-wash);
   --pvn-water-line: var(--pvx-ink);
   --pvn-square: var(--pvx-paper);
+  --pvn-dense: var(--pvx-wash);
+  --pvn-bldg-dense: var(--pvx-ink-soft);
   --pvn-cell: var(--pvx-accent-wash);
   --pvn-cell-line: #00786b;
   --pvn-fire: var(--pvx-ink);
@@ -134,6 +140,8 @@ html[data-art='print'][data-theme='dark'] .pvx {
   --pvn-water: var(--pvx-paper);
   --pvn-water-line: var(--pvx-print-1);
   --pvn-square: var(--pvx-paper);
+  --pvn-dense: var(--pvx-paper);
+  --pvn-bldg-dense: var(--pvx-print-2);
   --pvn-cell: transparent;
   --pvn-cell-line: var(--pvx-print-1);
   --pvn-fire: var(--pvx-ink);
@@ -230,6 +238,18 @@ html[data-art='ink'] .pvx .n-tree { stroke: var(--pvx-ink); stroke-width: 0.8; }
 .pvx .n-span { stroke: var(--pvx-text); stroke-width: 1.5; }
 .pvx .n-span-case { stroke: var(--pvx-text-bg); stroke-width: 4.5; }
 
+/* A line in the street, its stations and their signal crossings. */
+.pvx .n-lane-case { stroke: var(--pvx-text-bg); }
+.pvx .n-station { fill: var(--pvx-text-bg); stroke: var(--pvx-text); stroke-width: 2.25; }
+.pvx .n-station-lit { fill: var(--pvx-highlight); }
+.pvx .n-zebra-case { stroke: var(--pvx-text); }
+.pvx .n-zebra { stroke: var(--pvx-text-bg); }
+.pvx .n-lamp { fill: var(--pvx-text); stroke: var(--pvx-text-bg); stroke-width: 1; }
+.pvx .n-lamp-i { fill: var(--pvx-text-bg); }
+.pvx .n-dense { fill: var(--pvn-dense); }
+.pvx .n-dense-edge { stroke: var(--pvn-case); }
+.pvx .n-bldg-dense { fill: var(--pvn-bldg-dense); stroke: var(--pvn-case); stroke-width: 0.7; }
+
 /* What changed: an amber edge, always with a number on it or a line to one. */
 .pvx .n-lead { stroke: var(--pvx-text); stroke-width: 1.25; }
 .pvx .n-lead-case { stroke: var(--pvx-text-bg); stroke-width: 3.5; }
@@ -238,6 +258,7 @@ html[data-art='ink'] .pvx .n-tree { stroke: var(--pvx-ink); stroke-width: 0.8; }
 
 @media (forced-colors: active) {
   .pvx .n-name { stroke: Canvas; }
+  .pvx .n-station { fill: Canvas; stroke: CanvasText; }
   .pvx .n-plate { fill: Canvas; stroke: CanvasText; }
   .pvx .n-frame,
   .pvx .n-stub,

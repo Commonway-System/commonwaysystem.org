@@ -2,7 +2,7 @@
   import { onMount } from 'svelte'
   import type { CyclistVariant, Measure, PedestrianVariant, SceneBox, SceneColumn, SliceColumn, VehicleVariant } from '$lib/viewer/art'
   import { artScale, CROSSING_POOL, CROSSING_WIDTH, cyclist, dining, fillOf, frontage, groundCut, isRaisedSegment, isVehicle, layoutMix, riderOf, surfaceY, laneVehicle, makeIds, measureText, measureWith, PEDESTRIAN_POOL, PEDESTRIAN_WIDTH, pedestrian, pedestrianSide, place, plainCyclist, plainDining, plainItem, plainPedestrian, plainPedestrianSide, plainVehicle, rng, seedOf, sky, slice, streetItem, vehicle } from '$lib/viewer/art'
-  import { BAY_CAR_WIDTH, bayAt, bayLabel, crossing, drivewaysAt, isBrick, isSharedLane, isSqueezed, isWalkable, onCrosswalk, openCurbLabel, parkingBarred, resolveBays, roadAfter, spread, widthsAt } from '$lib/viewer/geometry'
+  import { BAY_CAR_WIDTH, bayAt, bayLabel, crossing, drivewaysAt, isBrick, isSharedLane, isSqueezed, isWalkable, onCrosswalk, openCurbLabel, parkingBarred, resolveBays, roadAfter, spread, widthsAt, spanEnds } from '$lib/viewer/geometry'
   import { layoutAnnotations } from '$lib/viewer/section-layout'
   import { formatLength } from '$lib/viewer/state'
   import type { RendererProps, Segment } from '$lib/viewer/types'
@@ -171,7 +171,23 @@
     const badgeX = spread(badged.map(c => c.cx), badgeGap, left + 10, right - 10)
     const badges = badged.map((c, i) => ({ c, x: badgeX[i], dy: badgeGap < 19.5 ? (i % 2) * 18 : 0, n: badgeFor.get(c.s.id)! }))
 
-    return { cols: placed, total, left, right, scale, road, gs, b, front, top, badges, ann, ay, sliceY, sliceH, H }
+    // Measured spans whose distance is the same at this cut as at their own place.
+    const spans = (annotations.dimensions ? config.spans ?? [] : []).flatMap((sp) => {
+      const own = spanEnds(config, sp)
+      const here = own && spanEnds(config, sp, section?.at ?? sp.at)
+      return own && here && Math.abs((here[1] - here[0]) - (own[1] - own[0])) < 0.05 ? [{ sp, ends: here }] : []
+    }).map(({ sp, ends }, k) => {
+      const value = formatLength(Math.round(Math.abs(ends[1] - ends[0]) * 10) / 10, units)
+      const text = sp.label ? `${sp.label}: ${value}` : value
+      const [xa, xb] = ends.map(ft => left + ft * scale).sort((a, b) => a - b)
+      const pw = measure(text, { size: ann.font + 1, weight: 700 }) + 12
+      // Above the people and vehicles, clear of the change badges.
+      const y = Math.max(top + ann.font + 14 + k * (ann.font + 16), road - 17 * gs)
+      const px = Math.min(Math.max((xa + xb) / 2 - pw / 2, 3), width - pw - 3)
+      return { id: sp.id, xa, xb, y, text, px, pw }
+    })
+
+    return { spans, cols: placed, total, left, right, scale, road, gs, b, front, top, badges, ann, ay, sliceY, sliceH, H }
   }
 
   // Normal view: the drawing sets its own height. Full view: it fits the box.
@@ -537,6 +553,18 @@
         <g aria-hidden="true">{@html art.slice}</g>
         <text class="t-soft" x={L.left} y={L.sliceY + L.sliceH + 14} font-size={A.font} font-weight="600" letter-spacing="0.06em">TOP-DOWN SLICE · {formatLength(Math.round(L.sliceH / L.scale), units)} OF STREET</text>
       {/if}
+
+      <!-- Measured spans -->
+      {#each L.spans as sp (sp.id)}
+        {@const ph = A.font + 8}
+        {@const d = `M ${sp.xa} ${sp.y} H ${sp.xb} M ${sp.xa} ${sp.y - 5} V ${sp.y + 5} M ${sp.xb} ${sp.y - 5} V ${sp.y + 5}`}
+        <path class="dim" d="M {sp.xa} {sp.y + 5} V {L.road} M {sp.xb} {sp.y + 5} V {L.road}" stroke-dasharray="3 3" />
+        <path {d} style="fill:none;stroke:var(--pvx-text-bg);stroke-width:5" />
+        <path class="dim" {d} style="stroke-width:2" />
+        <rect class="t-bg" x={sp.px} y={sp.y - ph - 3} width={sp.pw} height={ph} rx="3" />
+        <rect class="dim" x={sp.px} y={sp.y - ph - 3} width={sp.pw} height={ph} rx="3" />
+        <text class="t t--num" x={sp.px + sp.pw / 2} y={sp.y - 3 - (ph - (A.font + 1) * 0.72) / 2} text-anchor="middle" font-size={A.font + 1}>{sp.text}</text>
+      {/each}
 
       <!-- Numbered callouts, matching the "What changed" list -->
       {#each L.badges as b (b.c.s.id)}

@@ -10,11 +10,12 @@ llms: "A walking and biking trail that runs beside a railroad still in use, kept
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/cdr-rwt-04'
 </script>
 
 A walking and biking trail that runs beside a railroad still in use, kept apart from the tracks by distance and a fence or other barrier.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" />
 
 <RelatedMedia id={fm.patternId} />
 

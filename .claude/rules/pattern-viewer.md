@@ -9,7 +9,7 @@ paths:
 
 # Pattern viewer
 
-**Every Network, Local, Collector, Arterial, Freeway and Intersections & Crossings pattern is drawn, and four Retrofit Strategies (2026.12.30).** Streets have five versions (Stroad two, on purpose); intersections have only the versions a source gives a real layout for. Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
+**Every Network, Corridor, Local, Collector, Arterial, Freeway and Intersections & Crossings pattern is drawn, and four Retrofit Strategies (2026.12.30).** Streets have five versions (Stroad two, on purpose); intersections have only the versions a source gives a real layout for. Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
 
 **Parts added for the last 20 (the comments in `types.ts` are the manual):**
 - Strips `platform`, `shared-zone` and `path` (who is on them: `mix`; `mix: []` draws nobody), `verge`, `ditch`, `divider` (give it a `label`), `shoulder` (`variant: 'inside'`, `rumble`), `transit-lane` with `variant: 'rail'`. A `path` whose `mix` is only cyclists is bike space in the zone band.
@@ -35,6 +35,7 @@ paths:
 - Brief and Kevin's choices (which versions exist, one sample trip with both routes): `docs/review/patterns/viewer-inputs/networks/BRIEF.md`. Copy `net-grd-01.ts` (filters, a cell), `net-den-02.ts` (dead ends, a town), `net-rad-03.ts` (a whole city) or `rft-net-03.ts` (a freeway).
 - Streets that slant let a car save a few feet by cutting a corner through a filtered area: keep slants on the pieces the filters close, and test the route.
 - Shoot a temporary page of samples with `viewer-shots.mjs --path=/route/`.
+- **A line in the street** (`cdr-tac-06.ts`, 2026.12.30): `Way.inStreet` (bus or train, own lanes or `-shared`), `stations` (lettered squares, `signal: true` draws the crossing), area kind `dense`, `trip.walkOnly`. With `stations`, each change shows one number, spread across stations, and a measured line with no room for its number is left out.
 
 **The five versions of those seven streets** come from `docs/review/patterns/viewer-inputs/` (one file per version, plus `BRIEF.md` and `BUILD.md`, with questions for Kevin at the end of each). Use the same method for the next street: a state standard for the baseline, a city guide for Complete Streets, a published Dutch drawing, and where nothing matches, the closest related street, named as a substitute in the description. A rung can carry its own `label` and `shortLabel` ("Danish" on One-Way Street).
 
@@ -140,3 +141,17 @@ The viewer has three drawing styles, chosen by the reader in the Drawing control
 - **`marking: 'none'` on two neighboring travel lanes** leaves out the center line and arrows (Dutch roadway).
 - Stamped art can't use the `.o` outline class; `diningTop()` strokes with `--pvx-crown-top` instead.
 - Known quirk, not changed: in a slice cut at a crosswalk, a person can stand on the planting beside the walkway (also on Default and Industrial Collector).
+
+## Along-the-road drawings (2026.12.30, view kind `corridor-strip`, first used on `cdr-rtg-02.ts`)
+
+`corridor/types.ts` is the manual. What it doesn't say:
+- **Files.** `plan.ts` (feet: strip widths anywhere along the road, and the mistakes list), `scene.ts` (art, all from the junction painters), `layout.ts` (pixels), `diff.ts`, `join.ts`. Change road art in `junction/paint.ts` and look at both kinds of drawing.
+- **Start from `joinStreets({ country: [...], town: [...] })`** with the street pages' own strips, then give each stretch `widths: road.widths.town`. Take strips with bays out first (Main Street's `pk-r`): this view would fill them with parked cars. A road that carries trees in one place and not in another gets a second strip (`md.urban`); find its id with `road.id('urban', 'md')`. Split a shared Dutch lane into two halves with `marking: 'none'`.
+- **Room for words comes first.** A stretch is drawn longer than `show` when its name, or on a phone its callouts, need it, and to fill a folded row. So put features by distance from the stretch's start, and never say in a description how long a stretch looks.
+- **Folding** (four stretches or more, wide only) happens when a foot would be under 1.2 px. Seven stretches fold into two rows; five tiers of about 100 ft fit in one. Keep a roundabout's `show` near 246 (60 ft splitter islands) so it stays on one row.
+- **Names, speeds and marks always show.** The Labels button hides second lines and callouts; Dimensions hides lengths. When callouts don't fit in a row, the last to go are marks, then the island, then features and signs, then roundabout parts. A repeated label is written once, so a second gateway's table has none: name it in `sub`.
+- **A long flat raised crossing** is a `speed-table` with `label: ''` and a `crosswalk` at the same `at`. What has an empty label is also left out of "What changed".
+- **"What changed" gives a stretch one entry and one number, beside its name:** speed, length, curbs, trees and the strips people use, in one line. Buffers, ditches, verges and other edges are left out. Marks never count as changes. Signs, features, circles and islands have entries of their own, and a limit sign only when its stretch hasn't said the speed. Keep a version to about 8 numbers.
+- **Drivable edges** (a `buffer` between the lanes, or between a lane and the median) are treated as roadway and keep their own paving; no `level: 'road'` needed.
+- **Signs stand past the outermost strip**, over the land beside the road, so they never cover a path or sidewalk; a thin post ties each one to the roadside, and the land is drawn wide enough to hold it. Keep them 20 ft from each other. On a very narrow screen (320 px, or 375 at the largest text size) signs that would leave the road under 60 px aren't drawn; their callouts stay, so give one that matters a label.
+- **Lights on one stretch only** (an island's): put them on a strip everywhere and name it in `bare` in the other stretches.

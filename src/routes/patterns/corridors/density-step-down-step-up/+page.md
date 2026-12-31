@@ -9,11 +9,12 @@ llms: "How a street changes, in width, speed and character, where the places alo
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/cdr-dsd-01'
 </script>
 
 How a street changes, in width, speed and character, where the places along it change from one density tier to another.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" />
 
 <RelatedMedia id={fm.patternId} />
 

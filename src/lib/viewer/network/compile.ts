@@ -204,7 +204,7 @@ function build(config: NetworkConfig): Network {
   const problems: string[] = []
   const lines = config.ways.map(lineOf)
   const index = new Map(config.ways.map((w, i) => [w.id, i] as const))
-  const all = [...config.ways, ...(config.filters ?? []), ...(config.places ?? []), ...(config.areas ?? []), ...(config.spans ?? [])].map(x => x.id)
+  const all = [...config.ways, ...(config.filters ?? []), ...(config.places ?? []), ...(config.areas ?? []), ...(config.spans ?? []), ...(config.stations ?? [])].map(x => x.id)
   for (const id of new Set(all.filter((id, i) => all.indexOf(id) !== i))) problems.push(`the id "${id}" is used twice`)
   for (const w of config.ways) {
     for (const id of [...(w.under ?? []), ...(w.over ?? [])]) {
@@ -317,11 +317,19 @@ function build(config: NetworkConfig): Network {
     filters.push({ filter, line: on.line, s: on.s, at: on.at })
   }
 
+  // ---- Stations sit on a street.
+  for (const st of config.stations ?? []) {
+    const on = closest(st.at, drives)
+    if (!on || on.d > FILTER_REACH)
+      problems.push(`station "${st.id}" isn't on a street`)
+  }
+
   // ---- The trip's two ends: on the nearest street cars use and the nearest
   // way of any kind. The short stretch from the place itself counts too.
   type Gate = { node: number, d: number, at: P }
   const ends = [config.trip?.from, config.trip?.to].map((id) => {
-    const place = config.places?.find(p => p.id === id)
+    const stop_ = config.stations?.find(s => s.id === id)
+    const place: Place | undefined = config.places?.find(p => p.id === id) ?? (stop_ && { id: stop_.id, at: stop_.at, kind: 'station', label: `Station ${stop_.name}` })
     if (id && !place)
       problems.push(`the trip names place "${id}", which doesn't exist`)
     if (!place)
@@ -433,7 +441,7 @@ function build(config: NetworkConfig): Network {
     return { feet: best.from.d + best.to.d + steps.reduce((a, s) => a + s.edge.s1 - s.edge.s0, 0), steps, from: best.from.at, to: best.to.at }
   }
   const [a, b] = ends
-  const car = a && b && route(true, a.car, b.car)
+  const car = a && b && !config.trip?.walkOnly ? route(true, a.car, b.car) : undefined
   const walkBike = a && b && route(false, a.walk, b.walk)
 
   // ---- Streets a car can't drive to from the map's edge, or can't leave by again.

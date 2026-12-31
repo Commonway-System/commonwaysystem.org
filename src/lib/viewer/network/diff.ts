@@ -24,6 +24,14 @@ export const AREA_WORDS: Record<Area['kind'], [string, string]> = {
   water: ['water', 'areas of water'],
   square: ['square', 'squares'],
   cell: ['area with no through cars', 'areas with no through cars'],
+  dense: ['area with more homes and jobs', 'areas with more homes and jobs'],
+}
+/** A line in the street, as "What changed" and the legend say it. */
+export const IN_STREET_WORDS: Record<NonNullable<Way['inStreet']>, string> = {
+  'bus': 'bus lanes of its own',
+  'bus-shared': 'buses sharing the lanes with cars',
+  'train': 'tracks of its own for trains',
+  'train-shared': 'trains sharing the lanes with cars',
 }
 export const TRIP_WORDS = { car: 'By car', walk: 'Walking or biking' }
 
@@ -56,7 +64,7 @@ export function diffNetworks(current: NetworkConfig, previous: NetworkConfig, un
     const words = WAY_WORDS[w.kind]
     if (!old) {
       const past = w.under?.length ? ` under ${called(ways, w.under)}` : w.over?.length ? ` over ${called(ways, w.over)}` : ''
-      const transit = w.transit ? ', with buses or trains' : ''
+      const transit = w.transit ? ', with buses or trains' : w.inStreet ? `, with ${IN_STREET_WORDS[w.inStreet]}` : ''
       put('added', `${w.kind}${past}${transit}`, `way:${w.id}`, w.label, words, name => `Added: ${name}${past}${transit}`)
       continue
     }
@@ -81,6 +89,8 @@ export function diffNetworks(current: NetworkConfig, previous: NetworkConfig, un
     }
     if (!!old.transit !== !!w.transit)
       bits.push(w.transit ? 'now with buses or trains' : 'no longer with buses or trains')
+    if (old.inStreet !== w.inStreet)
+      bits.push(w.inStreet ? `now with ${IN_STREET_WORDS[w.inStreet]}` : 'no longer with buses or trains')
     if (!!old.fireRoute !== !!w.fireRoute)
       bits.push(w.fireRoute ? 'now %fire' : 'no longer a fire route')
     if (bits.length)
@@ -103,6 +113,26 @@ export function diffNetworks(current: NetworkConfig, previous: NetworkConfig, un
   for (const f of filtersWere.values()) {
     if (!filters.has(f.id))
       put('removed', 'filter', `filter:${f.id}`, undefined, FILTER, removed)
+  }
+
+  const [stations, stationsWere] = [byId(current.stations), byId(previous.stations)]
+  const STATION: [string, string] = ['station', 'stations']
+  const SIGNAL: [string, string] = ['crossing with a signal', 'crossings with a signal']
+  for (const s of stations.values()) {
+    const old = stationsWere.get(s.id)
+    const own = `Station ${s.name}`
+    if (!old)
+      put('added', 'station', `station:${s.id}`, own, STATION, added)
+    else if (String(old.at) !== String(s.at))
+      put('changed', 'station', `station:${s.id}`, own, STATION, name => `${name}: moved`)
+    if (s.signal && !old?.signal)
+      put('added', 'signal', `signal:${s.id}`, undefined, SIGNAL, added)
+    else if (!s.signal && old?.signal)
+      put('removed', 'signal', `signal:${s.id}`, undefined, SIGNAL, removed)
+  }
+  for (const s of stationsWere.values()) {
+    if (!stations.has(s.id))
+      put('removed', 'station', `station:${s.id}`, `Station ${s.name}`, STATION, removed)
   }
 
   const [areas, areasWere] = [byId(current.areas), byId(previous.areas)]
@@ -131,6 +161,8 @@ export function diffNetworks(current: NetworkConfig, previous: NetworkConfig, un
   const trip = (n: NetworkConfig) => !!(compileNetwork(n).from && compileNetwork(n).to)
   if (trip(current) && trip(previous)) {
     for (const [key, now, was] of [['car', a.car, b.car], ['walk', a.walkBike, b.walkBike]] as const) {
+      if (key === 'car' && (current.trip?.walkOnly || previous.trip?.walkOnly))
+        continue
       const [x, y] = [now, was].map(d => d === undefined ? undefined : formatDistance(d, units))
       if (x === y)
         continue

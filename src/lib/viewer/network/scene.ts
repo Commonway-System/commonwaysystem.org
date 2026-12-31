@@ -7,9 +7,9 @@ import { fillOf, patternDefs } from '../art/core'
 import { add, type P, right, roundCorners, sub, unit } from '../junction/geom'
 import { cut, pointAt } from './compile'
 import type { Bridge, LegendItem, NetworkLayout, Road, TripKey } from './layout'
-import { CASE, PIN, SWATCH } from './layout'
+import { CASE, PIN, SIGNAL_AT, SWATCH } from './layout'
 import { n1, shifted, thin, trace } from './plane'
-import type { Area, Place, WayKind } from './types'
+import type { Area, Place, Way, WayKind } from './types'
 
 const stroke = (cls: string, d: string, width: number, dash?: number[], extra = '') =>
   d ? `<path class="nl n-${cls}" stroke-width="${n1(width)}"${dash ? ` stroke-dasharray="${dash.map(n1).join(' ')}"` : ''}${extra} d="${d}"/>` : ''
@@ -51,6 +51,27 @@ function filterMark(at: P, dir: P, across: number, k: number): string {
   const d = trace([add(at, n, -across / 2), add(at, n, across / 2)])
   const step = across / 3.4
   return stroke('post-edge', d, 9 * k) + stroke('post-strip', d, 6.4 * k) + shape('post', discs([-1, 0, 1].map(i => ({ at: add(at, n, i * step), r: 2 * k }))))
+}
+
+/** Transit in the middle of a street: a band for bus lanes, rails on ties for tracks, a broken line where it shares. */
+function inStreet(way: NonNullable<Way['inStreet']>, d: string, k: number): string {
+  if (way === 'bus')
+    return stroke('lane-case', d, 6.6 * k) + stroke('transit', d, 4.6 * k)
+  if (way === 'train')
+    return stroke('lane-case', d, 9 * k) + stroke('transit', d, 7.6 * k, [1.6, 3.6]) + stroke('transit', d, 5 * k) + stroke('lane-case', d, 2.2 * k)
+  // Sharing: the lane breaks up on a wide pale strip.
+  return stroke('lane-case', d, 8 * k) + stroke('transit', d, 3.6 * k, [3.6 * k, 4.4 * k])
+}
+
+/** Zebra stripes across the street beside a station, and a traffic light at the side. */
+function signalMark(at: P, dir: P, across: number, k: number): string {
+  const n = right(dir)
+  const c = add(at, dir, SIGNAL_AT)
+  const half = across / 2
+  const stripes = [-3.3, 0, 3.3].map(i => trace([add(add(c, dir, i), n, -half), add(add(c, dir, i), n, half)])).join('')
+  const lamp = add(c, n, -half - 8)
+  return stroke('zebra-case', trace([add(c, n, -half), add(c, n, half)]), 11) + stroke('zebra', stripes, 1.7)
+    + `<g transform="translate(${n1(lamp[0])} ${n1(lamp[1])}) scale(${n1(Math.min(1, k))})"><rect class="n-lamp" x="-4" y="-7.5" width="8" height="15" rx="3"/><path class="n-lamp-i" d="${discs([-4.2, 0, 4.2].map(y => ({ at: [0, y] as P, r: 1.5 })))}"/></g>`
 }
 
 const ICONS: Record<Place['kind'], string> = {
@@ -98,7 +119,8 @@ export function drawNetwork(ids: Ids, L: NetworkLayout): string {
   // ---- Ground: areas, buildings, trees.
   for (const { area, pts, lit } of L.areas) {
     const a = line([...pts, pts[0]]) + 'z'
-    if (lit)
+    // A dense area shows its number only: a glow around each would crowd the stations.
+    if (lit && area.kind !== 'dense')
       out += stroke('lit', a, 6)
     out += shape(area.kind, a) + coat(ids, area.kind, a)
     if (area.kind === 'water' || area.kind === 'square') {
@@ -110,9 +132,13 @@ export function drawNetwork(ids: Ids, L: NetworkLayout): string {
     }
     if (area.kind === 'cell')
       out += stroke('cell-edge', a, 1.8, [7, 4])
+    else if (area.kind === 'dense')
+      out += stroke('dense-edge', a, 1.2, [2, 3])
     else if (area.kind !== 'park')
       out += stroke(area.kind === 'water' ? 'shore' : 'case', a, 1)
   }
+  if (L.dense.length)
+    out += `<g class="art">${shape('bldg-dense', L.dense.map(q => trace(q, true)).join(''))}</g>`
   out += `<g class="art">${shape('bldg', L.buildings.map(q => trace(q, true)).join(''))}${shape('tree', discs(L.trees))}</g>`
 
   // ---- Changed streets glow from underneath.
@@ -146,6 +172,17 @@ export function drawNetwork(ids: Ids, L: NetworkLayout): string {
   }
   // An arterial's lane line runs on through its junctions.
   out += detail('arterial', d(joined('arterial')), 0, k)
+
+  // ---- Lines in the street, then the signal crossings over them.
+  for (const r of roads) {
+    if (r.way.inStreet)
+      out += inStreet(r.way.inStreet, lineOf(r), k)
+  }
+  for (const s of L.stations) {
+    if (!s.station.signal)
+      continue
+    out += signalMark(s.at, s.dir, s.across, k)
+  }
 
   // ---- Bus and train lines beside the street, with beads.
   for (const r of roads) {
@@ -262,6 +299,12 @@ function swatch(ids: Ids, { key }: LegendItem, L: NetworkLayout): string {
   if (wd)
     return street(key as WayKind, d, wd, k)
   switch (key) {
+    case 'in-bus':
+    case 'in-bus-shared':
+    case 'in-train':
+    case 'in-train-shared': return street('arterial', d, 12, k) + inStreet(key.slice(3) as NonNullable<Way['inStreet']>, d, k)
+    case 'station': return `<rect class="n-station" x="5" y="1" width="16" height="16" rx="3.5"/>`
+    case 'signal': return street('local', d, 10, k) + signalMark([w / 2 - SIGNAL_AT, y], [1, 0], 12, k).replace(/<g transform.*<\/g>$/, '')
     case 'filter': return street('local', d, 7, k) + filterMark([w / 2, y], [1, 0], 15, 0.9)
     case 'one-way': return street('local', d, 8, k) + stroke('arrow', `M5 ${y - 2.7}l3.4 2.7-3.4 2.7M16 ${y - 2.7}l3.4 2.7-3.4 2.7`, 1.7)
     case 'dead-end': return stroke('case', `M0 ${y}h18`, 6 + 2 * CASE) + shape('case-end', discs([{ at: [18, y], r: 6.2 + CASE }])) + stroke('local', `M0 ${y}h18`, 6) + shape('local-end', discs([{ at: [18, y], r: 6.2 }]))
@@ -279,5 +322,7 @@ function swatch(ids: Ids, { key }: LegendItem, L: NetworkLayout): string {
   }
   const box = `M.5 2.5h25v13h-25z`
   const kind = key as Area['kind']
+  if (kind === 'dense')
+    return shape('dense', box) + shape('bldg-dense', 'M3 5h6v8h-6zM10 5h6v8h-6zM17 5h6v8h-6z') + stroke('dense-edge', box, 1.2, [2, 3])
   return shape(kind, box) + coat(ids, kind, box) + (kind === 'water' ? stroke('ripple', 'M4 9q3-3 6 0t6 0t6 0', 1) : kind === 'square' ? stroke('course', 'M5.5 2.5v13M10.5 2.5v13M15.5 2.5v13M20.5 2.5v13M.5 6.5h25M.5 11h25', 0.8) : '') + stroke(kind === 'cell' ? 'cell-edge' : kind === 'square' ? 'case' : 'shore', box, kind === 'cell' ? 1.8 : 1, kind === 'cell' ? [5, 3] : undefined)
 }

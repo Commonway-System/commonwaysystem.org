@@ -27,6 +27,11 @@
 //     the crossing way names it in `under` or `over`
 //   - a way that names another in `under` or `over` passes it without joining
 //
+// A LINE IN THE STREET (a corridor map): give the street's pieces `inStreet`,
+// the stops as `stations`, dense blocks as areas of kind 'dense', and set
+// `trip.walkOnly` where a car route would mislead. A lane gap is a piece of
+// the same street, end to end with the rest, set to 'bus-shared'.
+//
 // WHO GOES WHERE: cars use arterials, collectors, locals and living streets,
 // stop at a filter, and follow `oneWay`. Walking and biking uses everything
 // except freeways and rail, passes filters, and may ride against a one-way.
@@ -63,6 +68,22 @@ export interface Way {
   transit?: boolean
   /** A fire route kept 20 ft clear; drawn with an edge line and a mark. */
   fireRoute?: boolean
+  /**
+   * Transit running in the middle of this street: in lanes or tracks of its
+   * own, or ('-shared') mixed with cars, drawn as a broken line. (`transit`
+   * above is the older symbol: a line beside a street or path.)
+   */
+  inStreet?: 'bus' | 'bus-shared' | 'train' | 'train-shared'
+}
+
+/** A stop on the line, drawn as a square with its letter on the street. Can be a trip's end. */
+export interface Station {
+  id: string
+  at: Point
+  /** One letter, in order along the line. */
+  name: string
+  /** A crossing of the street with a traffic signal beside the station. */
+  signal?: boolean
 }
 
 /** A modal filter: closed to cars, open to people walking and biking. `at` must lie on a way. */
@@ -81,8 +102,12 @@ export interface Place {
 
 export interface Area {
   id: string
-  /** 'cell' is an outlined and lightly tinted area with no through cars, such as a superblock. */
-  kind: 'park' | 'water' | 'square' | 'cell'
+  /**
+   * 'cell' is an outlined and lightly tinted area with no through cars, such as
+   * a superblock. 'dense' has more homes and jobs: its footprints are drawn as
+   * rows, close together.
+   */
+  kind: 'park' | 'water' | 'square' | 'cell' | 'dense'
   points: Point[]
   curve?: boolean
   label?: string
@@ -106,8 +131,10 @@ export interface NetworkConfig {
   places?: Place[]
   areas?: Area[]
   spans?: Span[]
-  /** The sample trip between two places: both routes are drawn and measured. */
-  trip?: { from: string, to: string }
+  /** Stops on a line in the street, listed in order. */
+  stations?: Station[]
+  /** The sample trip between two places (or stations): both routes are drawn and measured. `walkOnly` leaves out the car route. */
+  trip?: { from: string, to: string, walkOnly?: boolean }
   /** Building footprints filled in along the streets: 'houses', 'rows' (continuous, close to the street) or 'none' (a map of a whole town). Default 'houses'. */
   buildings?: 'houses' | 'rows' | 'none'
 }
