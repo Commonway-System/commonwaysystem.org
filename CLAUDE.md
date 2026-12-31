@@ -75,9 +75,7 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, end of 2026.12.30:** published up to commit `f1d4581` (v2026.12.30). Local `main` is ahead of `origin/main` with finished work, **not pushed**: street, intersection, network, Corridor and Corridor retrofit drawings, then the ten Facilities drawings. `git log origin/main..HEAD` lists what is committed; `git status` shows whether the Facilities work still waits for Kevin's say-so. No other branch or worktree is waiting.
-
-**When Kevin says publish:** those commits' changelog lines sit in the 2026.12.30 entry of `releases.ts`, which is already partly live. If the push is on a later day, move only the unpublished lines (`git diff f1d4581 -- src/lib/data/releases.ts`) to a new entry with that day's date.
+**Status, end of 2026.12.31:** everything is published as v2026.12.31 (all the street, intersection, network, Corridor, Corridor retrofit and Facilities drawings). Nothing is waiting on local `main`, another branch or a worktree; confirm with `git status` and `git log origin/main..HEAD`. New work starts a changelog entry for the day it will be published.
 
 **Pattern viewers:** every Network, Corridor, Local, Collector, Arterial, Freeway, Intersections & Crossings and Facilities pattern is drawn, and every page that should have a guidance table has one. So are all 13 Corridor retrofits and three Network ones. How it was done: `docs/engineering/history.md`, "Facilities drawings", "Corridor retrofit drawings", "Corridor drawings", "Network maps", "Intersection drawings" and "Pattern viewer build-out".
 

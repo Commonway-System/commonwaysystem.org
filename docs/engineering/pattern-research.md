@@ -17,7 +17,7 @@ All 105 patterns outside the seven Collectors were researched, decided (D1 to D1
 
 1. **Yield Street picture,** waiting on Kevin: `docs/review/patterns/yield-street-picture.md` has the description and the steps once he saves it.
 2. **References listed but never cited in the text:** five-plus lanes ref 2, parking lane ref 2, four-to-three refs 3 and 4 (Retrofits), Collector Default ref 31, Industrial Collector ref 34. Cite or remove; ask Kevin.
-3. **Pattern viewer drawings** outside the Collectors: Default Local, Boulevard, Stroad, the road diet, and since 2026.12.30 Default Arterial, One-Way Street, Main Street, Yield Street, Bicycle Boulevard, Local Transit and Frontage Road (those seven with all five versions; research in `docs/review/patterns/viewer-inputs/`). The rest are listed by what they need in `.claude/rules/pattern-viewer.md`, "What is left to draw".
+3. **Pattern viewer drawings:** every pattern is drawn except Elements, all published 2026.12.31. What is left is in `CLAUDE.md`, "Next, for Kevin to choose".
 4. **Never tested by hand:** screen reader, and Largest text, high contrast and Simplified view by eye.
 
 ## Not confirmed at the original source
@@ -29,7 +29,7 @@ Try again if a page is reopened:
 - NCHRP Report 737's slowing zone table: all 20 values were checked, but in a copy on a sign maker's server, because the official ones are blocked.
 - BC Transit's stop distances (59 and 98 ft): one agency only; a second source is wanted.
 
-Settled: NCHRP 1043 was read in Connecticut DOT's copy (it agrees with the truck apron decision, and says the 25,000 counts all traffic entering the roundabout), and FHWA's December 2024 crosswalk lighting guide was read. **PROWAG's legal status** was rechecked on 2026.12.30, unchanged; recheck it on the day of any push that touches those lines.
+Settled: NCHRP 1043 was read in Connecticut DOT's copy (it agrees with the truck apron decision, and says the 25,000 counts all traffic entering the roundabout), and FHWA's December 2024 crosswalk lighting guide was read. **PROWAG's legal status** was rechecked on 2026.12.31, unchanged (by web search: no Justice Department adoption found); recheck it on the day of any push that touches those lines.
 
 **Suggested to Kevin, not decided:** moving the pattern decisions out of `docs/decisions.md` (loaded in every session, and long) into a file that loads only for pattern work.
 

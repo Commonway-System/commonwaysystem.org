@@ -33,7 +33,7 @@ export interface Release {
 
 export const releases: Release[] = [
   {
-    date: "2026.12.30",
+    date: "2026.12.31",
     changes: [
       { type: "new", area: "content",
         summary: "All ten Facilities patterns are now drawn, from the bus shelter to the transit hub.",
@@ -150,6 +150,11 @@ export const releases: Release[] = [
         summary: "Boulevard's drawing now shows the edge fire trucks can drive onto as paving, not grass." },
       { type: "note",
         summary: "Accessibility: the seven newly drawn pages and Boulevard were checked with axe in light and dark, on desktop and phone widths." },
+    ],
+  },
+  {
+    date: "2026.12.30",
+    changes: [
       { type: "new", area: "content",
         summary: "Freeway Removal is a new Retrofit Strategy, built on studies and reports from cities that took a freeway out." },
       { type: "new", area: "site",
