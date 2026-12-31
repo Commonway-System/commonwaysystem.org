@@ -75,11 +75,11 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, end of 2026.12.31:** v2026.12.31 is published. Two commits after it wait on local `main`, **not pushed**: the last six Retrofit drawings, then the 46 Element drawings with the raised crosswalk default. Their changelog lines are in the 2026.12.31 entry; if they are published on a later day, move them to that day's entry (`git diff origin/main -- src/lib/data/releases.ts` shows which). Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
+**Status, end of 2026.12.31:** v2026.12.31 is published. Three commits after it wait on local `main`, **not pushed**: the last six Retrofit drawings, the 46 Element drawings with the raised crosswalk default, and Roadmap item 24 (viewer drawings, done) taken off the list. Their changelog lines are in the 2026.12.31 entry; if they are published on a later day, move them to that day's entry (`git diff origin/main -- src/lib/data/releases.ts` shows which). Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
 
 **Pattern viewers:** every pattern is drawn, the 46 Elements included, every Retrofit Strategy is drawn, and every page that should have a guidance table has one. How it was done: `docs/engineering/history.md`, "The last six retrofit drawings", "Facilities drawings", "Corridor retrofit drawings", "Corridor drawings", "Network maps", "Intersection drawings" and "Pattern viewer build-out".
 
-**Waiting on Kevin:** when to publish those two commits; whether Roadmap 24 (viewer drawings, now all done) comes off the list; a Bike Highway picture that isn't a rail-trail (end of `docs/engineering/known-gaps.md`). Element drawings, method and lessons: `docs/review/patterns/viewer-inputs/elements/BRIEF.md`; what wasn't checked and known weak spots: history.md, "Element drawings".
+**Waiting on Kevin:** when to publish those commits; a Bike Highway picture that isn't a rail-trail (end of `docs/engineering/known-gaps.md`). Element drawings, method and lessons: `docs/review/patterns/viewer-inputs/elements/BRIEF.md`; what wasn't checked and known weak spots: history.md, "Element drawings".
 
 **Pattern pages outside the Collectors:** finished and published (all 105). Small leftovers are in `docs/engineering/pattern-research.md`. Waiting on Kevin: a new Yield Street picture (`docs/review/patterns/yield-street-picture.md`).
 

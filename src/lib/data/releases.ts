@@ -46,6 +46,8 @@ export const releases: Release[] = [
         details: "Buttons move through the steps. Nothing flashes or moves by itself, and every step is also written in words. The signs and signals drawn were checked against the federal manual (MUTCD, 11th Edition, December 2023 text)." },
       { type: "new", area: "site",
         summary: "The Pattern viewer can now draw ramps, humps, curb shapes, soil and stone layers, tree roots, street lights, barriers and crosswalk markings close up, at true scale." },
+      { type: "note", area: "content",
+        summary: "The Pattern viewer drawings came off the Roadmap: every pattern and Retrofit Strategy now has one." },
       { type: "note", area: "site",
         summary: "Accessibility: all 46 Element pages were checked with axe in light and dark, on desktop and phone widths, as each page opens, with no violations. Other versions and choices were checked on only some pages. On a phone, a few measurements are left off the drawings for lack of room. Simplified view and high contrast were looked at on three pages. A screen reader and the largest text size were not used." },
       { type: "new", area: "content",

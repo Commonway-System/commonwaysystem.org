@@ -62,8 +62,6 @@ export const roadmap: RoadmapItem[] = [
   { id: 39, category: 'Standing / ongoing', title: 'Road Agency Directory research',
     description: 'Filling in the [Road Agency Directory](/references/road-agencies/) a few agencies at a time: request forms, bike and pedestrian programs, ADA coordinators and road-ownership maps for state DOTs, then metropolitan planning organizations, counties, cities and tribal transportation departments, then Canada.',
     next: 'Use /add-agency. Start with each state DOT\'s bike and pedestrian coordinator and road-ownership map. American Samoa\'s public works department is still missing.' },
-  { id: 24, category: 'Standing / ongoing', title: 'Pattern viewer drawings rollout',
-    description: 'Drawn, interactive views for every pattern and Retrofit Strategy. Every Network, Corridor, Local, Collector, Arterial, Freeway, Intersections & Crossings and Facilities pattern has one, and so does every Retrofit Strategy. Still to do: Elements, which show their illustration or a placeholder until then.' },
   { id: 28, category: 'Standing / ongoing', title: 'Binding-adoption template',
     description: 'A future, separate model template for formal municipal adoption.' },
   { id: 29, category: 'Standing / ongoing', title: 'More media items',
