@@ -75,11 +75,11 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, end of 2026.12.30:** published up to commit `f1d4581` (v2026.12.30). Local `main` is ahead of `origin/main` with finished work, all committed and **not pushed**: the street drawings, the 17 intersection drawings, the last two guidance tables, a turbo-roundabout fix and Driveway / Curb Cut redraw after Kevin's review (`39a8c5d`), the network maps (`d8078d8`), a fix for sideways scrolling on phones (`f06a7b6`) and the six Corridor drawings. `git log origin/main..HEAD` lists it. No other branch or worktree is waiting, and no question to Kevin is open on this work.
+**Status, end of 2026.12.30:** published up to commit `f1d4581` (v2026.12.30). Local `main` is ahead of `origin/main` with finished work, all committed and **not pushed**: the street drawings, the 17 intersection drawings, the last two guidance tables, a turbo-roundabout fix and Driveway / Curb Cut redraw after Kevin's review (`39a8c5d`), the network maps (`d8078d8`), a fix for sideways scrolling on phones (`f06a7b6`) and the six Corridor drawings (`6dde7c8`). `git log origin/main..HEAD` lists it. No other branch or worktree is waiting, and no question to Kevin is open on this work.
 
 **When Kevin says publish:** those commits' changelog lines sit in the 2026.12.30 entry of `releases.ts`, which is already partly live. If the push is on a later day, move only the unpublished lines (`git diff f1d4581 -- src/lib/data/releases.ts`) to a new entry with that day's date.
 
-**Next: the 12 undrawn corridor Retrofit Strategies** (Kevin, 2026.12.30: after the Corridor patterns). Mostly before and after streets the existing drawings can show; the road diet (`rft-cdr-01.ts`) is the example. Ask Kevin the open choices first (multiple choice, with a recommendation).
+**Next: the 12 undrawn corridor Retrofit Strategies** (Kevin, 2026.12.30: after the Corridor patterns). Start with `docs/review/patterns/viewer-inputs/retrofits-corridor/START.md`: the likely drawing for each page, and the questions to put to Kevin (multiple choice, with a recommendation) before building.
 
 **Pattern viewers:** every Network, Corridor, Local, Collector, Arterial, Freeway and Intersections & Crossings pattern is drawn, and every page that should have a guidance table has one. Three Network retrofits have before and after maps. How it was done: `docs/engineering/history.md`, "Corridor drawings", "Network maps", "Intersection drawings" and "Pattern viewer build-out".
 
