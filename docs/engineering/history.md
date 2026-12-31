@@ -6,7 +6,7 @@ Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "be
 
 - The 12 undrawn Corridor Retrofit Strategies drawn, and the road diet redrawn with a finished street. Kevin's answers and the widths: `docs/review/patterns/viewer-inputs/retrofits-corridor/BRIEF.md`.
 - **How it ran:** eight multiple-choice questions in two rounds, one brief with every width worked out first, one Opus agent for the renderer (bridges, gravel, lines through tapers) and three Sonnet agents for the pages.
-- **What review caught that the builders didn't:** a "First step" button that showed the finished street, and citations after descriptions made only of the system's own rules.
+- **What review caught that the builders didn't:** a "First step" button that showed the finished street, citations after descriptions made only of the system's own rules, and on the 2+1 road a passing lane drawn as the outside lane instead of the center one and a paved median drawn as grass (a `median` strip is always grass; use a `buffer`).
 - **Found in the source:** the 2+1 page said the barrier ran only between passing sections; Colorado's report has it continuous. macOS can read a PDF's text with a few lines of Swift and PDFKit when `pdftotext` is missing.
 - **Not checked:** a screen reader, a full keyboard walk, forced colors.
 
