@@ -83,6 +83,8 @@
   */
   .share {
     display: inline-flex;
+    /* Wraps on a very narrow phone at the largest text size (320px). */
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.25rem;
     vertical-align: middle;

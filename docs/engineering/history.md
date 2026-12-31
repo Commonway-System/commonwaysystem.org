@@ -8,6 +8,7 @@ Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "be
 - **How it ran:** four multiple-choice questions to Kevin, the data model and brief written in the main session, one Opus agent for the renderer, two Sonnet agents for the seven data files. Writing the types first let one brief serve everyone.
 - **What review caught that the builders didn't:** a figure credited to Portland but cited to Clackamas County, a street described as "below" the square that runs beside it, citations for things a description never says, and a "What changed" line that left out the new transit.
 - **Not checked:** a screen reader, a full keyboard walk, forced colors.
+- **Sideways scroll on phones, fixed the same day:** the share buttons didn't wrap at 320px with the largest text, and hidden `.cw-sr-only` text inside the Road Agency Directory's scrolling table widened the whole page. Any `overflow-x: auto` box that can hold `.cw-sr-only` text needs `position: relative`. Check `scrollWidth` at 320px and 375px; axe doesn't catch it.
 
 ## Intersection drawings, 2026.12.30
 

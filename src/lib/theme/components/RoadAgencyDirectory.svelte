@@ -470,7 +470,7 @@
 
   .rad__controls {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
     gap: 1rem 1.25rem;
     padding: 1rem 1.25rem 1.25rem;
     border: 1px solid var(--cw-hairline-strong);
@@ -616,6 +616,9 @@
   }
 
   .rad__scroll {
+    /* Holds the hidden .cw-sr-only text in the table, which is absolutely
+       placed and otherwise widens the whole page on a phone. */
+    position: relative;
     overflow-x: auto;
     border: 1px solid var(--cw-hairline);
     border-radius: var(--cw-radius-lg);

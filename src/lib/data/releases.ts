@@ -44,6 +44,8 @@ export const releases: Release[] = [
         summary: "The Pattern viewer can now draw a map of a street network and work out the shortest route by car and on foot or by bike." },
       { type: "improved", area: "content",
         summary: "Superblock retrofit now says the streets around the edge carry the through traffic without added lanes, and the Roadmap lists the network maps as done." },
+      { type: "fixed", area: "site",
+        summary: "The Road Agency Directory no longer scrolls sideways on a phone, and at the largest text size pages now fit a 320px wide screen." },
       { type: "note", area: "site",
         summary: "Accessibility: every version of the seven network maps was checked with axe in light and dark, on desktop and phone widths. A screen reader was not used." },
       { type: "new", area: "content",
