@@ -7,12 +7,13 @@ llms: "Converts an existing general travel lane or on-street parking lane into a
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/rft-cdr-06'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Converts an existing general travel lane or on-street parking lane into a lane dedicated to bus travel, curbside or center-running.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
 ## Overview
 

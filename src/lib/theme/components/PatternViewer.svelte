@@ -122,7 +122,7 @@
     const opt = parseOptionTarget(compare)
     if (opt) {
       const facet = data.facets?.find(f => f.id === opt.facet)
-      const ok = facet?.options.some(o => o.id === opt.option) && opt.option !== facetValues[opt.facet] && facetApplies(data, opt.facet, config)
+      const ok = facet?.options.some(o => o.id === opt.option) && opt.option !== facetValues[opt.facet] && facetApplies(data, opt.facet, config, facetValues)
       return ok ? compare : undefined
     }
     return compare !== config && allIds.includes(compare as ConfigId) ? compare : undefined
@@ -136,9 +136,11 @@
 
   // The other choices compare mode can show for the configuration on show.
   const optionTargets = $derived((data?.facets ?? [])
-    .filter(f => data && facetApplies(data, f.id, config))
+    .filter(f => data && facetApplies(data, f.id, config, facetValues))
     .flatMap(f => f.options.filter(o => o.id !== facetValues[f.id]).map(o => ({ value: `${f.id}:${o.id}` as CompareTarget, label: `${f.label}: ${o.label}` }))))
-  const facetApplicable = (facetId: string) => Boolean(data && facetApplies(data, facetId, config))
+  const facetApplicable = (facetId: string) => Boolean(data && facetApplies(data, facetId, config, facetValues))
+  /** The configuration has this facet, but not with the other choices made. */
+  const facetBlocked = (facetId: string) => Boolean(data && !facetApplicable(facetId) && facetApplies(data, facetId, config))
 
   let annotations = $state<Annotations>({ labels: true, dimensions: true, changes: true, slice: true })
 
@@ -429,6 +431,7 @@
             {optionTargets}
             facets={data?.facets ?? []}
             {facetApplicable}
+            {facetBlocked}
             {facetValues}
             onfacet={(id, value) => { chosenFacets = { ...chosenFacets, [id]: value } }}
             {annotations}

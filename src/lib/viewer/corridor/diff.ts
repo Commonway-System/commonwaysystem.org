@@ -74,8 +74,13 @@ export function diffCorridors(current: CorridorConfig, previous: CorridorConfig,
     return m
   }
   const many = (k: string, n: number) => lower(n > 1 && !k.endsWith('s') ? `${k}s` : k)
-  const say = (ws: number[]) => [...new Set(ws.map(w => formatLength(Math.round(w * 10) / 10, units)))].join(' and ')
-  /** "Curbs, sidewalks, trees added", "lanes 11 to 10 ft", "parking lane removed". */
+  /** "11 ft", or "11 and 12 ft" where they differ. */
+  const say = (ws: number[]) => {
+    const all = [...new Set([...ws].sort((p, q) => p - q).map(w => formatLength(Math.round(w * 10) / 10, units)))]
+    const unit = all.at(-1)!.match(/ [a-z]+$/)?.[0] ?? ''
+    return all.every(x => x.endsWith(unit)) ? all.map(x => x.slice(0, unit ? -unit.length : undefined)).join(' and ') + unit : all.join(' and ')
+  }
+  /** "Curbs, sidewalks, trees added", "lanes 11 to 10 ft", "lanes now 11 and 12 ft", "parking lane removed". */
   const strips = (s: Stretch, old: Stretch): string[] => {
     if (s.circle || old.circle)
       return []
@@ -90,7 +95,7 @@ export function diffCorridors(current: CorridorConfig, previous: CorridorConfig,
         return []
       const n = x.n === y.n ? '' : x.type.endsWith('-lane') && x.type !== 'bike-lane' ? `${y.n} to ${x.n} ${many(k, 2)}` : `${many(k, x.n)} on ${x.n === 1 ? 'one side' : 'both sides'}`
       const [now, then] = [say(x.widths), say(y.widths)]
-      return [n, now === then ? '' : `${many(k, x.n)} ${fromTo(then, now)}`].filter(Boolean)
+      return [n, now === then ? '' : `${many(k, x.n)} ${`${then}${now}`.includes(' and ') ? `now ${now}` : fromTo(then, now)}`].filter(Boolean)
     })
     return [added.length ? `${added.join(', ')} added` : '', changed.join(', '), removed.length ? `${removed.join(', ')} removed` : ''].filter(Boolean)
   }

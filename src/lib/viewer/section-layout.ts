@@ -136,6 +136,8 @@ export interface AnnotationInput {
   cutLabel?: string
   /** Right of way left off the edges, ft (see `undrawn` in types.ts). */
   undrawn?: number
+  /** On a bridge: the total is the deck between the railings, with nothing beyond it to vary. */
+  bridge?: boolean
   isRaised: (s: Segment) => boolean
   measure: Measure
 }
@@ -226,11 +228,12 @@ export function layoutAnnotations(o: AnnotationInput): AnnotationLayout {
   if (o.dimensions) {
     const hidden = o.undrawn ?? 0
     const total = formatLength(o.cols.reduce((t, c) => t + c.wd, 0) + hidden, o.units)
-    const long = `RIGHT OF WAY · ${total}${hidden ? ` · ${formatLength(hidden, o.units)} OF IT NOT DRAWN` : ''}${o.cutLabel ? ` · ${o.cutLabel.toUpperCase()}` : ''}`
-    const mid = `RIGHT OF WAY · ${total}`
+    const word = o.bridge ? 'BETWEEN RAILINGS' : 'RIGHT OF WAY'
+    const long = `${word} · ${total}${hidden ? ` · ${formatLength(hidden, o.units)} OF IT NOT DRAWN` : ''}${o.cutLabel ? ` · ${o.cutLabel.toUpperCase()}` : ''}`
+    const mid = `${word} · ${total}`
     row = { x0: o.left, x1: o.right, text: [long, hidden ? `${total} · ${formatLength(hidden, o.units)} NOT DRAWN` : mid, mid, total].find(t => o.measure(t, num) <= o.right - o.left - 10) ?? total }
     rowY = y + 8
-    for (const [x0, x1] of [[4, o.left], [o.right, o.w - 4]]) {
+    for (const [x0, x1] of o.bridge ? [] : [[4, o.left], [o.right, o.w - 4]]) {
       if (x1 - x0 > 8)
         varies.push({ x0, x1, text: fits('VARIES', x1 - x0 - 4) ? 'VARIES' : '' })
     }

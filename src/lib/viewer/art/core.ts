@@ -182,6 +182,8 @@ export type PatternName =
   | 'ht-d1' | 'ht-d2' | 'ht-d3'
   /** Two-ink print: halftone rows in the ground cut's color, light to dense. */
   | 'ht-c1' | 'ht-c2' | 'ht-c3'
+  /** A gravel lane: stones seen from above (Muted), and in the ground cut (every style). */
+  | 'gravel' | 'stones'
 
 export type PatternSpace = 'px' | 'front' | 'top'
 
@@ -197,6 +199,8 @@ const PATTERNS: Record<PatternName, { size: number, rot: number, body: string }>
   'ht-c1': dots(1.2, 'cut'),
   'ht-c2': dots(1.8, 'cut'),
   'ht-c3': dots(2.6, 'cut'),
+  'gravel': { size: 23, rot: 17, body: '<g style="fill:var(--pvx-p-joint)"><circle cx="3" cy="4" r="1.3"/><circle cx="15" cy="2.5" r="0.9"/><circle cx="9" cy="13" r="1.5"/><circle cx="20" cy="17" r="1.2"/><circle cx="4" cy="20" r="0.9"/></g><g style="fill:var(--pvx-p-curb)"><circle cx="9" cy="5.5" r="0.9"/><circle cx="19" cy="9" r="1.2"/><circle cx="2.5" cy="12" r="1"/><circle cx="13" cy="20" r="1.1"/></g>' },
+  'stones': { size: 9, rot: 20, body: '<g style="fill:var(--pvx-p-gravel)"><circle cx="2" cy="2" r="1.1"/><circle cx="6.5" cy="4" r="0.8"/><circle cx="3.5" cy="7" r="0.9"/></g>' },
 }
 
 interface PatternLib {
@@ -256,7 +260,7 @@ export function patternDefs(ids: Ids, space: PatternSpace = 'px'): string {
 }
 
 /** A rectangle shown only in one drawing style, filled with a pattern. */
-export const overlay = (ids: Ids, style: 'ink' | 'print', name: PatternName, x: number, y: number, w: number, h: number, extra = ''): string =>
+export const overlay = (ids: Ids, style: 'muted' | 'ink' | 'print', name: PatternName, x: number, y: number, w: number, h: number, extra = ''): string =>
   `<rect class="only-${style}" x="${r2(x)}" y="${r2(y)}" width="${r2(Math.max(w, 0))}" height="${r2(Math.max(h, 0))}" style="fill:${fillOf(ids, name)}"${extra ? ` ${extra}` : ''}/>`
 
 /**

@@ -4,8 +4,9 @@
 // and passes them in; objects standing in the scene are placed in feet with
 // place() at the glyph scale.
 
-import { isBrick, isGrassed, isRail, isRaisedBuffer, levelOf, surfaceOf } from '../geometry'
+import { isBrick, isGrassed, isRail, isRaisedBuffer, isUnpaved, levelOf, surfaceOf } from '../geometry'
 import type { FrontageType, Segment } from '../types'
+import { bridgeStructure, EDGE_BEAM } from './bridge'
 import type { Ids } from './core'
 import { ellipse, fillOf, overlay, patternDefs, place, r2, rect, rng, seedOf } from './core'
 import { fencePost, streetLight } from './items'
@@ -36,6 +37,8 @@ export interface SceneBox {
   S: number
   /** Pixels per foot for standing objects (smaller than S when the tallest wouldn't fit). */
   gs: number
+  /** On a bridge: a slab on girders over water instead of ground. */
+  bridge?: boolean
 }
 
 /** Strips above the road surface (sidewalk level or a step below it). */
@@ -153,7 +156,7 @@ export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox): string {
   const insetL = (i: number) => (edges[i - 1]?.within === 'right' && surfaceY(cols[i], b) < surfaceY(cols[i - 1], b) ? esW : 0)
   const insetR = (i: number) => (edges[i]?.within === 'left' && surfaceY(cols[i], b) < surfaceY(cols[i + 1], b) ? esW : 0)
   let s = t.defs
-  s += rect(0, top, b.w, b.cutBottom - top, 'soil')
+  s += b.bridge ? bridgeStructure(ids, b, seedOf('bridge')) : rect(0, top, b.w, b.cutBottom - top, 'soil')
 
   const slabT = Math.max(0.4 * b.S, 3)
   const walkBase = Math.max(0.5 * b.S, 3)
@@ -169,7 +172,19 @@ export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox): string {
   cols.forEach((c, ci) => {
     const y = surfaceY(c, b)
     const w = c.x1 - c.x0
-    if (isApron(c.s)) {
+    if (b.bridge) {
+      // On a bridge every strip sits on the slab: raised ones in concrete, with
+      // paint or a thin layer of asphalt on top.
+      const x0 = c.x0 + insetL(ci)
+      const sw = w - insetL(ci) - insetR(ci)
+      const paving = surfacePaint(c.s)
+      s += rect(x0, y, sw, Math.max(b.road - y, 0) + asphaltT, 'concrete')
+      if (paving !== 'concrete') {
+        s += rect(x0, y, sw, asphaltT, paving)
+        slabLine(x0, x0 + sw, y + asphaltT)
+      }
+    }
+    else if (isApron(c.s)) {
       // A concrete ramp from one neighbor's height to the other's, on a gravel base.
       const [yl, yr] = apronY(ci)
       s += `<path d="M${r2(c.x0)} ${r2(yl + slabT)} L${r2(c.x1)} ${r2(yr + slabT)} L${r2(c.x1)} ${r2(yr + slabT + walkBase)} L${r2(c.x0)} ${r2(yl + slabT + walkBase)} Z" style="fill:var(--pvx-gravel)"/>`
@@ -205,7 +220,7 @@ export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox): string {
       s += rect(c.x0, y - 1, w, Math.max(0.3 * b.S, 2.5), 'turf') + overlay(ids, 'print', 'ht-c2', c.x0, y + 2, w, Math.max(0.5 * b.S, 4))
     }
     else if (surfaceOf(c.s) === 'gravel') {
-      s += rect(c.x0, y, w, Math.max(0.6 * b.S, 4), 'gravel') + overlay(ids, 'ink', 'hatch', c.x0, y, w, Math.max(0.6 * b.S, 4))
+      s += rect(c.x0, y, w, Math.max(0.6 * b.S, 4), 'gravel') + (isUnpaved(c.s) ? rect(c.x0, y, w, Math.max(0.6 * b.S, 4), fillOf(ids, 'stones')) : overlay(ids, 'ink', 'hatch', c.x0, y, w, Math.max(0.6 * b.S, 4)))
     }
     else if (surfaceOf(c.s) === 'concrete' || surfaceOf(c.s) === 'pavers' || isBrick(c.s)) {
       // Brick and pavers sit on a sand and gravel bed like a walk's slab.
@@ -247,7 +262,7 @@ export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox): string {
   // higher surface down into the base; a sloped edge strip where a raised
   // bike lane meets a sidewalk, or raised parking meets the road.
   const curbW = Math.max(0.5 * b.S, 3)
-  const curbDeep = b.road + Math.max(1.5 * b.S, 10)
+  const curbDeep = b.road + (b.bridge ? asphaltT : Math.max(1.5 * b.S, 10))
   const bevelL = new Set<number>()
   const bevelR = new Set<number>()
   for (let i = 0; i < cols.length - 1; i++) {
@@ -282,7 +297,8 @@ export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox): string {
   // Ground profile line (sloping across each edge strip), then a fade into
   // the page at the bottom of the cut (Muted and ink), or rows of halftone
   // (print).
-  let d = `M0 ${r2(top)} L${r2(b.left)} ${r2(top)}`
+  const [d0, d1] = b.bridge ? [b.left - EDGE_BEAM * b.S, b.right + EDGE_BEAM * b.S] : [0, b.w]
+  let d = `M${r2(d0)} ${r2(top)} L${r2(b.left)} ${r2(top)}`
   cols.forEach((c, i) => {
     const [yl, yr] = isApron(c.s) ? apronY(i) : [surfaceY(c, b), surfaceY(c, b)]
     if (c.s.type === 'ditch') {
@@ -292,12 +308,14 @@ export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox): string {
     }
     d += ` L${r2(bevelL.has(i) ? c.x0 + esW : c.x0)} ${r2(yl)} L${r2(bevelR.has(i) ? c.x1 - esW : c.x1)} ${r2(yr)}`
   })
-  d += ` L${r2(b.w)} ${r2(top)}`
+  d += `${b.bridge ? ` L${r2(b.right)} ${r2(top)}` : ''} L${r2(d1)} ${r2(top)}`
   s += `<path d="${d}" style="fill:none;stroke:var(--pvx-cut-line);stroke-width:1"/>`
   const fade = ids.next('fade')
   const fh = Math.min(16, (b.cutBottom - top) * 0.6)
   s += `<defs><linearGradient id="${fade}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--pvx-paper);stop-opacity:0"/><stop offset="1" style="stop-color:var(--pvx-paper);stop-opacity:1"/></linearGradient></defs>`
   s += rect(0, b.cutBottom - fh, b.w, fh, `url(#${fade})`, 'class="no-print"')
+  if (b.bridge)
+    return s + patternDefs(ids)
   const rh = Math.max(3, Math.min(7, (b.cutBottom - top) * 0.2))
   const y0 = b.cutBottom - 3 * rh
   s += `<g class="only-print">${rect(0, y0, b.w, 3 * rh + 1, 'paper')}`

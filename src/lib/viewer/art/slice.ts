@@ -5,8 +5,9 @@
 // street by spacing land where the data puts them. Pixels, with objects
 // placed in feet at the street's own scale.
 
-import { BAY_CAR_WIDTH, barrierRuns, bayAt, blocksDriveway, crossing, crosswalkReaches, drivewaySpan, isBrick, isGrassed, isRail, isRaisedBuffer, markingOf, onCrosswalk, onWalkway, RUN_ITEMS, parkingBarred, roadAfter, sideStrips, STALL_LENGTH, surfaceOf } from '../geometry'
+import { BAY_CAR_WIDTH, barrierRuns, bayAt, blocksDriveway, crossing, crosswalkReaches, drivewaySpan, isBrick, isGrassed, isRail, isRaisedBuffer, isUnpaved, markingOf, onCrosswalk, onWalkway, RUN_ITEMS, parkingBarred, roadAfter, sideStrips, STALL_LENGTH, surfaceOf } from '../geometry'
 import type { BayUse, CurbBay, FrontageType, ItemType, Segment, StreetFeature, StripUser } from '../types'
+import { EDGE_BEAM, edgeBeamTop, water } from './bridge'
 import type { Ids } from './core'
 import { artScale, brickJoints, makeStamps, onBikePaint, overlay, patternDefs, place, r2, rect, rng, seedOf } from './core'
 import { accessibleSymbol, barrierTop, bayWord, bikeLaneSymbol, crosswalkRamp, diners, DINING_STEP, diningTop, laneArrow, RAMP_LENGTH, runTop, sharrow, streetItemTop } from './items'
@@ -44,6 +45,8 @@ export interface SliceBox {
   at: number
   /** No curbs: every strip at one height. */
   curbless?: boolean
+  /** On a bridge: water past both edges, whatever the frontage. */
+  bridge?: boolean
 }
 
 /** Someone or something on a shared surface, `x` ft from the strip's left edge. */
@@ -150,7 +153,7 @@ function surfaceOverlay(ids: Ids, s: Segment, x: number, y: number, w: number, h
   if (f === 'brick')
     return overlay(ids, 'print', 'ht-t1', x, y, w, h)
   if (f === 'gravel')
-    return overlay(ids, 'ink', 'stipple', x, y, w, h) + overlay(ids, 'print', 'ht-d1', x, y, w, h)
+    return overlay(ids, 'ink', 'stipple', x, y, w, h) + overlay(ids, 'print', 'ht-d1', x, y, w, h) + (isUnpaved(s) ? overlay(ids, 'muted', 'gravel', x, y, w, h) : '')
   return ''
 }
 
@@ -221,6 +224,11 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
   for (const [x0, x1, side] of [[0, b.left, 'left'], [b.right, b.w, 'right']] as const) {
     const kind = frontage[side]
     const dir = side === 'left' ? 1 : -1
+    if (b.bridge) {
+      const beam = EDGE_BEAM * b.S
+      s += water(ids, x0, b.y, x1 - x0, b.h, seedOf(seed, side, 'water')) + edgeBeamTop(dir > 0 ? x1 - beam : x0, b.y, beam, b.h)
+      continue
+    }
     if (kind === 'buildings') {
       s += rect(x0, b.y, x1 - x0, b.h, 'roof') + rect(x0 + 3, b.y, x1 - x0 - 6, b.h, 'roof-dk') + rect(x0 + 6, b.y, x1 - x0 - 12, b.h, 'roof')
       const r = rng(seedOf(seed, side, 'roof'))
@@ -409,7 +417,10 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
     // Every buffer has a white stripe down each side, just inside its edge.
     // A driveway opening breaks the painted lines of a parking lane or buffer on its side.
     const gaps = [...(a.type === 'parking' || a.type === 'buffer' ? openings(idx(cols[i])) : []), ...(c.type === 'parking' || c.type === 'buffer' ? openings(idx(cols[i + 1])) : [])]
-    if (isRaisedBuffer(a) || isRaisedBuffer(c)) {
+    if (isUnpaved(a) || isUnpaved(c)) {
+      // Nothing can be painted on gravel.
+    }
+    else if (isRaisedBuffer(a) || isRaisedBuffer(c)) {
       // Paved at sidewalk level: no paint.
     }
     else if (a.type === 'buffer' || c.type === 'buffer') {
@@ -674,7 +685,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
       const spec = list.find(i => i.type === it.type)
       const toward = it.x < (b.left + b.right) / 2 ? 1 : -1
       if (it.type === 'barrier' || (RUN_ITEMS.has(it.type) && !spec?.spacing)) {
-        for (const [r0, r1] of barrierRuns(features, a0 - 1, a0 + L + 1))
+        for (const [r0, r1] of it.type === 'railing' ? [[a0 - 1, a0 + L + 1]] : barrierRuns(features, a0 - 1, a0 + L + 1))
           itemsMarkup += place(it.x, Y((r0 + r1) / 2), b.S, it.type === 'barrier' ? barrierTop(r1 - r0) : runTop(it.type, r1 - r0, toward))
         continue
       }
@@ -791,7 +802,7 @@ export function slice(ids: Ids, cols: SliceColumn[], b: SliceBox, frontage: { le
           users += place(cx, Y(a), b.S, vehicleTop(u.variant, seedOf(c.s.id, 'car'), u.toward))
         }
       }
-      if (LANES.has(t) && c.s.marking !== 'none') {
+      if (LANES.has(t) && c.s.marking !== 'none' && !isUnpaved(c.s)) {
         // A shared lane gets its sharrow; any other lane, a direction arrow.
         const shared = markingOf(c.s) === 'sharrow'
         const a = findSpot(cx, shared ? 10 : 7, taken, `${c.s.id}|arrow`)

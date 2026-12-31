@@ -7,12 +7,13 @@ llms: "Converts an existing on-street parking lane to another use, a bike lane, 
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/rft-cdr-05'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Converts an existing on-street parking lane to another use: a bike lane, a transit lane, a parklet, or public plaza space.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
 ## Overview
 

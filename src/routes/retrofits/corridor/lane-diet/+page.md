@@ -7,12 +7,13 @@ llms: "Narrows existing travel lane widths, typically to 10-10.5 feet, without r
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/rft-cdr-03'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Narrows existing travel lane widths without removing a lane, reclaiming the width difference for a bike lane, wider sidewalk, or buffer.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
 ## Overview
 

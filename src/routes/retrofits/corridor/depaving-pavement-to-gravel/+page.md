@@ -8,11 +8,12 @@ llms: "Converts a paved roadway to a gravel or unpaved surface on a low-volume r
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/rft-cdr-10'
 </script>
 
 Converts a paved roadway to a gravel or unpaved surface, typically on a low-volume rural or exurban road, reducing both construction cost and vehicle speed.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
 ## Overview
 

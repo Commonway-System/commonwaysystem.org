@@ -7,12 +7,13 @@ llms: "Converts a one-way street back to two-way operation, typically reducing l
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/rft-cdr-04'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Converts a one-way street back to two-way operation, typically reducing lane width and count in the process.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
 ## Overview
 

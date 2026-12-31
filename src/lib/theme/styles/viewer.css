@@ -56,6 +56,10 @@
   /* Sky, ground cut, materials, plants, buildings (section). */
   --pvx-sky-top: #dfe8ea;
   --pvx-sky-bottom: #f5f2ea;
+  /* A bridge's water, waves and girders. */
+  --pvx-water: #8fb0bb;
+  --pvx-ripple: #dfeaec;
+  --pvx-steel: #6b7076;
   --pvx-cloud: #ffffff;
   --pvx-cloud-a: 0.7;
   --pvx-soil: #8d7f6e;
@@ -148,6 +152,9 @@
 
   --pvx-sky-top: #1d262c;
   --pvx-sky-bottom: #24292c;
+  --pvx-water: #35525d;
+  --pvx-ripple: #7f9da7;
+  --pvx-steel: #8d9399;
   --pvx-cloud: #ffffff;
   --pvx-cloud-a: 0.06;
   --pvx-soil: #403930;
@@ -246,6 +253,9 @@ html[data-art='ink'] .pvx {
 
   --pvx-sky-top: var(--pvx-paper);
   --pvx-sky-bottom: var(--pvx-paper);
+  --pvx-water: var(--pvx-wash);
+  --pvx-ripple: var(--pvx-ink);
+  --pvx-steel: var(--pvx-ink);
   --pvx-cloud: transparent;
   --pvx-soil: var(--pvx-ink);
   --pvx-pit: var(--pvx-paper);
@@ -363,6 +373,9 @@ html[data-art='print'] .pvx {
 
   --pvx-sky-top: var(--pvx-paper);
   --pvx-sky-bottom: var(--pvx-paper);
+  --pvx-water: var(--pvx-paper);
+  --pvx-ripple: var(--pvx-print-1);
+  --pvx-steel: var(--pvx-print-1);
   --pvx-cloud: transparent;
   --pvx-soil: var(--pvx-cut);
   --pvx-pit: var(--pvx-paper);

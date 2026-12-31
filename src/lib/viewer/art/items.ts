@@ -159,6 +159,10 @@ export function soundWall(): string {
 /** A fence seen end-on, 4 ft tall. */
 export const fence = (): string => rect(-0.12, -4, 0.24, 4, METAL, 'rx="0.05"') + rect(-0.2, -4.15, 0.4, 0.2, METAL)
 
+/** A bridge railing seen end-on, 54 in tall: a post, a top rail and the ends of the rails between. */
+export const railing = (): string => rect(-0.35, -0.15, 0.7, 0.15, METAL) + rect(-0.11, -4.4, 0.22, 4.4, METAL) + rect(-0.3, -4.5, 0.6, 0.26, METAL, 'rx="0.1"')
+  + [-3.5, -2.6, -1.7, -0.8].map(y => rect(-0.22, y - 0.08, 0.44, 0.16, METAL)).join('')
+
 /** A wooden utility pole, 21 ft drawn (real ones are taller), with a crossarm across the street. */
 export const utilityPole = (): string => ellipse(0, 0, 0.6, 0.1, 'shadow') + rect(-0.35, -21, 0.7, 21, 'furn-wood', O) + rect(-2.6, -19.8, 5.2, 0.35, 'furn-wood', O)
 
@@ -188,6 +192,12 @@ export function runTop(type: ItemType, len: number, toward: 1 | -1): string {
   }
   if (type === 'sound-wall')
     return rect(0, y, 2.4, len, 'shadow') + rect(-0.6, y, 1.2, len, 'furn-curb', O) + rect(-0.15, y, 0.3, len, METAL)
+  if (type === 'railing') {
+    let s = rect(-0.15, y, 0.3, len, METAL)
+    for (let k = y + 4; k < -y; k += 8)
+      s += rect(-0.35, k - 0.25, 0.7, 0.5, METAL)
+    return s
+  }
   if (type === 'guardrail' || type === 'fence') {
     let s = rect(type === 'guardrail' ? toward * 0.3 - 0.2 : -0.12, y, type === 'guardrail' ? 0.4 : 0.24, len, METAL)
     for (let k = y + 3; k < -y; k += type === 'guardrail' ? 6.25 : 10)
@@ -260,6 +270,7 @@ export function streetItem(ids: Ids, type: ItemType, seed: number, toward: 1 | -
     case 'guardrail': return guardrail(toward)
     case 'sound-wall': return soundWall()
     case 'fence': return fence()
+    case 'railing': return railing()
     case 'utility-pole': return utilityPole()
     case 'market-stall': return marketStall()
   }
@@ -281,6 +292,7 @@ export function streetItemTop(ids: Ids, type: ItemType, seed: number, toward: 1 
     case 'median-barrier':
     case 'guardrail':
     case 'sound-wall':
+    case 'railing':
     case 'fence': return runTop(type, 10, toward)
     case 'utility-pole': return `<circle cx="0" cy="0" r="0.5" style="fill:var(--pvx-furn-wood)"/>` + rect(-2.6, -0.18, 5.2, 0.36, WOOD)
     case 'market-stall': return marketStallTop()

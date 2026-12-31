@@ -7,12 +7,13 @@ llms: "Installs a physically separated bike lane by removing or reconfiguring on
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/rft-cdr-09'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Installs a physically separated bike lane by removing or reconfiguring on-street parking, often placing the bike lane where parking used to be and shifting parking, if retained, to the outside of a physical buffer.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
 ## Overview
 

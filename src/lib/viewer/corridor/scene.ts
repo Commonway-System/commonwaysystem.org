@@ -5,7 +5,7 @@
 // ways across for people biking and walking, and the land beside the road.
 
 import { bollardTop, crosswalkRamp, mixOf, pedestrianTop, riderOf, shrubTop, treeTop, userTop } from '../art'
-import { crossing, featureLabel, isRaisedBuffer, segmentLabel, surfaceOf } from '../geometry'
+import { crossing, featureLabel, isRaisedBuffer, markingOf, segmentLabel, surfaceOf } from '../geometry'
 import { paintTrack, putCar, putRider, putWalker } from '../junction/arms'
 import { buildCircle } from '../junction/circle'
 import { add, dot, type P, poly, right, turnOf } from '../junction/geom'
@@ -150,6 +150,11 @@ export function buildRow(p: Plan, vertical: boolean, u0: number, u1: number, mar
       b.fill(inCarriage(s) ? Z.strip : isSoft(s) ? Z.planting : Z.paving, surfaceClass(s), patch(all, a, z, l, r), coatOf(s))
       if (s.type === 'sidewalk')
         joints(b, all, a, z, u => middle(p.bands(u)[i]), Math.max(...p.stretches.map((_, k) => base(k, i))))
+      // A ditch's bottom and a path's center line follow the strip through every change.
+      if (s.type === 'ditch')
+        b.fill(Z.paving + 0.5, 'dit-f', patch(all, a, z, u => middle(p.bands(u)[i]) - (r(u) - l(u)) * 0.12, u => middle(p.bands(u)[i]) + (r(u) - l(u)) * 0.12))
+      if (s.type === 'path' && markingOf(s) !== 'none')
+        b.line(Z.paint, markingOf(s) === 'path-center-white' ? 'wh' : 'yl', all.stations(a, z).map(u => at(u, middle(p.bands(u)[i]))), 1.5, [3, 9])
     }
   })
 
@@ -226,7 +231,8 @@ export function buildRow(p: Plan, vertical: boolean, u0: number, u1: number, mar
       const isle = q.type === 'median' && p.isles.some(x => x.u + x.half + x.taper > r[0] && x.u - x.half - x.taper < r[1])
       return w > 0.05 || isle ? { ...q, width: w, items: s.bare?.includes(q.id) ? undefined : q.items } : undefined
     }, !!s.curbless)
-    paintLines(b, st, r[0], r[1], 0, st.segs.length - 1, flatGaps)
+    // Two halves of one painted buffer have no line between them.
+    paintLines(b, st, r[0], r[1], 0, st.segs.length - 1, flatGaps, (i, j) => st.segs[i].type === 'buffer' && st.segs[j].type === 'buffer', false)
     const free = (u: number, more = 14) => u - more > Math.max(r[0], u0) && u + more < Math.min(r[1], u1) && !p.features.some(q => near(u, q, more)) && !p.cuts.some(c => Math.abs(c.u - u) < more + 5) && !p.isles.some(x => Math.abs(x.u - u) < x.half + x.taper)
     const seek = (from: number, more = 14) => Array.from({ length: 60 }, (_, j) => from + (j % 2 ? 1 : -1) * j * 2).find(u => free(u, more))
     const m = seek((Math.max(r[0], u0) + Math.min(r[1], u1)) / 2 + 18)
@@ -258,7 +264,7 @@ export function buildRow(p: Plan, vertical: boolean, u0: number, u1: number, mar
     })
   }
   for (const { k, r } of tapers) {
-    const st = strandOf(p, vertical, r[0], r[1], q => inCarriage(q) || q.type === 'median' ? q : undefined, true)
+    const st = strandOf(p, vertical, r[0], r[1], q => q, true)
     const skip = (i: number, j: number) => {
       const [x, y] = [st.segs[i], st.segs[j]]
       // A strip that is just ending or beginning takes its lines with it.
@@ -266,10 +272,22 @@ export function buildRow(p: Plan, vertical: boolean, u0: number, u1: number, mar
         const at = p.segs.findIndex(z => z.id === q.id)
         return base(k, at) > 0.05 && base(k - 1, at) > 0.05
       }
-      return !stays(x) || !stays(y) || !(x.type === 'median' || y.type === 'median') && !(isLane(x) && y.type === 'shoulder') && !(isLane(y) && x.type === 'shoulder') && !(isLane(x) && isLane(y) && dirOfLane(x) !== dirOfLane(y))
+      // An edge line belongs to the shoulder or buffer beside the lanes, whichever lane is next to it.
+      if (isLane(x) !== isLane(y)) {
+        const beside = isLane(x) ? y : x
+        if (beside.type === 'shoulder' || (beside.type === 'buffer' && inCarriage(beside)))
+          return !stays(beside)
+      }
+      if (!stays(x) || !stays(y))
+        return true
+      if (x.type === 'median' || y.type === 'median')
+        return !inCarriage(x) && !inCarriage(y)
+      if (inCarriage(x) && inCarriage(y))
+        return !(isLane(x) && isLane(y) && dirOfLane(x) !== dirOfLane(y))
+      return !p.stretches[k].curbless || !p.stretches[k - 1].curbless
     }
     if (k)
-      paintLines(b, st, r[0], r[1], 0, st.segs.length - 1, flatGaps, skip)
+      paintLines(b, st, r[0], r[1], 0, st.segs.length - 1, flatGaps, skip, false)
   }
   p.segs.forEach((s, i) => {
     if (s.type !== 'median')

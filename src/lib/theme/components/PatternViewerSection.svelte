@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import type { CyclistVariant, Measure, PedestrianVariant, SceneBox, SceneColumn, SliceColumn, VehicleVariant } from '$lib/viewer/art'
-  import { artScale, CROSSING_POOL, CROSSING_WIDTH, cyclist, dining, fillOf, frontage, groundCut, isRaisedSegment, isVehicle, layoutMix, riderOf, surfaceY, laneVehicle, makeIds, measureText, measureWith, PEDESTRIAN_POOL, PEDESTRIAN_WIDTH, pedestrian, pedestrianSide, place, plainCyclist, plainDining, plainItem, plainPedestrian, plainPedestrianSide, plainVehicle, rng, seedOf, sky, slice, streetItem, vehicle } from '$lib/viewer/art'
+  import { artScale, bridgeLevels, CROSSING_POOL, CROSSING_WIDTH, cyclist, dining, fillOf, frontage, groundCut, isRaisedSegment, isVehicle, layoutMix, riderOf, surfaceY, laneVehicle, makeIds, measureText, measureWith, PEDESTRIAN_POOL, PEDESTRIAN_WIDTH, pedestrian, pedestrianSide, place, plainCyclist, plainDining, plainItem, plainPedestrian, plainPedestrianSide, plainVehicle, rng, seedOf, sky, slice, streetItem, vehicle } from '$lib/viewer/art'
   import { BAY_CAR_WIDTH, bayAt, bayLabel, crossing, drivewaysAt, isBrick, isSharedLane, isSqueezed, isWalkable, onCrosswalk, openCurbLabel, parkingBarred, resolveBays, roadAfter, spread, widthsAt, spanEnds } from '$lib/viewer/geometry'
   import { layoutAnnotations } from '$lib/viewer/section-layout'
   import { formatLength } from '$lib/viewer/state'
@@ -110,7 +110,8 @@
     })).filter(x => x.wd > 0.05).map(x => ({ ...x, s: here(x.s, x.wd) }))
     const total = segs.reduce((a, x) => a + x.wd, 0)
     const front = { left: config.frontage?.left ?? 'lawn', right: config.frontage?.right ?? 'lawn' } as const
-    const frontW = (kind: string) => kind === 'buildings' ? Math.max(16, Math.min(width * 0.08, 90)) : Math.max(12, Math.min(width * 0.05, 64))
+    // On a bridge, enough open water past each railing to see what it is.
+    const frontW = (kind: string) => config.bridge ? Math.max(20, Math.min(width * 0.08, 80)) : kind === 'buildings' ? Math.max(16, Math.min(width * 0.08, 90)) : Math.max(12, Math.min(width * 0.05, 64))
     // A very narrow street (an alley, a path) stops growing here and sits in the
     // middle, with more of what's beside it on show.
     const spare = Math.max(0, width - frontW(front.left) - frontW(front.right) - total * WIDEST_SCALE) / 2
@@ -136,12 +137,14 @@
       units,
       cutLabel: section && (config.sections?.length ?? 0) > 1 ? section.label : undefined,
       undrawn: config.undrawn ? config.undrawn[0] + config.undrawn[1] : undefined,
+      bridge: config.bridge,
       // With no curbs there is no curb-to-curb row to give.
       isRaised: config.curbless ? () => true : isRaisedSegment,
       measure,
     })
     const top = changes.some(c => c.segments.length) ? 26 : 4
-    const cutH = Math.max(12, Math.min(3.2 * scale, 40))
+    // A bridge needs room for its girders, open air and the water.
+    const cutH = config.bridge ? Math.min(Math.max(11 * scale, 64), 150, availH ? availH * 0.2 : 150) : Math.max(12, Math.min(3.2 * scale, 40))
     const curbH = config.curbless ? 0 : Math.max(3, Math.min(8, 0.5 * scale))
     // The slice shows about a third of the street's width in length (18 ft
     // of a 56 ft street), at the same scale.
@@ -159,7 +162,7 @@
     // One glyph scale for every standing object, true to the street's scale
     // unless the tallest wouldn't fit under the badge row.
     const gs = Math.min(scale, Math.max(road - curbH - top - 4, 10) / TALLEST)
-    const b: SceneBox = { w: width, left, right, road, curbH, cutBottom: road + cutH, S: scale, gs }
+    const b: SceneBox = { w: width, left, right, road, curbH, cutBottom: road + cutH, S: scale, gs, bridge: config.bridge }
     const placed = cols.map(c => ({ ...c, y: surfaceY(c, b) }))
     const ay = b.cutBottom
     const sliceY = ay + ann.height + SLICE_GAP
@@ -284,10 +287,12 @@
     const hatch = fillOf(ids, 'hatch')
     const sceneCols: SceneColumn[] = cols
     const roadMid = (L.left + L.right) / 2
-    let scene = sky(ids, b, seedOf('sky', L.total))
+    let scene = sky(ids, b.bridge ? { ...b, road: bridgeLevels(b).water } : b, seedOf('sky', L.total))
     scene += groundCut(ids, sceneCols, b)
-    scene += frontage(ids, L.front.left, 'left', b, cols[0]?.s, seedOf('front-l', L.total))
-    scene += frontage(ids, L.front.right, 'right', b, cols.at(-1)?.s, seedOf('front-r', L.total))
+    if (!b.bridge) {
+      scene += frontage(ids, L.front.left, 'left', b, cols[0]?.s, seedOf('front-l', L.total))
+      scene += frontage(ids, L.front.right, 'right', b, cols.at(-1)?.s, seedOf('front-r', L.total))
+    }
     // Cut on a crosswalk: its detectable warnings, a yellow band on the
     // walking surface 2 ft wide at each edge where the crosswalk leaves it.
     for (const f of config?.features ?? []) {
@@ -334,7 +339,8 @@
       // A walkway (a planting strip cut at a crosswalk) stands empty in front view.
       for (const it of c.s === c.src ? sc.items : itemXs(c, L.scale)) {
         const toward = it.x < roadMid ? 1 : -1
-        put(it.x, c.y, streetItem(ids, it.type, seedOf(c.s.id, it.type), toward), plainItem(it.type, toward))
+        // A bridge's railing stands on the deck's edge, a curb's height above the road.
+        put(it.x, it.type === 'railing' && b.bridge ? b.road - b.curbH : c.y, streetItem(ids, it.type, seedOf(c.s.id, it.type), toward), plainItem(it.type, toward))
       }
       if (t === 'frontage-zone') {
         if (c.s.variant === 'dining')
@@ -430,7 +436,7 @@
       }
     })
     const sliceArt = L.sliceH && config
-      ? slice(ids, sliceCols, { w: b.w, left: L.left, right: L.right, y: L.sliceY, h: L.sliceH, S: L.scale, at: section?.at ?? 0, curbless: config.curbless }, L.front, config.features ?? [], seedOf('slice', L.total), config.segments)
+      ? slice(ids, sliceCols, { w: b.w, left: L.left, right: L.right, y: L.sliceY, h: L.sliceH, S: L.scale, at: section?.at ?? 0, curbless: config.curbless, bridge: config.bridge }, L.front, config.features ?? [], seedOf('slice', L.total), config.segments)
       : ''
     return { scene, objects, plain, slice: sliceArt, hatch }
   })
@@ -443,7 +449,7 @@
       <g aria-hidden="true">{@html art.scene}</g>
 
       <!-- Property lines through the scene -->
-      {#each [L.left, L.right] as px (px)}
+      {#each config.bridge ? [] : [L.left, L.right] as px (px)}
         <path class="propline" d="M {px} 0 V {L.b.cutBottom}" />
       {/each}
 
@@ -457,6 +463,12 @@
       <!-- People, vehicles and street items, at the street's own scale -->
       <g class="art" aria-hidden="true">{@html art.objects}</g>
       <g class="art-plain" aria-hidden="true">{@html art.plain}</g>
+
+      {#if config.bridge && annotations.labels}
+        {@const wy = (bridgeLevels(L.b).water + L.b.cutBottom) / 2 + 2}
+        <rect class="t-bg" x="6" y={wy - A.font * 0.85} width={measure('WATER', { size: A.font, tracking: A.tracking }) + 9} height={A.font + 5} rx="2" />
+        <text class="t t--label" x="10" y={wy + A.font * 0.4} font-size={A.font} letter-spacing="{A.tracking}em">WATER</text>
+      {/if}
 
       <!-- Guides: strip edges carried from the cut down through the rows -->
       {#if A.stripY !== undefined}

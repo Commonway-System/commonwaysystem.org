@@ -7,12 +7,13 @@ llms: "Reduces the through-lane count on a roadway of five or more lanes, applyi
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/rft-cdr-02'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Reduces the through-lane count on a roadway of five or more lanes, applying road diet principles at a larger scale than the standard four-to-three conversion.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
 ## Overview
 

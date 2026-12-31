@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { accessibleSymbol, APRON_FLARE, artScale, barrierTop, BAY_WORDS, bayLayout, bayWord, bayWordLength, bikeLaneSymbol, brickJoints, CONFLICT_DASH, CONFLICT_GAP, crosswalkRamp, diners, DINING_STEP, diningTop, drivewaysBeside, fillOf, isVehicle, laneArrow, makeIds, mixOf, ON_BIKE_STYLE, onBikePaint, makeStamps, PATH_CENTER_DASH, PATH_CENTER_STEP, patternDefs, bareTrack, railCrossing, rails, RAMP_LENGTH, RUMBLE_WIDTH, rumbleRuns, runTop, seedOf, sharrow, streetItemTop, userTop, vehicleTop } from '$lib/viewer/art'
-  import { BAY_CAR_WIDTH, barrierRuns, bayAt, bayLabel, blocksDriveway, surfaceOf, breakpoints, crossing, crossStreetSpan, crosswalkReaches, drivewaySpan, featureLabel, isBrick, isGrassed, isRail, isRaised, isRaisedBuffer, isSqueezed, levelOf, onCrossStreet, onWalkway, openCurbLabel, parkingBarred, resolveBays, RUN_ITEMS, roadAfter, STALL_LENGTH, markingOf, OVERRIDE_LABELS, segmentLabel, spanEnds, spread, widthsAt } from '$lib/viewer/geometry'
+  import { accessibleSymbol, APRON_FLARE, artScale, barrierTop, BAY_WORDS, bayLayout, bayWord, bayWordLength, bikeLaneSymbol, brickJoints, CONFLICT_DASH, CONFLICT_GAP, crosswalkRamp, diners, DINING_STEP, diningTop, drivewaysBeside, EDGE_BEAM, edgeBeamTop, fillOf, isVehicle, laneArrow, makeIds, mixOf, ON_BIKE_STYLE, onBikePaint, makeStamps, PATH_CENTER_DASH, PATH_CENTER_STEP, patternDefs, bareTrack, railCrossing, rails, RAMP_LENGTH, RUMBLE_WIDTH, rumbleRuns, runTop, seedOf, sharrow, streetItemTop, userTop, vehicleTop, water } from '$lib/viewer/art'
+  import { BAY_CAR_WIDTH, barrierRuns, bayAt, bayLabel, blocksDriveway, surfaceOf, breakpoints, crossing, crossStreetSpan, crosswalkReaches, drivewaySpan, featureLabel, isBrick, isGrassed, isRail, isRaised, isRaisedBuffer, isSqueezed, isUnpaved, levelOf, onCrossStreet, onWalkway, openCurbLabel, parkingBarred, resolveBays, RUN_ITEMS, roadAfter, STALL_LENGTH, markingOf, OVERRIDE_LABELS, segmentLabel, spanEnds, spread, widthsAt } from '$lib/viewer/geometry'
   import { formatLength } from '$lib/viewer/state'
   import type { RendererProps, Segment, StreetConfig, StreetFeature } from '$lib/viewer/types'
 
@@ -86,7 +86,10 @@
 
     const probe = breakpoints(config, config.length ?? 1000)
     const ta = config.turnaround
-    const maxTotal = Math.max(ta ? ta.diameter + 2 * (ta.walk ?? 0) + 6 : 0, ...probe.map(x => widthsAt(config, x).reduce((a, b) => a + b, 0)))
+    const deckW = Math.max(...probe.map(x => widthsAt(config, x).reduce((a, b) => a + b, 0)))
+    // On a bridge, water past both edges.
+    const shore = config.bridge ? Math.max(8, deckW * 0.18) : 0
+    const maxTotal = 2 * shore + Math.max(ta ? ta.diameter + 2 * (ta.walk ?? 0) + 6 : 0, deckW)
     const availW = w - 2 * m - leftPad
     const availH = Math.max(h - topPad - bottomPad, 20)
     let scale: number
@@ -210,6 +213,9 @@
         return out.trim()
       }
       const edge = off(0)
+      // Nothing can be painted on gravel: only a curb or the lane's outer edge shows.
+      if (isUnpaved(s) || isUnpaved(next))
+        return LANES.has(s.type) && LANES.has(next.type) ? [] : [{ d: edge, cls: curbDiff(s, next) ? 'curb-line' : 'edge', dash: '' }]
       // A driveway opening interrupts the painted lines of a parking lane or
       // buffer on its side; a buffer's stripes turn dashed across it.
       const gaps = [...(s.type === 'parking' || s.type === 'buffer' ? openings(i) : []), ...(next.type === 'parking' || next.type === 'buffer' ? openings(j) : [])]
@@ -378,7 +384,7 @@
     // Tracks crossing the street keep arrows, trees and posts well clear.
     const byTracks = (ft: number, clear: number) => features.some(f => f.crossStreet?.carries === 'rail' && f.crossStreet.grade !== 'under' && ft > crossStreetSpan(f)[0] - clear && ft < crossStreetSpan(f)[1] + clear)
     const stripEnd = ta ? ta.at - (ta.bar ? ta.bar / 2 : ta.diameter / 2) - (ta.walk ?? 0) : length
-    const arrows = bands.filter(b => ARROWED.has(b.s.type) && !isRail(b.s) && !(LANES.has(b.s.type) && b.s.marking === 'none')).flatMap((b) => {
+    const arrows = bands.filter(b => ARROWED.has(b.s.type) && !isRail(b.s) && !(LANES.has(b.s.type) && b.s.marking === 'none') && !isUnpaved(b.s)).flatMap((b) => {
       const out = []
       // Sharrows sit 100 to 250 ft apart (NACTO), not at the arrows' closer step.
       const step = markingOf(b.s) === 'sharrow' ? Math.max(100, arrowStep) : arrowStep
@@ -444,6 +450,13 @@
     // is stippled (ink) or screened teal (print); a red surface is hatched
     // (ink) or screened dark (print); brick is screened teal (print).
     const pat = { stipple: fillOf(ids, 'stipple'), green: fillOf(ids, 'ht-t2'), hatch: fillOf(ids, 'hatch'), dark: fillOf(ids, 'ht-d3'), light: fillOf(ids, 'ht-d1'), brick: fillOf(ids, 'ht-t1') }
+    // Stones on a gravel lane (Muted; the other styles already stipple or screen gravel).
+    const stones = config.segments.some(isUnpaved) ? fillOf(ids, 'gravel') : undefined
+    // A bridge: water from edge to edge, and the concrete edges the railings stand on.
+    const beam = EDGE_BEAM * scale
+    const river = config.bridge
+      ? water(ids, x0, streetTop, length * scale, streetH, seedOf('water')) + [bandAt(0, 0).top - beam, bandAt(config.segments.length - 1, 0).bottom].map(y => edgeBeamTop(x0, y, length * scale, beam)).join('')
+      : ''
     const patDefs = patternDefs(ids)
     const stamps = makeStamps(ids)
     const mid = (streetTop + streetBottom) / 2
@@ -451,7 +464,7 @@
     let art = ''
     for (const it of items) {
       if (it.continuous) {
-        for (const [r0, r1] of barrierRuns(config.features, 0, length))
+        for (const [r0, r1] of it.type === 'railing' ? [[0, length]] : barrierRuns(config.features, 0, length))
           art += turn(X((r0 + r1) / 2), it.y, it.type === 'barrier' ? barrierTop(r1 - r0) : runTop(it.type, r1 - r0, it.y < mid ? 1 : -1))
         continue
       }
@@ -796,7 +809,7 @@
       return [{ id: sp.id, x, ya, yb, text, plate, leader }]
     })
 
-    return { spans, stripEnd, crossStreets, circle, cutLabels, pat, patDefs, m, font, scale, length, X, x0, inOpening, bricks, walks, aprons, conflicts, openingLines, bayLines, openingAsphalt, stalls, markRows, markBadges, bands, markings, arrows: arrows.filter(a => a.marking !== 'sharrow' && (a.dir === 'both' ? !(a.bike && a.marking === 'bike-symbol') : !a.bike)), feats, overrides, marks, markX, segBadges, badgeY, badgeStagger, streetTop, streetBottom, sections, barFt, art, joints }
+    return { stones, river, shoreH: shore * scale, spans, stripEnd, crossStreets, circle, cutLabels, pat, patDefs, m, font, scale, length, X, x0, inOpening, bricks, walks, aprons, conflicts, openingLines, bayLines, openingAsphalt, stalls, markRows, markBadges, bands, markings, arrows: arrows.filter(a => a.marking !== 'sharrow' && (a.dir === 'both' ? !(a.bike && a.marking === 'bike-symbol') : !a.bike)), feats, overrides, marks, markX, segBadges, badgeY, badgeStagger, streetTop, streetBottom, sections, barFt, art, joints }
   })
 
   function defaultLength(f: StreetFeature): number {
@@ -845,6 +858,9 @@
         {#if P.circle}
           <rect class="s-verge" x={P.x0} y={P.streetTop} width={P.length * P.scale} height={P.streetBottom - P.streetTop} />
         {/if}
+        {#if P.river}
+          <g aria-hidden="true">{@html P.river}</g>
+        {/if}
         {#each P.bands as b (b.s.id)}
           <polygon class="s-{b.s.type}{b.s.surface && !isGrassed(b.s) ? ` sf-${b.s.surface}` : ''}" points={b.points} />
           {#if isGrassed(b.s)}
@@ -856,6 +872,9 @@
           {:else if surfaceOf(b.s) === 'gravel'}
             <polygon class="only-ink" points={b.points} style="fill:{P.pat.stipple}" />
             <polygon class="only-print" points={b.points} style="fill:{P.pat.light}" />
+            {#if P.stones && isUnpaved(b.s)}
+              <polygon class="only-muted" points={b.points} style="fill:{P.stones}" />
+            {/if}
           {:else if surfaceOf(b.s) === 'brick'}
             <polygon class="only-print" points={b.points} style="fill:{P.pat.brick}" />
           {/if}
@@ -1104,6 +1123,12 @@
             <text class="t" x={P.x0 + 8} y={(b.base.top + b.base.bottom) / 2 + P.font * 0.35} font-size={P.font}>{text}</text>
           {/if}
         {/each}
+      {/if}
+
+      {#if annotations.labels && P.river && P.shoreH - P.scale > P.font + 5}
+        {@const wy = P.streetTop + (P.shoreH - P.scale) / 2}
+        <rect class="t-bg" x={P.x0 + 4} y={wy - P.font / 2 - 2} width={5 * P.font * 0.56 + 8} height={P.font + 4} rx="2" />
+        <text class="t" x={P.x0 + 8} y={wy + P.font * 0.35} font-size={P.font}>Water</text>
       {/if}
 
       {#if annotations.labels}

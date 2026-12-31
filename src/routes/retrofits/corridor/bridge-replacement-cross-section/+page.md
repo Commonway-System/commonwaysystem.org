@@ -8,11 +8,12 @@ llms: "Uses a bridge's deck replacement, rehabilitation or full replacement to b
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/rft-cdr-13'
 </script>
 
 Uses a bridge's deck replacement, rehabilitation or full replacement to build the walking and biking space the street on either side has or plans, since the chance comes only once in decades.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
 ## Overview
 

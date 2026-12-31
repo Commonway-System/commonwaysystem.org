@@ -82,6 +82,7 @@ export function plainItem(type: ItemType, toward: 1 | -1): string {
     case 'guardrail': return `<path class="g-line" d="M 0 0 V -2.5"/><rect class="g" x="${toward > 0 ? 0 : -0.5}" y="-2.6" width="0.5" height="1.1"/>`
     case 'sound-wall': return '<rect class="g" x="-0.5" y="-14" width="1" height="14"/>'
     case 'fence': return '<path class="g-line" d="M 0 0 V -4 M -0.4 -4 H 0.4"/>'
+    case 'railing': return '<path class="g-line" d="M 0 0 V -4.5 M -0.5 -4.5 H 0.5 M -0.3 -3 H 0.3 M -0.3 -1.5 H 0.3"/>'
     case 'utility-pole': return '<rect class="g" x="-0.35" y="-21" width="0.7" height="21"/><path class="g-line" d="M -2.6 -19.6 H 2.6"/>'
     case 'market-stall': return '<path class="g-line" d="M -4.6 0 V -7.2 M 4.6 0 V -7.2 M -3.4 -2.6 H 3.4"/><path class="g" d="M -5 -7.2 L 0 -11 L 5 -7.2 Z"/>'
   }

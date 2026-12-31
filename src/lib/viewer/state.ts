@@ -147,9 +147,13 @@ export function resolveEntry(data: ViewerData, id: ConfigId | undefined, facets:
   return best
 }
 
-/** Whether a facet changes anything on this configuration (some entry for it names the facet in `when`). */
-export function facetApplies(data: ViewerData, facetId: string, id: ConfigId | undefined): boolean {
-  return data.configs.some(e => e.id === id && e.when?.[facetId] !== undefined)
+/**
+ * Whether a facet changes anything on this configuration (some entry for it names the facet in `when`). Given the
+ * chosen values, also whether it does under the other choices: a "First step" that only one of two roads has.
+ */
+export function facetApplies(data: ViewerData, facetId: string, id: ConfigId | undefined, chosen: Record<string, string> = {}): boolean {
+  return data.configs.some(e => e.id === id && e.when?.[facetId] !== undefined
+    && Object.entries(e.when).every(([k, v]) => k === facetId || chosen[k] === undefined || chosen[k] === v))
 }
 
 /** A "facet:option" compare target, split; undefined for a plain configuration id. */

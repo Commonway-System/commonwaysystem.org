@@ -1,3 +1,5 @@
+> **Done 2026-12-30.** Kevin's answers and the final widths are in `BRIEF.md` beside this file. Kept as the first proposal.
+
 # Corridor retrofit drawings: where to start (written 2026-12-30)
 
 Kevin chose these as the next batch. Nothing is built, and he has not agreed to anything below: it is a first proposal, made from the pages' descriptions, headings and target patterns, not from a full read. Ask him the questions first, as multiple choice with a recommendation, in rounds of up to four.

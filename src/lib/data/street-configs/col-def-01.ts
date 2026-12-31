@@ -95,8 +95,8 @@ const brickParking = (side: Side, width: number): Segment => ({ ...parking(side,
 const extension = (side: Side): Segment => ({ id: `ce-${side}`, type: 'furnishing', width: 0, label: 'Curb extension' })
 const dir = (side: Side) => side === 'l' ? 'inbound' as const : 'outbound' as const
 
-/** One side of the street, from the property line in to the center line. */
-function side(rung: Rung, s: Side, parked: boolean, bikes: Bikes, bikeway: Bikeway = 'one-way'): Segment[] {
+/** One side of the street, from the property line in to the center line. Also used by the bridge in rft-cdr-13.ts. */
+export function side(rung: Rung, s: Side, parked: boolean, bikes: Bikes, bikeway: Bikeway = 'one-way'): Segment[] {
   const twoWay = twoWaySide(bikeway) !== null
   const bike = (extra: Partial<Segment> = {}): Segment => ({
     id: `bk-${s}`,

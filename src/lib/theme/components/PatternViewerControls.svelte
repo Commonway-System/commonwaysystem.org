@@ -30,6 +30,8 @@
     facets: Facet[]
     /** Whether a facet changes anything on the configuration on show. */
     facetApplicable?: (facetId: string) => boolean
+    /** Facets the other choices rule out here (only one version left). */
+    facetBlocked?: (facetId: string) => boolean
     facetValues: Record<string, string>
     onfacet: (id: string, value: string) => void
     annotations: Annotations
@@ -63,6 +65,7 @@
     optionTargets = [],
     facets,
     facetApplicable = () => true,
+    facetBlocked = () => false,
     facetValues,
     onfacet,
     annotations,
@@ -239,7 +242,7 @@
       <div class="pvc__choices">
         {#each facet.options as option (option.id)}
           <label class="pvc__choice" class:pvc__choice--discouraged={option.advice === 'discouraged'} class:pvc__choice--highly={option.advice === 'highly-discouraged'}>
-            <input type="radio" name="{idPrefix}-facet-{facet.id}" value={option.id} checked={facetValues[facet.id] === option.id} onchange={() => onfacet(facet.id, option.id)} />
+            <input type="radio" name="{idPrefix}-facet-{facet.id}" value={option.id} checked={facetValues[facet.id] === option.id && !facetBlocked(facet.id)} onchange={() => onfacet(facet.id, option.id)} />
             <span>
               {option.label}
               {#if option.advice}
@@ -251,7 +254,7 @@
         {/each}
       </div>
       {#if !applies && config}
-        <p class="pvc__na" id="{idPrefix}-na-{facet.id}">Doesn't apply to {labelFor(config)}.</p>
+        <p class="pvc__na" id="{idPrefix}-na-{facet.id}">{facetBlocked(facet.id) ? 'Only one version for the choice above.' : `Doesn't apply to ${labelFor(config)}.`}</p>
       {/if}
       {#if facet.options.some(o => o.note)}
         <div class="pvc__advice" id="{idPrefix}-advice-{facet.id}" aria-live="polite">

@@ -122,6 +122,7 @@ html[data-contrast='high'] .pvx.pvx { --pvj-curb-line: var(--cw-ink); }
 .pvx .j-rail { stroke: var(--pvx-furn-metal); }
 .pvx .j-tie { stroke: var(--pvx-furn-wood); opacity: 0.6; }
 .pvx .j-dit { stroke: var(--pvx-p-grass-dk); }
+.pvx .j-dit-f { fill: var(--pvx-p-grass-dk); }
 /* Sidewalk joints: a dashed band as wide as the walk. */
 .pvx .j-jt { stroke: var(--pvx-p-joint); }
 .pvx .j-st-green { stroke: var(--pvx-p-green); }

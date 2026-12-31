@@ -28,7 +28,7 @@ Every strategy page has the same shape:
 
 1. Frontmatter: `title`, `description`, `patternId`, `date`, `llms` (and `image:` once there is one). No `status`: a Retrofit Strategy is never Recommended, Situational or Avoid; it applies to a street or it doesn't.
 2. `PageHeader` (from `PageLayout`) is the ID card: the ID, the scale in the eyebrow, the title, tinted in the scale's color. The first paragraph after `<script>` is the one-sentence summary that joins the header band.
-3. `<PatternViewer ... classification="<peer>" retrofit />` on one line (classification is `network`, `corridor` or `intersections`). Its heading reads "Before and after" when the data has an `after` configuration, otherwise "Strategy viewer". Drawn so far (2026.12.30): `RFT-CDR-01` and `RFT-NET-01` to `-03` (`src/lib/data/street-configs/rft-*.ts`).
+3. `<PatternViewer ... classification="<peer>" retrofit />` on one line (classification is `network`, `corridor` or `intersections`). Its heading reads "Before and after" when the data has an `after` configuration, otherwise "Strategy viewer". Drawn so far (2026.12.30): all 13 `RFT-CDR-`, and `RFT-NET-01` to `-03`; a `stage` facet ("First step" / "Finished street") where a paint stage exists, and `_retrofit-40.ts` for the 40 ft street four of them share (`src/lib/data/street-configs/rft-*.ts`).
 4. `## Overview`, then `<RelatedMedia id={fm.patternId} />` (it hides itself when nothing is tagged).
 5. `## Where this leads: Target patterns` as a `cw-links` list.
 6. A `<div class="cw-facts">` holding four `cw-fact` blocks: `## Applicability and thresholds`, `## Evidence and effectiveness`, `## Getting it built`, `## Who can move this` (each gets its own icon from the heading id).

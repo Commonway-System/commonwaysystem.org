@@ -8,11 +8,12 @@ llms: "Makes room for walking and biking on an existing bridge by repurposing de
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/rft-cdr-12'
 </script>
 
 Makes room for walking and biking on an existing bridge by repurposing deck space, narrower lanes, a removed median, a converted shoulder or a removed travel lane, without rebuilding the structure.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
 ## Overview
 

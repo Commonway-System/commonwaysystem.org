@@ -133,6 +133,8 @@ export type ItemType =
   | 'guardrail'
   | 'sound-wall'
   | 'fence'
+  /** A bridge railing, 54 in (4.5 ft) high: a continuous run. On a `bridge`, put it in the outermost strip at `offset: -0.5` (left side) or the strip's width + 0.5 (right side), so it stands on the deck's edge and takes no width. */
+  | 'railing'
   | 'utility-pole'
   /** A 10 by 10 ft event tent. */
   | 'market-stall'
@@ -156,6 +158,8 @@ export interface SegmentItem {
  * otherwise, e.g. 'asphalt' for a bike lane left unpainted. 'brick' and
  * 'brick-red' are brick or permeable pavers, drawn tan and red; no standard
  * sets a color, so the tan is only an illustration.
+ * A travel lane with 'gravel' is unpaved: no line, arrow or symbol is drawn on
+ * or beside it, so leave crosswalks and sharrows off it.
  */
 export type Surface = 'asphalt' | 'green' | 'red' | 'concrete' | 'pavers' | 'brick' | 'brick-red' | 'gravel' | 'grass'
 
@@ -462,6 +466,14 @@ export interface MeasuredSpan {
 export interface StreetConfig {
   kind: 'street'
   segments: Segment[]
+  /**
+   * The street is on a bridge. The strips are the deck from railing to railing
+   * (give the outer two a `railing`), with a 1 ft concrete edge drawn outside
+   * them. The cross-section shows a slab on girders, a pier and water instead
+   * of ground, and the top-down views show water past both edges. The total is
+   * named "Between railings". Leave out `frontage`, trees and planting strips.
+   */
+  bridge?: boolean
   /** Past the property lines; lawn on both sides if omitted. */
   frontage?: { left?: FrontageType, right?: FrontageType }
   /** No curbs anywhere: every strip is drawn at one height (rural roads, paths, freeways, curbless streets). */

@@ -83,7 +83,8 @@ const edgeRoad = withDriveway([
   { id: 'ln-l', type: 'travel-lane', width: 16, direction: 'both', marking: 'none', label: 'Shared middle lane', shortLabel: 'Middle' },
   edgeLane('r'), roadside('r', 9), ditch('r'), edge('r', 1),
 ])
-const bare = withDriveway([
+/** Also the road before and after depaving in rft-cdr-10.ts. */
+export const bare = withDriveway([
   edge('l', 1), ditch('l'), roadside('l', 13), lane('l', 10),
   lane('r', 10), roadside('r', 13), ditch('r'), edge('r', 1),
 ])

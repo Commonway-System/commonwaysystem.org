@@ -162,8 +162,8 @@ function lineBetween(s: Segment, n: Segment, curbless: boolean): Line[] {
   return curbless || levelOf(s) !== levelOf(n) || some(q => isWalk(q)) ? [{ dv: 0, cls: 'ed' }] : []
 }
 
-/** Lane lines from u0 to u1 between the strips inside [i0, i1]. */
-export function paintLines(b: Draw, st: Strand, u0: number, u1: number, i0: number, i1: number, gaps: [number, number][] = [], skip: (i: number, j: number) => boolean = () => false) {
+/** Lane lines from u0 to u1 between the strips inside [i0, i1]. `along: false` leaves out what runs along a ditch or a path. */
+export function paintLines(b: Draw, st: Strand, u0: number, u1: number, i0: number, i1: number, gaps: [number, number][] = [], skip: (i: number, j: number) => boolean = () => false, along = true) {
   const us = st.stations(u0, u1)
   const runs: { i: number, j: number, k0: number, k1: number }[] = []
   for (let k = 0; k < us.length - 1; k++) {
@@ -208,6 +208,8 @@ export function paintLines(b: Draw, st: Strand, u0: number, u1: number, i0: numb
       b.band(Z.paint, 'rail', line(-2.35), 0.45)
       b.band(Z.paint, 'rail', line(2.35), 0.45)
     }
+    if (!along)
+      return
     if (s.type === 'ditch')
       b.band(Z.paving + 0.5, 'dit', line(0), s.width * 0.24)
     if (s.type === 'path' && markingOf(s) !== 'none')

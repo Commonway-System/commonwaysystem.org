@@ -3,20 +3,21 @@ title: "2+1 road with cable median barrier"
 description: "Converts an undivided rural two-lane road into a continuous three-lane cross section with an alternating passing lane and a cable median barrier, within the existing right-of-way."
 patternId: RFT-CDR-11
 date: 2026-09-25
-llms: "Converts an undivided rural two-lane road into a continuous three-lane cross section: a center lane that alternates as a passing lane in each direction, with a cable median barrier separating opposing traffic between passing sections. Built inside the existing right-of-way. Applies where design speed, terrain, or posted speed exceeds roughly 45 mph, where head-on and run-off crashes dominate fatalities."
+llms: "Converts an undivided rural two-lane road into a continuous three-lane cross section: a center lane that alternates as a passing lane in each direction, with a continuous cable median barrier separating opposing traffic. Built inside the existing right-of-way. Applies where design speed, terrain, or posted speed exceeds roughly 45 mph, where head-on and run-off crashes dominate fatalities."
 ---
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/rft-cdr-11'
 </script>
 
 Converts an undivided rural two-lane road into a continuous three-lane cross section, with an alternating passing lane and a cable median barrier, built within the existing right-of-way.
 
-<PatternViewer image={fm.image} title={fm.title} classification="corridor" retrofit />
+<PatternViewer image={fm.image} title={fm.title} classification="corridor" retrofit data={viewerData} />
 
 ## Overview
 
-This strategy converts an existing undivided two-lane rural road into a continuous three-lane cross section. The center lane serves as a passing lane for one direction of travel, then switches to the other direction along the corridor, and a cable median barrier separates opposing traffic through the sections where the center lane is not open for passing. It is built within the existing right-of-way: no new land, and no added lanes beyond the single shared center lane.
+This strategy converts an existing undivided two-lane rural road into a continuous three-lane cross section. The center lane serves as a passing lane for one direction of travel, then switches to the other direction along the corridor, and a continuous cable median barrier separates opposing traffic the whole way, with permanent openings for emergency and maintenance vehicles.<Citation index={5} /> It is built within the existing right-of-way: no new land, and no added lanes beyond the single shared center lane.
 
 Run-off and head-on crashes together account for the large majority of fatalities on this road type. The alternating passing lane breaks up the long straight stretches that produce driver drift, and it gives a driver stuck behind a slow vehicle a defined window to pass without crossing into the opposing lane at all. The cable barrier physically stops a drifting vehicle from crossing the centerline, converting a would-be head-on collision into a barrier strike, survivable by design rather than by chance.
 

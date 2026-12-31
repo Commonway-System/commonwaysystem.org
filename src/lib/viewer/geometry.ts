@@ -42,12 +42,13 @@ export const ITEM_LABELS: Record<ItemType, string> = {
   'guardrail': 'Guardrail',
   'sound-wall': 'Sound wall',
   'fence': 'Fence',
+  'railing': 'Railings',
   'utility-pole': 'Utility poles',
   'market-stall': 'Event stalls',
 }
 
 /** Items drawn as one continuous run along the street when they have no `spacing`. */
-export const RUN_ITEMS: ReadonlySet<ItemType> = new Set<ItemType>(['barrier', 'median-barrier', 'guardrail', 'sound-wall', 'fence'])
+export const RUN_ITEMS: ReadonlySet<ItemType> = new Set<ItemType>(['barrier', 'median-barrier', 'guardrail', 'sound-wall', 'fence', 'railing'])
 
 export const FEATURE_LABELS: Record<FeatureType, string> = {
   'speed-hump': 'Speed hump',
@@ -145,6 +146,9 @@ export function isWalkable(s: Segment): boolean {
 
 /** A railway or streetcar track: a transit lane with the 'rail' variant. */
 export const isRail = (s: Segment): boolean => s.type === 'transit-lane' && s.variant === 'rail'
+
+/** A gravel travel lane: paint doesn't stick to it, so nothing is marked on or beside it. */
+export const isUnpaved = (s: Segment): boolean => (s.type === 'travel-lane' || s.type === 'turn-lane' || (s.type === 'transit-lane' && !isRail(s))) && surfaceOf(s) === 'gravel'
 
 /** Strips planted with grass or trees rather than paved. */
 export const isGrassed = (s: Segment): boolean => s.type === 'furnishing' || s.type === 'median' || ((s.type === 'verge' || s.type === 'ditch') && surfaceOf(s) === 'grass')
@@ -522,7 +526,7 @@ export function diffStreets(current: StreetConfig, previous: StreetConfig, units
       parts.push(`now ${seg.variant.replace(/-/g, ' ')}`)
     // Paint and markings, compared as drawn (a type change already says enough).
     if (old.type === seg.type && surfaceOf(old) !== surfaceOf(seg))
-      parts.push(`now ${SURFACE_WORDS[surfaceOf(seg)]}`)
+      parts.push(isUnpaved(seg) ? `${/gravel/i.test(segmentLabel(seg)) ? '' : 'now gravel, '}with no painted lines` : `now ${SURFACE_WORDS[surfaceOf(seg)]}`)
     if (old.type === seg.type && markingOf(old) !== markingOf(seg))
       parts.push(markingOf(seg) === 'none' ? 'markings removed' : `adds ${MARKING_WORDS[markingOf(seg)]}`)
     if (segmentLabel(old) === segmentLabel(seg) && levelOf(old) !== levelOf(seg))
@@ -562,7 +566,7 @@ export function diffStreets(current: StreetConfig, previous: StreetConfig, units
   const was = totalWidth(previous)
   const now = totalWidth(current)
   if (Math.abs(was - now) > 0.05)
-    raw.push({ kind: 'changed', text: `Right of way: ${len(was)} to ${len(now)}` })
+    raw.push({ kind: 'changed', text: `${current.bridge && previous.bridge ? 'Width between railings' : 'Right of way'}: ${len(was)} to ${len(now)}` })
 
   compareMarks(current.features ?? [], previous.features ?? [], featureLabel, (a, b) => JSON.stringify(a) === JSON.stringify(b))
   compareMarks(current.overrides ?? [], previous.overrides ?? [], o => o.label ?? OVERRIDE_LABELS[o.type], (a, b) => JSON.stringify(a) === JSON.stringify(b))

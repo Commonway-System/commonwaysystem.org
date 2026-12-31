@@ -9,9 +9,10 @@
   --pvx-pf-joint: rgba(0, 0, 0, 0.12);
   --pvx-pf-bank: #a8b994;
   --pvx-pf-shade: rgba(40, 44, 50, 0.3);
-  --pvx-pf-water: #8fb0bb;
-  --pvx-pf-ripple: #dfeaec;
-  --pvx-pf-rail: #6b7076;
+  /* Shared with bridges in the street drawings (viewer.css has every style's values). */
+  --pvx-pf-water: var(--pvx-water);
+  --pvx-pf-ripple: var(--pvx-ripple);
+  --pvx-pf-rail: var(--pvx-steel);
 }
 
 [data-theme='dark'] .pvx {
@@ -19,9 +20,6 @@
   --pvx-pf-joint: rgba(0, 0, 0, 0.25);
   --pvx-pf-bank: #4a5b46;
   --pvx-pf-shade: rgba(0, 0, 0, 0.34);
-  --pvx-pf-water: #35525d;
-  --pvx-pf-ripple: #7f9da7;
-  --pvx-pf-rail: #8d9399;
 }
 
 html[data-art='ink'] .pvx,
@@ -30,9 +28,6 @@ html[data-art='ink'][data-theme='dark'] .pvx {
   --pvx-pf-joint: var(--pvx-ink-soft);
   --pvx-pf-bank: var(--pvx-paper);
   --pvx-pf-shade: var(--pvx-wash);
-  --pvx-pf-water: var(--pvx-wash);
-  --pvx-pf-ripple: var(--pvx-ink);
-  --pvx-pf-rail: var(--pvx-ink);
 }
 
 html[data-art='print'] .pvx,
@@ -41,9 +36,6 @@ html[data-art='print'][data-theme='dark'] .pvx {
   --pvx-pf-joint: var(--pvx-ink-soft);
   --pvx-pf-bank: var(--pvx-paper);
   --pvx-pf-shade: transparent;
-  --pvx-pf-water: var(--pvx-paper);
-  --pvx-pf-ripple: var(--pvx-print-1);
-  --pvx-pf-rail: var(--pvx-print-1);
 }
 
 /* The original ground, where the road or the path has moved away from it. */
