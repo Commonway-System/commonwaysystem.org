@@ -519,18 +519,20 @@ export function layoutNetwork({ net, w, availH, units, labels: showLabels, dimen
   }
   const trees: NetworkLayout['trees'] = []
   for (const { area, pts } of areas) {
-    if (area.kind !== 'park')
+    if (area.kind !== 'park' && area.kind !== 'cap')
       continue
+    // Trees on a cap stand over the freeway.
+    const below = area.kind === 'cap' ? roads.find(r => r.way.kind === 'freeway')?.way.id : undefined
     const rand = rng(seedOf(area.id, 'trees'))
     const [xs, ys] = [pts.map(p => p[0]), pts.map(p => p[1])]
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)]
-    const step = Math.max(12 * k, Math.sqrt(((x1 - x0) * (y1 - y0)) / 60))
+    const step = Math.max((area.kind === 'cap' ? 8 : 12) * k, Math.sqrt(((x1 - x0) * (y1 - y0)) / 60))
     for (let x = x0 + step / 2; x < x1; x += step) {
       for (let y = y0 + step / 2; y < y1; y += step) {
         const at: P = [x + (rand() - 0.5) * step * 0.7, y + (rand() - 0.5) * step * 0.7]
-        const r = (3 + rand() * 1.8) * k
+        const r = (area.kind === 'cap' ? 2.4 + rand() : 3 + rand() * 1.8) * k
         const q = corners(flat(at, 2 * r, 2 * r), 1)
-        if (rand() < 0.8 && q.every(p => inside(pts, p)) && seen(at) && !taken.some(t => overlap(t, q)) && ground.cost(q) === 0)
+        if (rand() < 0.8 && q.every(p => inside(pts, p)) && seen(at) && !taken.some(t => overlap(t, q)) && ground.cost(q, below) === 0)
           trees.push({ at, r })
       }
     }
@@ -710,7 +712,7 @@ function legendItems(net: Network): { key: string, text: string }[] {
     out.push({ key: 'signal', text: 'Crossing with a signal' })
   if (has(w => w.fireRoute))
     out.push({ key: 'fire', text: 'Fire route' })
-  for (const kind of ['dense', 'cell', 'square', 'park', 'water'] as const) {
+  for (const kind of ['dense', 'cell', 'square', 'park', 'cap', 'freed', 'water'] as const) {
     if (config.areas?.some(a => a.kind === kind))
       out.push({ key: kind, text: kind === 'cell' ? 'No through cars' : kind === 'dense' ? 'More homes and jobs' : cap(AREA_WORDS[kind][0]) })
   }

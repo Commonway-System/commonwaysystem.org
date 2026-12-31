@@ -33,8 +33,8 @@ const VIEW = 335
 const lane = (id: string, direction: 'inbound' | 'outbound', width = 11): Segment => ({ id, type: 'travel-lane', width, direction })
 const island = (id: string, width: number, label: string): Segment => ({ id, type: 'median', width, surface: 'concrete', label, shortLabel: 'Island' })
 
-/** Everything across a leg, looking out from the middle, with every strip at its width beside the junction. */
-function across(rung: Rung): Segment[] {
+/** (Also used by rft-int-04.ts.) Everything across a leg, looking out from the middle, with every strip at its width beside the junction. */
+export function across(rung: Rung): Segment[] {
   const better = rung === 'commonway'
   const edge = (s: 'l' | 'r'): Segment[] => {
     const list: Segment[] = [
@@ -192,7 +192,7 @@ function slice(rung: Rung): StreetConfig {
   }
 }
 /** Curb to curb, ft. */
-const pavement = (rung: Rung) => {
+export const pavement = (rung: Rung) => {
   const segs = across(rung)
   return segs.slice(segs.findIndex(s => s.id === 'rt-in'), segs.findIndex(s => s.id === 'rt-out') + 1).reduce((t, s) => t + s.width, 0)
 }

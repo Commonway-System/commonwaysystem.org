@@ -7,12 +7,13 @@ llms: "Also known as a continuous flow intersection, shifts the left-turn lane t
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/rft-int-04'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Shifts the left-turn lane to the opposing side of oncoming traffic upstream of the main intersection, letting left-turning and opposing through traffic move simultaneously without a dedicated protected phase.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" retrofit />
 
 ## Overview
 

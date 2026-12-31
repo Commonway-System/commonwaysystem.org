@@ -25,6 +25,8 @@ export const AREA_WORDS: Record<Area['kind'], [string, string]> = {
   square: ['square', 'squares'],
   cell: ['area with no through cars', 'areas with no through cars'],
   dense: ['area with more homes and jobs', 'areas with more homes and jobs'],
+  cap: ['freeway cap with a park', 'freeway caps with parks'],
+  freed: ['freed land for homes or a park', 'areas of freed land for homes or a park'],
 }
 /** A line in the street, as "What changed" and the legend say it. */
 export const IN_STREET_WORDS: Record<NonNullable<Way['inStreet']>, string> = {
@@ -72,7 +74,8 @@ export function diffNetworks(current: NetworkConfig, previous: NetworkConfig, un
     if (old.kind !== w.kind)
       bits.push(`now %${w.kind}`)
     const turned = shape({ ...old, points: [...old.points].reverse() }) === shape(w)
-    if (shape(old) !== shape(w) && !turned)
+    // A dead end carried on to another street: "no longer a dead end" says it.
+    if (shape(old) !== shape(w) && !turned && !(old.deadEnd && !w.deadEnd))
       bits.push('new line on the map')
     if (!!old.oneWay !== !!w.oneWay)
       bits.push(w.oneWay ? 'now one-way for cars' : 'now two-way')

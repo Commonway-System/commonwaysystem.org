@@ -105,9 +105,11 @@ export interface Area {
   /**
    * 'cell' is an outlined and lightly tinted area with no through cars, such as
    * a superblock. 'dense' has more homes and jobs: its footprints are drawn as
-   * rows, close together.
+   * rows, close together. 'cap' is a park on a deck over a freeway, drawn on
+   * top of it: a path that goes `over` the freeway inside one gets no bridge.
+   * 'freed' is land a removed road leaves over.
    */
-  kind: 'park' | 'water' | 'square' | 'cell' | 'dense'
+  kind: 'park' | 'water' | 'square' | 'cell' | 'dense' | 'cap' | 'freed'
   points: Point[]
   curve?: boolean
   label?: string

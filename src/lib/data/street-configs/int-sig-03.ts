@@ -32,7 +32,7 @@ const urban = { place: 'urban', lanes: 'two' }
 
 const lane = (id: string, direction: 'inbound' | 'outbound', width: number, type: 'travel-lane' | 'turn-lane' = 'travel-lane'): Segment => ({ id, type, width, direction })
 /** Turn pockets are zero wide on the street; the junction's `near` opens them. */
-function pockets(segs: Segment[], right = false): Segment[] {
+export function pockets(segs: Segment[], right = false): Segment[] {
   const out = segs.flatMap(s => s.id === 'md' ? [{ ...lane('left-l', 'inbound', 0, 'turn-lane'), label: 'Left-turn pocket' }, s, { ...lane('left-r', 'outbound', 0, 'turn-lane'), label: 'Left-turn pocket' }] : [s])
   if (!right)
     return out
@@ -60,7 +60,7 @@ const dutchCol = colData.configs.find(c => c.id === 'dutch')!.config as StreetCo
 /** Widths at the arterial's left-turn pocket: the median gives up all but `refuge` beside it. */
 const LEFT = { until: 210, taper: 40 }
 const RIGHT = { until: 140, taper: 30 }
-function arterialLeg(side: 'E' | 'W', opts: { refuge?: number, right?: boolean, rightOnly?: boolean, extra?: Record<string, number> } = {}): Leg {
+export function arterialLeg(side: 'E' | 'W', opts: { refuge?: number, right?: boolean, rightOnly?: boolean, extra?: Record<string, number> } = {}): Leg {
   // Looking out, the E leg's inbound strips are the -l ids; the W leg's are the -r ids.
   const s = side === 'E' ? 'l' : 'r'
   const near = [

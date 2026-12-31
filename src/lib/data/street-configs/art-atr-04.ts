@@ -128,7 +128,8 @@ type Lanes = 'one' | 'two'
 const WHERE: Where[] = ['center', 'shared', 'side']
 const LANES: Lanes[] = ['one', 'two']
 
-function commonwayStreet(where: Where, lanes: Lanes): StreetConfig {
+/** Also used by Freeway removal (RFT-NET-05). */
+export function commonwayStreet(where: Where, lanes: Lanes): StreetConfig {
   const general = (s: Side): Segment[] => lanes === 'one'
     ? [lane(`ln-${s}`, s, 10)]
     : mirror(s, [lane(`lx-${s}`, s, 10), lane(`ln-${s}`, s, 10)])

@@ -493,20 +493,30 @@ function itemTypes(s?: Segment) {
  * number, so the drawing and the list stay short.
  */
 export function diffStreets(current: StreetConfig, previous: StreetConfig, units: Units): Change[] {
+  const [was, now] = [totalWidth(previous), totalWidth(current)]
   // A zero-wide strip only appears inside a shape override (a curb
   // extension's planting); the override's own change line covers it.
-  current = { ...current, segments: current.segments.filter(sg => sg.width > 0) }
-  previous = { ...previous, segments: previous.segments.filter(sg => sg.width > 0) }
+  // Strips on a cap or a deck over the street count like any others.
+  const strips = (c: StreetConfig) => [...c.segments, ...(c.structure?.upper?.segments ?? [])].filter(sg => sg.width > 0)
+  current = { ...current, segments: strips(current) }
+  previous = { ...previous, segments: strips(previous) }
   const raw: { kind: Change['kind'], text: string, segment?: string, mark?: string }[] = []
   const prevById = new Map(previous.segments.map(s => [s.id, s]))
   const curIds = new Set(current.segments.map(s => s.id))
   const len = (ft: number) => formatLength(ft, units)
   const moved = movedIds(current.segments, previous.segments)
+  // Strips of one bigger thing that comes or goes whole share a line (Segment.partOf).
+  const whole = (seg: Segment, here: Segment[], there: Set<string>) => {
+    const all = here.filter(s => s.partOf === seg.partOf)
+    return seg.partOf && !all.some(s => there.has(s.id)) ? `${seg.partOf}, ${len(all.reduce((t, s) => t + s.width, 0))}` : undefined
+  }
+  const prevIds = new Set(prevById.keys())
 
   for (const seg of current.segments) {
     const old = prevById.get(seg.id)
     if (!old) {
-      raw.push({ kind: 'added', text: `Added: ${segmentLabel(seg).toLowerCase()}, ${len(seg.width)}`, segment: seg.id })
+      const group = whole(seg, current.segments, prevIds)
+      raw.push(group ? { kind: 'added', text: `Added: ${group}`, segment: seg.id } : { kind: 'added', text: `Added: ${segmentLabel(seg).toLowerCase()}, ${len(seg.width)}`, segment: seg.id })
       continue
     }
     const parts: string[] = []
@@ -544,7 +554,7 @@ export function diffStreets(current: StreetConfig, previous: StreetConfig, units
   }
   for (const old of previous.segments) {
     if (!curIds.has(old.id))
-      raw.push({ kind: 'removed', text: `Removed: ${segmentLabel(old).toLowerCase()}, ${len(old.width)}` })
+      raw.push({ kind: 'removed', text: `Removed: ${whole(old, previous.segments, curIds) ?? `${segmentLabel(old).toLowerCase()}, ${len(old.width)}`}` })
   }
 
   const compareMarks = <T extends { id: string }>(cur: T[], prev: T[], label: (x: T) => string, same: (a: T, b: T) => boolean) => {
@@ -563,10 +573,14 @@ export function diffStreets(current: StreetConfig, previous: StreetConfig, units
     }
   }
   // The whole street getting wider or narrower (adding parking, say).
-  const was = totalWidth(previous)
-  const now = totalWidth(current)
   if (Math.abs(was - now) > 0.05)
     raw.push({ kind: 'changed', text: `${current.bridge && previous.bridge ? 'Width between railings' : 'Right of way'}: ${len(was)} to ${len(now)}` })
+
+  // The same freeway at another height.
+  const AT_STREET = 'at street level'
+  const level = current.structure?.level ?? AT_STREET
+  if (level !== (previous.structure?.level ?? AT_STREET) && current.segments.some(s => s.partOf && prevIds.has(s.id)))
+    raw.unshift({ kind: 'changed', text: `Freeway: now ${level}` })
 
   compareMarks(current.features ?? [], previous.features ?? [], featureLabel, (a, b) => JSON.stringify(a) === JSON.stringify(b))
   compareMarks(current.overrides ?? [], previous.overrides ?? [], o => o.label ?? OVERRIDE_LABELS[o.type], (a, b) => JSON.stringify(a) === JSON.stringify(b))

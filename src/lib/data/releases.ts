@@ -36,6 +36,13 @@ export const releases: Release[] = [
     date: "2026.12.31",
     changes: [
       { type: "new", area: "content",
+        summary: "The last six Retrofit Strategies have before and after drawings, so all 22 are now drawn.",
+        details: "Signal-to-roundabout switches between two Collectors with a one-lane roundabout and two busy Arterials with a turbo-roundabout. Median U-Turn, Restricted Crossing U-Turn and Displaced Left-Turn each show their design and the roundabout that should be considered first. Freeway cap shows a park built over a sunken freeway. Freeway removal switches between three kinds of freeway and three streets that can replace it, with the land each one frees. The places are typical ones, not real." },
+      { type: "new", area: "site",
+        summary: "The Pattern viewer can now draw a freeway in a trench, under a cap or on columns, and show caps and freed land on its maps." },
+      { type: "note", area: "site",
+        summary: "Accessibility: the six new retrofit drawings were checked with axe in light and dark, on desktop and phone widths, in their main versions. A screen reader was not used." },
+      { type: "new", area: "content",
         summary: "All ten Facilities patterns are now drawn, from the bus shelter to the transit hub.",
         details: "Each shows the Commonway System's version beside a typical or badly placed one, labeled as an example. Transit Shelter also has NACTO's version. Switches show the main choices: a bus or train platform, a bike station, cage or lockers, a parklet or plaza, and a parking lot behind or beside the building. Each description says which sizes are typical rather than sourced." },
       { type: "new", area: "site",

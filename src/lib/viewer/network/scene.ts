@@ -4,7 +4,7 @@
 
 import type { Ids } from '../art/core'
 import { fillOf, patternDefs } from '../art/core'
-import { add, type P, right, roundCorners, sub, unit } from '../junction/geom'
+import { add, inside, type P, right, roundCorners, sub, unit } from '../junction/geom'
 import { cut, pointAt } from './compile'
 import type { Bridge, LegendItem, NetworkLayout, Road, TripKey } from './layout'
 import { CASE, PIN, SIGNAL_AT, SWATCH } from './layout'
@@ -87,8 +87,10 @@ const FIRE = `<circle class="n-fire" r="7.5"/><path class="n-fire-i" d="${FLAME}
 
 const AREA_COATS: Partial<Record<Area['kind'], ['ink' | 'print', 'stipple' | 'hatch' | 'ht-t1' | 'ht-t2' | 'ht-d1'][]>> = {
   park: [['ink', 'stipple'], ['print', 'ht-t2']],
+  cap: [['ink', 'stipple'], ['print', 'ht-t2']],
   water: [['print', 'ht-d1']],
   cell: [['print', 'ht-t1']],
+  freed: [['ink', 'hatch'], ['print', 'ht-t1']],
 }
 const coat = (ids: Ids, kind: Area['kind'], d: string) => (AREA_COATS[kind] ?? []).map(([style, p]) => `<path class="only-${style}" style="fill:${fillOf(ids, p)}" d="${d}"/>`).join('')
 /** Ripples or paving inside an area, on a grid of pixels so neighbors match. */
@@ -117,10 +119,14 @@ export function drawNetwork(ids: Ids, L: NetworkLayout): string {
   let out = `<rect class="n-land" x="${n1(L.map.x)}" y="${n1(L.map.y)}" width="${n1(L.map.w)}" height="${n1(L.map.h)}"/>`
 
   // ---- Ground: areas, buildings, trees.
+  const caps = L.areas.filter(a => a.area.kind === 'cap')
+  const onCap = (p: P) => caps.some(c => inside(c.pts, p))
   for (const { area, pts, lit } of L.areas) {
+    if (area.kind === 'cap')
+      continue
     const a = line([...pts, pts[0]]) + 'z'
-    // A dense area shows its number only: a glow around each would crowd the stations.
-    if (lit && area.kind !== 'dense')
+    // A dense area or a strip of freed land shows its number only: a glow would crowd what's beside it.
+    if (lit && area.kind !== 'dense' && area.kind !== 'freed')
       out += stroke('lit', a, 6)
     out += shape(area.kind, a) + coat(ids, area.kind, a)
     if (area.kind === 'water' || area.kind === 'square') {
@@ -130,7 +136,7 @@ export function drawNetwork(ids: Ids, L: NetworkLayout): string {
       const [x1, y1] = [Math.min(L.map.x + L.map.w, Math.max(...xs)), Math.min(L.map.y + L.map.h, Math.max(...ys))]
       out += `<clipPath id="${clip}"><path d="${a}"/></clipPath><g clip-path="url(#${clip})">${areaMarks(area.kind, x, y, x1 - x, y1 - y)}</g>`
     }
-    if (area.kind === 'cell')
+    if (area.kind === 'cell' || area.kind === 'freed')
       out += stroke('cell-edge', a, 1.8, [7, 4])
     else if (area.kind === 'dense')
       out += stroke('dense-edge', a, 1.2, [2, 3])
@@ -139,7 +145,7 @@ export function drawNetwork(ids: Ids, L: NetworkLayout): string {
   }
   if (L.dense.length)
     out += `<g class="art">${shape('bldg-dense', L.dense.map(q => trace(q, true)).join(''))}</g>`
-  out += `<g class="art">${shape('bldg', L.buildings.map(q => trace(q, true)).join(''))}${shape('tree', discs(L.trees))}</g>`
+  out += `<g class="art">${shape('bldg', L.buildings.map(q => trace(q, true)).join(''))}${shape('tree', discs(L.trees.filter(t => !onCap(t.at))))}</g>`
 
   // ---- Changed streets glow from underneath.
   for (const r of roads) {
@@ -195,6 +201,15 @@ export function drawNetwork(ids: Ids, L: NetworkLayout): string {
   for (const kind of ['rail', 'freeway'] as const) {
     for (const r of joined(kind)) out += street(kind, lineOf(r), r.width, k)
   }
+  // ---- Caps, over the freeway; the paths that cross them go down again on top.
+  for (const { area, pts, lit } of caps) {
+    const a = line([...pts, pts[0]]) + 'z'
+    const clip = ids.next('nc')
+    out += (lit ? stroke('lit', a, 8) : '') + shape('cap', a) + coat(ids, 'cap', a) + stroke('case', a, 1.6)
+      + `<clipPath id="${clip}"><path d="${a}"/></clipPath><g clip-path="url(#${clip})">${stroke('path-case', d(paths), 3 * k + 4)}${stroke('path', d(paths), 3 * k, [5.5 * k, 3 * k])}</g>`
+      + `<g class="art">${shape('tree', discs(L.trees.filter(t => inside(pts, t.at))))}</g>`
+  }
+  const bridges = caps.length ? L.bridges.filter(b => b.upper.way.kind !== 'path' || !onCap(b.at)) : L.bridges
   const chevrons = L.arrows.map(({ at, dir }) => {
     const n = right(dir)
     const a = 2.7 * k
@@ -211,7 +226,7 @@ export function drawNetwork(ids: Ids, L: NetworkLayout): string {
   }
   const deck = (b: Bridge) => street(b.upper.way.kind, '', b.upper.width, k, more => trace(piece(b, more)))
   const sealed = (r: Road) => r.way.kind === 'freeway' || r.way.kind === 'rail'
-  for (const b of L.bridges) {
+  for (const b of bridges) {
     if (!b.lowerRouted && !(sealed(b.upper) && !sealed(b.lower)))
       out += deck(b)
   }
@@ -221,9 +236,9 @@ export function drawNetwork(ids: Ids, L: NetworkLayout): string {
   out += trips.map(t => stroke('trip-case', t.d, 7.2 * k)).join('') + trips.map(t => tripLine(t.key, t.d, k)).join('')
   // A freeway or rail line over a routed tunnel goes down again whole, and
   // then so does every bridge over it.
-  const again = new Set(L.bridges.filter(b => b.lowerRouted && sealed(b.upper)).map(b => b.upper))
+  const again = new Set(bridges.filter(b => b.lowerRouted && sealed(b.upper)).map(b => b.upper))
   for (const r of again) out += street(r.way.kind, lineOf(r), r.width, k)
-  for (const b of L.bridges) {
+  for (const b of bridges) {
     if (sealed(b.upper) || !(b.lowerRouted || again.has(b.lower)))
       continue
     out += deck(b)
@@ -241,7 +256,7 @@ export function drawNetwork(ids: Ids, L: NetworkLayout): string {
     if (over.length)
       out += within(0, over.map(t => stroke('trip-case', t.d, 7.2 * k)).join('')) + within(0.8, over.map(t => tripLine(t.key, t.d, k)).join(''))
   }
-  for (const b of L.bridges) out += passing(b, k)
+  for (const b of bridges) out += passing(b, k)
 
   // ---- Marks over everything: filters, then the places.
   for (const f of L.filters) {
@@ -324,5 +339,6 @@ function swatch(ids: Ids, { key }: LegendItem, L: NetworkLayout): string {
   const kind = key as Area['kind']
   if (kind === 'dense')
     return shape('dense', box) + shape('bldg-dense', 'M3 5h6v8h-6zM10 5h6v8h-6zM17 5h6v8h-6z') + stroke('dense-edge', box, 1.2, [2, 3])
-  return shape(kind, box) + coat(ids, kind, box) + (kind === 'water' ? stroke('ripple', 'M4 9q3-3 6 0t6 0t6 0', 1) : kind === 'square' ? stroke('course', 'M5.5 2.5v13M10.5 2.5v13M15.5 2.5v13M20.5 2.5v13M.5 6.5h25M.5 11h25', 0.8) : '') + stroke(kind === 'cell' ? 'cell-edge' : kind === 'square' ? 'case' : 'shore', box, kind === 'cell' ? 1.8 : 1, kind === 'cell' ? [5, 3] : undefined)
+  const dashed = kind === 'cell' || kind === 'freed'
+  return shape(kind, box) + coat(ids, kind, box) + (kind === 'water' ? stroke('ripple', 'M4 9q3-3 6 0t6 0t6 0', 1) : kind === 'square' ? stroke('course', 'M5.5 2.5v13M10.5 2.5v13M15.5 2.5v13M20.5 2.5v13M.5 6.5h25M.5 11h25', 0.8) : '') + stroke(dashed ? 'cell-edge' : kind === 'square' ? 'case' : 'shore', box, dashed ? 1.8 : 1, dashed ? [5, 3] : undefined)
 }

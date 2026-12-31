@@ -7,12 +7,13 @@ llms: "Replaces an existing signalized intersection with a roundabout, removing 
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/rft-int-01'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Replaces an existing signalized intersection with a roundabout, removing signal equipment and phasing entirely in favor of continuous yield-controlled circulation.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" retrofit />
 
 ## Overview
 

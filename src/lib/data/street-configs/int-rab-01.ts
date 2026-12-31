@@ -108,7 +108,8 @@ function slice(segs: Segment[], s: Spec): StreetConfig {
   }
 }
 
-const specs: Record<'baseline' | 'nacto' | 'complete-streets' | 'commonway' | 'dutch', Spec> = {
+/** The sizes by version. Also used by rft-int-02.ts and rft-int-03.ts. */
+export const specs: Record<'baseline' | 'nacto' | 'complete-streets' | 'commonway' | 'dutch', Spec> = {
   'baseline': { lane: 14, diameter: 120, circulating: 16, apron: 12, splitter: 6, splitterLength: 100, enter: 65, exit: 100, marking: 'lines', width: 10, setback: 20 },
   'nacto': { lane: 13, diameter: 100, circulating: 16, apron: 8, splitter: 6, splitterLength: 60, enter: 50, exit: 75, marking: 'lines', width: 10, setback: 20, path: 10 },
   'complete-streets': { lane: 14, diameter: 120, circulating: 16, apron: 12, splitter: 6, splitterLength: 60, enter: 65, exit: 100, marking: 'bars', width: 10, raised: true, setback: 20, path: 10 },

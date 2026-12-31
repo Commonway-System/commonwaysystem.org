@@ -18,6 +18,8 @@ export interface SceneColumn {
   s: Segment
   x0: number
   x1: number
+  /** How far below the street this strip lies, px: a sunken freeway's (negative: on a deck above). */
+  drop?: number
 }
 
 /** Vertical layout shared by every scene piece. */
@@ -60,7 +62,7 @@ export function surfacePaint(s: Segment): string {
 /** Surface y of a column, px. */
 export const surfaceY = (c: SceneColumn, b: SceneBox): number => {
   const level = levelOf(c.s)
-  return level === 'sidewalk' ? b.road - b.curbH : level === 'intermediate' ? b.road - b.curbH * INTERMEDIATE : b.road
+  return (level === 'sidewalk' ? b.road - b.curbH : level === 'intermediate' ? b.road - b.curbH * INTERMEDIATE : b.road) + (c.drop ?? 0)
 }
 
 /** An intermediate strip's height as a share of the curb (a little under half, so the step up to the sidewalk reads). */
@@ -141,9 +143,10 @@ function brickEnds(ids: Ids, S: number): { defs: string, brick: string } {
  * and the ground profile line on top. One markup for all three drawing
  * styles: Muted shows quiet strata; Drafting ink turns every layer to ink
  * (poché) with a thin paper line under each slab and hatched pits; Two-ink
- * print fills the cut in solid green that ends in halftone rows.
+ * print fills the cut in solid green that ends in halftone rows. `carved`
+ * goes over the soil and under the strips (a sunken freeway's open air).
  */
-export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox): string {
+export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox, carved = ''): string {
   const t = brickEnds(ids, b.S)
   const top = b.road - b.curbH
   const esW = edgeStripW(b)
@@ -156,7 +159,7 @@ export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox): string {
   const insetL = (i: number) => (edges[i - 1]?.within === 'right' && surfaceY(cols[i], b) < surfaceY(cols[i - 1], b) ? esW : 0)
   const insetR = (i: number) => (edges[i]?.within === 'left' && surfaceY(cols[i], b) < surfaceY(cols[i + 1], b) ? esW : 0)
   let s = t.defs
-  s += b.bridge ? bridgeStructure(ids, b, seedOf('bridge')) : rect(0, top, b.w, b.cutBottom - top, 'soil')
+  s += b.bridge ? bridgeStructure(ids, b, seedOf('bridge')) : rect(0, top, b.w, b.cutBottom - top, 'soil') + carved
 
   const slabT = Math.max(0.4 * b.S, 3)
   const walkBase = Math.max(0.5 * b.S, 3)
@@ -270,7 +273,7 @@ export function groundCut(ids: Ids, cols: SceneColumn[], b: SceneBox): string {
     const c = cols[i + 1]
     const ya = surfaceY(a, b)
     const yc = surfaceY(c, b)
-    if (ya === yc || nextToApron(i))
+    if (ya === yc || nextToApron(i) || a.drop !== c.drop)
       continue
     const e = edges[i]
     if (e) {

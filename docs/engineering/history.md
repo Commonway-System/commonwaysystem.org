@@ -2,6 +2,15 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## The last six retrofit drawings, 2026.12.31
+
+- Signal-to-roundabout, Median U-Turn, Restricted Crossing U-Turn, Displaced Left-Turn, Freeway cap and Freeway removal drawn, which finishes the Retrofit Strategies. Kevin's answers and the plan: `docs/review/patterns/viewer-inputs/retrofits-last-six/BRIEF.md`.
+- **How it ran:** four multiple-choice questions, one brief, three agents at once: Sonnet for the signal page (it only joined finished drawings), Opus for the three wide-road pages and for the freeway artwork.
+- **What review caught that the builders didn't:** citations on descriptions made only of typical figures and the system's own rules, and a path shared with people walking drawn as bikes only in the rural roundabout's cross-section.
+- **Older drawings unchanged:** the freeway builder compared 87 other viewer pages' markup before and after the shared renderer edits.
+- **Known leftovers:** on a phone the Median U-Turn and Restricted Crossing U-Turn roundabouts are crowded, with several numbers and no names; the Median U-Turn slices show grass where the crosswalk crosses the 60 ft median, as the pattern page's do.
+- **Not checked:** a screen reader, a full keyboard walk, forced colors.
+
 ## Facilities drawings, 2026.12.30
 
 - All ten Facilities patterns drawn with two new view kinds, `site-plan` ("Top down") and `cutaway` ("Side view"). Kevin's answers and what each page shows: `docs/review/patterns/viewer-inputs/facilities/BRIEF.md`.

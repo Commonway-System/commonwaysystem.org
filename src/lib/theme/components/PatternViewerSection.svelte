@@ -126,49 +126,102 @@
       x += wd * scale
       return { s, src, wd, x0, x1: x, cx: (x0 + x) / 2 }
     })
-    const ann = layoutAnnotations({
-      cols,
-      left,
-      right,
+    // A freeway below or above the street: which strips lie lower, and the
+    // second row of strips over the street.
+    const st = config.structure
+    const [sunkFrom, sunkTo] = st?.trench ? st.trench.between.map(id => cols.findIndex(c => c.s.id === id)) : [0, 0]
+    x = st?.upper ? cols.find(c => c.s.id === st.upper!.over[0])?.x0 ?? left : left
+    const over = (st?.upper?.segments ?? []).map((s) => {
+      const x0 = x
+      x += s.width * scale
+      return { s, src: s, wd: s.width, x0, x1: x, cx: (x0 + x) / 2 }
+    })
+    const shared = {
       w: width,
       h: availH ?? width * 0.6,
       labels: annotations.labels,
       dimensions: annotations.dimensions,
       units,
+      measure,
+    }
+    const overAnn = over.length ? layoutAnnotations({ ...shared, cols: over, left: over[0].x0, right: x, title: st?.upper?.title, isRaised: () => true }) : undefined
+    const ann = layoutAnnotations({
+      ...shared,
+      cols,
+      left,
+      right,
       cutLabel: section && (config.sections?.length ?? 0) > 1 ? section.label : undefined,
       undrawn: config.undrawn ? config.undrawn[0] + config.undrawn[1] : undefined,
       bridge: config.bridge,
       // With no curbs there is no curb-to-curb row to give.
       isRaised: config.curbless ? () => true : isRaisedSegment,
-      measure,
     })
+    // Nobody's ground (under an elevated freeway) has no zones to show.
+    if (st && ann.bandY !== undefined && ann.band.every(z => z.zone === 'sep')) {
+      ann.height = ann.bandY
+      ann.bandY = undefined
+    }
+    const rowsH = (overAnn?.height ?? 0) + ann.height
     const top = changes.some(c => c.segments.length) ? 26 : 4
     // A bridge needs room for its girders, open air and the water.
-    const cutH = config.bridge ? Math.min(Math.max(11 * scale, 64), 150, availH ? availH * 0.2 : 150) : Math.max(12, Math.min(3.2 * scale, 40))
+    const footing = config.bridge ? Math.min(Math.max(11 * scale, 64), 150, availH ? availH * 0.2 : 150) : Math.max(12, Math.min(3.2 * scale, 40))
     const curbH = config.curbless ? 0 : Math.max(3, Math.min(8, 0.5 * scale))
     // The slice shows about a third of the street's width in length (18 ft
     // of a 56 ft street), at the same scale.
     const sliceNatural = annotations.slice ? Math.max((right - left) * 0.32, spare ? width * 0.2 : 0) : 0
     let road: number
     let sliceH: number
+    // Ft to show above the street (a truck on a deck, or a tree) and below it.
+    const rise = Math.max(TALLEST, st?.upper?.height ? st.upper.height + 14.5 : 0)
+    const depth = st?.trench?.depth ?? 0
     if (availH === null) {
       sliceH = sliceNatural
-      road = top + TALLEST * scale + 24 + curbH
+      road = top + rise * scale + 24 + curbH
     }
     else {
       sliceH = Math.min(sliceNatural, availH * 0.3)
-      road = availH - ann.height - cutH - (sliceH ? SLICE_GAP + sliceH + SLICE_CAPTION : 0)
+      road = availH - rowsH - footing - (sliceH ? SLICE_GAP + sliceH + SLICE_CAPTION : 0)
+      // Two rows of names leave a short window little height: keep some for the drawing.
+      if (st)
+        road = Math.max(road, top + 70)
+      if (depth)
+        road -= depth * Math.min(scale, Math.max(road - top - 4, 10) / (rise + depth))
     }
     // One glyph scale for every standing object, true to the street's scale
     // unless the tallest wouldn't fit under the badge row.
-    const gs = Math.min(scale, Math.max(road - curbH - top - 4, 10) / TALLEST)
+    const gs = Math.min(scale, Math.max(road - curbH - top - 4, 10) / rise)
+    const cutH = footing + depth * gs
     const b: SceneBox = { w: width, left, right, road, curbH, cutBottom: road + cutH, S: scale, gs, bridge: config.bridge }
-    const placed = cols.map(c => ({ ...c, y: surfaceY(c, b) }))
+    const place = <T extends SceneColumn>(c: T, drop?: number) => ({ ...c, drop, y: surfaceY({ ...c, drop }, b) })
+    const placed = cols.map((c, i) => place(c, i > sunkFrom && i < sunkTo ? depth * gs : undefined))
+    const upper = over.map(c => place(c, st?.upper?.height ? -st.upper.height * gs : undefined))
     const ay = b.cutBottom
-    const sliceY = ay + ann.height + SLICE_GAP
-    const H = sliceH ? sliceY + sliceH + SLICE_CAPTION : ay + ann.height
+    const sliceY = ay + rowsH + SLICE_GAP
+    const H = sliceH ? sliceY + sliceH + SLICE_CAPTION : ay + rowsH
+    // The rows of names and widths: a second level's first, then the street's.
+    const rows = [
+      ...(overAnn ? [{ key: 'o', A: overAnn, ay, left: over[0].x0, right: x }] : []),
+      { key: '', A: ann, ay: ay + (overAnn?.height ?? 0), left, right },
+    ]
 
-    const badged = placed.filter(c => badgeFor.has(c.s.id))
+    // What changed, strip by strip; strips that arrive as one thing are marked as one.
+    const lit: { s: Segment, x0: number, x1: number, cx: number, y: number }[] = []
+    for (const c of [...placed, ...upper]) {
+      const n = badgeFor.get(c.s.id)
+      const last = lit.at(-1)
+      if (n === undefined)
+        continue
+      if (last && c.s.partOf && last.s.partOf === c.s.partOf && badgeFor.get(last.s.id) === n && Math.abs(last.x1 - c.x0) < 0.5)
+        Object.assign(last, { x1: c.x1, cx: (last.x0 + c.x1) / 2, y: Math.max(last.y, c.y) })
+      else
+        lit.push({ s: c.s, x0: c.x0, x1: c.x1, cx: c.cx, y: c.drop ? c.y : road })
+    }
+    const badged = upper.length ? [...lit].sort((a, b) => a.cx - b.cx) : lit
+    // A measured height, from one level to another.
+    const own = annotations.dimensions && st?.height
+    const at = own && cols.find(c => c.s.id === own.at[0])
+    const heightText = own ? [formatLength(Math.abs(own.from - own.to), units), own.label].filter(Boolean).join(' ') : ''
+    const height = own && at ? { x: at.x0 + own.at[1] * scale, y0: road - own.from * gs, y1: road - own.to * gs, text: heightText, w: measure(heightText, { size: ann.font + 1, weight: 700 }) + 8 } : undefined
     // Too many for one row on a narrow screen: two staggered rows.
     const badgeGap = Math.min(21, (right - left - 20) / Math.max(1, badged.length - 1))
     const badgeX = spread(badged.map(c => c.cx), badgeGap, left + 10, right - 10)
@@ -190,7 +243,7 @@
       return { id: sp.id, xa, xb, y, text, px, pw }
     })
 
-    return { spans, cols: placed, total, left, right, scale, road, gs, b, front, top, badges, ann, ay, sliceY, sliceH, H }
+    return { spans, height, cols: placed, upper, lit, rows, total, left, right, scale, road, gs, b, front, top, badges, ann, ay, sliceY, sliceH, H }
   }
 
   // Normal view: the drawing sets its own height. Full view: it fits the box.
@@ -213,6 +266,7 @@
     return `calc(${(k * 100).toFixed(3)}cqw + ${(wide - k * 720).toFixed(1)}px)`
   })
   const A = $derived(L?.ann)
+  const structure = $derived(config?.structure)
 
   /** A dimension tick: an architectural slash plus a short extension line. */
   const tick = (x: number, y: number) => `M ${x - 3.5} ${y + 3.5} L ${x + 3.5} ${y - 3.5} M ${x} ${y - 5} V ${y + 5}`
@@ -288,7 +342,10 @@
     const sceneCols: SceneColumn[] = cols
     const roadMid = (L.left + L.right) / 2
     let scene = sky(ids, b.bridge ? { ...b, road: bridgeLevels(b).water } : b, seedOf('sky', L.total))
-    scene += groundCut(ids, sceneCols, b)
+    const view = { b, cols: sceneCols, upper: L.upper }
+    scene += groundCut(ids, sceneCols, b, structure?.ground(ids, view))
+    if (structure)
+      scene += structure.deck(ids, view)
     if (!b.bridge) {
       scene += frontage(ids, L.front.left, 'left', b, cols[0]?.s, seedOf('front-l', L.total))
       scene += frontage(ids, L.front.right, 'right', b, cols.at(-1)?.s, seedOf('front-r', L.total))
@@ -331,7 +388,10 @@
       }
       return true
     }
-    cols.forEach((c, i) => {
+    // People crossing a cap, beyond the cut and so behind everyone on it.
+    for (const f of structure?.figures?.(view) ?? [])
+      put(f.x, b.road, f.art, f.plain)
+    ;[...cols, ...L.upper].forEach((c, i) => {
       const t = c.s.type
       const sc: SliceColumn = { s: c.src, x0: c.x0, x1: c.x1, items: isSqueezed(c.src, c.wd) ? [] : itemXs({ ...c, s: c.src }, L.scale) }
       sliceCols.push(sc)
@@ -435,9 +495,14 @@
         }
       }
     })
-    const sliceArt = L.sliceH && config
-      ? slice(ids, sliceCols, { w: b.w, left: L.left, right: L.right, y: L.sliceY, h: L.sliceH, S: L.scale, at: section?.at ?? 0, curbless: config.curbless, bridge: config.bridge }, L.front, config.features ?? [], seedOf('slice', L.total), config.segments)
+    // From above, a second level hides the street strips under it.
+    const [o0, o1] = structure?.upper ? structure.upper.over.map(id => cols.findIndex(c => c.s.id === id)) : [0, 0]
+    const seen = structure?.upper ? [...sliceCols.slice(0, o0), ...sliceCols.slice(cols.length), ...sliceCols.slice(o1 + 1, cols.length)] : sliceCols
+    let sliceArt = L.sliceH && config
+      ? slice(ids, seen, { w: b.w, left: L.left, right: L.right, y: L.sliceY, h: L.sliceH, S: L.scale, at: section?.at ?? 0, curbless: config.curbless, bridge: config.bridge }, L.front, config.features ?? [], seedOf('slice', L.total), structure ? seen.map(c => c.s) : config.segments)
       : ''
+    if (L.sliceH)
+      sliceArt += structure?.fromAbove?.(ids, view, { y: L.sliceY, h: L.sliceH, at: section?.at ?? 0 }) ?? ''
     return { scene, objects, plain, slice: sliceArt, hatch }
   })
 </script>
@@ -454,10 +519,8 @@
       {/each}
 
       <!-- Change highlights, over the ground and behind the people -->
-      {#each L.cols as c (c.s.id)}
-        {#if badgeFor.has(c.s.id)}
-          <rect class="hl" x={c.x0 + 1} y={L.top - 2} width={Math.max(c.x1 - c.x0 - 2, 2)} height={Math.max(0, L.road + 3 - L.top + 2)} rx="3" />
-        {/if}
+      {#each L.lit as c (c.s.id)}
+        <rect class="hl" x={c.x0 + 1} y={L.top - 2} width={Math.max(c.x1 - c.x0 - 2, 2)} height={Math.max(0, c.y + 3 - L.top + 2)} rx="3" />
       {/each}
 
       <!-- People, vehicles and street items, at the street's own scale -->
@@ -470,100 +533,114 @@
         <text class="t t--label" x="10" y={wy + A.font * 0.4} font-size={A.font} letter-spacing="{A.tracking}em">WATER</text>
       {/if}
 
-      <!-- Guides: strip edges carried from the cut down through the rows -->
-      {#if A.stripY !== undefined}
-        {@const end = L.ay + (A.bandY ?? A.height - 6)}
-        {#each A.edges.slice(1, -1) as ex (ex)}
-          <path class="guide" d="M {ex} {L.b.cutBottom - 4} V {end}" />
+      {#each L.rows as { key, A, ay, left, right } (key)}
+        <!-- Guides: strip edges carried from the cut down through the rows -->
+        {#if A.stripY !== undefined}
+          {@const end = ay + (A.bandY ?? A.height - 6)}
+          {#each A.edges.slice(1, -1) as ex (ex)}
+            <path class="guide" d="M {ex} {ay - 4} V {end}" />
+          {/each}
+        {/if}
+        <!-- Property lines run down to the right-of-way row -->
+        {#each [left, right] as px (px)}
+          <path class="propline" d="M {px} {ay} V {ay + (A.rowY ?? A.stripY ?? 0)}" />
         {/each}
-      {/if}
-      <!-- Property lines run down to the right-of-way row -->
-      {#each [L.left, L.right] as px (px)}
-        <path class="propline" d="M {px} {L.b.cutBottom} V {L.ay + (A.rowY ?? A.stripY ?? 0)}" />
-      {/each}
 
-      <!-- Strip row: names above the line, widths below -->
-      {#if A.stripY !== undefined}
-        {@const y1 = L.ay + A.stripY}
-        <path class="dim" d="M {L.left} {y1} H {L.right}" />
-        {#each A.edges as ex (ex)}
-          <path class="dim dim--tick" d={tick(ex, y1)} />
-        {/each}
-        {#each A.labels as l, i (i)}
-          {#if l.rotated}
-            <text class="t t--label" font-size={A.font} letter-spacing="{A.tracking}em" transform="translate({l.cx + A.font * 0.36} {y1 - 7}) rotate(-90)">{l.rotated}</text>
-          {:else}
-            {#each l.lines as line, k (k)}
-              <text class="t t--label" x={l.cx} y={y1 - 7 - (l.lines.length - 1 - k) * A.lineH} text-anchor="middle" font-size={A.font} letter-spacing="{A.tracking}em">{line}</text>
-            {/each}
-            {#if l.width}
-              <text class="t t--num" x={l.cx} y={L.ay + A.stripWidthY!} text-anchor="middle" font-size={A.numFont} letter-spacing="0.02em">{l.width}</text>
-            {/if}
-          {/if}
-        {/each}
-      {/if}
-
-      <!-- Curb to curb, and each side's curb-to-property-line realm -->
-      {#if A.curbY !== undefined}
-        {@const y2 = L.ay + A.curbY}
-        <path class="dim" d="M {L.left} {y2} H {L.right}" />
-        {#each A.curbSpans as sp, i (i)}
-          <path class="dim dim--tick" d={tick(sp.x0, y2)} />
-          {#if sp.text}
-            <text class="t t--num" x={(sp.x0 + sp.x1) / 2} y={y2 + A.numFont + 4} text-anchor="middle" font-size={A.numFont} letter-spacing="0.02em">{sp.text}</text>
-          {/if}
-        {/each}
-        <path class="dim dim--tick" d={tick(L.right, y2)} />
-      {/if}
-
-      <!-- Right of way, with the frontage beyond marked as varying -->
-      {#if A.rowY !== undefined && A.row}
-        {@const y3 = L.ay + A.rowY}
-        <path class="dim" d="M {L.left} {y3} H {L.right}" />
-        <path class="dim dim--tick" d={tick(L.left, y3)} />
-        <path class="dim dim--tick" d={tick(L.right, y3)} />
-        <text class="t t--num" x={(L.left + L.right) / 2} y={y3 + A.numFont + 4} text-anchor="middle" font-size={A.numFont} letter-spacing="0.04em">{A.row.text}</text>
-        {#each A.varies as v, i (i)}
-          {@const outer = v.x0 < L.left ? v.x0 : v.x1}
-          <path class="dim" d="M {v.x0} {y3} H {v.x1}" />
-          <path class="dim-arrow" d="M {outer} {y3} l {outer < L.left ? 5 : -5} -3 v 6 Z" />
-          {#if v.text}
-            <text class="t-soft" x={(v.x0 + v.x1) / 2} y={y3 + A.font + 5} text-anchor="middle" font-size={A.font - 1} font-weight="600" letter-spacing="0.06em">{v.text}</text>
-          {/if}
-        {/each}
-      {/if}
-
-      <!-- Zone band: who each strip is for (separators hatched in their neighbors' colors) -->
-      {#if A.bandY !== undefined}
-        {@const yb = L.ay + A.bandY}
-        <defs>
-          {#each A.band as r, i (i)}
-            {#if r.zone === 'sep'}
-              <pattern id="{uid}-hz{i}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                <rect class="zp zone--{r.right ?? r.left ?? 'car'}" width="7" height="7" />
-                <!-- Same zone on both sides (a median between lanes): stripe it with a neutral. -->
-                <rect class="zp zone--{r.left === r.right || !r.left || !r.right ? 'sep' : r.left}" width="3.5" height="7" />
-              </pattern>
+        <!-- Strip row: names above the line, widths below -->
+        {#if A.stripY !== undefined}
+          {@const y1 = ay + A.stripY}
+          <path class="dim" d="M {left} {y1} H {right}" />
+          {#each A.edges as ex (ex)}
+            <path class="dim dim--tick" d={tick(ex, y1)} />
+          {/each}
+          {#each A.labels as l, i (i)}
+            {#if l.rotated}
+              <text class="t t--label" font-size={A.font} letter-spacing="{A.tracking}em" transform="translate({l.cx + A.font * 0.36} {y1 - 7}) rotate(-90)">{l.rotated}</text>
+            {:else}
+              {#each l.lines as line, k (k)}
+                <text class="t t--label" x={l.cx} y={y1 - 7 - (l.lines.length - 1 - k) * A.lineH} text-anchor="middle" font-size={A.font} letter-spacing="{A.tracking}em">{line}</text>
+              {/each}
+              {#if l.width}
+                <text class="t t--num" x={l.cx} y={ay + A.stripWidthY!} text-anchor="middle" font-size={A.numFont} letter-spacing="0.02em">{l.width}</text>
+              {/if}
             {/if}
           {/each}
-        </defs>
-        {#each A.band as r, i (i)}
-          {#if r.zone === 'sep'}
-            <rect class="zone zone--hatch" x={r.x0} y={yb} width={r.x1 - r.x0} height={A.bandH} style="fill:url(#{uid}-hz{i})" />
-            <rect class="only-ink" x={r.x0} y={yb} width={r.x1 - r.x0} height={A.bandH} style="fill:{art.hatch}" />
-          {:else}
-            <rect class="zone zone--{r.zone}" x={r.x0} y={yb} width={r.x1 - r.x0} height={A.bandH} />
-            {#if r.text}
-              <text class="zt zt--{r.zone}" x={(r.x0 + r.x1) / 2} y={yb + A.bandH / 2 + A.font * 0.36} text-anchor="middle" font-size={A.font} font-weight="700" letter-spacing="0.12em">{r.text}</text>
+        {/if}
+
+        <!-- Curb to curb, and each side's curb-to-property-line realm -->
+        {#if A.curbY !== undefined}
+          {@const y2 = ay + A.curbY}
+          <path class="dim" d="M {left} {y2} H {right}" />
+          {#each A.curbSpans as sp, i (i)}
+            <path class="dim dim--tick" d={tick(sp.x0, y2)} />
+            {#if sp.text}
+              <text class="t t--num" x={(sp.x0 + sp.x1) / 2} y={y2 + A.numFont + 4} text-anchor="middle" font-size={A.numFont} letter-spacing="0.02em">{sp.text}</text>
             {/if}
-          {/if}
-        {/each}
-      {/if}
+          {/each}
+          <path class="dim dim--tick" d={tick(right, y2)} />
+        {/if}
+
+        <!-- Right of way, with the frontage beyond marked as varying -->
+        {#if A.rowY !== undefined && A.row}
+          {@const y3 = ay + A.rowY}
+          <path class="dim" d="M {left} {y3} H {right}" />
+          <path class="dim dim--tick" d={tick(left, y3)} />
+          <path class="dim dim--tick" d={tick(right, y3)} />
+          <text class="t t--num" x={(left + right) / 2} y={y3 + A.numFont + 4} text-anchor="middle" font-size={A.numFont} letter-spacing="0.04em">{A.row.text}</text>
+          {#each A.varies as v, i (i)}
+            {@const outer = v.x0 < left ? v.x0 : v.x1}
+            <path class="dim" d="M {v.x0} {y3} H {v.x1}" />
+            <path class="dim-arrow" d="M {outer} {y3} l {outer < left ? 5 : -5} -3 v 6 Z" />
+            {#if v.text}
+              <text class="t-soft" x={(v.x0 + v.x1) / 2} y={y3 + A.font + 5} text-anchor="middle" font-size={A.font - 1} font-weight="600" letter-spacing="0.06em">{v.text}</text>
+            {/if}
+          {/each}
+        {/if}
+
+        <!-- Zone band: who each strip is for (separators hatched in their neighbors' colors) -->
+        {#if A.bandY !== undefined}
+          {@const yb = ay + A.bandY}
+          <defs>
+            {#each A.band as r, i (i)}
+              {#if r.zone === 'sep'}
+                <pattern id="{uid}-hz{key}{i}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                  <rect class="zp zone--{r.right ?? r.left ?? 'car'}" width="7" height="7" />
+                  <!-- Same zone on both sides (a median between lanes): stripe it with a neutral. -->
+                  <rect class="zp zone--{r.left === r.right || !r.left || !r.right ? 'sep' : r.left}" width="3.5" height="7" />
+                </pattern>
+              {/if}
+            {/each}
+          </defs>
+          {#each A.band as r, i (i)}
+            {#if r.zone === 'sep'}
+              <rect class="zone zone--hatch" x={r.x0} y={yb} width={r.x1 - r.x0} height={A.bandH} style="fill:url(#{uid}-hz{key}{i})" />
+              <rect class="only-ink" x={r.x0} y={yb} width={r.x1 - r.x0} height={A.bandH} style="fill:{art.hatch}" />
+            {:else}
+              <rect class="zone zone--{r.zone}" x={r.x0} y={yb} width={r.x1 - r.x0} height={A.bandH} />
+              {#if r.text}
+                <text class="zt zt--{r.zone}" x={(r.x0 + r.x1) / 2} y={yb + A.bandH / 2 + A.font * 0.36} text-anchor="middle" font-size={A.font} font-weight="700" letter-spacing="0.12em">{r.text}</text>
+              {/if}
+            {/if}
+          {/each}
+        {/if}
+
+      {/each}
 
       <!-- The aligned top-down slice -->
       {#if L.sliceH}
         <g aria-hidden="true">{@html art.slice}</g>
         <text class="t-soft" x={L.left} y={L.sliceY + L.sliceH + 14} font-size={A.font} font-weight="600" letter-spacing="0.06em">TOP-DOWN SLICE · {formatLength(Math.round(L.sliceH / L.scale), units)} OF STREET</text>
+      {/if}
+
+      <!-- A measured height -->
+      {#if L.height}
+        {@const { x, y0, y1, text, w: pw } = L.height}
+        {@const d = `M ${x} ${y0} V ${y1} M ${x - 5} ${y0} H ${x + 5} M ${x - 5} ${y1} H ${x + 5}`}
+        {@const ph = A.font + 6}
+        <path {d} style="fill:none;stroke:var(--pvx-text-bg);stroke-width:5" />
+        <path class="dim" {d} style="stroke-width:2" />
+        <rect class="t-bg" x={x - pw - 3} y={(y0 + y1 - ph) / 2} width={pw} height={ph} rx="3" />
+        <text class="t t--num" x={x - pw / 2 - 3} y={(y0 + y1) / 2 + (A.font + 1) * 0.36} text-anchor="middle" font-size={A.font + 1}>{text}</text>
       {/if}
 
       <!-- Measured spans -->

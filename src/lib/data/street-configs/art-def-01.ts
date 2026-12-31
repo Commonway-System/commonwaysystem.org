@@ -153,6 +153,9 @@ function commonway(place: Place, lanes: Lanes): ConfigEntry {
   return { id: 'commonway', description: text, cite: [...(urban ? [] : [CITE.floridaRoad]), CITE.fhwaBikes, ...(lanes === 'one' ? [CITE.sanFrancisco] : []), ...(beacon ? [CITE.crossings] : [])], config, when: { place, lanes } }
 }
 
+/** The Urban street at 35 mph with one lane each way, for Freeway removal (RFT-NET-05). */
+export const urbanArterial = commonway('urban', 'one').config as StreetConfig
+
 const nactoSide = (s: Side): Segment[] => {
   const strips: Segment[] = [
     { id: `sw-${s}`, type: 'sidewalk', width: 8 },

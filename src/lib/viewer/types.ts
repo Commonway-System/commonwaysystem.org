@@ -24,6 +24,8 @@ import type { NetworkConfig } from './network/types'
 import type { ProfileConfig } from './profile/types'
 import type { CutawayConfig } from './cutaway/types'
 import type { SiteConfig } from './site/types'
+import type { Ids } from './art/core'
+import type { SceneBox, SceneColumn } from './art/scene'
 
 export type { CorridorConfig, CutawayConfig, IntersectionConfig, NetworkConfig, ProfileConfig, SiteConfig }
 
@@ -275,6 +277,13 @@ export interface Segment {
   bays?: CurbBay[]
   /** With `bays`: what lies between them. 'street' leaves the curb lane open at its own level, with the bays only painted. */
   betweenBays?: 'planting' | 'street'
+  /**
+   * The bigger thing this strip belongs to, in lower case ("freeway, two
+   * lanes each way"). When every strip with the same `partOf` arrives or goes
+   * together, "What changed" gives them one line with their total width, and
+   * the cross-section one number, instead of one for each strip.
+   */
+  partOf?: string
 }
 
 // ---------------------------------------------------------------------------
@@ -465,6 +474,53 @@ export interface MeasuredSpan {
   label?: string
 }
 
+/** What a structure's art is given: the laid-out strips, in pixels. `b.S` is px per ft across, `b.gs` px per ft up and down. */
+export interface StructureView {
+  b: SceneBox
+  cols: SceneColumn[]
+  upper: SceneColumn[]
+}
+
+/**
+ * A freeway below or above the street, cross-section only. Don't write one by
+ * hand: call sunken(), capped() or elevated() from `$lib/viewer/art/freeway`
+ * in the data file. The art comes along inside it, so pages that don't use
+ * one (the homepage) never load it.
+ *
+ * `segments` stay one row of strips from property line to property line. A
+ * trench lowers the ones between two of them. `upper` is a second row over
+ * some of them: a cap's park, or an elevated freeway's deck. It gets its own
+ * names, widths and zone band, above the street's. The top-down slice shows
+ * what is seen from above: the upper row, and the street strips beside it.
+ *
+ * Set `curbless`. Leave out cuts at a crosswalk, curb bays and `spans`, and
+ * offer no 'plan' view: the top-down view knows nothing of the levels.
+ */
+export interface Structure {
+  /** Where the freeway is ("about 22 ft below the street"), for "What changed" between two of them. */
+  level: string
+  trench?: { between: [string, string], depth: number }
+  upper?: {
+    segments: Segment[]
+    /** The first and last strips it covers; the widths must add up to the same. */
+    over: [string, string]
+    /** Ft above the street (0 for a cap). */
+    height: number
+    /** Names its total width ("On the cap"). */
+    title: string
+  }
+  /** Drawn over the soil, under the strips. */
+  ground: (ids: Ids, v: StructureView) => string
+  /** Drawn over the strips, behind people and vehicles. */
+  deck: (ids: Ids, v: StructureView) => string
+  /** People at street level beyond the cut, at x px. */
+  figures?: (v: StructureView) => { x: number, art: string, plain: string }[]
+  /** Laid over the top-down slice, whose top is `y`, height `h` and middle `at` ft along the street. */
+  fromAbove?: (ids: Ids, v: StructureView, f: { y: number, h: number, at: number }) => string
+  /** A measured height, with the Dimensions toggle: ft from a strip's left edge (it may be outside the strip), between two levels in ft above the street. */
+  height?: { at: [string, number], from: number, to: number, label?: string }
+}
+
 export interface StreetConfig {
   kind: 'street'
   segments: Segment[]
@@ -476,6 +532,8 @@ export interface StreetConfig {
    * named "Between railings". Leave out `frontage`, trees and planting strips.
    */
   bridge?: boolean
+  /** A freeway below or above the street (see Structure). */
+  structure?: Structure
   /** Past the property lines; lawn on both sides if omitted. */
   frontage?: { left?: FrontageType, right?: FrontageType }
   /** No curbs anywhere: every strip is drawn at one height (rural roads, paths, freeways, curbless streets). */

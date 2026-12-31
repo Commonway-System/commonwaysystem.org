@@ -7,12 +7,13 @@ llms: "Also known as a J-turn or superstreet, reroutes both left-turn and throug
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/rft-int-03'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Reroutes both left-turn and through movements from the minor road, requiring drivers to turn right onto the major road first, then complete a U-turn at a designated median crossover. Also known as a J-turn or superstreet.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" retrofit />
 
 ## Overview
 

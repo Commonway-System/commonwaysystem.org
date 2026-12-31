@@ -8,11 +8,12 @@ llms: "Builds a deck (a cap or lid) over a freeway that runs in a cut below the 
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/rft-net-04'
 </script>
 
 Builds a deck over a freeway that runs below the surrounding ground, usually carrying a park, so people cross where the freeway once divided the neighborhood, at ground level.
 
-<PatternViewer image={fm.image} title={fm.title} classification="network" retrofit />
+<PatternViewer image={fm.image} title={fm.title} classification="network" retrofit data={viewerData} />
 
 ## Overview
 

@@ -29,18 +29,19 @@ type Rung = 'baseline' | 'commonway'
 const U = 250
 const strips = (c: unknown) => (c as StreetConfig).segments
 const highway = (id: string, side?: string) => strips(expData.configs.find(e => e.id === id && (!side || e.when?.side === side))!.config)
-const sideRoad = (id: string, when?: Record<string, string>) => strips(colData.configs.find(e => e.id === id && (!when || Object.entries(when).every(([k, v]) => e.when?.[k] === v)))!.config)
+/** Also used by rft-int-03.ts. */
+export const sideRoad = (id: string, when?: Record<string, string>) => strips(colData.configs.find(e => e.id === id && (!when || Object.entries(when).every(([k, v]) => e.when?.[k] === v)))!.config)
 
 /** The highway as cross-section: a 44 ft middle between 8 ft inside shoulders. */
 const sectionStrips = (list: Segment[]): Segment[] => list.map(s => s.id === 'md' ? { ...s, width: 44 } : s)
-const mainStrips: Record<Rung | 'dutch', Segment[]> = {
+export const mainStrips: Record<Rung | 'dutch', Segment[]> = {
   baseline: sectionStrips(highway('baseline')),
   commonway: highway('commonway', 'stop'),
   dutch: highway('dutch'),
 }
 
-/** For the junction: a plain median, zero-width bays, and a zero-width paved strip that opens where the median breaks. */
-const plan = (rung: Rung): Segment[] => mainStrips[rung].flatMap((s): Segment[] => {
+/** (Also used by rft-int-03.ts.) For the junction: a plain median, zero-width bays, and a zero-width paved strip that opens where the median breaks. */
+export const plan = (rung: Rung): Segment[] => mainStrips[rung].flatMap((s): Segment[] => {
   const bay = (id: string, direction: 'inbound' | 'outbound'): Segment => ({ id, type: 'turn-lane', width: 0, direction })
   const one: Segment = { ...s, vehicle: undefined }
   if (s.id === 'si-l')
@@ -53,7 +54,7 @@ const plan = (rung: Rung): Segment[] => mainStrips[rung].flatMap((s): Segment[] 
 })
 
 /** A raised island between the side road's lanes, widest at the highway. */
-const sidePlan = (rung: Rung): Segment[] => {
+export const sidePlan = (rung: Rung): Segment[] => {
   const list = rung === 'baseline' ? sideRoad('baseline') : sideRoad('commonway', { space: 'shoulders' })
   return list.flatMap((s): Segment[] => s.id === 'ln-l'
     ? [s, { id: 'split', type: 'median', width: 0, surface: 'concrete', label: 'Island: right turns only' }]

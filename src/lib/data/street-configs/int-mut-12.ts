@@ -45,12 +45,13 @@ const wideMedian = (list: Segment[]): Segment[] => list
       ])
 
 const suburban = { place: 'suburban', lanes: 'two' }
-const mains: Record<Rung, Segment[]> = { baseline: wideMedian(art('baseline', suburban)), commonway: wideMedian(art('commonway', suburban)) }
-const sides: Record<Rung, Segment[]> = {
+/** The Arterial and the Collector, by version. Also used by rft-int-02.ts. */
+export const mains: Record<Rung, Segment[]> = { baseline: wideMedian(art('baseline', suburban)), commonway: wideMedian(art('commonway', suburban)) }
+export const sides: Record<Rung, Segment[]> = {
   baseline: col('baseline', { parking: 'none' }),
   commonway: col('commonway', { parking: 'none', bikeway: 'one-way', bikes: 'sidewalk' }),
 }
-const names = { main: 'Arterial, 45 mph', side: 'Collector, 30 mph' }
+export const names = { main: 'Arterial, 45 mph', side: 'Collector, 30 mph' }
 
 /** A 12 ft left bay before the opening: on the east leg it serves eastbound drivers, on the west leg westbound. */
 const bay = (id: 'left-l' | 'left-r'): Near[] => [

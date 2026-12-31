@@ -8,11 +8,12 @@ llms: "Takes out a stretch of urban freeway and replaces it with a surface stree
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/rft-net-05'
 </script>
 
 Takes out a stretch of freeway inside a city and puts back ordinary streets, crossings and land that people can build on.
 
-<PatternViewer image={fm.image} title={fm.title} classification="network" retrofit />
+<PatternViewer image={fm.image} title={fm.title} classification="network" retrofit data={viewerData} />
 
 ## Overview
 

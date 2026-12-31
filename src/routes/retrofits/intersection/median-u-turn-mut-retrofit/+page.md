@@ -7,12 +7,13 @@ llms: "Also known as a Michigan U-turn, moves left turns away from the main inte
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/rft-int-02'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Moves left turns away from the main intersection: drivers go past it or turn right first, then make a U-turn at a median opening downstream.
 
-<PatternViewer image={fm.image} title={fm.title} classification="intersections" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" retrofit />
 
 ## Overview
 

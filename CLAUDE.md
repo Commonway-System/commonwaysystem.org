@@ -75,11 +75,11 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, end of 2026.12.31:** everything is published as v2026.12.31 (all the street, intersection, network, Corridor, Corridor retrofit and Facilities drawings). Nothing is waiting on local `main`, another branch or a worktree; confirm with `git status` and `git log origin/main..HEAD`. New work starts a changelog entry for the day it will be published.
+**Status, end of 2026.12.31:** v2026.12.31 is published. One commit after it waits on local `main`, **not pushed**: the last six Retrofit drawings (four intersection ones, Freeway cap, Freeway removal). Its three changelog lines sit at the top of the 2026.12.31 entry; if it is published on a later day, move them to that day's entry. Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
 
-**Pattern viewers:** every Network, Corridor, Local, Collector, Arterial, Freeway, Intersections & Crossings and Facilities pattern is drawn, and every page that should have a guidance table has one. So are all 13 Corridor retrofits and three Network ones. How it was done: `docs/engineering/history.md`, "Facilities drawings", "Corridor retrofit drawings", "Corridor drawings", "Network maps", "Intersection drawings" and "Pattern viewer build-out".
+**Pattern viewers:** every pattern except the Elements is drawn, every Retrofit Strategy is drawn, and every page that should have a guidance table has one. How it was done: `docs/engineering/history.md`, "The last six retrofit drawings", "Facilities drawings", "Corridor retrofit drawings", "Corridor drawings", "Network maps", "Intersection drawings" and "Pattern viewer build-out".
 
-**Next, for Kevin to choose:** drawings for Elements and the other six Retrofits (Freeway cap, Freeway removal and the four intersection ones; Roadmap 24). Recommended first: the four intersection ones, since the junction drawings of their target patterns exist. Also a Bike Highway picture that isn't a rail-trail (end of `docs/engineering/known-gaps.md`).
+**Next, for Kevin to choose:** drawings for the 46 Elements (Roadmap 24); a first proposal and the questions to ask him are in `docs/review/patterns/viewer-inputs/elements/START.md`. Also a Bike Highway picture that isn't a rail-trail (end of `docs/engineering/known-gaps.md`).
 
 **Pattern pages outside the Collectors:** finished and published (all 105). Small leftovers are in `docs/engineering/pattern-research.md`. Waiting on Kevin: a new Yield Street picture (`docs/review/patterns/yield-street-picture.md`).
 

@@ -167,10 +167,12 @@ html[data-contrast='high'] .pvx.pvx {
 .pvx .n-frame { fill: none; stroke: var(--pvx-edge); stroke-width: 1; }
 
 /* Ground. */
-.pvx .n-park { fill: var(--pvn-park); }
+.pvx .n-park,
+.pvx .n-cap { fill: var(--pvn-park); }
 .pvx .n-water { fill: var(--pvn-water); }
 .pvx .n-square { fill: var(--pvn-square); }
-.pvx .n-cell { fill: var(--pvn-cell); }
+.pvx .n-cell,
+.pvx .n-freed { fill: var(--pvn-cell); }
 .pvx .n-cell-edge { stroke: var(--pvn-cell-line); }
 .pvx .n-shore { stroke: var(--pvn-water-line); }
 .pvx .n-ripple { stroke: var(--pvn-water-line); }

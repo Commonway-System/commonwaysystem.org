@@ -9,7 +9,7 @@ paths:
 
 # Pattern viewer
 
-**Every Network, Corridor, Local, Collector, Arterial, Freeway, Intersections & Crossings and Facilities pattern is drawn, and 16 Retrofit Strategies: all 13 Corridor ones and three Network ones (2026.12.30).** Streets have five versions (Stroad two, on purpose); intersections have only the versions a source gives a real layout for. Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
+**Every Network, Corridor, Local, Collector, Arterial, Freeway, Intersections & Crossings and Facilities pattern is drawn, and every Retrofit Strategy (2026.12.31).** Only Elements are left. Streets have five versions (Stroad two, on purpose); intersections have only the versions a source gives a real layout for. Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
 
 **Parts added for the last 20 (the comments in `types.ts` are the manual):**
 - Strips `platform`, `shared-zone` and `path` (who is on them: `mix`; `mix: []` draws nobody), `verge`, `ditch`, `divider` (give it a `label`), `shoulder` (`variant: 'inside'`, `rumble`), `transit-lane` with `variant: 'rail'`. A `path` whose `mix` is only cyclists is bike space in the zone band.
@@ -38,6 +38,13 @@ paths:
 - **The two views must agree:** room depths, strip widths, where the bus door is. Use whole feet unless a source gives a fraction.
 - Accessible spaces follow the federal count (Access Board Table 208.2), so recount when a lot or garage changes size. Trees over parked cars take `seeThrough`.
 - A site much wider than tall turns a quarter on a phone: never write "left" or "above" in a description.
+
+**Freeways below or above the street (2026.12.31, cross-section only).** Set `structure` on a `StreetConfig` with `sunken()`, `capped()` or `elevated()` from `$lib/viewer/art/freeway`, called in the data file; never export that file from `art/index.ts`, or the homepage loads it. First used on `rft-net-04.ts` and `rft-net-05.ts`.
+- `segments` stay one row, property line to property line. A trench lowers the strips between two named wall strips; `upper` is a second row (a cap's park, a deck) whose widths add up to the strips it covers.
+- Set `curbless`; no crosswalk cuts, curb bays, `spans` or `plan` view.
+- `Segment.partOf` names the bigger thing a strip belongs to: when all its strips arrive or go together, "What changed" gives them one line and one number. Don't give a deck and the ground under it the same one.
+- On maps, area kind `cap` is a park over a freeway (a path `over` the freeway inside it gets no bridge railings), and `freed` is land a removed road leaves over.
+- **An intersection retrofit with a roundabout option** (`_junction-retrofit.ts`): facet `fix`, After only. `narrowing` in `rft-int-02.ts` and `mainNear` in `rft-int-03.ts` drop a wide road's outer lane before a one-lane circle.
 
 **Network maps (2026.12.30).** View kind `network-map`, config `kind: 'network'`: `src/lib/viewer/network/` (`compile.ts` graph, routes and checks in feet; `plane.ts` pixel geometry; `layout.ts`; `scene.ts`; `diff.ts`), `PatternViewerNetwork.svelte`, `viewer-network.css`. The manual is `network/types.ts`.
 - You give ways, filters, places and a trip; the drawing finds the junctions and both shortest routes. `measureNetwork(config)` gives `car`, `walkBike` and `straight` in feet (undefined: no way through), `unreachable` (streets a car can't both reach and leave) and `problems`. Write a distance with `formatDistance()` (`state.ts`), never by hand. Problems also print to the dev console.
