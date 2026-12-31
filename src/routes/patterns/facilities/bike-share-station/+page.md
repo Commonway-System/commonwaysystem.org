@@ -8,12 +8,13 @@ llms: "A fixed place where riders in a shared-bike program pick up and return bi
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/fac-bss-09'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A fixed place where riders in a shared-bike program pick up and return bikes, usually with docks that hold them.
 
-<PatternViewer image={fm.image} title={fm.title} classification="facility" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
 
 <RelatedMedia id={fm.patternId} />
 

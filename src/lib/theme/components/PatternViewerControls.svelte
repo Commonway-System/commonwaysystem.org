@@ -755,9 +755,13 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
+    /* A long compare option must not push a phone page sideways. */
+    max-width: 100%;
   }
 
   .pvc__field select {
+    min-width: 0;
+    max-width: 100%;
     min-height: 2rem;
     padding: 0.2rem 0.4rem;
     border: 1px solid var(--cw-hairline-strong);

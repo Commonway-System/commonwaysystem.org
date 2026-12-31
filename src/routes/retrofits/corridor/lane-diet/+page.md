@@ -1,9 +1,9 @@
 ---
 title: "Lane diet"
-description: "Narrows existing travel lane widths without removing a lane, reclaiming the width difference for a bike lane, wider sidewalk, or buffer."
+description: "Narrows existing travel lane widths without removing a lane, reclaiming the width difference for a planted strip, wider sidewalk or buffer. It can help make room for a bike lane when combined with removing a lane or parking."
 patternId: RFT-CDR-03
 date: 2026-09-03
-llms: "Narrows existing travel lane widths, typically to 10-10.5 feet, without removing a lane, reclaiming the width difference for a bike lane, wider sidewalk, or buffer. A lighter-touch alternative to a road diet."
+llms: "Narrows existing travel lane widths, typically to 10-10.5 feet, without removing a lane, reclaiming the width difference for a planted strip, wider sidewalk or buffer. It can help make room for a bike lane when combined with removing a lane or parking. A lighter-touch alternative to a road diet."
 ---
 
 <script>
@@ -11,7 +11,7 @@ llms: "Narrows existing travel lane widths, typically to 10-10.5 feet, without r
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Narrows existing travel lane widths without removing a lane, reclaiming the width difference for a bike lane, wider sidewalk, or buffer.
+Narrows existing travel lane widths without removing a lane, reclaiming the width difference for a planted strip, wider sidewalk or buffer. It can help make room for a bike lane when combined with removing a lane or parking.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 

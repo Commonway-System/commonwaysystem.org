@@ -8,12 +8,13 @@ llms: "A parking lot or garage where people leave a car and ride transit the res
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/fac-pnr-06'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A parking lot or garage where people leave a car and ride transit the rest of the way, placed near where trips start or at the end of a line.
 
-<PatternViewer image={fm.image} title={fm.title} classification="facility" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
 
 <RelatedMedia id={fm.patternId} />
 

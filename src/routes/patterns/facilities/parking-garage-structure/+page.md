@@ -8,12 +8,13 @@ llms: "A building that stacks parking on several levels, above or below ground. 
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/fac-pgs-05'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A building that stacks parking on several levels, above or below ground, with ramps or elevators to move cars between them.
 
-<PatternViewer image={fm.image} title={fm.title} classification="facility" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
 
 <RelatedMedia id={fm.patternId} />
 

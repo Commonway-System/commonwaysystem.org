@@ -2,6 +2,15 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## Facilities drawings, 2026.12.30
+
+- All ten Facilities patterns drawn with two new view kinds, `site-plan` ("Top down") and `cutaway` ("Side view"). Kevin's answers and what each page shows: `docs/review/patterns/viewer-inputs/facilities/BRIEF.md`.
+- **How it ran:** four multiple-choice questions, both data models and the brief written in the main session, two Opus agents for the renderers, three Sonnet agents for the pages.
+- **What review caught that the builders didn't:** a room 28 ft deep in one view and 24 in the other, a bus whose door missed the boarding area, parked cars hidden under tree crowns, a garage with one accessible space where its count needs two, a kiosk hidden behind its own labels, and widths like 25.4 ft.
+- **Older drawings unchanged:** the renderer reuses the junction code, so the last commit was built in a temporary worktree and every large SVG compared: 77 pages, no difference. Worth repeating after any shared renderer edit.
+- **Found on the way:** the compare menu pushed pages sideways at 320px on every viewer (578 px wide on Signal). Check `?compare=baseline` for `scrollWidth`, not just the page as it opens.
+- **Not checked:** a screen reader, a full keyboard walk, forced colors.
+
 ## Corridor retrofit drawings, 2026.12.30
 
 - The 12 undrawn Corridor Retrofit Strategies drawn, and the road diet redrawn with a finished street. Kevin's answers and the widths: `docs/review/patterns/viewer-inputs/retrofits-corridor/BRIEF.md`.

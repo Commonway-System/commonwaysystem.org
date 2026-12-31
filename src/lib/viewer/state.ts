@@ -229,5 +229,7 @@ export function entryForView(entry: ConfigEntry | undefined, kind: ViewKind): Co
     return { ...entry, config: entry.section }
   if (kind === 'profile')
     return { ...entry, config: entry.profile }
+  if (kind === 'cutaway')
+    return { ...entry, config: entry.cutaway }
   return entry
 }

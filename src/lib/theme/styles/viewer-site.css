@@ -1,0 +1,89 @@
+/* Places from above (PatternViewerSite.svelte): what the junction drawings
+   (viewer-junction.css) don't have. Same contract as viewer.css ("Drawing
+   styles"): Muted is the base, ink and print override, all from tokens.
+   Shape classes are 'j-' plus the scene's own class ('u-...'). */
+
+.pvx {
+  --pvs-roof: #dccbb4;
+  --pvs-roof-e: #7b6a55;
+  --pvs-roof-i: #b49f84;
+  --pvs-unit: #c9b699;
+  --pvs-door: #17191b;
+  --pvs-door-case: #ffffff;
+  --pvs-drive: #a9a69e;
+  --pvs-plaza: #dcc8b2;
+  --pvs-deck: #b98f63;
+  --pvs-board: rgba(60, 35, 15, 0.38);
+  --pvs-rail: #4f3a26;
+  --pvs-rail-c: #e9d5b8;
+  --pvs-locker: #d3d2cc;
+  --pvs-floor: #e9e6de;
+  --pvs-wall: #33383d;
+  --pvs-canopy: rgba(118, 148, 165, 0.36);
+  --pvs-canopy-e: #3f5a69;
+}
+[data-theme='dark'] .pvx {
+  --pvs-roof: #5b4c3c;
+  --pvs-roof-e: #c3ae92;
+  --pvs-roof-i: #85725b;
+  --pvs-unit: #6d5c49;
+  --pvs-door: #f4f2ec;
+  --pvs-door-case: #17191b;
+  --pvs-drive: #54534e;
+  --pvs-plaza: #756353;
+  --pvs-deck: #7d5b39;
+  --pvs-board: rgba(0, 0, 0, 0.42);
+  --pvs-rail: #e0c8a5;
+  --pvs-rail-c: #3a2a1a;
+  --pvs-locker: #8d8b83;
+  --pvs-floor: #5c5a54;
+  --pvs-wall: #e4e0d6;
+  --pvs-canopy: rgba(140, 175, 195, 0.3);
+  --pvs-canopy-e: #b3cddb;
+}
+html[data-art='ink'] .pvx,
+html[data-art='print'] .pvx {
+  --pvs-roof: var(--pvx-paper);
+  --pvs-roof-e: var(--pvx-ink);
+  --pvs-roof-i: var(--pvx-ink);
+  --pvs-unit: var(--pvx-paper);
+  --pvs-door: var(--pvx-ink);
+  --pvs-door-case: var(--pvx-paper);
+  --pvs-drive: var(--pvx-p-asphalt);
+  --pvs-plaza: var(--pvx-paper);
+  --pvs-deck: var(--pvx-paper);
+  --pvs-board: var(--pvx-ink-soft);
+  --pvs-rail: var(--pvx-ink);
+  --pvs-rail-c: var(--pvx-paper);
+  --pvs-locker: var(--pvx-paper);
+  --pvs-floor: var(--pvx-paper);
+  --pvs-wall: var(--pvx-ink);
+  --pvs-canopy: color-mix(in srgb, var(--pvx-accent) 16%, transparent);
+  --pvs-canopy-e: var(--pvx-ink);
+}
+
+.pvx .j-u-roof { fill: var(--pvs-roof); }
+.pvx .j-u-roof-e { stroke: var(--pvs-roof-e); }
+.pvx .j-u-roof-i { stroke: var(--pvs-roof-i); }
+.pvx .j-u-drive { fill: var(--pvs-drive); }
+.pvx .u-plaza { fill: var(--pvs-plaza); }
+.pvx .j-u-deck { fill: var(--pvs-deck); }
+.pvx .j-u-board { stroke: var(--pvs-board); }
+.pvx .j-u-rail { stroke: var(--pvs-rail); stroke-linecap: square; }
+.pvx .j-u-rail-c { stroke: var(--pvs-rail-c); stroke-linecap: square; }
+.pvx .j-u-post { fill: var(--pvs-rail); }
+.pvx .j-u-floor { fill: var(--pvs-floor); }
+.pvx .j-u-wall { stroke: var(--pvs-wall); stroke-linecap: square; }
+.pvx .j-u-canopy { fill: var(--pvs-canopy); }
+.pvx .j-u-canopy-e { stroke: var(--pvs-canopy-e); stroke-dasharray: 7 4; }
+.pvx .j-u-rib { stroke: var(--pvs-canopy-e); opacity: 0.55; }
+/* Joints between paving slabs, one line each. */
+.pvx .j-sj { stroke: var(--pvx-p-joint); }
+html[data-art='ink'] .pvx .j-sj,
+html[data-art='print'] .pvx .j-sj { opacity: 0.55; }
+
+html[data-contrast='high'] .pvx.pvx {
+  --pvs-roof-e: var(--cw-ink);
+  --pvs-wall: var(--cw-ink);
+  --pvs-canopy-e: var(--cw-ink);
+}

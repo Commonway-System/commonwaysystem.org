@@ -8,12 +8,13 @@ llms: "A transit station or transfer center where several routes or kinds of tra
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/fac-ths-03'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A transit station or transfer center where several routes or kinds of transit meet, with the platforms, shelters, signs and bike parking designed as one place.
 
-<PatternViewer image={fm.image} title={fm.title} classification="facility" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
 
 <RelatedMedia id={fm.patternId} />
 

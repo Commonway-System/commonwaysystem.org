@@ -235,6 +235,8 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - Two Local streets with stop signs on one of them: paint crosswalks only across the stopped street. (2026-12-30)
 - Heavy right turns at a signal on an Arterial, where bikes get their own phase: on a less busy Arterial the outer lane turns right only; on a busier one, a short right-turn pocket, which makes the crossing about 10 ft longer. The Signal drawing offers both. (2026-12-30)
 - A tight downtown protected corner: a 10 ft bike crossing setback with the full sidewalk is the normal answer. The drawing also offers 14 ft with the building corner cut back, and 14 ft with a narrower sidewalk. (2026-12-30)
+- Facilities drawings show the Commonway System beside a typical US version labeled typical; NACTO, Dutch and federal versions only where a source gives a real layout. (2026-12-30)
+- Lane diet: narrowing lanes frees room for a planted strip, wider sidewalk or buffer. It can help make room for a bike lane only when combined with removing a lane or parking. (2026-12-30)
 
 ## Privacy and analytics
 

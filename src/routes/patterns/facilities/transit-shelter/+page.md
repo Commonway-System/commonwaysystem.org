@@ -8,12 +8,13 @@ llms: "A roofed place to wait at a transit stop, giving cover from sun, rain and
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/fac-tsh-01'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A roofed place to wait at a transit stop, giving cover from sun, rain and wind.
 
-<PatternViewer image={fm.image} title={fm.title} classification="facility" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
 
 <RelatedMedia id={fm.patternId} />
 

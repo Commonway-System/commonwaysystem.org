@@ -22,8 +22,10 @@ import type { IntersectionConfig } from './junction/types'
 import type { CorridorConfig } from './corridor/types'
 import type { NetworkConfig } from './network/types'
 import type { ProfileConfig } from './profile/types'
+import type { CutawayConfig } from './cutaway/types'
+import type { SiteConfig } from './site/types'
 
-export type { CorridorConfig, IntersectionConfig, NetworkConfig, ProfileConfig }
+export type { CorridorConfig, CutawayConfig, IntersectionConfig, NetworkConfig, ProfileConfig, SiteConfig }
 
 /** Pattern IDs of the Element patterns, e.g. "ELM-PBL-37". Not checked against the routes here. */
 export type ElementId = string
@@ -496,7 +498,7 @@ export interface StreetConfig {
 // The model and its comments live in junction/types.ts (top-down junctions)
 // and profile/types.ts (side views along a path that goes under or over).
 
-export type Configuration = StreetConfig | IntersectionConfig | NetworkConfig | CorridorConfig | ProfileConfig
+export type Configuration = StreetConfig | IntersectionConfig | NetworkConfig | CorridorConfig | ProfileConfig | SiteConfig | CutawayConfig
 
 // ---------------------------------------------------------------------------
 // Facets: other ways the same configuration can vary (on-street parking,
@@ -557,6 +559,8 @@ export interface ConfigEntry {
   section?: StreetConfig
   /** Under- and overpasses: the side view along the path, for a view of kind 'profile'. */
   profile?: ProfileConfig
+  /** Facilities: the side view, for a view of kind 'cutaway'; `config` is the site from above. */
+  cutaway?: CutawayConfig
   /** Overrides CONFIG_LABELS[id]. */
   label?: string
   /** Overrides the short name on the ladder button when `label` is set (the full label stays the tooltip). */
@@ -571,7 +575,7 @@ export interface ConfigEntry {
   when?: Record<string, string>
 }
 
-export type ViewKind = 'cross-section' | 'plan' | 'perspective' | 'intersection-plan' | 'profile' | 'network-map' | 'corridor-strip' | 'image'
+export type ViewKind = 'cross-section' | 'plan' | 'perspective' | 'intersection-plan' | 'profile' | 'network-map' | 'corridor-strip' | 'site-plan' | 'cutaway' | 'image'
 
 export interface ViewSpec {
   /** Used in the URL (?view=plan), so keep it short and stable. */

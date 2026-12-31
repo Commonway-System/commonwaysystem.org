@@ -12,12 +12,13 @@ llms: "Public space made from part of a street: a plaza takes the roadway for pe
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/fac-plz-07'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Public space made from part of a street: a plaza takes the roadway for people to stay in, and a parklet is a removable platform in a parking space.
 
-<PatternViewer image={fm.image} title={fm.title} classification="facility" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
 
 <RelatedMedia id={fm.patternId} />
 

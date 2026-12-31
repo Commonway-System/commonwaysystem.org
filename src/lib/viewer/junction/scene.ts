@@ -35,6 +35,8 @@ export const LEVEL = 100
 
 /** Second coat for the drawing styles that don't use color: planting, red, gravel and brick each get their own hatch. */
 export type Coat = 'grass' | 'red' | 'gravel' | 'brick'
+  /** Site plans only (site/): a building's roof, and open paved public space. */
+  | 'roof' | 'plaza'
 
 export interface Shape {
   z: number
@@ -83,7 +85,8 @@ export interface Part {
   rank: number
 }
 
-export interface Dim { a: P, b: P, ft: number, rank: number }
+/** `label` is written before the length (site plans). */
+export interface Dim { a: P, b: P, ft: number, rank: number, label?: string }
 export interface Trip { id: string, n: number, label: string, line: P[] }
 
 export interface Scene {

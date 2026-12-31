@@ -70,7 +70,8 @@ function wrap(text: string, wide: (t: string) => number, max: number): string[] 
   return best
 }
 
-export interface Options { labels: boolean, dimensions: boolean, units: Units, changes: Change[], measure: Measure }
+/** `clearDims` keeps labels off the measured lines too, not only off their numbers, and the scale bar off numbered routes (site plans). */
+export interface Options { labels: boolean, dimensions: boolean, units: Units, changes: Change[], measure: Measure, clearDims?: boolean }
 
 export function layoutLabels(scene: Scene, f: Frame, opt: Options): Layout {
   const { units } = opt
@@ -116,17 +117,21 @@ export function layoutLabels(scene: Scene, f: Frame, opt: Options): Layout {
     const bft = ft.find(n => n * f.S > (small ? 28 : 44)) ?? ft[3]
     const text = formatLength(bft, units)
     bar = { x: 10, y: f.h - 12, len: bft * f.S, text }
-    taken.push({ x: 4, y: f.h - 28, w: bar.len + wide(text) + 22, h: 26 })
+    const room = bar.len + wide(text) + 22
+    // Site plans: a route that starts in the corner sends the bar to the other one.
+    if (opt.clearDims && scene.trips.some(t => t.line.map(px).some(p => p[0] < room + 14 && p[1] > f.h - 42)))
+      bar.x = f.w - room + 6
+    taken.push({ x: bar.x - 6, y: f.h - 28, w: room, h: 26 })
     const seenDims = new Set(scene.dims.filter(d => d.rank === 1).map(d => d.ft))
     for (const d of scene.dims) {
       // The opposite leg only says something new.
-      if (d.rank > 1 && (small || seenDims.has(d.ft)))
+      if (d.rank > 1 && (small || (!d.label && seenDims.has(d.ft))))
         continue
       const [a, b] = [px(d.a), px(d.b)]
       if (!shown(a, 0) || !shown(b, 0))
         continue
       const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
-      const text2 = formatLength(d.ft, units)
+      const text2 = d.label ? `${d.label} ${formatLength(d.ft, units)}` : formatLength(d.ft, units)
       const u: P = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
       const n: P = [-u[1], u[0]]
       const w = wide(text2) + 6
@@ -140,6 +145,15 @@ export function layoutLabels(scene: Scene, f: Frame, opt: Options): Layout {
       taken.push(box)
       const t = (p: P) => `M${r(p[0] + n[0] * 5)} ${r(p[1] + n[1] * 5)}L${r(p[0] - n[0] * 5)} ${r(p[1] - n[1] * 5)}`
       dims.push({ d: `M${r(a[0])} ${r(a[1])}L${r(b[0])} ${r(b[1])}${t(a)}${t(b)}`, text: text2, box })
+    }
+  }
+
+  if (opt.clearDims) {
+    for (const d of scene.dims.filter(q => dims.some(m => m.d.startsWith(`M${r(px(q.a)[0])} ${r(px(q.a)[1])}L${r(px(q.b)[0])} ${r(px(q.b)[1])}M`)))) {
+      const [a, b] = [px(d.a), px(d.b)]
+      const n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 14))
+      for (let k = 0; k <= n; k++)
+        taken.push({ x: a[0] + ((b[0] - a[0]) * k) / n - 3, y: a[1] + ((b[1] - a[1]) * k) / n - 3, w: 6, h: 6 })
     }
   }
 

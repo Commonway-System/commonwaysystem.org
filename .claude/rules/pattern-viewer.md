@@ -9,7 +9,7 @@ paths:
 
 # Pattern viewer
 
-**Every Network, Corridor, Local, Collector, Arterial, Freeway and Intersections & Crossings pattern is drawn, and 16 Retrofit Strategies: all 13 Corridor ones and three Network ones (2026.12.30).** Streets have five versions (Stroad two, on purpose); intersections have only the versions a source gives a real layout for. Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
+**Every Network, Corridor, Local, Collector, Arterial, Freeway, Intersections & Crossings and Facilities pattern is drawn, and 16 Retrofit Strategies: all 13 Corridor ones and three Network ones (2026.12.30).** Streets have five versions (Stroad two, on purpose); intersections have only the versions a source gives a real layout for. Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
 
 **Parts added for the last 20 (the comments in `types.ts` are the manual):**
 - Strips `platform`, `shared-zone` and `path` (who is on them: `mix`; `mix: []` draws nobody), `verge`, `ditch`, `divider` (give it a `label`), `shoulder` (`variant: 'inside'`, `rumble`), `transit-lane` with `variant: 'rail'`. A `path` whose `mix` is only cyclists is bike space in the zone band.
@@ -31,6 +31,13 @@ paths:
 - Take leg widths from the street configs (`col-def-01.ts`, `art-def-01.ts` and so on), never typed again.
 - A rail line crossing a street drawing: `cross-street` with `crossStreet: { carries: 'rail', gates }`.
 - Dutch versions color every bike path red, the ring round a roundabout included.
+
+**Places beside a street (2026.12.30, all ten Facilities).** Brief: `docs/review/patterns/viewer-inputs/facilities/BRIEF.md`.
+- `site-plan` view ("Top down"): config `kind: 'site'`, `src/lib/viewer/site/` (manual: `types.ts`), `PatternViewerSite.svelte`, `viewer-site.css`, `art/site-top.ts`. It compiles to the junction `Scene`, so a change to `junction/draw.ts` or `labels.ts` shows in both: compare the junction pages' markup before and after.
+- `cutaway` view ("Side view"): `cutaway` on the same entry, `src/lib/viewer/cutaway/` (manual: `types.ts`), `PatternViewerCutaway.svelte`, `viewer-cutaway.css`, `art/cutaway-front.ts`. `entryForView()` swaps it in.
+- **The two views must agree:** room depths, strip widths, where the bus door is. Use whole feet unless a source gives a fraction.
+- Accessible spaces follow the federal count (Access Board Table 208.2), so recount when a lot or garage changes size. Trees over parked cars take `seeThrough`.
+- A site much wider than tall turns a quarter on a phone: never write "left" or "above" in a description.
 
 **Network maps (2026.12.30).** View kind `network-map`, config `kind: 'network'`: `src/lib/viewer/network/` (`compile.ts` graph, routes and checks in feet; `plane.ts` pixel geometry; `layout.ts`; `scene.ts`; `diff.ts`), `PatternViewerNetwork.svelte`, `viewer-network.css`. The manual is `network/types.ts`.
 - You give ways, filters, places and a trip; the drawing finds the junctions and both shortest routes. `measureNetwork(config)` gives `car`, `walkBike` and `straight` in feet (undefined: no way through), `unreachable` (streets a car can't both reach and leave) and `problems`. Write a distance with `formatDistance()` (`state.ts`), never by hand. Problems also print to the dev console.

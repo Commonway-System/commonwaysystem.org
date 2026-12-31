@@ -11,6 +11,8 @@ const COATS: Record<Coat, [string, string][]> = {
   red: [['only-ink', 'hatch'], ['only-print', 'ht-d3']],
   gravel: [['only-ink', 'stipple'], ['only-print', 'ht-d1']],
   brick: [['only-print', 'ht-t1']],
+  roof: [['only-ink', 'hatch'], ['only-print', 'ht-d1']],
+  plaza: [['only-print', 'ht-t1']],
 }
 
 export function drawScene(scene: Scene, ids: Ids, f: Frame, center: P = [0, 0]): string {

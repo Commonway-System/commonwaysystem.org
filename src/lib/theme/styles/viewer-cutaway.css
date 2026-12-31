@@ -1,0 +1,165 @@
+/* Side views of a place (PatternViewerCutaway.svelte): the few paints the
+   street drawings don't have. Same contract as viewer.css ("Drawing styles"):
+   Muted is the base, ink and print override, all from tokens. */
+
+.pvx {
+  /* What a cut goes through: slabs, walls, a bus's shell. */
+  --pvx-cw-cut: #7d776d;
+  --pvx-cw-shell: #5f6a72;
+  --pvx-cw-column: #bdb7ab;
+  /* Far walls, one hue for each use (a pattern in ink and print). */
+  --pvx-cw-room-shop: #ecdcc0;
+  --pvx-cw-room-home: #e3cfc6;
+  --pvx-cw-room-office: #cfdbe2;
+  --pvx-cw-room-bikes: #cfe0d6;
+  --pvx-cw-room-parking: #d6d3cc;
+  --pvx-cw-room-open: transparent;
+  /* Inside a bus or train. */
+  --pvx-cw-inside: #f3efe5;
+  --pvx-cw-ahead: #b9cad3;
+  --pvx-cw-frame: #5f6a72;
+  --pvx-cw-seat: #4d7f75;
+  --pvx-cw-door: #d8d3c7;
+  --pvx-cw-floor: #212428;
+  --pvx-cw-glass: #7fa3b0;
+  /* Bikes' holders, a deck, a shop's fittings. */
+  --pvx-cw-tube: #9aa0a6;
+  --pvx-cw-tray: #8c9298;
+  --pvx-cw-dock: #59666f;
+  --pvx-cw-share: #2f7f8f;
+  --pvx-cw-basket: #6c7379;
+  --pvx-cw-locker: #7d8a90;
+  --pvx-cw-locker-in: #dcdfdd;
+  --pvx-cw-post: #d8743a;
+  --pvx-cw-under: #3b3732;
+  --pvx-cw-post-in: #a39a8b;
+  --pvx-cw-drain: #6fa3b8;
+  --pvx-cw-deck: #b18d68;
+  --pvx-cw-joint: rgba(40, 25, 15, 0.45);
+  --pvx-cw-tie: #6d5b4a;
+  --pvx-cw-fit: #a38a6c;
+  --pvx-cw-counter: #8a6f55;
+  --pvx-cw-sofa: #96705f;
+  --pvx-cw-goods-a: #b98d5f;
+  --pvx-cw-goods-b: #7f9a8d;
+}
+
+[data-theme='dark'] .pvx {
+  --pvx-cw-cut: #8d877c;
+  --pvx-cw-shell: #7e8a93;
+  --pvx-cw-column: #55524b;
+  --pvx-cw-room-shop: #4d4233;
+  --pvx-cw-room-home: #4a3b36;
+  --pvx-cw-room-office: #34424b;
+  --pvx-cw-room-bikes: #33453c;
+  --pvx-cw-room-parking: #393835;
+  --pvx-cw-inside: #44423c;
+  --pvx-cw-ahead: #2b3942;
+  --pvx-cw-frame: #7e8a93;
+  --pvx-cw-seat: #3f6d64;
+  --pvx-cw-door: #55524b;
+  --pvx-cw-floor: #eceef0;
+  --pvx-cw-glass: #6f929f;
+  --pvx-cw-tube: #5b6066;
+  --pvx-cw-tray: #6c7278;
+  --pvx-cw-dock: #7a8791;
+  --pvx-cw-share: #4d9fae;
+  --pvx-cw-basket: #9aa0a6;
+  --pvx-cw-locker: #6c777d;
+  --pvx-cw-locker-in: #2c3032;
+  --pvx-cw-post: #d8743a;
+  --pvx-cw-under: #141210;
+  --pvx-cw-post-in: #6d665b;
+  --pvx-cw-drain: #3f6f82;
+  --pvx-cw-deck: #8f7050;
+  --pvx-cw-joint: rgba(0, 0, 0, 0.5);
+  --pvx-cw-tie: #4f4236;
+  --pvx-cw-fit: #7d6a53;
+  --pvx-cw-counter: #6c5642;
+  --pvx-cw-sofa: #7b5a4c;
+  --pvx-cw-goods-a: #a27a50;
+  --pvx-cw-goods-b: #6a8578;
+}
+
+html[data-art='ink'] .pvx,
+html[data-art='ink'][data-theme='dark'] .pvx,
+html[data-art='print'] .pvx,
+html[data-art='print'][data-theme='dark'] .pvx {
+  --pvx-cw-cut: var(--pvx-soil);
+  --pvx-cw-shell: var(--pvx-ink-soft);
+  --pvx-cw-column: var(--pvx-paper);
+  --pvx-cw-room-shop: var(--pvx-paper);
+  --pvx-cw-room-home: var(--pvx-paper);
+  --pvx-cw-room-office: var(--pvx-paper);
+  --pvx-cw-room-bikes: var(--pvx-paper);
+  --pvx-cw-room-parking: var(--pvx-paper);
+  --pvx-cw-inside: var(--pvx-paper);
+  --pvx-cw-ahead: color-mix(in srgb, var(--pvx-ink) 13%, var(--pvx-paper));
+  --pvx-cw-frame: var(--pvx-ink);
+  --pvx-cw-seat: color-mix(in srgb, var(--pvx-ink) 28%, var(--pvx-paper));
+  --pvx-cw-door: var(--pvx-paper);
+  --pvx-cw-floor: var(--pvx-ink);
+  --pvx-cw-glass: color-mix(in srgb, var(--pvx-ink) 13%, var(--pvx-paper));
+  --pvx-cw-tube: var(--pvx-paper);
+  --pvx-cw-tray: var(--pvx-paper);
+  --pvx-cw-dock: var(--pvx-paper);
+  --pvx-cw-share: var(--pvx-ink);
+  --pvx-cw-basket: var(--pvx-paper);
+  --pvx-cw-locker: var(--pvx-ink-soft);
+  --pvx-cw-locker-in: var(--pvx-paper);
+  --pvx-cw-post: var(--pvx-paper);
+  --pvx-cw-under: var(--pvx-paper);
+  --pvx-cw-post-in: var(--pvx-ink);
+  --pvx-cw-drain: var(--pvx-accent);
+  --pvx-cw-deck: var(--pvx-paper);
+  --pvx-cw-joint: var(--pvx-ink);
+  --pvx-cw-tie: var(--pvx-paper);
+  --pvx-cw-fit: var(--pvx-paper);
+  --pvx-cw-counter: var(--pvx-paper);
+  --pvx-cw-sofa: var(--pvx-paper);
+  --pvx-cw-goods-a: var(--pvx-ink-soft);
+  --pvx-cw-goods-b: color-mix(in srgb, var(--pvx-ink) 28%, var(--pvx-paper));
+}
+
+html[data-art='print'] .pvx,
+html[data-art='print'][data-theme='dark'] .pvx {
+  --pvx-cw-shell: var(--pvx-ink);
+  --pvx-cw-column: color-mix(in srgb, var(--pvx-ink) 22%, var(--pvx-paper));
+  --pvx-cw-door: color-mix(in srgb, var(--pvx-ink) 13%, var(--pvx-paper));
+  --pvx-cw-tray: var(--pvx-accent);
+  --pvx-cw-tube: var(--pvx-accent);
+  --pvx-cw-basket: var(--pvx-ink);
+  --pvx-cw-tie: var(--pvx-ink-soft);
+  --pvx-cw-seat: var(--pvx-accent);
+  --pvx-cw-glass: var(--pvx-accent);
+  --pvx-cw-post: var(--pvx-ink);
+  --pvx-cw-dock: var(--pvx-ink);
+  --pvx-cw-deck: var(--pvx-accent);
+  --pvx-cw-fit: var(--pvx-ink-soft);
+  --pvx-cw-counter: var(--pvx-ink);
+  --pvx-cw-sofa: var(--pvx-ink-soft);
+}
+
+/* .ow is made for art drawn in pixels; here it sits inside art scaled from feet. */
+.pvx .cw-ow { vector-effect: non-scaling-stroke; }
+
+/* Measurements stand on the scene: a halo keeps them clear of what is behind. */
+.pvx .cw-halo { fill: none; stroke: var(--pvx-text-bg); stroke-width: 4; opacity: 0.85; }
+.pvx .cw-dim { stroke-width: 1.5; }
+.pvx .cw-lead { fill: none; stroke: var(--pvx-text); stroke-width: 1; }
+.pvx .cw-plate { fill: var(--pvx-text-bg); opacity: 0.92; }
+/* The magnified inset: a ring, and the lines that join it to its spot. */
+.pvx .cw-ring { fill: none; stroke: var(--pvx-text); stroke-width: 2; }
+.pvx .cw-spot { fill: none; stroke: var(--pvx-text); stroke-width: 1.5; }
+.pvx .cw-join { fill: none; stroke: var(--pvx-text); stroke-width: 1; opacity: 0.6; }
+.pvx .cw-back { fill: var(--pvx-text-bg); }
+
+@media (forced-colors: active) {
+  .pvx .cw-lead,
+  .pvx .cw-ring,
+  .pvx .cw-spot,
+  .pvx .cw-join { stroke: CanvasText; }
+  .pvx .cw-halo { stroke: Canvas; }
+  .pvx .cw-plate,
+  .pvx .cw-back { fill: Canvas; opacity: 1; }
+}

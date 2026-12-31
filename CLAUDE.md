@@ -75,17 +75,13 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, end of 2026.12.30:** published up to commit `f1d4581` (v2026.12.30). Local `main` is ahead of `origin/main` with finished work, all committed and **not pushed**: the street drawings, the 17 intersection drawings, the last two guidance tables, a turbo-roundabout fix and Driveway / Curb Cut redraw after Kevin's review (`39a8c5d`), the network maps (`d8078d8`), a fix for sideways scrolling on phones (`f06a7b6`), the six Corridor drawings (`6dde7c8`) and the 13 Corridor retrofit drawings (`fd0f50d`). `git log origin/main..HEAD` lists it. No other branch or worktree is waiting, and two small questions to Kevin are open (next paragraph).
-
-**Two questions waiting on Kevin** (asked at the end of 2026.12.30, not answered; ask once, as multiple choice):
-1. The Lane diet page's summary, description and `llms` line say the freed width can become a bike lane, but its drawing shows narrowing alone can't fit protected lanes on both sides (12 ft freed, 20 needed). Recommended: "a planted strip, wider sidewalk or buffer".
-2. Roadmap item 24 says four Retrofit Strategies are drawn; it is 16. Recommended: update the count (Roadmap wording needs his OK).
+**Status, end of 2026.12.30:** published up to commit `f1d4581` (v2026.12.30). Local `main` is ahead of `origin/main` with finished work, **not pushed**: street, intersection, network, Corridor and Corridor retrofit drawings, then the ten Facilities drawings. `git log origin/main..HEAD` lists what is committed; `git status` shows whether the Facilities work still waits for Kevin's say-so. No other branch or worktree is waiting.
 
 **When Kevin says publish:** those commits' changelog lines sit in the 2026.12.30 entry of `releases.ts`, which is already partly live. If the push is on a later day, move only the unpublished lines (`git diff f1d4581 -- src/lib/data/releases.ts`) to a new entry with that day's date.
 
-**Pattern viewers:** every Network, Corridor, Local, Collector, Arterial, Freeway and Intersections & Crossings pattern is drawn, and every page that should have a guidance table has one. So are all 13 Corridor retrofits and three Network ones. How it was done: `docs/engineering/history.md`, "Corridor retrofit drawings", "Corridor drawings", "Network maps", "Intersection drawings" and "Pattern viewer build-out".
+**Pattern viewers:** every Network, Corridor, Local, Collector, Arterial, Freeway, Intersections & Crossings and Facilities pattern is drawn, and every page that should have a guidance table has one. So are all 13 Corridor retrofits and three Network ones. How it was done: `docs/engineering/history.md`, "Facilities drawings", "Corridor retrofit drawings", "Corridor drawings", "Network maps", "Intersection drawings" and "Pattern viewer build-out".
 
-**Next, for Kevin to choose:** drawings for Facilities, Elements and the other six Retrofits (Freeway cap, Freeway removal and the four intersection ones; Roadmap 24). Recommended first: the four intersection ones, since the junction drawings of their target patterns exist. Also a Bike Highway picture that isn't a rail-trail (end of `docs/engineering/known-gaps.md`).
+**Next, for Kevin to choose:** drawings for Elements and the other six Retrofits (Freeway cap, Freeway removal and the four intersection ones; Roadmap 24). Recommended first: the four intersection ones, since the junction drawings of their target patterns exist. Also a Bike Highway picture that isn't a rail-trail (end of `docs/engineering/known-gaps.md`).
 
 **Pattern pages outside the Collectors:** finished and published (all 105). Small leftovers are in `docs/engineering/pattern-research.md`. Waiting on Kevin: a new Yield Street picture (`docs/review/patterns/yield-street-picture.md`).
 

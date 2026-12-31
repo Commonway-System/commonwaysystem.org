@@ -8,12 +8,13 @@ llms: "An open-air parking area on one level of paved ground, serving the buildi
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/fac-spl-04'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 An open-air parking area on one level of paved ground, serving the buildings and uses beside it, from a small shop lot to a large shared or city lot.
 
-<PatternViewer image={fm.image} title={fm.title} classification="facility" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
 
 <RelatedMedia id={fm.patternId} />
 

@@ -9,12 +9,13 @@ llms: "A group of bike racks in the street's parking lane, usually in place of o
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/fac-bpc-08'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 A group of bike racks in the street's parking lane, usually in place of one or two car spaces.
 
-<PatternViewer image={fm.image} title={fm.title} classification="facility" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
 
 <RelatedMedia id={fm.patternId} />
 

@@ -3,10 +3,12 @@
 // junction, side view and network map code would come with it.
 
 import { diffCorridors } from './corridor/diff'
+import { diffCutaways } from './cutaway/diff'
 import { diffStreets } from './geometry'
 import { diffJunctions } from './junction/diff'
 import { diffNetworks } from './network/diff'
 import { diffProfiles } from './profile/diff'
+import { diffSites } from './site/diff'
 import type { Change, ConfigEntry, Units } from './types'
 
 /** Changes between two entries of the same kind, or none when their kinds differ. */
@@ -23,5 +25,9 @@ export function diffEntries(current: ConfigEntry | undefined, previous: ConfigEn
     return diffNetworks(a, b, units)
   if (a?.kind === 'corridor' && b?.kind === 'corridor')
     return diffCorridors(a, b, units)
+  if (a?.kind === 'site' && b?.kind === 'site')
+    return diffSites(a, b, units)
+  if (a?.kind === 'cutaway' && b?.kind === 'cutaway')
+    return diffCutaways(a, b, units)
   return []
 }

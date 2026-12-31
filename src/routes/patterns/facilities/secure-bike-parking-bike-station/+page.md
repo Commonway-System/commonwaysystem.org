@@ -8,12 +8,13 @@ llms: "Locked or watched bike parking for long stays, from lockers and cages to 
 ---
 
 <script>
+  import viewerData from '$lib/data/street-configs/fac-sbp-10'
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
 Locked or watched bike parking for long stays, from lockers and cages to staffed bike stations.
 
-<PatternViewer image={fm.image} title={fm.title} classification="facility" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
 
 <RelatedMedia id={fm.patternId} />
 
