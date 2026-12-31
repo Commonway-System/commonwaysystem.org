@@ -30,3 +30,4 @@ These surfaced across several sessions and are documented here plus inline (in `
 ## Left after the viewer build-out (2026.12.30)
 
 - **Bike Highway picture:** the post in the middle of the path was edited out on 2026.12.30, at Kevin's request. It still shows a shared recreational trail (the Pere Marquette Rail-Trail), which fits Multi-Use Trail better.
+- **Sideways scroll at 320px with the largest text size (found 2026.12.30, site-wide, older than the network maps):** pages are 366px wide. On Privacy Policy the share buttons (`.share-group`) run past the edge; on pattern pages so do the Related Media cards. 375px was fixed earlier; 320px wasn't checked then.

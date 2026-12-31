@@ -8,11 +8,12 @@ llms: "Installs a scattered set of point closures across a residential area, res
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/rft-net-01'
 </script>
 
 Installs a scattered set of point closures across a residential area, restricting motor vehicle through-traffic on interior streets while preserving full access for residents, deliveries, and emergency services, and full passage for pedestrians and bicyclists.
 
-<PatternViewer image={fm.image} title={fm.title} classification="network" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="network" retrofit />
 
 ## Overview
 

@@ -19,9 +19,10 @@
 // Lengths are always stored in feet; the reader's ft/m choice is display only.
 
 import type { IntersectionConfig } from './junction/types'
+import type { NetworkConfig } from './network/types'
 import type { ProfileConfig } from './profile/types'
 
-export type { IntersectionConfig, ProfileConfig }
+export type { IntersectionConfig, NetworkConfig, ProfileConfig }
 
 /** Pattern IDs of the Element patterns, e.g. "ELM-PBL-37". Not checked against the routes here. */
 export type ElementId = string
@@ -444,7 +445,7 @@ export interface StreetConfig {
 // The model and its comments live in junction/types.ts (top-down junctions)
 // and profile/types.ts (side views along a path that goes under or over).
 
-export type Configuration = StreetConfig | IntersectionConfig | ProfileConfig
+export type Configuration = StreetConfig | IntersectionConfig | NetworkConfig | ProfileConfig
 
 // ---------------------------------------------------------------------------
 // Facets: other ways the same configuration can vary (on-street parking,
@@ -519,7 +520,7 @@ export interface ConfigEntry {
   when?: Record<string, string>
 }
 
-export type ViewKind = 'cross-section' | 'plan' | 'perspective' | 'intersection-plan' | 'profile' | 'image'
+export type ViewKind = 'cross-section' | 'plan' | 'perspective' | 'intersection-plan' | 'profile' | 'network-map' | 'image'
 
 export interface ViewSpec {
   /** Used in the URL (?view=plan), so keep it short and stable. */
@@ -575,7 +576,7 @@ export interface Change {
   text: string
   /** Segment ids the callout points at (empty for removals and along-street features). */
   segments: string[]
-  /** Feature or override ids, for the top-down view. */
+  /** Feature or override ids, for the top-down view; on a network map, `way:`, `filter:`, `area:` and `trip:` ids. */
   marks: string[]
 }
 

@@ -2,6 +2,7 @@
 // Borrows puppeteer-core the way qa.mjs does and drives the installed Google Chrome.
 //   node scripts/qa/viewer-shots.mjs --out=<dir> --pages=col,park,cross,colplan --styles=muted,ink,print --themes=light,dark --widths=1280,375
 //   --base=http://localhost:5180 (default: the dev server on :5173)   --dpr=1   --simple=1 (Simplified view) or --simple=hc (high contrast)
+//   --path=/some-page/ shoots every viewer on a page that has no key (a temporary test page)
 //   --weight=1 prints the first drawing's raw and gzip size   --noshot=1 skips the images
 // Page keys are in PAGES below. Read the images (or tile them into a contact sheet with PIL) to review.
 import { createRequire } from 'node:module'
@@ -116,11 +117,18 @@ const PAGES = {
   awssec: '/patterns/intersections/all-way-stop/?view=section',
   csj: '/patterns/intersections/continuous-sidewalk/',
   csjsec: '/patterns/intersections/continuous-sidewalk/?view=section',
+  grd: '/patterns/network/grid/',
+  rftsb: '/retrofits/network/superblock-retrofit/',
+  rftltn: '/retrofits/network/modal-filtering-low-traffic-neighborhood-retrofit/',
+  den: '/patterns/network/dendritic-hierarchical/',
+  rad: '/patterns/network/radial/',
+  org: '/patterns/network/organic-irregular/',
+  barrier: '/retrofits/network/barrier-crossing-network-reconnection-retrofit/',
   home: '/',
 }
 // A key may carry extra settings: --pages='art:config=dutch,artplan:config=nacto&lanes=two'
-const pathOf = key => { const [k, q] = key.split(/:(.*)/s); const u = PAGES[k]; return q ? u + (u.includes('?') ? '&' : '?') + q : u }
-const pages = (opt.pages || 'col').split(',')
+const pathOf = key => { if (opt.path) return opt.path; const [k, q] = key.split(/:(.*)/s); const u = PAGES[k]; return q ? u + (u.includes('?') ? '&' : '?') + q : u }
+const pages = opt.path ? ['page'] : (opt.pages || 'col').split(',')
 const styles = (opt.styles || 'muted,ink,print').split(',')
 const themes = (opt.themes || 'light,dark').split(',')
 const widths = (opt.widths || '1280,375').split(',').map(Number)
@@ -148,15 +156,16 @@ for (const key of pages) for (const w of widths) {
     }, style, theme)
     await new Promise(r => setTimeout(r, 250))
     if (opt.weight && style === styles[0] && theme === themes[0]) {
-      const html = await p.evaluate(() => document.querySelector('.pvx')?.outerHTML ?? '')
-      console.log(`weight ${key}@${w}: raw ${(html.length / 1024).toFixed(1)} KB, gzip ${(zlib.gzipSync(html).length / 1024).toFixed(1)} KB`)
+      for (const html of (await p.evaluate(() => [...document.querySelectorAll('.pvx')].map(e => e.outerHTML))).slice(0, opt.path ? undefined : 1)) console.log(`weight ${key}@${w}: raw ${(html.length / 1024).toFixed(1)} KB, gzip ${(zlib.gzipSync(html).length / 1024).toFixed(1)} KB`)
     }
     if (opt.noshot) continue
-    const el = (await p.$$(sel))[0]
-    if (!el) { console.log('no element', key); continue }
-    await el.scrollIntoView()
-    const f = `${out}/${key.replace(/[^\w-]+/g, '_')}-${w}-${style}-${theme}${opt.simple ? '-simple' : ''}.png`
-    await el.screenshot({ path: f })
+    const els = (await p.$$(sel)).slice(0, opt.path ? undefined : 1)
+    if (!els.length) { console.log('no element', key); continue }
+    for (const [i, el] of els.entries()) {
+      await el.scrollIntoView()
+      const f = `${out}/${key.replace(/[^\w-]+/g, '_')}${opt.path ? i + 1 : ''}-${w}-${style}-${theme}${opt.simple ? '-simple' : ''}.png`
+      await el.screenshot({ path: f })
+    }
   }
   await p.close()
 }

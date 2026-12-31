@@ -8,11 +8,12 @@ llms: "Groups several existing blocks into a single traffic cell, routing throug
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/rft-net-02'
 </script>
 
 Groups several existing blocks into a single traffic cell, routing through-traffic around the perimeter while reclaiming the interior streets for pedestrians, bicyclists, and local access only.
 
-<PatternViewer image={fm.image} title={fm.title} classification="network" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="network" retrofit />
 
 ## Overview
 
@@ -22,7 +23,7 @@ Where modal filtering works point by point, a superblock works by treatment area
 
 ## Where this leads: Target patterns
 
-As with modal filtering, this doesn't necessarily produce a different destination pattern, it applies *within* an existing network's topology rather than replacing it. A superblock applied within a [Grid](/patterns/network/grid/) <IdPill id="NET-GRD-01" /> leaves it a Grid. Interior streets within the superblock typically become [Living Street / Woonerf](/patterns/local-streets/living-street-woonerf/) <IdPill id="LOC-LSW-06" /> or [Pedestrian Street](/patterns/local-streets/pedestrian-plaza/) <IdPill id="LOC-PED-09" />, while perimeter streets retain or gain through-traffic capacity.
+As with modal filtering, this doesn't necessarily produce a different destination pattern, it applies *within* an existing network's topology rather than replacing it. A superblock applied within a [Grid](/patterns/network/grid/) <IdPill id="NET-GRD-01" /> leaves it a Grid. Interior streets within the superblock typically become [Living Street / Woonerf](/patterns/local-streets/living-street-woonerf/) <IdPill id="LOC-LSW-06" /> or [Pedestrian Street](/patterns/local-streets/pedestrian-plaza/) <IdPill id="LOC-PED-09" />, while the streets around the edge carry the through traffic, without added lanes.
 
 <div class="cw-facts">
 <div class="cw-fact">

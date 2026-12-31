@@ -5,6 +5,7 @@
   import type { Annotations, Change, ConfigEntry, RendererProps, Units, ViewKind, ViewSpec } from '$lib/viewer/types'
   import PatternViewerPending from './PatternViewerPending.svelte'
   import PatternViewerJunction from './PatternViewerJunction.svelte'
+  import PatternViewerNetwork from './PatternViewerNetwork.svelte'
   import PatternViewerProfile from './PatternViewerProfile.svelte'
   import PatternViewerPlan from './PatternViewerPlan.svelte'
   import PatternViewerSection from './PatternViewerSection.svelte'
@@ -47,6 +48,7 @@
     'plan': PatternViewerPlan,
     'intersection-plan': PatternViewerJunction,
     'profile': PatternViewerProfile,
+    'network-map': PatternViewerNetwork,
   }
 
   // Canvas/3D renderers: loaded only when that view is opened, so their

@@ -8,11 +8,12 @@ llms: "Adds a new pedestrian and bicycle connection, a bridge, tunnel, or path l
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/rft-net-03'
 </script>
 
 Adds a new pedestrian and bicycle connection, a bridge, tunnel, or path linkage, across a highway, rail line, or disconnected cul-de-sac pattern that currently severs an otherwise walkable or bikeable network.
 
-<PatternViewer image={fm.image} title={fm.title} classification="network" retrofit />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="network" retrofit />
 
 ## Overview
 

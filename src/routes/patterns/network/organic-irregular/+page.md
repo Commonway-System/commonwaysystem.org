@@ -10,11 +10,12 @@ llms: "An unplanned street layout that grew bit by bit around hills, property li
 
 <script>
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
+  import viewerData from '$lib/data/street-configs/net-org-04'
 </script>
 
 An unplanned street layout that grew bit by bit around hills, property lines and old paths, usually found in the oldest part of a town.
 
-<PatternViewer image={fm.image} title={fm.title} classification="network" />
+<PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="network" />
 
 <RelatedMedia id={fm.patternId} />
 

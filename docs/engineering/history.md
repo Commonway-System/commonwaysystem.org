@@ -2,6 +2,13 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## Network maps, 2026.12.30
+
+- The four Network patterns and three Network retrofits (RFT-NET-01, 02, 03) drawn with a new view kind, `network-map`. Freeway cap and freeway removal wait: they need different drawings.
+- **How it ran:** four multiple-choice questions to Kevin, the data model and brief written in the main session, one Opus agent for the renderer, two Sonnet agents for the seven data files. Writing the types first let one brief serve everyone.
+- **What review caught that the builders didn't:** a figure credited to Portland but cited to Clackamas County, a street described as "below" the square that runs beside it, citations for things a description never says, and a "What changed" line that left out the new transit.
+- **Not checked:** a screen reader, a full keyboard walk, forced colors.
+
 ## Intersection drawings, 2026.12.30
 
 - All 17 Intersections & Crossings patterns drawn, and the last two guidance tables added (Grade-Separated Walk and Bike Crossing, Walk and Bike Overpass).

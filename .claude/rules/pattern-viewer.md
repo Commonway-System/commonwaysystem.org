@@ -9,7 +9,7 @@ paths:
 
 # Pattern viewer
 
-**Every Local, Collector, Arterial, Freeway and Intersections & Crossings pattern is drawn (2026.12.30).** Streets have five versions (Stroad two, on purpose); intersections have only the versions a source gives a real layout for. Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
+**Every Network, Local, Collector, Arterial, Freeway and Intersections & Crossings pattern is drawn, and four Retrofit Strategies (2026.12.30).** Streets have five versions (Stroad two, on purpose); intersections have only the versions a source gives a real layout for. Research and settled questions: `docs/review/patterns/viewer-inputs/`; how the work was run: `docs/engineering/history.md`, "Pattern viewer build-out".
 
 **Parts added for the last 20 (the comments in `types.ts` are the manual):**
 - Strips `platform`, `shared-zone` and `path` (who is on them: `mix`; `mix: []` draws nobody), `verge`, `ditch`, `divider` (give it a `label`), `shoulder` (`variant: 'inside'`, `rumble`), `transit-lane` with `variant: 'rail'`. A `path` whose `mix` is only cyclists is bike space in the zone band.
@@ -28,6 +28,13 @@ paths:
 - Take leg widths from the street configs (`col-def-01.ts`, `art-def-01.ts` and so on), never typed again.
 - A rail line crossing a street drawing: `cross-street` with `crossStreet: { carries: 'rail', gates }`.
 - Dutch versions color every bike path red, the ring round a roundabout included.
+
+**Network maps (2026.12.30).** View kind `network-map`, config `kind: 'network'`: `src/lib/viewer/network/` (`compile.ts` graph, routes and checks in feet; `plane.ts` pixel geometry; `layout.ts`; `scene.ts`; `diff.ts`), `PatternViewerNetwork.svelte`, `viewer-network.css`. The manual is `network/types.ts`.
+- You give ways, filters, places and a trip; the drawing finds the junctions and both shortest routes. `measureNetwork(config)` gives `car`, `walkBike` and `straight` in feet (undefined: no way through), `unreachable` (streets a car can't both reach and leave) and `problems`. Write a distance with `formatDistance()` (`state.ts`), never by hand. Problems also print to the dev console.
+- A label with no free place is left out; under 560 px the trip distances sit under the map. To see a dropped name, move or shorten it. Buildings keep clear of everything, so they shift a little when labels are switched off.
+- Brief and Kevin's choices (which versions exist, one sample trip with both routes): `docs/review/patterns/viewer-inputs/networks/BRIEF.md`. Copy `net-grd-01.ts` (filters, a cell), `net-den-02.ts` (dead ends, a town), `net-rad-03.ts` (a whole city) or `rft-net-03.ts` (a freeway).
+- Streets that slant let a car save a few feet by cutting a corner through a filtered area: keep slants on the pieces the filters close, and test the route.
+- Shoot a temporary page of samples with `viewer-shots.mjs --path=/route/`.
 
 **The five versions of those seven streets** come from `docs/review/patterns/viewer-inputs/` (one file per version, plus `BRIEF.md` and `BUILD.md`, with questions for Kevin at the end of each). Use the same method for the next street: a state standard for the baseline, a city guide for Complete Streets, a published Dutch drawing, and where nothing matches, the closest related street, named as a substitute in the description. A rung can carry its own `label` and `shortLabel` ("Danish" on One-Way Street).
 

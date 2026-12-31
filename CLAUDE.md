@@ -79,9 +79,11 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 **When Kevin says publish:** those commits' changelog lines sit in the 2026.12.30 entry of `releases.ts`, which is already partly live. If the push is on a later day, move only the unpublished lines (`git diff f1d4581 -- src/lib/data/releases.ts`) to a new entry with that day's date.
 
-**Pattern viewers:** every Local, Collector, Arterial, Freeway and Intersections & Crossings pattern is drawn, and every page that should have a guidance table has one. How it was done: `docs/engineering/history.md`, "Intersection drawings" and "Pattern viewer build-out".
+**Network maps (2026.12.30):** the four Network patterns and three Network retrofits are drawn and committed, not pushed. How: `docs/engineering/history.md`, "Network maps".
 
-**Possible next pieces, for Kevin to choose:** drawings for Networks, Corridors, Facilities, Elements and the other Retrofits (Roadmap 24); a Bike Highway picture that isn't a rail-trail (end of `docs/engineering/known-gaps.md`).
+**Pattern viewers:** every Network, Local, Collector, Arterial, Freeway and Intersections & Crossings pattern is drawn, and every page that should have a guidance table has one. How it was done: `docs/engineering/history.md`, "Intersection drawings" and "Pattern viewer build-out".
+
+**Possible next pieces, for Kevin to choose:** drawings for Corridors, Facilities, Elements and the other Retrofits (Roadmap 24); a Bike Highway picture that isn't a rail-trail (end of `docs/engineering/known-gaps.md`).
 
 **Pattern pages outside the Collectors:** finished and published (all 105). Small leftovers are in `docs/engineering/pattern-research.md`. Waiting on Kevin: a new Yield Street picture (`docs/review/patterns/yield-street-picture.md`).
 

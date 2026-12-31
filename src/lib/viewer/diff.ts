@@ -1,9 +1,10 @@
 // "What changed" between two versions, whatever kind of drawing they are.
 // Kept out of geometry.ts on purpose: the homepage loads geometry.ts, and the
-// junction and side view code would come with it.
+// junction, side view and network map code would come with it.
 
 import { diffStreets } from './geometry'
 import { diffJunctions } from './junction/diff'
+import { diffNetworks } from './network/diff'
 import { diffProfiles } from './profile/diff'
 import type { Change, ConfigEntry, Units } from './types'
 
@@ -17,5 +18,7 @@ export function diffEntries(current: ConfigEntry | undefined, previous: ConfigEn
     return diffJunctions(a, b, units)
   if (a?.kind === 'profile' && b?.kind === 'profile')
     return diffProfiles(a, b, units)
+  if (a?.kind === 'network' && b?.kind === 'network')
+    return diffNetworks(a, b, units)
   return []
 }

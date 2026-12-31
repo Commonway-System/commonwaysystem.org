@@ -75,6 +75,18 @@ export function formatLength(feet: number, u: Units): string {
   return `${Number.isInteger(feet) ? feet : feet.toFixed(1)} ft`
 }
 
+/** A trip's length: feet (to the nearest 50) or meters while it is short, then miles or kilometers. */
+export function formatDistance(feet: number, u: Units): string {
+  if (u === 'm') {
+    const m = feet * 0.3048
+    return m < 995 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFixed(1)} km`
+  }
+  if (feet >= 1295)
+    return `${(feet / 5280).toFixed(1)} mi`
+  const ft = feet < 200 ? Math.round(feet / 10) * 10 : Math.round(feet / 50) * 50
+  return `${ft >= 1000 ? `1,${String(ft - 1000).padStart(3, '0')}` : ft} ft`
+}
+
 // ---------------------------------------------------------------------------
 // Which configurations exist, in what order
 

@@ -1,0 +1,248 @@
+/* Neighborhood maps (PatternViewerNetwork.svelte). Same contract as
+   viewer.css ("Drawing styles"): Muted is the base, ink and print override,
+   all from tokens, and the shapes come from src/lib/viewer/network/scene.ts.
+   A street reads by its dark sides (--pvn-case, 3:1 or more on the land and
+   on every fill beside it), its width and its paving; the fills only help.
+   Simplified view hides the buildings and trees (.art): they are background,
+   so they have no plain version. */
+
+/* ---- Muted render, light ---- */
+.pvx {
+  --pvn-land: #eeebe1;
+  --pvn-bldg: #d8d1c3;
+  --pvn-bldg-line: #c3baa9;
+  --pvn-case: #6f6b61;
+  --pvn-local: #ffffff;
+  --pvn-collector: #cfc7b6;
+  --pvn-arterial: #a69e8e;
+  --pvn-freeway: #565b60;
+  --pvn-split: #f4f2ec;
+  --pvn-mid: #33302a;
+  --pvn-living: #e6cdb8;
+  --pvn-ped: #d9b497;
+  --pvn-course: #7d5c45;
+  --pvn-path: #22695a;
+  --pvn-path-case: #ffffff;
+  --pvn-rail: #4a4f55;
+  --pvn-park: #c3d1b1;
+  --pvn-tree: #93ab84;
+  --pvn-water: #b3ccd4;
+  --pvn-water-line: #3f6d7b;
+  --pvn-square: #ead9c8;
+  --pvn-cell: rgba(0, 168, 150, 0.13);
+  --pvn-cell-line: #00705f;
+  --pvn-fire: #a8391b;
+  --pvn-fire-ink: #ffffff;
+  --pvn-transit: #3d5f8f;
+  --pvn-car: #123f8c;
+  --pvn-walk: #a01f5c;
+  --pvn-trip-case: #ffffff;
+}
+
+/* ---- Muted render, dark ---- */
+[data-theme='dark'] .pvx {
+  --pvn-land: #24262a;
+  --pvn-bldg: #3a3a39;
+  --pvn-bldg-line: #4c4b48;
+  --pvn-case: #9c978b;
+  --pvn-local: #17191b;
+  --pvn-collector: #3b3e41;
+  --pvn-arterial: #5a5c5c;
+  --pvn-freeway: #0b0c0d;
+  --pvn-split: #d9d6ce;
+  --pvn-mid: #ece8de;
+  --pvn-living: #54402f;
+  --pvn-ped: #6d503a;
+  --pvn-course: #c9a88e;
+  --pvn-path: #6fd0b8;
+  --pvn-path-case: #17191b;
+  --pvn-rail: #b6bbc0;
+  --pvn-park: #33422f;
+  --pvn-tree: #557257;
+  --pvn-water: #24404b;
+  --pvn-water-line: #7fa9b7;
+  --pvn-square: #4a3d33;
+  --pvn-cell: rgba(44, 196, 177, 0.13);
+  --pvn-cell-line: #2cc4b1;
+  --pvn-fire: #ff9a7d;
+  --pvn-fire-ink: #17191b;
+  --pvn-transit: #9db9e6;
+  --pvn-car: #9cc0ff;
+  --pvn-walk: #ff9ecb;
+  --pvn-trip-case: #0f1113;
+}
+
+/* ---- Drafting ink ---- */
+html[data-art='ink'] .pvx,
+html[data-art='ink'][data-theme='dark'] .pvx {
+  --pvn-land: var(--pvx-paper);
+  --pvn-bldg: var(--pvx-paper);
+  --pvn-bldg-line: var(--pvx-ink-soft);
+  --pvn-case: var(--pvx-ink);
+  --pvn-local: var(--pvx-paper);
+  --pvn-collector: var(--pvx-wash);
+  --pvn-arterial: var(--pvx-z-transit);
+  --pvn-freeway: var(--pvx-ink);
+  --pvn-split: var(--pvx-paper);
+  --pvn-mid: var(--pvx-ink);
+  --pvn-living: var(--pvx-paper);
+  --pvn-ped: var(--pvx-paper);
+  --pvn-course: var(--pvx-ink);
+  --pvn-path: #00786b;
+  --pvn-path-case: var(--pvx-paper);
+  --pvn-rail: var(--pvx-ink);
+  --pvn-park: var(--pvx-paper);
+  --pvn-tree: var(--pvx-paper);
+  --pvn-water: var(--pvx-wash);
+  --pvn-water-line: var(--pvx-ink);
+  --pvn-square: var(--pvx-paper);
+  --pvn-cell: var(--pvx-accent-wash);
+  --pvn-cell-line: #00786b;
+  --pvn-fire: var(--pvx-ink);
+  --pvn-fire-ink: var(--pvx-paper);
+  --pvn-transit: var(--pvx-ink);
+  --pvn-car: var(--pvx-ink);
+  --pvn-walk: var(--pvx-ink);
+  --pvn-trip-case: var(--pvx-paper);
+}
+html[data-art='ink'][data-theme='dark'] .pvx {
+  --pvn-path: var(--pvx-accent);
+  --pvn-cell-line: var(--pvx-accent);
+}
+
+/* ---- Two-ink print ---- */
+html[data-art='print'] .pvx,
+html[data-art='print'][data-theme='dark'] .pvx {
+  --pvn-land: var(--pvx-paper);
+  --pvn-bldg: var(--pvx-paper);
+  --pvn-bldg-line: var(--pvx-ink-soft);
+  --pvn-case: var(--pvx-print-1);
+  --pvn-local: var(--pvx-paper);
+  --pvn-collector: #a5dcd4;
+  --pvn-arterial: var(--pvx-print-2);
+  --pvn-freeway: var(--pvx-road);
+  --pvn-split: var(--pvx-pop);
+  --pvn-mid: var(--pvx-ink);
+  --pvn-living: var(--pvx-paper);
+  --pvn-ped: var(--pvx-paper);
+  --pvn-course: var(--pvx-print-1);
+  --pvn-path: var(--pvx-print-1);
+  --pvn-path-case: var(--pvx-paper);
+  --pvn-rail: var(--pvx-print-1);
+  --pvn-park: var(--pvx-paper);
+  --pvn-tree: var(--pvx-print-2);
+  --pvn-water: var(--pvx-paper);
+  --pvn-water-line: var(--pvx-print-1);
+  --pvn-square: var(--pvx-paper);
+  --pvn-cell: transparent;
+  --pvn-cell-line: var(--pvx-print-1);
+  --pvn-fire: var(--pvx-ink);
+  --pvn-fire-ink: var(--pvx-paper);
+  --pvn-transit: var(--pvx-ink);
+  --pvn-car: var(--pvx-ink);
+  --pvn-walk: var(--pvx-ink);
+  --pvn-trip-case: var(--pvx-paper);
+}
+html[data-art='print'][data-theme='dark'] .pvx {
+  --pvn-collector: #1c5a51;
+  --pvn-arterial: #007f72;
+}
+
+/* High contrast (Display settings): street sides go to full ink. */
+html[data-contrast='high'] .pvx.pvx {
+  --pvn-case: var(--cw-ink);
+  --pvn-bldg-line: var(--cw-ink-soft);
+}
+
+.pvx .nl { fill: none; stroke-linejoin: round; }
+.pvx .n-land { fill: var(--pvn-land); }
+.pvx .n-frame { fill: none; stroke: var(--pvx-edge); stroke-width: 1; }
+
+/* Ground. */
+.pvx .n-park { fill: var(--pvn-park); }
+.pvx .n-water { fill: var(--pvn-water); }
+.pvx .n-square { fill: var(--pvn-square); }
+.pvx .n-cell { fill: var(--pvn-cell); }
+.pvx .n-cell-edge { stroke: var(--pvn-cell-line); }
+.pvx .n-shore { stroke: var(--pvn-water-line); }
+.pvx .n-ripple { stroke: var(--pvn-water-line); }
+.pvx .n-bldg { fill: var(--pvn-bldg); stroke: var(--pvn-bldg-line); stroke-width: 0.7; }
+.pvx .n-tree { fill: var(--pvn-tree); }
+html[data-art='ink'] .pvx .n-tree { stroke: var(--pvx-ink); stroke-width: 0.8; }
+
+/* Streets: dark sides first, fills on top. */
+.pvx .n-case { stroke: var(--pvn-case); }
+.pvx .n-case-end { fill: var(--pvn-case); }
+.pvx .n-local { stroke: var(--pvn-local); }
+.pvx .n-local-end { fill: var(--pvn-local); }
+.pvx .n-living { stroke: var(--pvn-living); }
+.pvx .n-living-end { fill: var(--pvn-living); }
+.pvx .n-pedestrian { stroke: var(--pvn-ped); }
+.pvx .n-pedestrian-end { fill: var(--pvn-ped); }
+.pvx .n-collector { stroke: var(--pvn-collector); }
+.pvx .n-collector-end { fill: var(--pvn-collector); }
+.pvx .n-arterial { stroke: var(--pvn-arterial); }
+.pvx .n-arterial-end { fill: var(--pvn-arterial); }
+.pvx .n-freeway { stroke: var(--pvn-freeway); }
+.pvx .n-course { stroke: var(--pvn-course); opacity: 0.55; }
+.pvx .n-mid { stroke: var(--pvn-mid); }
+.pvx .n-split { stroke: var(--pvn-split); }
+.pvx .n-path { stroke: var(--pvn-path); }
+.pvx .n-path-case { stroke: var(--pvn-path-case); }
+.pvx .n-rail { stroke: var(--pvn-rail); }
+.pvx .n-fire-edge,
+.pvx .n-fire { stroke: var(--pvn-fire); }
+.pvx .n-fire { fill: var(--pvn-fire); }
+.pvx .n-fire-i { fill: var(--pvn-fire-ink); }
+.pvx .n-transit { stroke: var(--pvn-transit); }
+.pvx .n-transit.bead { stroke-linecap: round; }
+.pvx .n-transit-case { stroke: var(--pvn-land); }
+.pvx .n-arrow { stroke: var(--pvx-text); }
+
+/* Under and over. */
+.pvx .n-mouth { stroke: var(--pvx-text); stroke-linecap: round; }
+.pvx .n-mouth-case { stroke: var(--pvn-trip-case); stroke-linecap: round; }
+.pvx .n-ghost { stroke: var(--pvx-text); }
+.pvx .n-ghost-lt { stroke: var(--pvn-split); }
+
+/* Closed to cars: a row of posts. */
+.pvx .n-post-edge { stroke: var(--pvx-text); }
+.pvx .n-post-strip { stroke: var(--pvx-text-bg); }
+.pvx .n-post { fill: var(--pvx-text); }
+
+/* The two routes. */
+.pvx .n-trip-case { stroke: var(--pvn-trip-case); }
+.pvx .n-trip-car { stroke: var(--pvn-car); }
+.pvx .n-trip-walk { stroke: var(--pvn-walk); }
+.pvx .n-plate { fill: var(--pvx-text-bg); stroke: var(--pvx-edge); stroke-width: 0.75; }
+.pvx .n-plate--car,
+.pvx .n-stub--car { stroke: var(--pvn-car); }
+.pvx .n-plate--walk,
+.pvx .n-stub--walk { stroke: var(--pvn-walk); }
+.pvx .n-plate--car,
+.pvx .n-plate--walk { stroke-width: 1.5; }
+.pvx .n-stub { fill: none; stroke-width: 1.5; }
+
+/* Places and names. */
+.pvx .n-pin { fill: var(--pvx-text); stroke: var(--pvx-text-bg); stroke-width: 1.5; }
+.pvx .n-pin-i { fill: none; stroke: var(--pvx-text-bg); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.pvx .n-name { paint-order: stroke; stroke: var(--pvx-text-bg); stroke-width: 4; stroke-linejoin: round; }
+.pvx .n-span { stroke: var(--pvx-text); stroke-width: 1.5; }
+.pvx .n-span-case { stroke: var(--pvx-text-bg); stroke-width: 4.5; }
+
+/* What changed: an amber edge, always with a number on it or a line to one. */
+.pvx .n-lead { stroke: var(--pvx-text); stroke-width: 1.25; }
+.pvx .n-lead-case { stroke: var(--pvx-text-bg); stroke-width: 3.5; }
+.pvx .n-lit { stroke: var(--pvx-highlight); }
+.pvx .n-lit-end { fill: var(--pvx-highlight); }
+
+@media (forced-colors: active) {
+  .pvx .n-name { stroke: Canvas; }
+  .pvx .n-plate { fill: Canvas; stroke: CanvasText; }
+  .pvx .n-frame,
+  .pvx .n-stub,
+  .pvx .n-span { stroke: CanvasText; }
+  .pvx .n-lead { stroke: CanvasText; }
+  .pvx .n-lead-case,
+  .pvx .n-span-case { stroke: Canvas; }
+}
