@@ -36,6 +36,12 @@ export const releases: Release[] = [
     date: "2027.01.01",
     changes: [
       { type: "new", area: "content",
+        summary: "The Road Agency Directory now covers North Carolina: 689 agencies with about 3,400 contacts.",
+        details: "All 100 counties, 37 metropolitan and rural planning organizations, the 14 NCDOT highway division offices, the North Carolina Turnpike Authority, and 537 cities, towns and villages. Contacts were read on each agency's own official site. 60 small towns have no working official website, or one that couldn't be read, so they list only the town hall phone, labeled as taken from the North Carolina League of Municipalities' directory. 12 small towns are left out because no reliable contact was found." },
+      { type: "note",
+        summary: "The Road Agency Directory page was checked for accessibility with North Carolina added.",
+        details: "It was scanned with axe in light and dark at 1280 and 375 pixels, with no violations. It was not tested with a screen reader." },
+      { type: "new", area: "content",
         summary: "All 22 Retrofit Strategies now have featured images, each showing the finished street.",
         details: "Four-to-three lane road diet, Five-plus lane reallocation, Lane diet, One-way to two-way conversion, Parking-lane reallocation, Transit priority lane retrofit, the three Protected bike lane retrofits, Depaving, 2+1 road with cable median barrier, Bridge deck reallocation, Bridge replacement cross-section, the four intersection retrofits, Modal filtering, Superblock, Barrier crossing, Freeway cap, and Freeway removal. Eighteen are drawn from real photos, and 14 of those pages credit the source. Five-plus lane reallocation, Signal-to-roundabout, Restricted Crossing U-Turn and Displaced Left-Turn are drawn from our own 3D models." },
       { type: "new", area: "content",
