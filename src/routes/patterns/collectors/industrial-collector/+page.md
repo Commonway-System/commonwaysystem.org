@@ -4,6 +4,7 @@ description: A Collector Typology serving industrial land use, where freight mov
 patternId: COL-IND-03
 status: recommended
 date: 2026-08-29
+image: /patterns/col-ind-03-industrial-collector.png
 llms: A Collector street typology serving industrial land use, where freight movement is prioritized above vehicle, pedestrian, bicycle, and transit use.
 ---
 

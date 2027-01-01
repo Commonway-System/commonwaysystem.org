@@ -3,6 +3,7 @@ title: "Modal filtering / Low Traffic Neighborhood retrofit"
 description: "Installs a scattered set of point closures across a residential area, restricting motor vehicle through-traffic on interior streets while preserving full access for residents, deliveries, and emergency services, and full passage for pedestrians and bicyclists."
 patternId: RFT-NET-01
 date: 2026-09-03
+image: /patterns/rft-net-01-modal-filtering-low-traffic-neighborhood-retrofit.png
 llms: "Installs a scattered set of point closures across a residential area, restricting motor vehicle through-traffic on interior streets while preserving full local access and full pedestrian/bicycle passage, a Low Traffic Neighborhood."
 ---
 
@@ -14,6 +15,8 @@ llms: "Installs a scattered set of point closures across a residential area, res
 Installs a scattered set of point closures across a residential area, restricting motor vehicle through-traffic on interior streets while preserving full access for residents, deliveries, and emergency services, and full passage for pedestrians and bicyclists.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="network" retrofit />
+
+The Overview illustration is based on a [photo by Jack Fifield](https://commons.wikimedia.org/wiki/File:Low_Traffic_Neighbourhood_%28LTN%29_trial_of_a_modal_filter_in_the_London_Borough_of_Kingston_upon_Thames.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 ## Overview
 

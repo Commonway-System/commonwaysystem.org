@@ -4,6 +4,7 @@ description: "A transit station or transfer center where several routes or kinds
 patternId: FAC-THS-03
 status: recommended
 date: 2026-08-31
+image: /patterns/fac-ths-03-transit-hub.png
 llms: "A transit station or transfer center where several routes or kinds of transit meet, with the platforms, shelters, signs and bike parking designed as one place. People walking are planned for first and park-and-ride last, with the farthest bus bay no more than about 500 ft from the station entrance."
 ---
 

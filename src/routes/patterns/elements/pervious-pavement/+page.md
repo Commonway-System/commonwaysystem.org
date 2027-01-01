@@ -4,6 +4,7 @@ description: "Paving that lets rain drain straight through it into a bed of crus
 patternId: ELM-PVP-22
 status: situational
 date: 2026-08-31
+image: /patterns/elm-pvp-22-pervious-pavement.png
 llms: "Paving that lets rain drain straight through it into a bed of crushed stone below, instead of running off. For parking lanes, quiet streets with few trucks and parts of a sidewalk outside the clear walking path."
 ---
 
@@ -15,6 +16,8 @@ llms: "Paving that lets rain drain straight through it into a bed of crushed sto
 Paving that lets rain drain straight through it into a bed of crushed stone below, instead of running off.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
+
+The Overview illustration is based on a [photo by Aaron Volkening](https://commons.wikimedia.org/wiki/File:MKE-GreenAlley_Southlawn_16.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

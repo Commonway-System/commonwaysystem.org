@@ -4,6 +4,7 @@ description: "A traffic light with bicycle symbols that gives people biking thei
 patternId: ELM-BCS-16
 status: situational
 date: 2026-08-31
+image: /patterns/elm-bcs-16-bicycle-signal.png
 llms: "A traffic light with bicycle symbols that gives people biking their own signal, separate from the ones for drivers and people walking. It may show green only when no car may turn across the riders."
 ---
 
@@ -15,6 +16,8 @@ llms: "A traffic light with bicycle symbols that gives people biking their own s
 A traffic light with bicycle symbols that gives people biking their own signal, separate from the ones for drivers and people walking.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
+
+The Overview illustration is based on a [photo by Paul Krueger](https://commons.wikimedia.org/wiki/File:Dunsmuir_Separated_Bike_Lanes_104.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

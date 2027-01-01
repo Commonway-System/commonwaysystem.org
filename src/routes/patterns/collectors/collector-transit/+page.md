@@ -4,6 +4,7 @@ description: A Collector street with a bus route on it, where buses stop in the 
 patternId: COL-CTR-05
 status: recommended
 date: 2026-08-29
+image: /patterns/col-ctr-05-collector-transit.png
 llms: A Collector street with a designated bus route, at 30 mph, with 11 ft lanes, stops in the lane at boarding islands and bike lanes behind them. It is what a Collector looks like with transit, not a step up from another street.
 ---
 
@@ -109,6 +110,8 @@ llms: A Collector street with a designated bus route, at 30 mph, with 11 ft lane
 A Collector street with a designated bus route on it. This page shows what a Collector looks like when it has transit. It is not a step up from any other street.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="collector" />
+
+The Overview illustration is based on a [photo by ITDP](https://www.flickr.com/photos/170736665@N05/52018769432), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

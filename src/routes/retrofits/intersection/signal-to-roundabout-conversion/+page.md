@@ -3,6 +3,7 @@ title: "Signal-to-roundabout conversion"
 description: "Replaces an existing signalized intersection with a roundabout, removing signal equipment and phasing entirely in favor of continuous yield-controlled circulation."
 patternId: RFT-INT-01
 date: 2026-09-03
+image: /patterns/rft-int-01-signal-to-roundabout-conversion.png
 llms: "Replaces an existing signalized intersection with a roundabout, removing signal equipment and phasing in favor of continuous yield-controlled circulation, the concrete mechanism behind CS's roundabouts-first philosophy."
 ---
 

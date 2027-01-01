@@ -75,13 +75,15 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, end of 2026.12.31:** v2026.12.31 is published. Three commits after it wait on local `main`, **not pushed**: the last six Retrofit drawings, the 46 Element drawings with the raised crosswalk default, and Roadmap item 24 (viewer drawings, done) taken off the list. Their changelog lines are in the 2026.12.31 entry; if they are published on a later day, move them to that day's entry (`git diff origin/main -- src/lib/data/releases.ts` shows which). Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
+**Status, end of 2026.12.31:** v2026.12.31 is published. Four commits after it wait on local `main`, **not pushed**: the last six Retrofit drawings, the 46 Element drawings with the raised crosswalk default, Roadmap item 24 (viewer drawings, done) taken off the list, and the featured images. Their changelog lines are in the 2026.12.31 entry; if they are published on a later day, move them to that day's entry (`git diff origin/main -- src/lib/data/releases.ts` shows which). Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
 
 **Pattern viewers:** every pattern is drawn, the 46 Elements included, every Retrofit Strategy is drawn, and every page that should have a guidance table has one. How it was done: `docs/engineering/history.md`, "The last six retrofit drawings", "Facilities drawings", "Corridor retrofit drawings", "Corridor drawings", "Network maps", "Intersection drawings" and "Pattern viewer build-out".
 
-**Waiting on Kevin:** when to publish those commits; a Bike Highway picture that isn't a rail-trail (end of `docs/engineering/known-gaps.md`). Element drawings, method and lessons: `docs/review/patterns/viewer-inputs/elements/BRIEF.md`; what wasn't checked and known weak spots: history.md, "Element drawings".
+**Featured images:** finished 2027.01.01; method and sources in `docs/engineering/image-sources.md`. Every pattern and every Retrofit has one.
 
-**Pattern pages outside the Collectors:** finished and published (all 105). Small leftovers are in `docs/engineering/pattern-research.md`. Waiting on Kevin: a new Yield Street picture (`docs/review/patterns/yield-street-picture.md`).
+**Waiting on Kevin:** when to publish those commits. Element drawings, method and lessons: `docs/review/patterns/viewer-inputs/elements/BRIEF.md`; what wasn't checked and known weak spots: history.md, "Element drawings".
+
+**Pattern pages outside the Collectors:** finished and published (all 105). Small leftovers are in `docs/engineering/pattern-research.md`.
 
 Before editing any rewritten pattern page, read `docs/engineering/pattern-research.md`, the page's notes in `docs/review/patterns/notes/<PATTERN-ID>.md` and its log in `docs/review/patterns/rewrites/`, and recheck a figure at its source before publishing it.
 
@@ -106,6 +108,7 @@ Locked decisions and source rules: `docs/decisions.md` (imported above). Open it
 - `pattern-research.md`: the patterns outside the Collectors, finished and published: where the research and logs are, small leftovers, what was never confirmed.
 - `known-gaps.md`: deliberately unresolved items; raise them with Kevin rather than deciding.
 - `conventions.md`: working conventions in full.
+- `image-sources.md`: how featured images are made (real photo, Gemini API, correction rounds) and the source photo and license behind each one.
 - `history.md`: dated session notes and past ticket lessons, including the old Roadmap sync note.
 
 `.claude/rules/` (load automatically for the paths named in each file's frontmatter):

@@ -3,6 +3,7 @@ title: "One-way to two-way conversion"
 description: "Converts a one-way street back to two-way operation, typically reducing lane width and count in the process."
 patternId: RFT-CDR-04
 date: 2026-09-03
+image: /patterns/rft-cdr-04-one-way-to-two-way-conversion.png
 llms: "Converts a one-way street back to two-way operation, typically reducing lane width and count, slowing traffic and restoring each direction's visibility to passing traffic."
 ---
 
@@ -14,6 +15,8 @@ llms: "Converts a one-way street back to two-way operation, typically reducing l
 Converts a one-way street back to two-way operation, typically reducing lane width and count in the process.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
+
+The Overview illustration is based on a [photo by Chad Johnson](https://commons.wikimedia.org/wiki/File:Bisbee,_Arizona_mainstreet.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 ## Overview
 

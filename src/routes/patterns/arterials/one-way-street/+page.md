@@ -4,7 +4,7 @@ description: An Arterial where cars travel in one direction only, usually paired
 patternId: ART-OWS-06
 status: situational
 date: 2026-08-29
-image: /patterns/art-ows-06-one-way-street.png
+image: /patterns/art-ows-06-one-way-street-2.png
 llms: An Arterial where cars travel in one direction only, usually paired with a nearby street that carries the other direction. Speed is 30 mph in Compact places and 25 mph in Urban and Core places, or 20 on the busiest, with two general traffic lanes at most and a protected bike lane on each side, one running against the cars.
 ---
 

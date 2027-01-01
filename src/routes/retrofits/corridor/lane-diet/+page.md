@@ -3,6 +3,7 @@ title: "Lane diet"
 description: "Narrows existing travel lane widths without removing a lane, reclaiming the width difference for a planted strip, wider sidewalk or buffer. It can help make room for a bike lane when combined with removing a lane or parking."
 patternId: RFT-CDR-03
 date: 2026-09-03
+image: /patterns/rft-cdr-03-lane-diet.png
 llms: "Narrows existing travel lane widths, typically to 10-10.5 feet, without removing a lane, reclaiming the width difference for a planted strip, wider sidewalk or buffer. It can help make room for a bike lane when combined with removing a lane or parking. A lighter-touch alternative to a road diet."
 ---
 
@@ -14,6 +15,8 @@ llms: "Narrows existing travel lane widths, typically to 10-10.5 feet, without r
 Narrows existing travel lane widths without removing a lane, reclaiming the width difference for a planted strip, wider sidewalk or buffer. It can help make room for a bike lane when combined with removing a lane or parking.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
+
+The Overview illustration is based on a [photo by Julia Butler](https://commons.wikimedia.org/wiki/File:Sidewalk_and_road_after_rain.jpg), used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and changed.
 
 ## Overview
 

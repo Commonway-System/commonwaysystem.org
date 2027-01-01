@@ -4,7 +4,7 @@ description: A quiet Local street set up as a main bike route, where people biki
 patternId: LOC-BBG-12
 status: recommended
 date: 2026-08-29
-image: /patterns/loc-bbg-12-bicycle-boulevard-neighborhood-greenway.png
+image: /patterns/loc-bbg-12-bicycle-boulevard-2.png
 llms: A quiet Local street set up as a main bike route, where people biking share the roadway, through car traffic is kept out, and every bigger street has a safe crossing. It is designed for 20 mph and a target of 1,000 vehicles a day, 2,000 at most.
 ---
 

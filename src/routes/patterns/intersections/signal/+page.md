@@ -4,6 +4,7 @@ description: An intersection where red, yellow and green lights take turns letti
 patternId: INT-SIG-03
 status: situational
 date: 2026-08-29
+image: /patterns/int-sig-03-signal.png
 llms: An intersection where red, yellow and green lights take turns letting people through. It is a last resort in the Commonway System, and needs written reasons why a roundabout won't work. Any signal that stays is a protected intersection with a walk phase every cycle, cycles of about 60 to 90 seconds and no turn on red.
 ---
 
@@ -78,6 +79,8 @@ llms: An intersection where red, yellow and green lights take turns letting peop
 An intersection where red, yellow and green lights take turns letting people through. It is a last resort in the Commonway System, and needs written reasons why a roundabout won't work.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
+
+The Overview illustration is based on a [photo by Lynxano](https://commons.wikimedia.org/wiki/File:Tunney%27s_protected_intersection.jpg), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

@@ -4,6 +4,7 @@ description: "A short, sturdy post that keeps motor vehicles out of a space whil
 patternId: ELM-BOL-25
 status: situational
 date: 2026-08-31
+image: /patterns/elm-bol-25-bollard.png
 llms: "A short, sturdy post that keeps motor vehicles out of a space while people walk or bike through. Clear gaps of 5 ft where bikes pass and 4 ft where only people on foot do."
 ---
 

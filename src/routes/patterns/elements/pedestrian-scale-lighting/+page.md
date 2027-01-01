@@ -4,6 +4,7 @@ description: "A low lamp, about 12 to 20 ft tall, that lights a sidewalk or path
 patternId: ELM-PSL-27
 status: recommended
 date: 2026-08-31
+image: /patterns/elm-psl-27-pedestrian-scale-lighting.png
 llms: "A low lamp, about 12 to 20 ft tall, that lights a sidewalk or path for the people walking on it. Warm white, 3000 K at most, aimed down and shielded."
 ---
 
@@ -15,6 +16,8 @@ llms: "A low lamp, about 12 to 20 ft tall, that lights a sidewalk or path for th
 A low lamp, about 12 to 20 ft tall, that lights a sidewalk or path for the people walking on it.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
+
+The Overview illustration is based on a [photo by Infrogmation of New Orleans](https://commons.wikimedia.org/wiki/File:Armstrong_Park_New_Orleans_scan_1991.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

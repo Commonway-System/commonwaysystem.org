@@ -3,6 +3,7 @@ title: "Five-plus lane reallocation"
 description: "Reduces the through-lane count on a roadway of five or more lanes, applying road diet principles at a larger scale than the standard four-to-three conversion."
 patternId: RFT-CDR-02
 date: 2026-09-03
+image: /patterns/rft-cdr-02-five-plus-lane-reallocation.png
 llms: "Reduces the through-lane count on a roadway of five or more lanes, applying road diet principles at a larger scale, ending with a raised median and at most two through lanes each way, and requiring more careful traffic analysis than a standard four-to-three conversion."
 ---
 

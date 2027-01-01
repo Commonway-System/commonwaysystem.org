@@ -4,6 +4,7 @@ description: The baseline Collector street typology, carrying the base modal hie
 patternId: COL-DEF-01
 status: recommended
 date: 2026-08-29
+image: /patterns/col-def-01-default-collector.png
 llms: The baseline Collector street, applying the base modal hierarchy and 30 mph standard speed with no named override.
 ---
 

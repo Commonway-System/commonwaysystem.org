@@ -4,6 +4,7 @@ description: "The walking figure, raised hand and countdown that tell people whe
 patternId: ELM-PDS-15
 status: recommended
 date: 2026-08-31
+image: /patterns/elm-pds-15-pedestrian-signal.png
 llms: "The walking figure, raised hand and countdown that tell people when to cross at a signal, with sound and vibration for people who can't see them. The walk light comes on every cycle for at least 7 seconds, and the time to finish crossing assumes 3.5 ft a second or slower."
 ---
 
@@ -15,6 +16,8 @@ llms: "The walking figure, raised hand and countdown that tell people when to cr
 The walking figure, raised hand and countdown that tell people when to cross at a signal, with sound and vibration for people who can't see them.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
+
+The Overview illustration is based on a [photo by flightlog](https://commons.wikimedia.org/wiki/File:Traffic_lights_in_Rotterdam_2014_02.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

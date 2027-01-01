@@ -3,6 +3,7 @@ title: "Freeway cap"
 description: "Builds a deck over a freeway that runs below the surrounding ground, usually carrying a park, so people cross where the freeway once divided the neighborhood, at ground level."
 patternId: RFT-NET-04
 date: 2026-10-22
+image: /patterns/rft-net-04-freeway-cap.png
 llms: "Builds a deck (a cap or lid) over a freeway that runs in a cut below the surrounding ground, usually carrying a park, so people cross at ground level where the freeway once divided neighborhoods. FHWA's 2022 report to Congress reviewed 60 cap projects in 22 states; costs ran about 18 to 21 million dollars per acre. A cap never justifies widening the freeway beneath it."
 ---
 
@@ -14,6 +15,8 @@ llms: "Builds a deck (a cap or lid) over a freeway that runs in a cut below the 
 Builds a deck over a freeway that runs below the surrounding ground, usually carrying a park, so people cross where the freeway once divided the neighborhood, at ground level.
 
 <PatternViewer image={fm.image} title={fm.title} classification="network" retrofit data={viewerData} />
+
+The Overview illustration is based on a [photo by Craig Mcintosh](https://commons.wikimedia.org/wiki/File:I-5_olive_wy_overpass_-_panoramio.jpg), used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and changed.
 
 ## Overview
 

@@ -4,6 +4,7 @@ description: "A parking lot or garage where people leave a car and ride transit 
 patternId: FAC-PNR-06
 status: situational
 date: 2026-08-31
+image: /patterns/fac-pnr-06-park-and-ride.png
 llms: "A parking lot or garage where people leave a car and ride transit the rest of the way, placed near where trips start or at the end of a line. It does not belong in a station's walkable center, and towns should consider charging."
 ---
 

@@ -4,7 +4,7 @@ description: A Collector-scale Typology providing a physically separated bicycle
 patternId: COL-BHG-04
 status: recommended
 date: 2026-08-29
-image: /patterns/col-bhg-04-bike-highway-greenway.png
+image: /patterns/col-bhg-04-bike-highway-2.png
 llms: A Collector-scale street typology providing a physically separated bicycle path, distinct from Local's shared-roadway Bicycle Boulevard.
 ---
 

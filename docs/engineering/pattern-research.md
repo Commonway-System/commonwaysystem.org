@@ -15,7 +15,7 @@ All 105 patterns outside the seven Collectors were researched, decided (D1 to D1
 
 ## What is left
 
-1. **Yield Street picture,** waiting on Kevin: `docs/review/patterns/yield-street-picture.md` has the description and the steps once he saves it.
+1. **Yield Street picture:** done 2026.12.31 (`docs/engineering/image-sources.md`).
 2. **References listed but never cited in the text:** five-plus lanes ref 2, parking lane ref 2, four-to-three refs 3 and 4 (Retrofits), Collector Default ref 31, Industrial Collector ref 34. Cite or remove; ask Kevin.
 3. **Pattern viewer drawings:** every pattern is drawn except Elements, all published 2026.12.31. What is left is in `CLAUDE.md`, "Next, for Kevin to choose".
 4. **Never tested by hand:** screen reader, and Largest text, high contrast and Simplified view by eye.

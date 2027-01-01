@@ -470,3 +470,7 @@ Fixed and published: the Oregon sentence on Downtown Thoroughfare, the 2+1 road 
 - NACTO opens in Kevin's Chrome (Claude in Chrome). The Browser pane gets a security check that can't be cleared there.
 - PDFs: `osascript -l JavaScript scripts/qa/pdftext.js FILE 1 5` for pages, or `FILE --find "words"` to search.
 - SWOV was still blocked on 2026.12.26.
+
+## Featured image replacements (2026.12.31)
+
+Bike Highway's old picture showed a shared recreational trail (the Pere Marquette Rail-Trail), with a post edited out on 2026.12.30; Yield Street's showed curbs nearly full of parked cars. Both were replaced, with six others, by drawings made from real photos. Method and sources: `image-sources.md`.

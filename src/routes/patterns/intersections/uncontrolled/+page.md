@@ -4,6 +4,7 @@ description: An intersection with no signs or signals saying who goes first, use
 patternId: INT-UNC-07
 status: situational
 date: 2026-08-29
+image: /patterns/int-unc-07-uncontrolled.png
 llms: An intersection with no signs or signals saying who goes first, used only where about 150 or fewer vehicles a day enter the corner, sight lines are clear and there are no marked crosswalks.
 ---
 

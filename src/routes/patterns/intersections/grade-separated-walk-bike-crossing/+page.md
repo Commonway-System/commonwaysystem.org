@@ -4,6 +4,7 @@ description: A crossing that takes people walking and biking under or over a bar
 patternId: INT-GSW-16
 status: situational
 date: 2026-10-22
+image: /patterns/int-gsw-16-walk-bike-underpass.png
 llms: A grade-separated crossing for people walking and biking, an underpass or a bridge, used where a safe street-level crossing isn't possible, where a bikeway meets an intersection above 25,000 vehicles a day outside a city center, and wherever possible where a Bicycle Boulevard crosses a bigger street. Underpass first, with the road changing level rather than the person wherever it can; bridges where the barrier is water, a rail line or a road already in a cut.
 ---
 
@@ -97,6 +98,8 @@ llms: A grade-separated crossing for people walking and biking, an underpass or 
 A crossing that takes people walking and biking under or over a barrier, on a separate level from motor traffic, where a safe crossing at street level isn't possible or a main bike route meets a very busy intersection.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
+
+The Overview illustration is based on a [photo by Roepers](https://commons.wikimedia.org/wiki/File:Fietstunnel_Zuidwalweg-Haulewei.jpg), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

@@ -4,6 +4,7 @@ description: A bridge that lifts a walking and biking route over a road that sta
 patternId: INT-OVP-17
 status: situational
 date: 2026-10-22
+image: /patterns/int-ovp-17-walk-bike-overpass.png
 llms: A walking and biking bridge over a road that stays at street level. Situational / Discouraged on bike routes, because it must clear trucks (about 17.5 ft in US practice, 4.5 m in the Netherlands) where an underpass needs about 10 ft or 2.5 m. Still the right call over a road already in a cut, for walking-only crossings, and where an underpass won't work, including at intersections above 25,000 vehicles a day outside a city center.
 ---
 
@@ -77,6 +78,8 @@ llms: A walking and biking bridge over a road that stays at street level. Situat
 A bridge that lifts a walking and biking route over a road that stays at street level. Discouraged on bike routes, where an underpass asks for far less climbing.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
+
+The Overview illustration is based on a [photo by Mjrmtg](https://commons.wikimedia.org/wiki/File:E_Oglethorpe_Blvd_WB_at_pedestrian_bridge_overpass.jpg), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

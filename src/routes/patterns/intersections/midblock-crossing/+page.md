@@ -4,6 +4,7 @@ description: A marked place to cross the street between intersections, used wher
 patternId: INT-MPC-08
 status: recommended
 date: 2026-08-29
+image: /patterns/int-mpc-08-midblock-crossing.png
 llms: A marked place to cross the street between intersections, used where the next safe crossing is too far away to walk to. What it needs depends on speed, lanes and traffic. Paint alone is never enough across four or more lanes, and at 40 mph or more the crossing needs a red light, a roundabout or an underpass.
 ---
 

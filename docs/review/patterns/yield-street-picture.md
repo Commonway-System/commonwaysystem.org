@@ -1,5 +1,7 @@
 # Replacement picture for Yield Street (LOC-YLD-07)
 
+**Done 2026.12.31:** a new picture made from a real photo is on the page. See `docs/engineering/image-sources.md`.
+
 Why: the current drawing shows both curbs nearly full of parked cars. The page says no more than 60% full, with regular gaps.
 
 Save as `static/patterns/loc-yld-07-yield-street-2.png`, 1408 x 768. After that: point `image:` at it on the page, run `pnpm run thumbs`, check the page.

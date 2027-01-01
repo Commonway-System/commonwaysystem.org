@@ -4,7 +4,7 @@ description: "A shallow, planted channel with a gentle downhill slope that carri
 patternId: ELM-BIO-19
 status: recommended
 date: 2026-08-31
-image: /patterns/elm-bio-19-bioswale.png
+image: /patterns/elm-bio-19-bioswale-2.png
 llms: "A shallow, planted channel with a gentle downhill slope that carries runoff from a street and filters it through plants and soil on the way. Water stands about 6 in deep at most, and the channel drains roughly five times its own area."
 ---
 
@@ -16,6 +16,8 @@ llms: "A shallow, planted channel with a gentle downhill slope that carries runo
 A shallow, planted channel with a gentle downhill slope that carries runoff from a street and filters it through plants and soil on the way.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
+
+The Overview illustration is based on a [photo by Aaron Volkening](https://commons.wikimedia.org/wiki/File:GrangeBioret_sept2009_ConcFlume3.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

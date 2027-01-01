@@ -4,7 +4,7 @@ description: "A two-lane, 20 mph collector street through a dense downtown or to
 patternId: COL-DTH-07
 status: situational
 date: 2026-08-31
-image: /patterns/col-dth-07-downtown-thoroughfare.png
+image: /patterns/col-dth-07-downtown-thoroughfare-2.png
 llms: "A two-lane, 20 mph collector street through a dense downtown or town center, moving buses, bikes, deliveries and some through traffic, up to about 6,000 vehicles a day, while working as a place full of people walking."
 ---
 

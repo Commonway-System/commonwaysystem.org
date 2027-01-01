@@ -4,6 +4,7 @@ description: "A fixed place where riders in a shared-bike program pick up and re
 patternId: FAC-BSS-09
 status: situational
 date: 2026-08-31
+image: /patterns/fac-bss-09-bike-share-station.png
 llms: "A fixed place where riders in a shared-bike program pick up and return bikes, usually with docks that hold them. As a target, stations are about 1,000 ft apart at most across the whole area served."
 ---
 
@@ -15,6 +16,8 @@ llms: "A fixed place where riders in a shared-bike program pick up and return bi
 A fixed place where riders in a shared-bike program pick up and return bikes, usually with docks that hold them.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
+
+The Overview illustration is based on a [photo by Euan Fisk](https://commons.wikimedia.org/wiki/File:3rd_%26_H_St_NW_Bikeshare_Station_%2813487658835%29.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

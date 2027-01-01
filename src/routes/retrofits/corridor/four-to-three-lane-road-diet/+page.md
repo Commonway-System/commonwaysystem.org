@@ -3,6 +3,7 @@ title: "Four-to-three lane road diet"
 description: "Converts an existing four-lane undivided roadway into three lanes: one through lane each direction plus a center two-way left-turn lane, reclaiming the freed width for other uses."
 patternId: RFT-CDR-01
 date: 2026-09-03
+image: /patterns/rft-cdr-01-four-to-three-lane-road-diet.png
 llms: "Converts a four-lane undivided roadway into three lanes, one through lane each direction plus a center two-way left-turn lane, the classic road diet, reclaiming freed width for bike lanes, wider sidewalks, or parking."
 ---
 

@@ -8,6 +8,7 @@ ratings:
   - status: situational
     where: in cities and built-up areas
 date: 2026-08-29
+image: /patterns/fre-def-01-default-freeway.png
 llms: "A divided highway for long trips between cities, reached only by ramps, with no intersections and no driveways. Very much encouraged between cities and discouraged inside them."
 ---
 

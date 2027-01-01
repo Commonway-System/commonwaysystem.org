@@ -3,6 +3,7 @@ title: "Bridge deck reallocation"
 description: "Makes room for walking and biking on an existing bridge by repurposing deck space, narrower lanes, a removed median, a converted shoulder or a removed travel lane, without rebuilding the structure."
 patternId: RFT-CDR-12
 date: 2026-10-22
+image: /patterns/rft-cdr-12-bridge-deck-reallocation.png
 llms: "Makes room for walking and biking on an existing bridge by repurposing deck space (narrower lanes, a removed median, a converted shoulder, or a removed travel lane) without rebuilding the structure. Precedents include Missoula's Madison Street Bridge, the Richmond-San Rafael Bridge and the Brooklyn Bridge."
 ---
 
@@ -14,6 +15,8 @@ llms: "Makes room for walking and biking on an existing bridge by repurposing de
 Makes room for walking and biking on an existing bridge by repurposing deck space, narrower lanes, a removed median, a converted shoulder or a removed travel lane, without rebuilding the structure.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
+
+The Overview illustration is based on a [photo by daveynin](https://commons.wikimedia.org/wiki/File:Fog_by_Roberto_Clemente_Bridge_%283392504364%29.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 ## Overview
 

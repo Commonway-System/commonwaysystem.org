@@ -4,6 +4,7 @@ description: "A Rectangular Rapid Flashing Beacon: bright yellow lights below a 
 patternId: ELM-RRF-17
 status: situational
 date: 2026-08-31
+image: /patterns/elm-rrf-17-rrfb.png
 llms: "A Rectangular Rapid Flashing Beacon: bright yellow lights below a crossing sign that flash fast when someone wants to cross, to warn drivers to yield. It warns but shows no red light, so it is never enough by itself where people cross more than one lane going the same way, and never the answer at 40 mph or more."
 ---
 

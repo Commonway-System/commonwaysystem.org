@@ -4,6 +4,7 @@ description: "A place where a freeway or expressway passes over or under another
 patternId: INT-GSI-10
 status: situational
 date: 2026-08-29
+image: /patterns/int-gsi-10-grade-separated-interchange.png
 llms: "A place where a freeway or expressway passes over or under another road, with ramps joining the two. In a city, ask first whether the highway can be removed, capped or turned into a street; if it stays, the first choice is teardrop roundabouts linked across a bridge over the highway."
 ---
 

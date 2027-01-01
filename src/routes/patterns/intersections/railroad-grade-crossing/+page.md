@@ -4,6 +4,7 @@ description: "A place where a street, sidewalk or path crosses railroad tracks a
 patternId: INT-RGC-15
 status: situational
 date: 2026-09-25
+image: /patterns/int-rgc-15-railroad-grade-crossing.png
 llms: "A place where a street, sidewalk or path crosses railroad tracks at the same level. Close or separate crossings that aren't needed, but always keep a way across for people walking and biking; cross at 90 degrees, with track gaps of 3 inches at most on freight and main lines and 2.5 inches elsewhere."
 ---
 

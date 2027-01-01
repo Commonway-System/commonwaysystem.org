@@ -4,6 +4,7 @@ description: "A guardrail, concrete wall or cable fence along a road that redire
 patternId: ELM-TRB-23
 status: situational
 date: 2026-08-31
+image: /patterns/elm-trb-23-traffic-barrier.png
 llms: "A guardrail, concrete wall or cable fence along a road that redirects a vehicle before it reaches something more dangerous. Mainly for highways and rural roads, after trying a slower road or removing or moving the hazard."
 ---
 

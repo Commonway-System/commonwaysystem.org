@@ -4,6 +4,7 @@ description: "An intersection on a wide divided road where drivers can't turn le
 patternId: INT-MUT-12
 status: situational
 date: 2026-09-03
+image: /patterns/int-mut-12-median-u-turn.png
 llms: "An intersection on a wide divided road where drivers can't turn left directly: they go past it, make a U-turn through an opening in the median, and come back. Only for existing roads already wide and divided, with written reasons why a roundabout won't work and no widening."
 ---
 
@@ -78,6 +79,8 @@ llms: "An intersection on a wide divided road where drivers can't turn left dire
 An intersection on a wide divided road where drivers can't turn left directly: they go past it, make a U-turn through an opening in the median, and come back. Also called a Michigan left.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" />
+
+The Overview illustration is based on a [photo published by the Federal Highway Administration](https://www.fhwa.dot.gov/publications/research/safety/09057/) (FHWA-HRT-09-057, Figure 1) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

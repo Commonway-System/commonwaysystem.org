@@ -4,7 +4,7 @@ description: A Local street with a bus route on it, where the roadway, stops and
 patternId: LOC-LTR-10
 status: recommended
 date: 2026-08-29
-image: /patterns/loc-ltr-10-local-transit.png
+image: /patterns/loc-ltr-10-local-transit-2.png
 llms: A Local street with a bus route on it, where the roadway, stops and slowing features are shaped so buses can run without the street losing its 20 mph speed. The roadway is 22 ft wide, and buses stop in the travel lane.
 ---
 

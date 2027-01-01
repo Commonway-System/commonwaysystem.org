@@ -4,6 +4,7 @@ description: "A fixed trash or recycling bin on a street or in a space beside it
 patternId: ELM-TRR-32
 status: recommended
 date: 2026-08-31
+image: /patterns/elm-trr-32-trash-receptacle.png
 llms: "A fixed trash or recycling bin on a street or in a space beside it, for people passing by. Placed where people pause or leave, never in the walking path."
 ---
 
@@ -15,6 +16,8 @@ llms: "A fixed trash or recycling bin on a street or in a space beside it, for p
 A fixed trash or recycling bin on a street or in a space beside it, for people passing by.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
+
+The Overview illustration is based on a [photo by Kevin M Klerks](https://commons.wikimedia.org/wiki/File:Historic_Red_Deer_Alberta_street_cafe_photo_by_Kevin_M_Klerks_June_7_2013_%2834%29_%288983300841%29.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

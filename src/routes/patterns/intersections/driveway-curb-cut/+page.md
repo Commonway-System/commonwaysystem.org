@@ -4,6 +4,7 @@ description: The place where a private driveway or parking entrance crosses the 
 patternId: INT-DCC-09
 status: situational
 date: 2026-08-29
+image: /patterns/int-dcc-09-driveway-curb-cut.png
 llms: The place where a private driveway or parking entrance crosses the sidewalk to reach the street, and how to decide whether to have one and where it goes. A side street or alley entrance comes first, and a new driveway sits at least 50 ft past a traffic signal.
 ---
 

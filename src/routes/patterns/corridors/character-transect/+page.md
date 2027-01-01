@@ -4,6 +4,7 @@ description: "A way to plan a long road that passes through different kinds of p
 patternId: CDR-CTR-03
 status: recommended
 date: 2026-08-31
+image: /patterns/cdr-ctr-03-character-transect.png
 llms: "A way to plan a long road that passes through different kinds of places: find where its surroundings change, then give each stretch the street that fits. Where the gap between two towns is under about half a mile, keep the slower speed through it."
 ---
 

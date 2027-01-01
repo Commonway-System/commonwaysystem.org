@@ -4,6 +4,7 @@ description: "A stretch of curb pushed out into the parking lane or shoulder, wh
 patternId: ELM-CBE-02
 status: recommended
 date: 2026-08-31
+image: /patterns/elm-cbe-02-curb-extension.png
 llms: "A stretch of curb pushed out into the parking lane or shoulder, which shortens the crossing and lets people waiting to cross see and be seen. No parked cars or parklets within 20 ft of a crossing at 25 mph or less, or 30 ft at 26 to 35 mph."
 ---
 

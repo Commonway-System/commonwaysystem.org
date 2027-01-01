@@ -8,6 +8,7 @@ ratings:
   - status: situational
     where: in cities and built-up areas
 date: 2026-08-29
+image: /patterns/fre-blt-03-beltway-ring-road.png
 llms: "A freeway that circles a city, so that long-distance traffic can go around instead of through. Encouraged between cities and discouraged inside built-up areas; no study read shows that a ring road relieves a city center by itself."
 ---
 

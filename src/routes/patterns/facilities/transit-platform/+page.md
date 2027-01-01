@@ -4,6 +4,7 @@ description: "The surface at a transit stop where riders get on and off, from a 
 patternId: FAC-TPL-02
 status: recommended
 date: 2026-08-31
+image: /patterns/fac-tpl-02-transit-platform.png
 llms: "The surface at a transit stop where riders get on and off, from a boarding area on an ordinary sidewalk to a raised platform level with the train or bus floor. Bus platforms: 8 to 11 in high where buses can reliably pull in close, otherwise curb height."
 ---
 
@@ -15,6 +16,8 @@ llms: "The surface at a transit stop where riders get on and off, from a boardin
 The surface at a transit stop where riders get on and off, from a boarding area on an ordinary sidewalk to a raised platform level with the train or bus floor.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
+
+The Overview illustration is based on a [photo by KINKISHARYO](https://commons.wikimedia.org/wiki/File:Phoenix_Exterior_0550.2009.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

@@ -4,6 +4,7 @@ description: "How a street changes, in width, speed and character, where the pla
 patternId: CDR-DSD-01
 status: recommended
 date: 2026-08-31
+image: /patterns/cdr-dsd-01-density-step-down-step-up.png
 llms: "How a street changes, in width, speed and character, where the places along it change from one density tier to another. It covers the roadway, not zoning. Leaving town, a road adds no lanes, and its lanes widen only where the higher speed is posted."
 ---
 
@@ -15,6 +16,8 @@ llms: "How a street changes, in width, speed and character, where the places alo
 How a street changes, in width, speed and character, where the places along it change from one density tier to another.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" />
+
+The Overview illustration is based on a [photo by MuzikMachine](https://commons.wikimedia.org/wiki/File:Greenwood,_BC_20260914_105937.jpg), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

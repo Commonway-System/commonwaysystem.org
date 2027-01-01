@@ -8,6 +8,7 @@ ratings:
   - status: situational
     where: for parklets
 date: 2026-08-31
+image: /patterns/fac-plz-07-plaza.png
 llms: "Public space made from part of a street: a plaza takes the roadway for people to stay in, and a parklet is a removable platform in a parking space. Parklets go only on streets posted at 25 mph or less, where 85 of 100 drivers are measured at or under 25."
 ---
 
@@ -19,6 +20,8 @@ llms: "Public space made from part of a street: a plaza takes the roadway for pe
 Public space made from part of a street: a plaza takes the roadway for people to stay in, and a parklet is a removable platform in a parking space.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
+
+The Overview illustration is based on a [photo by Publichall](https://commons.wikimedia.org/wiki/File:MacKenzie_Avenue,_Revelstoke,_British_Columbia.jpg), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

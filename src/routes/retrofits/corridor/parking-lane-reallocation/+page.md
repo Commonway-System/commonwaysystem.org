@@ -3,6 +3,7 @@ title: "Parking-lane reallocation"
 description: "Converts an existing on-street parking lane to another use: a bike lane, a transit lane, a parklet, or public plaza space."
 patternId: RFT-CDR-05
 date: 2026-09-03
+image: /patterns/rft-cdr-05-parking-lane-reallocation.png
 llms: "Converts an existing on-street parking lane to another use, a bike lane, a transit lane, a parklet, or public plaza space, changing the curb's function rather than the roadway's through capacity."
 ---
 

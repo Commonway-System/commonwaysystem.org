@@ -4,6 +4,7 @@ description: Commuter or heavy rail that moves people at Freeway scale without t
 patternId: FRE-FTR-04
 status: recommended
 date: 2026-08-29
+image: /patterns/fre-ftr-04-freeway-scale-transit.png
 llms: Commuter or heavy rail that moves people at Freeway scale without the freeway. Heavy rail is always fully separated from streets. Commuter rail may keep the street-level crossings it has, but gets no new ones.
 ---
 
@@ -15,6 +16,8 @@ llms: Commuter or heavy rail that moves people at Freeway scale without the free
 Commuter or heavy rail that moves people at Freeway scale without the freeway. Heavy rail is fully separated from streets; commuter rail may cross them at street level.<Citation index={1} />
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="freeway" />
+
+The Overview illustration is based on a [photo by Sound Transit Special Selection](https://commons.wikimedia.org/wiki/File:Passengers_boarding_Sounder_train_at_Auburn_Station_%289068007549%29.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

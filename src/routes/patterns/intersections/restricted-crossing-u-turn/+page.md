@@ -4,6 +4,7 @@ description: "An intersection on a divided highway where side road drivers can't
 patternId: INT-RCU-13
 status: situational
 date: 2026-09-03
+image: /patterns/int-rcu-13-restricted-crossing-u-turn.png
 llms: "An intersection on a divided highway where side road drivers can't go straight across or turn left: they turn right, then make a U-turn through an opening in the median. Also called a J-turn or superstreet. Only for existing divided roads, with written reasons why a roundabout won't work; the strong crash results are for rural sites without signals."
 ---
 

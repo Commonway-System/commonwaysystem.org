@@ -4,6 +4,7 @@ description: "A building that stacks parking on several levels, above or below g
 patternId: FAC-PGS-05
 status: situational
 date: 2026-08-31
+image: /patterns/fac-pgs-05-parking-garage.png
 llms: "A building that stacks parking on several levels, above or below ground. On streets where people walk, homes, shops, offices or civic space fill the ground floor along the sidewalk."
 ---
 

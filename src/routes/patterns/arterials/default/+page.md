@@ -4,6 +4,7 @@ description: The baseline Arterial, a street that carries through traffic, with 
 patternId: ART-DEF-01
 status: recommended
 date: 2026-08-29
+image: /patterns/art-def-01-default-arterial.png
 llms: The baseline Arterial, a street that carries through traffic, with one lane each way, a raised median, no parking on the roadway and no private driveways. One lane each way serves up to about 20,000 vehicles a day; two each way is the most.
 ---
 

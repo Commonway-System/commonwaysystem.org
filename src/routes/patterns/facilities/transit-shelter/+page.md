@@ -4,6 +4,7 @@ description: "A roofed place to wait at a transit stop, giving cover from sun, r
 patternId: FAC-TSH-01
 status: recommended
 date: 2026-08-31
+image: /patterns/fac-tsh-01-transit-shelter.png
 llms: "A roofed place to wait at a transit stop, giving cover from sun, rain and wind. A starting point: a shelter at 20 or more boardings a day, and a seat at every stop with room."
 ---
 

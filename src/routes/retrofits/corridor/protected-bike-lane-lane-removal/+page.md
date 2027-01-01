@@ -3,6 +3,7 @@ title: "Protected bike lane retrofit via lane removal"
 description: "Installs a physically separated bike lane by removing an entire travel lane, the same underlying mechanism as a road diet, applied specifically to create bike facility space."
 patternId: RFT-CDR-08
 date: 2026-09-03
+image: /patterns/rft-cdr-08-protected-bike-lane-lane-removal.png
 llms: "Installs a physically separated bike lane by removing an entire travel lane, effectively a road diet whose primary purpose is the bike lane it creates, following the same volume thresholds as a standard road diet."
 ---
 
@@ -14,6 +15,8 @@ llms: "Installs a physically separated bike lane by removing an entire travel la
 Installs a physically separated bike lane by removing an entire travel lane, the same underlying mechanism as a road diet, applied specifically to create bike facility space.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
+
+The Overview illustration is based on a [photo by David Wilson](https://commons.wikimedia.org/wiki/File:20130818_23_Bicycle_Lane,_Evanston,_Illinois.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 ## Overview
 

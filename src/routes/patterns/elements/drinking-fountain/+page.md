@@ -4,6 +4,7 @@ description: "A public water fountain on a street or in a space beside it, offer
 patternId: ELM-DRF-33
 status: situational
 date: 2026-08-31
+image: /patterns/elm-drf-33-drinking-fountain.png
 llms: "A public water fountain on a street or in a space beside it, offering free drinking water. Low spout 36 in high at most, with a bottle filler, lead-free parts and water tests."
 ---
 

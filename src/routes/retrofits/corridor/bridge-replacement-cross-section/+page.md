@@ -3,6 +3,7 @@ title: "Bridge replacement cross-section"
 description: "Uses a bridge's deck replacement, rehabilitation or full replacement to build the walking and biking space the street on either side has or plans, since the chance comes only once in decades."
 patternId: RFT-CDR-13
 date: 2026-10-22
+image: /patterns/rft-cdr-13-bridge-replacement-cross-section.png
 llms: "Uses a bridge's deck replacement, rehabilitation or full replacement to build the walking and biking space the approach streets have or plan, since major bridge work comes only once in decades. 23 U.S.C. 217(e) requires safe accommodation for people walking and biking on federally funded deck replacements and rehabilitations where they may travel at each end and the cost is reasonable."
 ---
 
@@ -14,6 +15,8 @@ llms: "Uses a bridge's deck replacement, rehabilitation or full replacement to b
 Uses a bridge's deck replacement, rehabilitation or full replacement to build the walking and biking space the street on either side has or plans, since the chance comes only once in decades.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
+
+The Overview illustration is based on a [photo by TriMet](https://commons.wikimedia.org/wiki/File:MAX_Orange_Line_Opening_Day_%2821257782990%29.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 ## Overview
 

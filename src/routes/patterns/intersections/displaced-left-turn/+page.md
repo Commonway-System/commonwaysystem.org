@@ -4,6 +4,7 @@ description: "A big signalized intersection where left-turning cars cross to the
 patternId: INT-DLT-14
 status: situational
 date: 2026-09-03
+image: /patterns/int-dlt-14-displaced-left-turn.png
 llms: "A big signalized intersection where left-turning cars cross to the far side of oncoming traffic at an earlier signal, so they can turn while through traffic keeps moving. Also called a continuous flow intersection. Built to move more cars, with conflicting crash evidence, and hard on walking."
 ---
 

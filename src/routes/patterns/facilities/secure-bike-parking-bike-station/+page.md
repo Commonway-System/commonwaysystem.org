@@ -4,6 +4,7 @@ description: "Locked or watched bike parking for long stays, from lockers and ca
 patternId: FAC-SBP-10
 status: situational
 date: 2026-08-31
+image: /patterns/fac-sbp-10-secure-bike-parking.png
 llms: "Locked or watched bike parking for long stays, from lockers and cages to staffed bike stations. At stations the first day is free, with a small charge after that."
 ---
 

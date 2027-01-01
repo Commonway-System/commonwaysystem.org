@@ -4,6 +4,7 @@ description: "A device at the end of a traffic barrier, or in front of a fixed o
 patternId: ELM-CCT-24
 status: recommended
 date: 2026-08-31
+image: /patterns/elm-cct-24-crash-cushion.png
 llms: "A device at the end of a traffic barrier, or in front of a fixed object, that slows a vehicle gradually instead of stopping it all at once. Used where an end inside the roadside clear zone can be hit head-on."
 ---
 
@@ -15,6 +16,8 @@ llms: "A device at the end of a traffic barrier, or in front of a fixed object, 
 A device at the end of a traffic barrier, or in front of a fixed object, that slows a vehicle gradually instead of stopping it all at once.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
+
+The Overview illustration is based on a [photo by Verne Equinox](https://commons.wikimedia.org/wiki/File:FitchBarrels2008.jpg), used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

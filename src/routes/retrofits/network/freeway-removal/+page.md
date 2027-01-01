@@ -3,6 +3,7 @@ title: "Freeway removal"
 description: "Takes out a stretch of freeway inside a city and puts back ordinary streets, crossings and land that people can build on."
 patternId: RFT-NET-05
 date: 2026-12-29
+image: /patterns/rft-net-05-freeway-removal.png
 llms: "Takes out a stretch of urban freeway and replaces it with a surface street, reconnected cross streets and land for housing or parks. In three US cases (two in San Francisco, one in Milwaukee), the replacement street carried 35 to 70 percent of the freeway's traffic, and traffic on nearby streets changed by anywhere from a 17 percent drop to a 44 percent rise. Home prices rose and the Black population shrank along two old freeway routes, so housing protection belongs in the plan from the start. No study found isolates the effect on crashes."
 ---
 
@@ -14,6 +15,8 @@ llms: "Takes out a stretch of urban freeway and replaces it with a surface stree
 Takes out a stretch of freeway inside a city and puts back ordinary streets, crossings and land that people can build on.
 
 <PatternViewer image={fm.image} title={fm.title} classification="network" retrofit data={viewerData} />
+
+The Overview illustration is based on a [photo by William Redmond](https://commons.wikimedia.org/wiki/File:Muni_1053_at_the_Ferry_Building,_September_2010.jpg), used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and changed.
 
 ## Overview
 

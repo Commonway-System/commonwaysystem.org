@@ -4,6 +4,7 @@ description: "A seat placed beside a walking route, plaza or bus stop, so people
 patternId: ELM-BCH-31
 status: recommended
 date: 2026-08-31
+image: /patterns/elm-bch-31-bench.png
 llms: "A seat placed beside a walking route, plaza or bus stop, so people who can't walk far without resting can still make the trip. About every 160 ft on main walking streets and routes to transit, and every 330 ft on trails."
 ---
 

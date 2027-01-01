@@ -3,6 +3,7 @@ title: "Superblock retrofit"
 description: "Groups several existing blocks into a single traffic cell, routing through-traffic around the perimeter while reclaiming the interior streets for pedestrians, bicyclists, and local access only."
 patternId: RFT-NET-02
 date: 2026-09-03
+image: /patterns/rft-net-02-superblock-retrofit.png
 llms: "Groups several existing blocks into a single traffic cell, routing through-traffic around the perimeter while reclaiming interior streets for pedestrians, bicyclists, and local access only, a top-down area-wide planning model."
 ---
 
@@ -14,6 +15,8 @@ llms: "Groups several existing blocks into a single traffic cell, routing throug
 Groups several existing blocks into a single traffic cell, routing through-traffic around the perimeter while reclaiming the interior streets for pedestrians, bicyclists, and local access only.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="network" retrofit />
+
+The Overview illustration is based on a [photo by RobbieIanMorrison](https://commons.wikimedia.org/wiki/File:Modal_filter_at_Boeckhstrasse_Graefestrasse_intersection_Kreuzberg_Berlin_looking_west.jpg), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.
 
 ## Overview
 

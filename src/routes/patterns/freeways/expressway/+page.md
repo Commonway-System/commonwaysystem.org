@@ -8,6 +8,7 @@ ratings:
   - status: situational
     where: in cities and built-up areas
 date: 2026-08-29
+image: /patterns/fre-exp-02-expressway.png
 llms: "A fast divided highway that limits access but keeps some intersections at road level. Encouraged between cities and discouraged inside them; the intersections are where the danger is."
 ---
 
@@ -19,6 +20,8 @@ llms: "A fast divided highway that limits access but keeps some intersections at
 A fast divided highway that limits access but keeps some intersections at road level.<Citation index={1} /> It sits between a [freeway](/patterns/freeways/default/), which has none, and an [Arterial](/patterns/arterials/default/).
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="freeway" />
+
+The Overview illustration is based on a [photo by Michael Rivera](https://commons.wikimedia.org/wiki/File:SB_US129_GA11_at_GA520_US82_intersection,_Berrien_County_dashcam.jpg), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

@@ -4,7 +4,7 @@ description: A quiet two-way street with parking on both sides and one shared la
 patternId: LOC-YLD-07
 status: recommended
 date: 2026-08-29
-image: /patterns/loc-yld-07-yield-street.png
+image: /patterns/loc-yld-07-yield-street-2.png
 llms: A quiet two-way street with parking on both sides and one shared lane between, so a driver pulls into a gap to let an oncoming car pass. It is 26 ft curb to curb and carries at most 1,000 vehicles a day.
 ---
 

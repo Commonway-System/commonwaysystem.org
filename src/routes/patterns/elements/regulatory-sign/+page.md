@@ -4,6 +4,7 @@ description: "A sign that gives notice of a traffic law or rule, such as a stop 
 patternId: ELM-RGS-11
 status: recommended
 date: 2026-08-31
+image: /patterns/elm-rgs-11-regulatory-sign.png
 llms: "A sign that gives notice of a traffic law or rule, such as a stop sign, a speed limit or a turn restriction. Design first, then sign: use one only where needed, after a physical change to the street has been considered."
 ---
 
@@ -15,6 +16,8 @@ llms: "A sign that gives notice of a traffic law or rule, such as a stop sign, a
 A sign that gives notice of a traffic law or rule, such as a stop sign, a speed limit or a turn restriction.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
+
+The Overview illustration is based on a [photo by Eric Fischer](https://commons.wikimedia.org/wiki/File:Bioswale_%2838067590806%29.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

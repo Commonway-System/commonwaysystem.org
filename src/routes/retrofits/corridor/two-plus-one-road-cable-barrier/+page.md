@@ -3,6 +3,7 @@ title: "2+1 road with cable median barrier"
 description: "Converts an undivided rural two-lane road into a continuous three-lane cross section with an alternating passing lane and a cable median barrier, within the existing right-of-way."
 patternId: RFT-CDR-11
 date: 2026-09-25
+image: /patterns/rft-cdr-11-two-plus-one-road-cable-barrier.png
 llms: "Converts an undivided rural two-lane road into a continuous three-lane cross section: a center lane that alternates as a passing lane in each direction, with a continuous cable median barrier separating opposing traffic. Built inside the existing right-of-way. Applies where design speed, terrain, or posted speed exceeds roughly 45 mph, where head-on and run-off crashes dominate fatalities."
 ---
 

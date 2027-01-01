@@ -4,6 +4,7 @@ description: A two-way neighborhood street, 20 ft curb to curb and built for 20 
 patternId: LOC-DEF-01
 status: recommended
 date: 2026-08-29
+image: /patterns/loc-def-01-default-local-street.png
 llms: A two-way neighborhood street, 20 ft curb to curb and built for 20 mph, where driving through is not the point and people walking come first. It carries up to 2,000 vehicles a day and is the baseline for every other Local street.
 ---
 

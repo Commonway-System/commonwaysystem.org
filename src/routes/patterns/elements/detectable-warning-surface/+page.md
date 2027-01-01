@@ -4,6 +4,7 @@ description: "A strip of small raised domes, in a color that stands out, that te
 patternId: ELM-DWS-10
 status: recommended
 date: 2026-08-31
+image: /patterns/elm-dws-10-detectable-warning-surface.png
 llms: "A strip of small raised domes, in a color that stands out, that tells people who are blind or have low vision that they have reached the edge of the street or a platform. At least 24 in deep, across the full width of the ramp or opening."
 ---
 

@@ -4,6 +4,7 @@ description: "A walled planting box that takes in runoff from the street or side
 patternId: ELM-FTP-20
 status: situational
 date: 2026-08-31
+image: /patterns/elm-bio-19-bioswale.png
 llms: "A walled planting box that takes in runoff from the street or sidewalk and filters it through soil, then drains it through a pipe or lets it soak into the ground. Where the drop beside a sidewalk is more than 6 in, a raised edge at least 4 in high."
 ---
 

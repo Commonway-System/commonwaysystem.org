@@ -3,6 +3,7 @@ title: "Protected bike lane retrofit via lane-width reallocation"
 description: "Installs a physically separated bike lane by narrowing existing travel lanes and reallocating the recovered width, without removing a lane or on-street parking."
 patternId: RFT-CDR-07
 date: 2026-09-03
+image: /patterns/rft-cdr-07-protected-bike-lane-width-reallocation.png
 llms: "Installs a physically separated bike lane by narrowing existing travel lanes and reallocating the recovered width, without removing a lane or on-street parking, the lightest-touch of the three protected bike lane retrofits."
 ---
 
@@ -14,6 +15,8 @@ llms: "Installs a physically separated bike lane by narrowing existing travel la
 Installs a physically separated bike lane by narrowing existing travel lanes and reallocating the recovered width, without removing a lane or on-street parking.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
+
+The Overview illustration is based on a [photo by Payton Chung](https://commons.wikimedia.org/wiki/File:15th_St_buffered_contraflow_bike_lane_%285081595832%29.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 ## Overview
 

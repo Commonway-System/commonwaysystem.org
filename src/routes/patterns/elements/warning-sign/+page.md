@@ -4,6 +4,7 @@ description: "A sign that gives notice of a situation that might not be obvious,
 patternId: ELM-WNS-12
 status: situational
 date: 2026-08-31
+image: /patterns/elm-wns-12-warning-sign.png
 llms: "A sign that gives notice of a situation that might not be obvious, such as a sharp curve, a crossing or a stop ahead. Design first, then sign: use one only where the hazard can't be seen in time and can't yet be fixed."
 ---
 

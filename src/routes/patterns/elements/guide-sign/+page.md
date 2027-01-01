@@ -4,6 +4,7 @@ description: "A sign that helps people find their way, on foot, by bike or drivi
 patternId: ELM-GDS-13
 status: recommended
 date: 2026-08-31
+image: /patterns/elm-gds-13-guide-sign.png
 llms: "A sign that helps people find their way, on foot, by bike or driving, with street names, destinations, directions, distances and route numbers. Design first, then sign; for finding the way, that means fewer and clearer signs."
 ---
 
@@ -15,6 +16,8 @@ llms: "A sign that helps people find their way, on foot, by bike or driving, wit
 A sign that helps people find their way, on foot, by bike or driving, with street names, destinations, directions, distances and route numbers.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
+
+The Overview illustration is based on a [photo by Mattes](https://commons.wikimedia.org/wiki/File:GER_%E2%80%94_BY_%E2%80%94_OBB_%E2%80%94_Lkr._BGL_%E2%80%94_Bad_Reichenhall_%E2%80%94_Kurstrasse_%28Wegweiserschilder%29_%E2%80%94_Mattes_2022-04-16.jpg), used under [CC BY 2.0 DE](https://creativecommons.org/licenses/by/2.0/de/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

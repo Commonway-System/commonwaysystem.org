@@ -3,6 +3,7 @@ title: "Transit priority lane retrofit"
 description: "Converts an existing general travel lane or on-street parking lane into a lane dedicated to bus travel, curbside or center-running."
 patternId: RFT-CDR-06
 date: 2026-09-03
+image: /patterns/rft-cdr-06-transit-priority-lane-retrofit.png
 llms: "Converts an existing general travel lane or on-street parking lane into a lane dedicated to bus travel, curbside or center-running, removing the mixed-traffic conflict that erodes transit reliability."
 ---
 
@@ -14,6 +15,8 @@ llms: "Converts an existing general travel lane or on-street parking lane into a
 Converts an existing general travel lane or on-street parking lane into a lane dedicated to bus travel, curbside or center-running.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
+
+The Overview illustration is based on a [photo by the Metropolitan Transportation Authority of the State of New York](https://commons.wikimedia.org/wiki/File:MTA_and_NYCDOT_Announce_2.7_Miles_of_New_Bus_Lanes_on_149_St_%2850442241602%29.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 ## Overview
 

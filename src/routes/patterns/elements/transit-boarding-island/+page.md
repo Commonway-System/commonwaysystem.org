@@ -4,7 +4,7 @@ description: "A raised island between a bike lane and the travel lane at a trans
 patternId: ELM-TBI-41
 status: recommended
 date: 2026-08-31
-image: /patterns/elm-tbi-41-transit-boarding-island.png
+image: /patterns/elm-tbi-41-transit-boarding-island-2.png
 llms: "A raised island between a bike lane and the travel lane at a transit stop, so buses stop without crossing the bike lane and riders cross it at marked crossings. 10 ft wide, with raised crossings over the bike lane where people biking yield."
 ---
 
@@ -16,6 +16,8 @@ llms: "A raised island between a bike lane and the travel lane at a transit stop
 A raised island between a bike lane and the travel lane at a transit stop, so buses stop without crossing the bike lane and riders cross it at marked crossings. People biking yield to them.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
+
+The Overview illustration is based on a [photo by ITDP](https://www.flickr.com/photos/170736665@N05/52018767987), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

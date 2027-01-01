@@ -4,6 +4,7 @@ description: "A lamp on a tall pole that lights the roadway, intersections and c
 patternId: ELM-STL-26
 status: recommended
 date: 2026-08-31
+image: /patterns/elm-stl-26-street-light.png
 llms: "A lamp on a tall pole that lights the roadway, intersections and crosswalks so people can see and be seen at night. Light crosswalks from before them, about 20 lux on the person; keep LED lamps at 3000 K at most."
 ---
 

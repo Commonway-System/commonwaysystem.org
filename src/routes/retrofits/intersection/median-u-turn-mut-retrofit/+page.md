@@ -3,6 +3,7 @@ title: "Median U-Turn (MUT) retrofit"
 description: "Moves left turns away from the main intersection: drivers go past it or turn right first, then make a U-turn at a median opening downstream."
 patternId: RFT-INT-02
 date: 2026-09-03
+image: /patterns/rft-int-02-median-u-turn-mut-retrofit.png
 llms: "Also known as a Michigan U-turn, moves left turns away from the main intersection to a median crossover downstream, reducing conflict points and signal complexity."
 ---
 
@@ -14,6 +15,8 @@ llms: "Also known as a Michigan U-turn, moves left turns away from the main inte
 Moves left turns away from the main intersection: drivers go past it or turn right first, then make a U-turn at a median opening downstream.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" retrofit />
+
+The Overview illustration is based on a [photo by Michael Rivera](https://commons.wikimedia.org/wiki/File:EB_US_84_Crossroad_Roy_Hallman_Road_Hallman_Circle,_Thomas_County_dashcam.jpg), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.
 
 ## Overview
 

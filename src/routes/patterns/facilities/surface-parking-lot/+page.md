@@ -4,6 +4,7 @@ description: "An open-air parking area on one level of paved ground, serving the
 patternId: FAC-SPL-04
 status: situational
 date: 2026-08-31
+image: /patterns/fac-spl-04-surface-parking-lot.png
 llms: "An open-air parking area on one level of paved ground, serving the buildings and uses beside it. In Compact, Urban and Core places it goes behind or beside buildings, and everywhere the target is trees shading half of it within 15 years."
 ---
 
@@ -15,6 +16,8 @@ llms: "An open-air parking area on one level of paved ground, serving the buildi
 An open-air parking area on one level of paved ground, serving the buildings and uses beside it, from a small shop lot to a large shared or city lot.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
+
+The Overview illustration is based on a [photo by Gervacio Rosales](https://commons.wikimedia.org/wiki/File:De_compras_-_panoramio.jpg), used under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

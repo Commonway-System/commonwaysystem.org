@@ -4,6 +4,7 @@ description: An intersection where the smaller street stops or yields and the bi
 patternId: INT-SYD-05
 status: situational
 date: 2026-08-29
+image: /patterns/int-syd-05-stop-yield.png
 llms: An intersection where the smaller street stops or yields and the bigger street keeps moving. Federal guidance considers a yield sign only below 1,800 people and vehicles entering a day, with good sight lines and one lane on each approach.
 ---
 
