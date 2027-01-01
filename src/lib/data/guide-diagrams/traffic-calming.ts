@@ -10,8 +10,8 @@ export const risks: DiagramData = {
   max: 100,
   start: 1,
   options: [
-    { label: 'Severe injury', title: 'Chance of severe injury', bars: risk([16, 23, 31, 39, 46]) },
-    { label: 'Death', title: 'Chance of death', bars: risk([23, 32, 42, 50, 58]) },
+    { label: 'Severe injury', title: 'Chance of severe injury', image: '/diagrams/tab-risk-injury.jpg', alt: 'Two paramedics help an older person on a stretcher at a crosswalk.', bars: risk([16, 23, 31, 39, 46]) },
+    { label: 'Death', title: 'Chance of death', image: '/diagrams/tab-risk-death.jpg', alt: 'A person stands beside flowers and candles at the edge of a wide road.', bars: risk([23, 32, 42, 50, 58]) },
   ],
   caption: 'Averages from US crashes. Older people are at greater risk at every speed. Figures: see reference 1 below.',
 }
@@ -33,11 +33,11 @@ export const streetTypes: DiagramData = {
   title: 'Which tools fit which street',
   prompt: 'Pick your kind of street',
   options: [
-    { label: 'Local', title: 'Local streets', href: '/patterns/local-streets/default/', text: 'This is where calming does most of its work.', points: ['On a straight 20 mph street, slowing features come every 200 to 250 ft.', 'The normal hump is a smooth one, 3 in high and 12 to 14 ft long.', 'Raised corners, mini-roundabouts and traffic circles count toward the spacing.'] },
-    { label: 'Shared', title: 'Shared streets', href: '/patterns/local-streets/living-street-woonerf/', text: 'A Living Street is designed for 10 mph.', points: ['Features come about every 100 ft.', 'Humps alone won’t do it: drivers cross a 3 in hump at about 13 to 15 mph.'] },
-    { label: 'Bus route', title: 'Bus routes', text: 'No rows of full-width humps.', points: ['Start with a narrower roadway.', 'Then speed cushions and long flat tables with a top at least 24 ft.', 'No study was found showing that cushions alone hold 20 mph on a bus route.'] },
-    { label: 'Fire route', title: 'Main fire routes', href: '/guide/emergencies-weather/', points: ['Speed cushions only if the fire department agrees.', 'No traffic circles.'] },
-    { label: 'Collector', title: 'Collectors', text: 'Narrower lanes, curb extensions and safe crossings do more here than humps.', points: ['Raised crosswalks: 30 mph or less, two or three lanes, under 9,000 vehicles a day. Roundabout legs keep their own rule.', 'Mini-roundabouts go up to 30 mph, with a separate path around the circle for people biking.'] },
-    { label: 'Arterial or town edge', title: 'Arterials and town edges', text: 'Humps are not the tool.', points: ['Lane width: 10 ft at 30 to 35 mph.', 'Roundabouts and fewer lanes.', 'A gateway where a rural road enters town.'] },
+    { label: 'Local', title: 'Local streets', image: '/diagrams/street-types-local.jpg', alt: 'A narrow street of houses and trees with a raised crosswalk.', href: '/patterns/local-streets/default/', text: 'This is where calming does most of its work.', points: ['On a straight 20 mph street, slowing features come every 200 to 250 ft.', 'The normal hump is a smooth one, 3 in high and 12 to 14 ft long.', 'Raised corners, mini-roundabouts and traffic circles count toward the spacing.'] },
+    { label: 'Shared', title: 'Shared streets', image: '/diagrams/scene-loc-lsw-06-living-street-woonerf.jpg', alt: 'A brick-paved street with trees and planting between homes.', href: '/patterns/local-streets/living-street-woonerf/', text: 'A Living Street is designed for 10 mph.', points: ['Features come about every 100 ft.', 'Humps alone won’t do it: drivers cross a 3 in hump at about 13 to 15 mph.'] },
+    { label: 'Bus route', title: 'Bus routes', image: '/diagrams/scene-loc-ltr-10-local-transit-2.jpg', alt: 'A bus at a stop on a street of houses.', text: 'No rows of full-width humps.', points: ['Start with a narrower roadway.', 'Then speed cushions and long flat tables with a top at least 24 ft.', 'No study was found showing that cushions alone hold 20 mph on a bus route.'] },
+    { label: 'Fire route', title: 'Main fire routes', image: '/diagrams/tab-calm-fire.jpg', alt: 'A fire truck drives over speed cushions with its wheels in the gaps.', href: '/guide/emergencies-weather/', points: ['Speed cushions only if the fire department agrees.', 'No traffic circles.'] },
+    { label: 'Collector', title: 'Collectors', image: '/diagrams/street-types-collector.jpg', alt: 'A two-lane street of shops with a bike lane behind a planted strip.', text: 'Narrower lanes, curb extensions and safe crossings do more here than humps.', points: ['Raised crosswalks: 30 mph or less, two or three lanes, under 9,000 vehicles a day. Roundabout legs keep their own rule.', 'Mini-roundabouts go up to 30 mph, with a separate path around the circle for people biking.'] },
+    { label: 'Arterial or town edge', title: 'Arterials and town edges', image: '/diagrams/street-types-arterial.jpg', alt: 'A street with one lane each way and a planted median.', text: 'Humps are not the tool.', points: ['Lane width: 10 ft at 30 to 35 mph.', 'Roundabouts and fewer lanes.', 'A gateway where a rural road enters town.'] },
   ],
 }

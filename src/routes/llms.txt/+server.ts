@@ -50,7 +50,7 @@ export function GET() {
     '',
     '> A Pattern Language for Roads and Streets. One system, grounded in what\'s proven.',
     '',
-    'The Commonway System (CS) organizes established transportation design knowledge, from NACTO\'s guides to Dutch Sustainable Safety and Vision Zero research, into a single, cross-referenced pattern language. Every claim traces back to a cited source rather than a credential, and each page opens with a plain-language answer before the technical depth beneath it.',
+    'The Commonway System organizes established transportation design knowledge, from NACTO\'s guides to Dutch Sustainable Safety and Vision Zero research, into a single, cross-referenced pattern language. Every claim traces back to a cited source rather than a credential, and each page opens with a plain-language answer before the technical depth beneath it.',
     '',
     'Every link below is the markdown version of a page. Any page\'s HTML URL has the same content as markdown at the same path with `.md` appended (`/patterns/foo/` becomes `/patterns/foo.md`; the homepage is `/index.md`), and each HTML page advertises it with `<link rel="alternate" type="text/markdown">`.',
     '',

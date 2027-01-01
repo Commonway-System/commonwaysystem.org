@@ -107,24 +107,24 @@ The design side is less tidy. A federal research project found no reliable link 
 
 **Design speed always equals the posted speed limit.**
 
-On every Local, Collector, and Arterial pattern in this guidebook, the speed on the sign is the speed the street is built for and the speed people are meant to drive, all at once, by design. It is not a target to work toward. The street's lanes, curves, and sight lines make any faster speed feel wrong to drive.<Citation index={12} /><Citation index={13} /> There is one exception, for three Local patterns in states that don't allow a low enough limit; see [Local](#local-20-mph-no-exceptions) below.
+On every Local, Collector, and Arterial pattern in this guidebook, the speed on the sign is the speed the street is built for and the speed people are meant to drive, all at once, by design. It is not a target to work toward. The street's lanes, curves, and sight lines make any faster speed feel wrong to drive.<Citation index={12} /><Citation index={13} /> There is one exception, for the speed on the sign: three Local patterns in states that don't allow a low enough limit. See [Local](#local-built-for-20-mph-or-less) below.
 
 | Classification | Speed rule |
 | --- | --- |
-| Local | 20 mph maximum, no exceptions |
+| Local | Built for 20 mph or less, always. In some states the sign on three slower patterns may have to read higher (see below) |
 | Collector | 30 mph; 35 mph only with rigid, crash-protective bike separation |
 | Arterial | 30 to 55 mph by density tier, minus 5 mph for noise or frequent access (see below) |
 | Freeway | Left to existing federal and state systems |
 
-### Local: 20 mph, no exceptions
+### Local: built for 20 mph or less
 
-The Stockholm Declaration, agreed at the 2020 global ministerial conference on road safety, calls for a 30 km/h (about 20 mph) maximum where people walking or biking mix often with traffic, except where strong evidence shows a higher speed is safe.<Citation index={16} /> CS holds Local streets to 20 mph with no exception clause, a stricter rule. A struck pedestrian's risk of severe injury reaches 10 percent at 16 mph, and risk of death reaches 10 percent at 23 mph.<Citation index={11} /> Local geometry must make 20 mph the comfortable speed, and no Local pattern may be designed to a higher inferred speed. See [Default Local Street (LOC-DEF-01)](/patterns/local-streets/default/).
+The Stockholm Declaration, agreed at the 2020 global ministerial conference on road safety, calls for a 30 km/h (about 20 mph) maximum where people walking or biking mix often with traffic, except where strong evidence shows a higher speed is safe.<Citation index={16} /> The Commonway System is stricter: no Local street is ever designed for more than 20 mph. A struck pedestrian's risk of severe injury reaches 10 percent at 16 mph, and risk of death reaches 10 percent at 23 mph.<Citation index={11} /> Local geometry must make 20 mph the comfortable speed, and no Local pattern may be designed to a higher inferred speed. See [Default Local Street (LOC-DEF-01)](/patterns/local-streets/default/).
 
-Three Local patterns go slower, because people share the space with cars. [Living Street](/patterns/local-streets/living-street-woonerf/) and [Alley](/patterns/local-streets/alley/) are 10 mph. [Festival Street](/patterns/local-streets/festival-street/) is 15 mph without curbs and 20 mph with them. Where state law doesn't allow a limit that low, design the street for the lower speed anyway, post the lowest limit the law allows, add an advisory sign showing the design speed, and ask the state to allow the lower limit. The design speed is never above the posted one.
+Three Local patterns go slower, because people share the space with cars. [Living Street](/patterns/local-streets/living-street-woonerf/) and [Alley](/patterns/local-streets/alley/) are 10 mph. [Festival Street](/patterns/local-streets/festival-street/) is 15 mph without curbs and 20 mph with them. Where state law doesn't allow a limit that low, design the street for the lower speed anyway, post the lowest limit the law allows, add an advisory sign showing the design speed, and ask the state to allow the lower limit. The design speed is never above the posted one. So the exception changes only the sign, never the street.
 
 ### Collector: 30 mph, or 35 with rigid separation
 
-CS holds Collectors to 30 mph. It allows 35 mph only where bike facilities have rigid, crash-protective separation, such as a concrete barrier or permanent curb, not flexible posts.
+The Commonway System holds Collectors to 30 mph. It allows 35 mph only where bike facilities have rigid, crash-protective separation, such as a concrete barrier or permanent curb, not flexible posts.
 
 One Collector pattern sits lower. A [Downtown Thoroughfare](/patterns/collectors/downtown-thoroughfare/) runs at 20 mph, because so many people walk and cross there.
 
@@ -137,7 +137,7 @@ See [Default Collector (COL-DEF-01)](/patterns/collectors/default/).
 
 ### Arterial and Freeway
 
-Arterial speeds start from a density-tier baseline with two possible adjustments, detailed in [How Arterial speeds are set](#how-arterial-speeds-are-set) below. Freeways ([Freeway Default (FRE-DEF-01)](/patterns/freeways/default/), [Expressway (FRE-EXP-02)](/patterns/freeways/expressway/), [Beltway or Ring Road (FRE-BLT-03)](/patterns/freeways/beltway-ring-road/)) sit outside CS's detailed design scope. AASHTO's Interstate standards and each state DOT's speed-setting authority already govern them, and CS respects that system rather than duplicating it.
+Arterial speeds start from a density-tier baseline with two possible adjustments, detailed in [How Arterial speeds are set](#how-arterial-speeds-are-set) below. Freeways ([Freeway Default (FRE-DEF-01)](/patterns/freeways/default/), [Expressway (FRE-EXP-02)](/patterns/freeways/expressway/), [Beltway or Ring Road (FRE-BLT-03)](/patterns/freeways/beltway-ring-road/)) sit outside the Commonway System's detailed design scope. AASHTO's Interstate standards and each state DOT's speed-setting authority already govern them, and the Commonway System respects that system rather than duplicating it.
 
 ## What you can do
 
@@ -153,9 +153,9 @@ When a street is repaved or rebuilt, ask whether the new lanes, curves, and cros
 
 ## How Arterial speeds are set
 
-No existing framework sets Arterial design speed the way CS needs, so this is original CS synthesis, built from FHWA's density principle, NACTO's speed guidance, Dutch noise policy, and Virginia's access-spacing logic. Every piece is cited.
+No existing framework sets Arterial design speed the way the Commonway System needs, so this is original Commonway System synthesis, built from FHWA's density principle, NACTO's speed guidance, Dutch noise policy, and Virginia's access-spacing logic. Every piece is cited.
 
-**Baseline by density tier.** FHWA guidance holds that a rural highway warrants a higher design speed than an urban one, and that for roads other than freeways and major arterials, design speed should typically fall as land use density rises.<Citation index={21} /> NACTO goes further for urban streets, arterials included: design at or below the target speed, and keep higher speeds for limited-access freeways and highways.<Citation index={12} /> Its maximum target speed for urban arterials is 35 mph.<Citation index={12} /> NACTO's guide is written for city streets, so CS applies that cap to its Urban and Core tiers and sets higher baselines for the lower-density Suburban and Compact tiers. CS's six [Density Tiers](/guide/density-tiers/) give the principle a structured baseline:
+**Baseline by density tier.** FHWA guidance holds that a rural highway warrants a higher design speed than an urban one, and that for roads other than freeways and major arterials, design speed should typically fall as land use density rises.<Citation index={21} /> NACTO goes further for urban streets, arterials included: design at or below the target speed, and keep higher speeds for limited-access freeways and highways.<Citation index={12} /> Its maximum target speed for urban arterials is 35 mph.<Citation index={12} /> NACTO's guide is written for city streets, so the Commonway System applies that cap to its Urban and Core tiers and sets higher baselines for the lower-density Suburban and Compact tiers. The Commonway System's six [Density Tiers](/guide/density-tiers/) give the principle a structured baseline:
 
 | Density Tier | Baseline Arterial Speed |
 | --- | --- |
@@ -165,13 +165,13 @@ No existing framework sets Arterial design speed the way CS needs, so this is or
 | Urban | 35 mph |
 | Core | 30 mph |
 
-Core's baseline meets Collector's ceiling by design. In CS's densest tier, an Arterial's surroundings are closer to a Collector's than to a rural Arterial's, even though it still carries through traffic.
+Core's baseline meets Collector's ceiling by design. In the Commonway System's densest tier, an Arterial's surroundings are closer to a Collector's than to a rural Arterial's, even though it still carries through traffic.
 
 Two scenic patterns run slower than the 55 mph rural baseline. A [Parkway](/patterns/arterials/parkway/) is 45 mph at most. A [Scenic Highway / Byway](/patterns/arterials/scenic-highway-byway/) is 45 mph, or 55 only with wide shoulders or a separate path and a cleared or protected roadside. Both drop below 45 through villages and busy stops.
 
 <div class="cw-options cw-options--pair">
 
-**Noise modifier: minus 5 mph.** Where an Arterial segment runs within the noise zone (defined below) of homes, schools, or healthcare, subtract 5 mph from the baseline. Both sides of the Atlantic treat lower speed as a noise tool. Until 2024, the Dutch Noise Abatement Act (Wet geluidhinder) set road-noise limits and required abatement where they were exceeded.<Citation index={22} /> The N325 Pleyroute in Arnhem is reported to carry its 80 km/h limit for environmental and noise reasons.<Citation index={23} /> In the U.S., 23 CFR 772, the federal noise rule behind every state DOT's noise policy, lists modified speed limits among the traffic management measures eligible for noise abatement.<Citation index={24} /> AASHTO's environmental guidance adds that a speed cut of about 20 mph is needed for a readily noticeable drop in noise.<Citation index={25} /> CS's 5 mph step is smaller because it is one of two contributing modifiers, not a standalone noise fix.
+**Noise modifier: minus 5 mph.** Where an Arterial segment runs within the noise zone (defined below) of homes, schools, or healthcare, subtract 5 mph from the baseline. Both sides of the Atlantic treat lower speed as a noise tool. Until 2024, the Dutch Noise Abatement Act (Wet geluidhinder) set road-noise limits and required abatement where they were exceeded.<Citation index={22} /> The N325 Pleyroute in Arnhem is reported to carry its 80 km/h limit for environmental and noise reasons.<Citation index={23} /> In the U.S., 23 CFR 772, the federal noise rule behind every state DOT's noise policy, lists modified speed limits among the traffic management measures eligible for noise abatement.<Citation index={24} /> AASHTO's environmental guidance adds that a speed cut of about 20 mph is needed for a readily noticeable drop in noise.<Citation index={25} /> The Commonway System's 5 mph step is smaller because it is one of two contributing modifiers, not a standalone noise fix.
 
 **Noise-sensitive adjacency is a distance, set the Dutch way.** Until 2024, Article 74 of the Dutch act gave every road a noise zone on each side, measured from the road's centerline and sized by lane count and by urban or rural setting:<Citation index={22} />
 
@@ -183,13 +183,13 @@ Two scenic patterns run slower than the 55 mph rural baseline. A [Parkway](/patt
 | 3-4 | 1,150 ft (350 m) | 1,310 ft (400 m) |
 | 5+ | 1,150 ft (350 m) | 1,970 ft (600 m) |
 
-A noise-sensitive use inside the zone qualifies for the modifier; one outside it does not. Roads posted at 30 km/h and woonerven had no zone at all.<Citation index={22} /> CS follows the same logic in limiting this modifier to Arterials. CS adopts the table directly, converted to feet, measured from the Arterial's centerline, and keyed to the segment's own lane count.
+A noise-sensitive use inside the zone qualifies for the modifier; one outside it does not. Roads posted at 30 km/h and woonerven had no zone at all.<Citation index={22} /> The Commonway System follows the same logic in limiting this modifier to Arterials. The Commonway System adopts the table directly, converted to feet, measured from the Arterial's centerline, and keyed to the segment's own lane count.
 
 FHWA's approach is not a distance rule. Under 23 CFR 772, agencies model predicted noise at specific receptor points with FHWA's Traffic Noise Model, and abatement is considered only when a receptor's predicted level approaches or exceeds the federal Noise Abatement Criteria.<Citation index={24} /> That is a case-by-case standard that needs an acoustic model for each project, not a rule someone can check with a tape measure.
 
-CS takes the Dutch rule over the federal standard on purpose. The law-and-economics literature frames the tradeoff this way: rules cost more to write, but standards cost more for people to interpret before acting and for officials to apply afterward, so rules win when the same question comes up often.<Citation index={26} /> Guidance on drafting local noise ordinances reaches a similar view: numeric ordinances give objective, predictable standards, while vague ones invite uneven enforcement.<Citation index={27} /> Rules are also cheaper to enforce, because applying them doesn't require case-specific facts, though the same study argues that where enforcement is thin, a standard's vagueness can sometimes raise compliance.<Citation index={28} /> A pattern book meant to be used without an acoustic study for every Arterial segment fits the case for a rule: it gives the same answer every time.
+The Commonway System takes the Dutch rule over the federal standard on purpose. The law-and-economics literature frames the tradeoff this way: rules cost more to write, but standards cost more for people to interpret before acting and for officials to apply afterward, so rules win when the same question comes up often.<Citation index={26} /> Guidance on drafting local noise ordinances reaches a similar view: numeric ordinances give objective, predictable standards, while vague ones invite uneven enforcement.<Citation index={27} /> Rules are also cheaper to enforce, because applying them doesn't require case-specific facts, though the same study argues that where enforcement is thin, a standard's vagueness can sometimes raise compliance.<Citation index={28} /> A pattern book meant to be used without an acoustic study for every Arterial segment fits the case for a rule: it gives the same answer every time.
 
-**Access modifier: minus 5 mph.** Where an Arterial segment has three or more crossing points per quarter mile (intersecting streets, driveways, or curb cuts; on average, one every 440 feet or closer), subtract 5 mph from the baseline. That is NACTO's line for a high density of crossing points, one of the inputs to its speed-limit matrix.<Citation index={2} /> Crash risk rises with access density: research summarized for the National Cooperative Highway Research Program found each added access point per mile raised a road's crash rate about 4 percent.<Citation index={29} /> The modifier also inverts the Virginia Department of Transportation's logic, which requires wider spacing between intersections and entrances at higher speed limits.<Citation index={30} /> CS reads the relationship in reverse: tight spacing is itself evidence the speed should come down.
+**Access modifier: minus 5 mph.** Where an Arterial segment has three or more crossing points per quarter mile (intersecting streets, driveways, or curb cuts; on average, one every 440 feet or closer), subtract 5 mph from the baseline. That is NACTO's line for a high density of crossing points, one of the inputs to its speed-limit matrix.<Citation index={2} /> Crash risk rises with access density: research summarized for the National Cooperative Highway Research Program found each added access point per mile raised a road's crash rate about 4 percent.<Citation index={29} /> The modifier also inverts the Virginia Department of Transportation's logic, which requires wider spacing between intersections and entrances at higher speed limits.<Citation index={30} /> The Commonway System reads the relationship in reverse: tight spacing is itself evidence the speed should come down.
 
 **The two modifiers do not stack.** If a segment qualifies for both, only the larger reduction applies. This follows how three fields handle overlapping risk factors:
 
@@ -197,9 +197,9 @@ CS takes the Dutch rule over the federal standard on purpose. The law-and-econom
 - FHWA treats design speed as one of a small set of controlling design criteria, with each departure justified through its own documented design exception.<Citation index={31} />
 - FHWA's crash modification guidance warns that unless countermeasures act fully independently, multiplying their effects likely overstates the combined benefit.<Citation index={32} /> Texas DOT's safety manual caps combinations at three for that reason, and names the fix for overlapping factors: the dominant effect method, which applies only the single most effective factor and is the simplest, most conservative approach.<Citation index={33} />
 
-CS's noise and access modifiers are not independent. Both stand in for the same thing: how much a road's surroundings, not its through-traffic job, should pull its speed down. Applying only the larger follows the same conservative logic safety practice already uses.
+The Commonway System's noise and access modifiers are not independent. Both stand in for the same thing: how much a road's surroundings, not its through-traffic job, should pull its speed down. Applying only the larger follows the same conservative logic safety practice already uses.
 
-**Floor: 30 mph.** The result never drops below 30 mph except through a documented exception, the same default-plus-documented-exception structure CS uses for roundabout-first intersection control and its crash-investigation process. Because Core's baseline is already 30 mph, a Core Arterial that qualifies for either modifier needs a documented exception to go lower. One pattern has its own lower speeds: a [One-Way Street](/patterns/arterials/one-way-street/) is 30 mph in Compact places and 25 in Urban and Core.
+**Floor: 30 mph.** The result never drops below 30 mph except through a documented exception, the same default-plus-documented-exception structure the Commonway System uses for roundabout-first intersection control and its crash-investigation process. Because Core's baseline is already 30 mph, a Core Arterial that qualifies for either modifier needs a documented exception to go lower. One pattern has its own lower speeds: a [One-Way Street](/patterns/arterials/one-way-street/) is 30 mph in Compact places and 25 in Urban and Core.
 
 <Diagram data={diagrams.arterial} />
 

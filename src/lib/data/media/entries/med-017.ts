@@ -8,7 +8,7 @@ const item: MediaItem = {
   sourceName: 'Not Just Bikes',
   sourceIcon: '/channel-icons/not-just-bikes.jpg',
   image: '/media-assets/med-017.jpg',
-  blurb: 'Makes the physics and data case for 30 km/h (roughly 20 mph) as the safe default urban speed, the same logic behind CS\'s own Local street speed cap.',
+  blurb: 'Makes the physics and data case for 30 km/h (roughly 20 mph) as the safe default urban speed, the same logic behind the Commonway System\'s own Local street speed cap.',
   endorsementStatus: 'aligned',
   patternTaxonomyTags: ['Local', 'Collector'],
   mediaTags: ['Explainer'],

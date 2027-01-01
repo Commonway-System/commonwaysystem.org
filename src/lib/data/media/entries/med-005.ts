@@ -8,7 +8,7 @@ const item: MediaItem = {
   sourceName: 'BicycleDutch',
   sourceIcon: '/channel-icons/bicycledutch.jpg',
   image: '/media-assets/med-005.jpg',
-  blurb: 'Shows the protected-intersection design vocabulary, continuous cycle tracks, corner refuge islands, separated signal phasing, that underpins CS\'s Protected Intersection pattern and the Corridor retrofit paths built around it.',
+  blurb: 'Shows the protected-intersection design vocabulary, continuous cycle tracks, corner refuge islands, separated signal phasing, that underpins the Commonway System\'s Protected Intersection pattern and the Corridor retrofit paths built around it.',
   endorsementStatus: 'aligned',
   patternTaxonomyTags: ['Local', 'Collector'],
   mediaTags: ['Explainer'],

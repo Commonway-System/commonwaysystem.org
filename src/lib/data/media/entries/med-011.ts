@@ -8,7 +8,7 @@ const item: MediaItem = {
   sourceName: 'Not Just Bikes',
   sourceIcon: '/channel-icons/not-just-bikes.jpg',
   image: '/media-assets/med-011.jpg',
-  blurb: 'The definitive explainer on stroads, and lays out the Dutch three-tier road/street classification system that CS\'s own Functional Classification structure closely mirrors.',
+  blurb: 'The definitive explainer on stroads, and lays out the Dutch three-tier road/street classification system that the Commonway System\'s own Functional Classification structure closely mirrors.',
   endorsementStatus: 'aligned',
   patternTaxonomyTags: ['Local', 'Collector', 'Arterial', 'Freeway'],
   mediaTags: ['Explainer'],

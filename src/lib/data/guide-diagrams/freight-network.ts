@@ -17,11 +17,11 @@ export const share: DiagramData = {
   prompt: 'Measure it two ways',
   max: 100,
   options: [
-    { label: 'By weight', title: 'Share of freight by weight', bars: [
+    { label: 'By weight', title: 'Share of freight by weight', image: '/diagrams/tab-freight-weight.jpg', alt: 'Semi trucks at the loading docks of a warehouse.', bars: [
       { label: 'Truck alone', value: 65, display: 'about 65%', strong: true },
       { label: 'Rail', value: 8, display: 'about 8%' },
     ] },
-    { label: 'By ton-miles', title: 'Share by weight times distance', text: 'Trains tend to go farther.', bars: [
+    { label: 'By ton-miles', title: 'Share by weight times distance', image: '/diagrams/tab-freight-distance.jpg', alt: 'A long container train crossing open plains.', text: 'Trains tend to go farther.', bars: [
       { label: 'Trucks', value: 44, display: '44%', strong: true },
       { label: 'Rail', value: 19, display: '19%' },
     ] },

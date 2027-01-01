@@ -8,7 +8,7 @@ const item: MediaItem = {
   sourceName: 'City Beautiful',
   sourceIcon: '/channel-icons/city-beautiful.jpg',
   image: '/media-assets/med-004.jpg',
-  blurb: 'Asks whether today\'s proliferation of lines, signals, and lane types on streets is overcomplication or a needed response to modern demands, a question that runs directly through CS\'s Element-scale catalog and the density-tiered Corridor retrofit paths this video is tagged to.',
+  blurb: 'Asks whether today\'s proliferation of lines, signals, and lane types on streets is overcomplication or a needed response to modern demands, a question that runs directly through the Commonway System\'s Element-scale catalog and the density-tiered Corridor retrofit paths this video is tagged to.',
   endorsementStatus: 'aligned',
   patternTaxonomyTags: ['Local', 'Collector', 'Arterial'],
   mediaTags: ['Explainer'],

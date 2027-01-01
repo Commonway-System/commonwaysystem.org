@@ -21,6 +21,8 @@ export const commitment: DiagramData = {
     {
       label: 'Demonstration',
       title: 'Show what is possible',
+      image: '/diagrams/tab-build-demonstration.jpg',
+      alt: 'Neighbors mark a curb extension at a corner with chalk, tape and cones.',
       text: 'Often led by residents, a business district or a nonprofit.',
       points: [
         'Materials: chalk, tape, delineators',
@@ -30,6 +32,8 @@ export const commitment: DiagramData = {
     {
       label: 'Pilot',
       title: 'Test how it performs',
+      image: '/diagrams/tab-build-pilot.jpg',
+      alt: 'The same corner marked with posts and white paint while a worker takes notes.',
       text: 'Typically led by the public agency, which gathers real data.',
       points: [
         'Materials: slightly sturdier temporary ones',
@@ -39,6 +43,8 @@ export const commitment: DiagramData = {
     {
       label: 'Quick-build',
       title: 'Gather before-and-after evidence',
+      image: '/diagrams/tab-build-quick.jpg',
+      alt: 'The same corner with low curbs, planters and a painted surface.',
       text: 'It works as real infrastructure for one to five years.',
       points: [
         'Materials: modular curbs, durable paint, movable planters',
@@ -48,6 +54,8 @@ export const commitment: DiagramData = {
     {
       label: 'Permanent',
       title: 'Make it final',
+      image: '/diagrams/tab-build-permanent.jpg',
+      alt: 'The same corner finished in concrete, with a planted bed and a street light.',
       text: 'Used once a design is proven, or where nothing smaller is practical.',
       points: [
         'Materials: poured concrete, underground conduit, fixed signals',

@@ -23,11 +23,11 @@ export const freiburg: DiagramData = {
   prompt: 'Pick a stretch of the route',
   max: 87,
   options: [
-    { label: 'Among homes', title: 'Where it is mostly homes', points: ['Bikes, cars and trams each get their own lanes.', 'Parking on one side.'], bars: [
+    { label: 'Among homes', title: 'Where it is mostly homes', image: '/diagrams/tab-freiburg-homes.jpg', alt: 'A tram on its own grass track, with separate car and bike lanes and parked cars on one side.', points: ['Bikes, cars and trams each get their own lanes.', 'Parking on one side.'], bars: [
       { label: 'Mostly homes', value: 87, display: 'about 87 ft', strong: true },
       { label: 'Shopping district', value: 71, display: 'about 71 ft' },
     ] },
-    { label: 'Among shops', title: 'Where it is a shopping district', points: ['Bikes keep their lanes.', 'Trams and cars share, with signals that let trams go first.', 'Parking and loading on both sides.'], bars: [
+    { label: 'Among shops', title: 'Where it is a shopping district', image: '/diagrams/tab-freiburg-shops.jpg', alt: 'A tram and a car share a lane on a shopping street, with bike lanes and parked cars on both sides.', points: ['Bikes keep their lanes.', 'Trams and cars share, with signals that let trams go first.', 'Parking and loading on both sides.'], bars: [
       { label: 'Mostly homes', value: 87, display: 'about 87 ft' },
       { label: 'Shopping district', value: 71, display: 'about 71 ft', strong: true },
     ] },

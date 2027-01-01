@@ -25,9 +25,11 @@ export const deathRisk: DiagramData = {
 }
 
 // Only one 5 mph step ever applies, and 30 mph is the floor.
-const tier = (label: string, title: string, base: number, text: string) => ({
+const tier = (label: string, title: string, base: number, text: string, alt: string) => ({
   label,
   title,
+  image: `/diagrams/tab-density-${label.toLowerCase()}.jpg`,
+  alt,
   text,
   bars: [
     { label: 'Baseline', value: base, display: `${base} mph` },
@@ -41,11 +43,11 @@ export const arterial: DiagramData = {
   prompt: 'Pick the density tier',
   max: 55,
   options: [
-    tier('Rural', 'Undeveloped / Rural', 55, 'The two modifiers don’t stack, so the most taken off is 5 mph.'),
-    tier('Suburban', 'Suburban', 45, 'The two modifiers don’t stack, so the most taken off is 5 mph.'),
-    tier('Compact', 'Compact', 40, 'The two modifiers don’t stack, so the most taken off is 5 mph.'),
-    tier('Urban', 'Urban', 35, 'The two modifiers don’t stack, so the most taken off is 5 mph.'),
-    tier('Core', 'Core', 30, '30 mph is the floor. Going lower needs a documented exception.'),
+    tier('Rural', 'Undeveloped / Rural', 55, 'The two modifiers don’t stack, so the most taken off is 5 mph.', 'A two-lane road between farm fields, with a barn far off.'),
+    tier('Suburban', 'Suburban', 45, 'The two modifiers don’t stack, so the most taken off is 5 mph.', 'A road lined with houses set back behind lawns and trees.'),
+    tier('Compact', 'Compact', 40, 'The two modifiers don’t stack, so the most taken off is 5 mph.', 'A road lined with low brick and wood buildings close to the sidewalk.'),
+    tier('Urban', 'Urban', 35, 'The two modifiers don’t stack, so the most taken off is 5 mph.', 'A road lined with apartment buildings over shops, with people walking.'),
+    tier('Core', 'Core', 30, '30 mph is the floor. Going lower needs a documented exception.', 'A road lined with tall buildings and towers, with crowded sidewalks.'),
   ],
   caption: 'Parkway, Scenic Highway / Byway and One-Way Street have their own speeds.',
 }

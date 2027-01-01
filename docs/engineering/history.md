@@ -11,6 +11,7 @@ Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "be
 - **What review caught:** labels that changed a claim ("Four ways out" of congestion, one of which is widening), dots for "walking and biking" that read as a score, and two recolored scenes with road markings the original didn't have.
 - **Checked:** every figure against its page; axe on the built copy, 32 pages, light and dark at 1280 and 375, plus other button choices and Simplified view with high contrast on a sample, no violations; buttons by keyboard; all diagram words on the text-only pages; `sweep`, `index-pages` and all six `clicks` groups. **Not checked:** a screen reader, a real phone, Safari or Firefox, Lighthouse.
 - **Safer crossing upgrade (RFT-INT-05)** was written the same day; notes in `docs/review/rft-int-05.md`. Its main figures were reread at their sources by the main session.
+- **Pictures in the button diagrams** (same day, second commit): Kevin loved the button diagrams and asked for a picture with every answer, to show the point without reading and to add color. 107 answers got one: 67 new scenes, 13 more recolored pattern images, 9 screenshots, the rest reused. Five were redrawn after review: people biking on the roadway of an Arterial, red bike lanes, and a fire truck driving over a cushion instead of straddling it.
 - **Dev server under load:** four scans at once knocked it over, so scans of many pages belong on the built copy (:5180).
 
 ## Indexes, directory split and Link and Place, 2027.01.01

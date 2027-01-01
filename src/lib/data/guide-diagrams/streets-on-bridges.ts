@@ -16,11 +16,11 @@ export const bend: DiagramData = {
   prompt: 'Compare the street today with the 2016 recommendation',
   max: 8,
   options: [
-    { label: 'Today', title: 'Four lanes under two rail bridges', text: 'About 41,000 vehicles a day.', bars: [
+    { label: 'Today', title: 'Four lanes under two rail bridges', image: '/diagrams/tab-bend-today.jpg', alt: 'Four lanes of traffic and a narrow sidewalk under two railroad bridges.', text: 'About 41,000 vehicles a day.', bars: [
       { label: 'Sidewalks', value: 4, display: 'About 4 ft' },
       { label: 'Bike lanes', value: 0, display: 'None' },
     ] },
-    { label: 'Recommended', title: 'Two lanes, not yet built here', text: 'About $829,000, without replacing the railroad bridges.', bars: [
+    { label: 'Recommended', title: 'Two lanes, not yet built here', image: '/diagrams/tab-bend-recommended.jpg', alt: 'Two car lanes, buffered bike lanes and wide sidewalks under the same two railroad bridges.', text: 'About $829,000, without replacing the railroad bridges.', bars: [
       { label: 'Sidewalks', value: 8, display: '8 ft', strong: true },
       { label: 'Buffered bike lanes', value: 6, display: '6 ft', strong: true },
     ] },

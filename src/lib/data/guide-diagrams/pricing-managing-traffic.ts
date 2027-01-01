@@ -29,10 +29,10 @@ export const cities: DiagramData = {
   title: 'Four cities that charge',
   prompt: 'Pick a city',
   options: [
-    { label: 'London', title: 'London, 2003', points: ['In the first years, traffic entering the zone in charging hours fell 18% and congestion 30%.', 'By 2008, traffic was still 21% lower, but congestion was back where it started.'] },
-    { label: 'Stockholm', title: 'Stockholm, 2007', points: ['Traffic across the charging line stayed about 18 to 21% below 2005 through 2011.', 'A study found air pollution in the center fell 5 to 15%.'] },
-    { label: 'Singapore', title: 'Singapore, 1975', points: ['Cars entering fell over 70% and total traffic over 40%.', 'That was far beyond the target. Observers thought the price was too high.'] },
-    { label: 'New York', title: 'New York, 2025', points: ['In the first year, about 11% fewer vehicles entered the zone than expected without the toll.', 'It raised over $550 million in net revenue for transit.', 'Still being fought in court as of January 1, 2027.'] },
+    { label: 'London', title: 'London, 2003', image: '/diagrams/tab-city-london.jpg', alt: 'A red double-decker bus and black taxis on a London street, with a camera on a pole.', points: ['In the first years, traffic entering the zone in charging hours fell 18% and congestion 30%.', 'By 2008, traffic was still 21% lower, but congestion was back where it started.'] },
+    { label: 'Stockholm', title: 'Stockholm, 2007', image: '/diagrams/tab-city-stockholm.jpg', alt: 'Cars near a metal frame with cameras over a waterfront street in Stockholm.', points: ['Traffic across the charging line stayed about 18 to 21% below 2005 through 2011.', 'A study found air pollution in the center fell 5 to 15%.'] },
+    { label: 'Singapore', title: 'Singapore, 1975', image: '/diagrams/tab-city-singapore.jpg', alt: '1970s cars and a bus near an arch over a Singapore street of shophouses.', points: ['Cars entering fell over 70% and total traffic over 40%.', 'That was far beyond the target. Observers thought the price was too high.'] },
+    { label: 'New York', title: 'New York, 2025', image: '/diagrams/tab-city-newyork.jpg', alt: 'Toll cameras on an arm over a Manhattan avenue as people cross.', points: ['In the first year, about 11% fewer vehicles entered the zone than expected without the toll.', 'It raised over $550 million in net revenue for transit.', 'Still being fought in court as of January 1, 2027.'] },
   ],
   caption: 'Each city measured something different, so don’t compare the numbers directly. Sources are in the text below.',
 }
@@ -43,11 +43,11 @@ export const sfpark: DiagramData = {
   prompt: 'Pick a result',
   max: 40,
   options: [
-    { label: 'Open spaces', title: 'The target fill level was met more often', bars: [
+    { label: 'Open spaces', title: 'The target fill level was met more often', image: '/diagrams/tab-park-open.jpg', alt: 'A car signals to pull into an open space on a San Francisco street.', bars: [
       { label: 'Test areas', value: 31, display: '31% more often', strong: true },
       { label: 'Comparison areas', value: 6, display: '6% more often' },
     ] },
-    { label: 'Circling', title: 'Miles driven while searching fell', bars: [
+    { label: 'Circling', title: 'Miles driven while searching fell', image: '/diagrams/tab-park-circling.jpg', alt: 'Cars move slowly past a full row of parked cars on a San Francisco street.', bars: [
       { label: 'Test areas', value: 30, display: '30% less', strong: true },
       { label: 'Comparison areas', value: 6, display: '6% less' },
     ] },

@@ -80,7 +80,7 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 **Status, end of 2027.01.01:** the live site is v2027.01.01 as pushed that morning. Newer work is committed on `main` but NOT pushed: North Carolina in the Road Agency Directory, the Transit build-out, the new Pattern and Retrofit indexes, the directory split into state pages, the agency link checker, and the Link and Place Guide page. Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
 
-**Guide diagrams and Safer crossing upgrade (finished, NOT committed or published):** 60 diagrams on 24 Guide pages and the new Retrofit `RFT-INT-05`. Done and checked: history.md, "Guide diagrams". Questions for Kevin: `docs/review/rft-int-05.md`.
+**Guide diagrams and Safer crossing upgrade (finished and committed, not published):** 60 diagrams on 24 Guide pages, a picture with every button's answer, and the new Retrofit `RFT-INT-05`. Done and checked: history.md, "Guide diagrams". Questions for Kevin: `docs/review/rft-int-05.md`.
 
 **Indexes, directory and Link and Place (finished, not published):** built, tested and approved by Kevin. How it was done: history.md, "Indexes, directory split and Link and Place"; what's left: known-gaps.md, "Index, directory and Link and Place work".
 

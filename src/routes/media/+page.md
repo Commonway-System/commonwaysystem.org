@@ -16,7 +16,7 @@ llms: Index of every external media item (video, podcast, article) the Commonway
 
 <JsonLd schemas={mediaSchemas} />
 
-External videos, podcasts, and articles related to Commonway System content: real examples, explainers, interviews, and news coverage from outside the guidebook. Each item's blurb explains how it relates to CS content, not a neutral summary of the item itself, and its endorsement label says whether CS agrees with it, includes it for background only, or includes it as a counterexample.
+External videos, podcasts, and articles related to Commonway System content: real examples, explainers, interviews, and news coverage from outside the guidebook. Each item's blurb explains how it relates to Commonway System content, not a neutral summary of the item itself, and its endorsement label says whether the Commonway System agrees with it, includes it for background only, or includes it as a counterexample.
 
 <MediaFilters variant="mobile" />
 

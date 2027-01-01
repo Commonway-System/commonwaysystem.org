@@ -8,7 +8,7 @@ const item: MediaItem = {
   sourceName: 'City Beautiful',
   sourceIcon: '/channel-icons/city-beautiful.jpg',
   image: '/media-assets/med-002.jpg',
-  blurb: 'Traces the postwar shift from connected grid networks to tree-shaped cul-de-sac subdivisions, then covers the same shared-use-path connector strategy CS\'s Network Reconnection retrofit recommends for stitching disconnected cul-de-sacs back into the surrounding network.',
+  blurb: 'Traces the postwar shift from connected grid networks to tree-shaped cul-de-sac subdivisions, then covers the same shared-use-path connector strategy the Commonway System\'s Network Reconnection retrofit recommends for stitching disconnected cul-de-sacs back into the surrounding network.',
   endorsementStatus: 'aligned',
   patternTaxonomyTags: ['Local', 'Collector'],
   mediaTags: ['Explainer'],

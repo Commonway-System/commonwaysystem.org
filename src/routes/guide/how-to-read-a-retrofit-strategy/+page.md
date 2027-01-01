@@ -32,7 +32,7 @@ The header above is a real one, [Four-to-three lane road diet](/retrofits/corrid
 
 The scale appears directly in the header (the sample above shows Corridor in the small label above the title), the same place Patterns display their own identifying information. There is no separate scale badge. If you're used to reading a Pattern's ID card, reading a Retrofit Strategy's works the same way.
 
-Retrofit Strategies do not carry status badges (Recommended, Situational, Discouraged, and so on). A Pattern's badge tells you whether CS endorses that destination. A Retrofit Strategy isn't endorsed or discouraged in that sense, it's either applicable to your situation or it isn't. That judgment lives in the Applicability and thresholds section below, not in a badge.
+Retrofit Strategies do not carry status badges (Recommended, Situational, Discouraged, and so on). A Pattern's badge tells you whether the Commonway System endorses that destination. A Retrofit Strategy isn't endorsed or discouraged in that sense, it's either applicable to your situation or it isn't. That judgment lives in the Applicability and thresholds section below, not in a badge.
 
 ## Before and after
 

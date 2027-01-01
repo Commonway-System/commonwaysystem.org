@@ -8,7 +8,7 @@ export interface DiagramItem {
   /** One or two short, plain sentences. */
   text?: string
   points?: string[]
-  /** A scene from static/diagrams/, made by scripts/color-scene.mjs. */
+  /** A scene from static/diagrams/, made by scripts/color-scene.mjs, tab-scenes.mjs or part-shots.mjs. */
   image?: string
   /** What the scene shows. Needed whenever there is an image. */
   alt?: string
@@ -30,6 +30,9 @@ export interface DiagramBar {
 export interface DiagramOption extends DiagramItem {
   /** The button's words. Unique within one diagram. */
   label: string
+  /** Every answer has a picture that shows its point before the words are read. */
+  image: string
+  alt: string
   bars?: DiagramBar[]
 }
 

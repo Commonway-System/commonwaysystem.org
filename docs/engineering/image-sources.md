@@ -142,3 +142,7 @@ Distances along the roads are shortened. The Restricted Crossing U-Turn picture 
 ## Scenes in Guide diagrams
 
 `node scripts/color-scene.mjs <pattern image name>` colors an approved line drawing from `static/patterns/` in the Design Speed picture's style and writes `static/diagrams/scene-<name>.jpg` plus thumbs (6 to 9 cents each). The source photo and license are the pattern image's own, above. Compare each result with its source before using it: the model has added lane lines, a tree branch and greenery that weren't there. To redo one, delete it first. `node scripts/qa/diagram-shots.mjs <out dir> <pages>` photographs every diagram on a page at 1280 and 375 and reports overflow and broken images.
+
+**Pictures inside the button diagrams** (`static/diagrams/tab-*.jpg`): add a prompt to `docs/review/guide-2027/tab-scenes.json` (a second value names an earlier scene to keep the same viewpoint), then `node scripts/tab-scenes.mjs`, which draws only the missing ones and their thumbs. They are invented scenes, not views of real places. Look at each one for driving side, traffic direction, where people bike, and colored paving: bike lanes came out red, which is for Dutch designs only, and painted on the roadway, until the prompt said otherwise.
+
+**Screenshots on the two How to Read pages** (`static/diagrams/part-*.jpg`): `node scripts/part-shots.mjs` retakes them from the dev server. Rerun it when the ID card, viewer, speed card, callouts or References list changes its look.

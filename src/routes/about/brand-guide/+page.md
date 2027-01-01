@@ -10,11 +10,11 @@ llms: The Commonway System's full visual and editorial system, colors, typograph
   import { Button, Citation, ColorSwatch, ColorSymbolKey, DensityChip, EvidenceChip, ExampleCard, FormControlsPreview, GuideDiagram, IdPill, LogoPreview, ModalHierarchyRow, ModalHierarchySection, PageHeader, PatternIndexCard, PatternViewer, RetrofitIndexCard, SpeedLimitSection, SpeedModalHierarchyCard, TypeSample } from '$lib/theme/components'
 </script>
 
-The visual and editorial system behind the Commonway System (CS): how it looks, how it's written, and how its evidence is presented. This page transcribes the working brand reference; treat the color values and rules below as the source of truth over anything in the publication's theme.
+The visual and editorial system behind the Commonway System: how it looks, how it's written, and how its evidence is presented. This page transcribes the working brand reference; treat the color values and rules below as the source of truth over anything in the publication's theme.
 
 ## Voice attributes
 
-| CS voice is...                                          | CS voice is not...                                    |
+| The Commonway System's voice is...                                          | The Commonway System's voice is not...                                    |
 | ------------------------------------------------------- | ----------------------------------------------------- |
 | Plain-spoken and direct                                 | Chatty, cute, or padded                               |
 | Evidence-led (claims trace to citations)                | Opinion-led or persuasive                             |
@@ -35,14 +35,14 @@ The opening case on a reader-first page is always real and verified against prim
 
 ### The disagreement-phrasing pattern
 
-Every place CS takes a position against, or beyond, conventional practice uses the same underlying shape: name the origin (an intentional baseline practice, or an emergent structural pattern), then close with a classification backed by specific evidence. A baseline source is never called "wrong," "outdated," or "flawed."
+Every place the Commonway System takes a position against, or beyond, conventional practice uses the same underlying shape: name the origin (an intentional baseline practice, or an emergent structural pattern), then close with a classification backed by specific evidence. A baseline source is never called "wrong," "outdated," or "flawed."
 
 - **Opening A** (intentional practice): "[Baseline source] recommends/practices [X]."
 - **Opening B** (emergent/structural): "[Pattern] emerges when [structural cause]."
-- **Closer, always:** "CS classifies this as [Recommended, Situational / Discouraged, or Avoid], informed by [specific evidence source and finding]." Descriptive patterns describe without classifying, so they don't take this closer.
+- **Closer, always:** "The Commonway System classifies this as [Recommended, Situational / Discouraged, or Avoid], informed by [specific evidence source and finding]." Descriptive patterns describe without classifying, so they don't take this closer.
 
 <ExampleCard label="Correct" tone="good">
-NACTO's guidance allows Local street design speeds up to 25 mph in many contexts. CS sets a 20 mph hard maximum with no exceptions, informed by Dutch Sustainable Safety research linking pedestrian survival rates to impact speed.
+NACTO's guidance allows Local street design speeds up to 25 mph in many contexts. The Commonway System sets a 20 mph hard maximum with no exceptions, informed by Dutch Sustainable Safety research linking pedestrian survival rates to impact speed.
 </ExampleCard>
 
 ## Editorial standards
@@ -53,7 +53,7 @@ Sentence-level production rules, distinct from the voice attributes above.
 - **Layered sentence complexity.** Plain-language passages use short, direct sentences with common words. Technical-layer passages, sitting just beneath, can carry longer sentences with precise technical terms and multiple citation badges. The two layers never mix mid-paragraph.
 
 :::warning
-No em-dashes, ever, anywhere in CS content. This is a standing, non-negotiable rule. Use a comma for a brief interruption, a period to split into two sentences, a semicolon to connect related independent clauses, parentheses for a true aside, or a colon to introduce an explanation or list.
+No em-dashes, ever, anywhere in Commonway System content. This is a standing, non-negotiable rule. Use a comma for a brief interruption, a period to split into two sentences, a semicolon to connect related independent clauses, parentheses for a true aside, or a colon to introduce an explanation or list.
 :::
 
 - **Plain-language-first terminology.** The first time a technical term appears in a plain-language passage, it's introduced in accessible language before the formal term is used, not the reverse.
@@ -268,7 +268,7 @@ Fraunces (variable serif) for headings, Inter (variable sans) for body text. Bot
 
 Clean flat vector illustration, NACTO-inspired, warmed by human figures at true scale. Spot-color amber technique: context stays grayscale, the specific pattern being illustrated floods amber.
 
-**The amber trigger rule.** Only the specific pattern a page is about floods amber. Adjacent patterns appearing in the same illustration for context stay grayscale, even if they're themselves named CS Typologies with their own pages elsewhere. One page, one amber subject, no exceptions. The amber-flooded pattern occupies roughly 60 to 70 percent of the frame, with just enough grayscale context to make the relationship legible.
+**The amber trigger rule.** Only the specific pattern a page is about floods amber. Adjacent patterns appearing in the same illustration for context stay grayscale, even if they're themselves named Commonway System Typologies with their own pages elsewhere. One page, one amber subject, no exceptions. The amber-flooded pattern occupies roughly 60 to 70 percent of the frame, with just enough grayscale context to make the relationship legible.
 
 **Human figures.** Render in a fixed, neutral ink-based treatment regardless of what's flooding amber around them, since their job is scale and presence, not representing the pattern. Cap at 2 to 3 figures per illustration. Across the publication as a whole, figures should reflect a real range of ages and mobility.
 
@@ -501,9 +501,9 @@ One citation, one purpose.
 
 ## SEO / AEO / GEO strategy
 
-Google's own guidance treats generative AI search optimization as fundamentally the same discipline as SEO, rooted in the same core ranking and quality systems, and explicitly debunks several tactics marketed as "GEO best practices" (llms.txt for Google specifically, content "chunking," and structured data as a requirement rather than a nice-to-have). What actually drives visibility, per Google's guidance, is unique point-of-view content and non-commodity material with genuine expert insight, organized into clear sections with real navigational headings, which is exactly what CS already is by design.
+Google's own guidance treats generative AI search optimization as fundamentally the same discipline as SEO, rooted in the same core ranking and quality systems, and explicitly debunks several tactics marketed as "GEO best practices" (llms.txt for Google specifically, content "chunking," and structured data as a requirement rather than a nice-to-have). What actually drives visibility, per Google's guidance, is unique point-of-view content and non-commodity material with genuine expert insight, organized into clear sections with real navigational headings, which is exactly what the Commonway System already is by design.
 
-**What CS does:**
+**What the Commonway System does:**
 
 - Lets the plain-language layer at the top of each pattern entry function as a natural, self-contained answer block.
 - URL structure mirrors the Pattern ID system (e.g. `/patterns/art-ums-07`).
@@ -512,7 +512,7 @@ Google's own guidance treats generative AI search optimization as fundamentally 
 - Treats the citation system as a genuine GEO asset, not a performance of one. It exists for credibility reasons first.
 - Surfaces CalVer versioning visibly on every page as a real freshness signal.
 
-**What CS skips:** llms.txt treated as load-bearing for Google specifically, content chunking as an optimization tactic, and structured data treated as a hard requirement rather than a nice-to-have.
+**What the Commonway System skips:** llms.txt treated as load-bearing for Google specifically, content chunking as an optimization tactic, and structured data treated as a hard requirement rather than a nice-to-have.
 
 ## Accessibility notes
 

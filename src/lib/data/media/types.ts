@@ -30,7 +30,7 @@ export interface MediaItem {
    * shared placeholder graphic.
    */
   image?: string
-  /** 1-2 sentences on how this item relates to CS content, not a neutral summary of the item itself. */
+  /** 1-2 sentences on how this item relates to Commonway System content, not a neutral summary of the item itself. */
   blurb: string
   endorsementStatus: EndorsementStatus
   /**

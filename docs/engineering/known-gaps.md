@@ -37,8 +37,6 @@ These surfaced across several sessions and are documented here plus inline (in `
 
 - **Safer crossing upgrade (RFT-INT-05), for Kevin:** five choices made while writing it are listed in `docs/review/rft-int-05.md`. NCHRP 841 and the 2013 cost review were read only through other sources, and the page says so.
 - **Only two Retrofit Strategies answer "Cars go too fast"** on `/retrofits/`.
-- **The name "CS" is still used for the Commonway System** on Construction Methodology, Design Speed, Street Types and the ecosystem page's tables, against the Brand Guide. Seen 2027.01.01, not changed: ask Kevin.
-- **Design Speed's heading "Local: 20 mph, no exceptions"** sits above the state-law exception for three Local patterns. Legal & Planning Mechanisms has no citations for concurrency, developer reservation, density transfer or setbacks. Both seen 2027.01.01, not changed.
 - **Link and Place:** the 2007 book and three of its authors' papers (IATSS Research 2008, LTA Journeys 2011, EJTIR 2009) couldn't be read. What was tried: `docs/review/guide-2027/link-and-place-research.md`.
 - **Agency link checker** (`scripts/check-agency-links.mjs`, monthly in `.github/workflows/agency-links.yml`): a 404 can be a false alarm (Ohio DOT answers 404 only to scripts). It can't see a hijacked domain that doesn't redirect. The monthly workflow has never run on GitHub; check its first run after publishing.
 - **Default Collector's Design notes** still describe other Collectors as an "override" of a "Typology", wording the indexes dropped.
@@ -52,3 +50,4 @@ A keyword search for about 40 topics led to Roadmap items 40 to 44, all built th
 
 - **Lower priority:** truck stops and rest areas; bus garages and rail yards; drawbridges and road tunnels; unpaved roads; horse, tractor and golf cart routes.
 - **Suggested out of scope:** runways, shipping channels, pipelines and drones.
+- **Legal & Planning Mechanisms, arterial retrofit ordinance:** no law by that exact name was found (2027.01.01). Washington's law only encourages them, and the Los Angeles and Cambridge laws cited aren't limited to arterials. The two Florida guides behind setbacks and developer land are from 1996 and 2001; current Florida case law wasn't checked. Notes: `docs/review/guide-2027/legal-citations.md`.

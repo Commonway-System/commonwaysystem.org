@@ -8,6 +8,8 @@ export const landTools: DiagramData = {
     {
       label: 'Map a future street',
       title: 'Official map',
+      image: '/diagrams/tab-land-map.jpg',
+      alt: 'A teal band marks a future street across farm fields between two parts of a town.',
       text: 'A map adopted by ordinance. It can restrict building that would conflict with the future street.',
       points: [
         'Used early, before there is funding or a design',
@@ -16,6 +18,8 @@ export const landTools: DiagramData = {
     {
       label: 'Hold one parcel',
       title: 'Option to purchase',
+      image: '/diagrams/tab-land-option.jpg',
+      alt: 'One empty lot beside a road is marked in teal.',
       text: 'The agency gets the right, but not the duty, to buy later at a price set now.',
       points: [
         'Used when the money is not ready yet',
@@ -24,6 +28,8 @@ export const landTools: DiagramData = {
     {
       label: 'Name the corridor',
       title: 'Plan corridor designation',
+      image: '/diagrams/tab-land-corridor.jpg',
+      alt: 'A main road through a town is marked in teal along its whole length.',
       text: 'The adopted comprehensive plan names the corridor as a future priority.',
       points: [
         'Often the first formal step',
@@ -32,7 +38,9 @@ export const landTools: DiagramData = {
     {
       label: 'Pace new growth',
       title: 'Concurrency ordinance',
-      text: 'Capacity must exist or be committed before new development is approved.',
+      image: '/diagrams/tab-land-concurrency.jpg',
+      alt: 'A finished street with a bus stop in front of a building site where work has not started.',
+      text: 'Capacity, or another way to handle the added trips, must exist or be committed before new development is approved.',
       points: [
         'Often required or enabled by state growth law',
       ],
@@ -40,7 +48,9 @@ export const landTools: DiagramData = {
     {
       label: 'Get land from a developer',
       title: 'Voluntary developer reservation',
-      text: 'A developer sets land aside, often for a density bonus or other incentive.',
+      image: '/diagrams/tab-land-developer.jpg',
+      alt: 'A strip marked in teal is left open in front of apartments under construction.',
+      text: 'A developer sets land aside, sometimes for a density transfer, a bonus or another incentive.',
       points: [
         'Used when the project comes before the funding',
       ],
@@ -48,6 +58,8 @@ export const landTools: DiagramData = {
     {
       label: 'Keep the owner whole',
       title: 'Density transfer',
+      image: '/diagrams/tab-land-density.jpg',
+      alt: 'An empty strip marked in teal beside the road, with a taller building behind it on the same land.',
       text: 'Building rights move from the needed strip to the rest of the same parcel.',
       points: [
         'Used for a single parcel',
@@ -56,9 +68,11 @@ export const landTools: DiagramData = {
     {
       label: 'Keep buildings back',
       title: 'Setback reservation',
+      image: '/diagrams/tab-land-setback.jpg',
+      alt: 'A strip marked in teal between a road and a row of buildings set back from it.',
       text: 'Zoning or subdivision rules leave room for a future widening or facility.',
       points: [
-        'A routine rule along corridors with a known need',
+        'A common rule along corridors with a known need',
       ],
     },
   ],
@@ -72,6 +86,8 @@ export const policyTools: DiagramData = {
     {
       label: 'Design for everyone',
       title: 'Complete Streets policy',
+      image: '/diagrams/street-types-collector.jpg',
+      alt: 'A two-lane street of shops with a bike lane behind a planted strip.',
       text: 'A formal commitment to design streets for all users, not cars alone.',
       points: [
         'An ordinance, a department policy or an executive order',
@@ -81,6 +97,8 @@ export const policyTools: DiagramData = {
     {
       label: 'Require arterial retrofits',
       title: 'Arterial retrofit ordinance',
+      image: '/diagrams/street-types-arterial.jpg',
+      alt: 'A street with one lane each way and a planted median.',
       text: 'It makes retrofits mandatory on arterials that meet set criteria.',
       points: [
         'Passed by local or state lawmakers',
@@ -89,6 +107,8 @@ export const policyTools: DiagramData = {
     {
       label: "Change a street's class",
       title: 'Reclassification',
+      image: '/diagrams/tab-policy-class.jpg',
+      alt: 'A wide road turns into a street with trees, wide sidewalks and people crossing.',
       text: 'A new functional class changes which designs are allowed or required.',
       points: [
         'The state DOT or MPO typically decides',
@@ -98,6 +118,8 @@ export const policyTools: DiagramData = {
     {
       label: 'Design for the setting',
       title: 'Context classification',
+      image: '/diagrams/scene-cdr-dsd-01-density-step-down-step-up.jpg',
+      alt: 'A road runs from open country into a town with shops and sidewalks.',
       text: 'Design rules follow the surrounding land use, not only the functional class.',
       points: [
         'Adopted by a state DOT, or adapted locally',

@@ -64,11 +64,11 @@ These tools reserve or acquire land for a future transportation use, typically w
 
 <div class="cw-fields">
 
-**What it is.** A requirement that infrastructure capacity, including transportation capacity, must exist or be committed before new development is approved.
+**What it is.** A requirement that infrastructure capacity, including transportation capacity, or other ways to handle the added trips, must exist or be committed before new development is approved.<Citation index={11} />
 
-**Who controls it.** Local government, by ordinance, often required or enabled by state growth management law.
+**Who controls it.** Local government, by ordinance, often required or enabled by state growth management law. Washington requires it for transportation where cities and counties plan under its Growth Management Act; Florida leaves it to each local government.<Citation index={11} /><Citation index={12} />
 
-**When it's used.** To prevent development from outpacing a corridor's planned capacity, indirectly protecting the case for future right-of-way.
+**When it's used.** To prevent development from outpacing the level of service a community has adopted for its roads.<Citation index={11} /> A Florida handbook advises linking corridor preservation rules to it.<Citation index={13} />
 
 </div>
 
@@ -76,11 +76,11 @@ These tools reserve or acquire land for a future transportation use, typically w
 
 <div class="cw-fields">
 
-**What it is.** A developer voluntarily sets aside land for a future transportation facility as part of a project, often in exchange for a density bonus or other incentive.
+**What it is.** A developer voluntarily sets aside land for a future transportation facility as part of a project, sometimes in exchange for a density transfer, a bonus, or another incentive.<Citation index={13} />
 
-**Who controls it.** Negotiated between the developer and the local government during project review.
+**Who controls it.** Negotiated between the developer and the local government during project review.<Citation index={13} />
 
-**When it's used.** When a parcel is being developed before the transportation need is fully funded, and outright dedication isn't legally required.
+**When it's used.** When a parcel is being developed before the transportation need is fully funded, and outright dedication isn't legally required.<Citation index={13} /><Citation index={14} />
 
 </div>
 
@@ -88,11 +88,11 @@ These tools reserve or acquire land for a future transportation use, typically w
 
 <div class="cw-fields">
 
-**What it is.** Development rights are shifted from the portion of a parcel needed for a future right-of-way to the remaining buildable portion, so the owner doesn't lose overall development capacity.
+**What it is.** Development rights are shifted from the portion of a parcel needed for a future right-of-way to the remaining buildable portion, so the owner doesn't lose overall development capacity.<Citation index={14} />
 
-**Who controls it.** Local zoning code, applied parcel by parcel.
+**Who controls it.** Local zoning code, applied parcel by parcel.<Citation index={14} />
 
-**When it's used.** As a lighter-weight alternative to a full transfer of development rights program, when only a single parcel's right-of-way need is being addressed.
+**When it's used.** As a lighter-weight alternative to a full transfer of development rights program, when only a single parcel's right-of-way need is being addressed.<Citation index={14} />
 
 </div>
 
@@ -100,11 +100,11 @@ These tools reserve or acquire land for a future transportation use, typically w
 
 <div class="cw-fields">
 
-**What it is.** Zoning or subdivision requirements that keep new construction set back far enough to leave room for a future roadway widening or facility.
+**What it is.** Zoning or subdivision requirements that keep new construction set back far enough to leave room for a future roadway widening or facility.<Citation index={13} />
 
-**Who controls it.** Local zoning and subdivision ordinances.
+**Who controls it.** Local zoning and subdivision ordinances.<Citation index={13} /><Citation index={14} />
 
-**When it's used.** Routinely, as a background requirement on any parcel adjacent to a corridor with a known future need, rather than as a standalone action.
+**When it's used.** Commonly, as a background requirement on parcels next to a corridor with a known future need, rather than as a standalone action.<Citation index={13} /><Citation index={14} /> A 1996 Florida handbook warns that courts will likely strike down setbacks imposed only to save right-of-way.<Citation index={13} />
 
 </div>
 
@@ -130,11 +130,11 @@ These tools don't reserve land. They commit a jurisdiction to a design approach,
 
 <div class="cw-fields">
 
-**What it is.** An ordinance that specifically mandates retrofit treatment, rather than leaving it discretionary, on arterials meeting defined criteria.
+**What it is.** An ordinance that specifically mandates retrofit treatment, rather than leaving it discretionary, on arterials meeting defined criteria. Washington's Complete Streets law encourages cities to adopt "urban arterial retrofit street ordinances," without saying what one must require.<Citation index={10} /> Los Angeles voters passed a broader one in 2024. It requires the city to build its planned street changes when it paves or alters at least an eighth of a mile of a listed street.<Citation index={15} />
 
-**Who controls it.** Local or state legislative action, sometimes tied to a state Complete Streets act.
+**Who controls it.** Local or state legislative action, sometimes tied to a state Complete Streets act.<Citation index={10} /><Citation index={15} />
 
-**When it's used.** Where a jurisdiction wants retrofit to happen on a schedule rather than opportunistically. This is a policy mechanism whose entire purpose is to compel a Retrofit Strategy from the Corridor scale catalog.
+**When it's used.** Where a jurisdiction wants retrofit to happen on a schedule rather than opportunistically.<Citation index={16} /> This is a policy mechanism whose entire purpose is to compel a Retrofit Strategy from the Corridor scale catalog.
 
 </div>
 
@@ -174,3 +174,9 @@ These tools don't reserve land. They commit a jurisdiction to a design approach,
 8. <span id="ref-8"></span><EvidenceChip tier="legal" /> [Florida Department of Transportation. "Context Classification Guide," October 2024.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/completestreets/files/fdot-context-classification.pdf)
 9. <span id="ref-9"></span><EvidenceChip tier="legal" /> [MRSC. "Complete Streets." Washington state code compilation.](https://mrsc.org/explore-topics/facilities/rights-of-way/complete-streets)
 10. <span id="ref-10"></span><EvidenceChip tier="legal" /> [Washington Revised Code of Washington 47.04.320-.340. "Complete Streets Act."](https://app.leg.wa.gov/rcw/default.aspx?cite=47.04.320)
+11. <span id="ref-11"></span><EvidenceChip tier="legal" /> [Revised Code of Washington 36.70A.070(6)(b). "Comprehensive plans: Mandatory elements."](https://app.leg.wa.gov/RCW/default.aspx?cite=36.70A.070)
+12. <span id="ref-12"></span><EvidenceChip tier="legal" /> [Florida Statutes 163.3180. "Concurrency."](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0100-0199/0163/Sections/0163.3180.html)
+13. <span id="ref-13"></span><EvidenceChip tier="precedent" /> [Williams, Kristine M., and Margaret A. Marshall. *Managing Corridor Development: A Municipal Handbook*. Center for Urban Transportation Research, University of South Florida, October 1996.](https://www.cutr.usf.edu/oldpubs/corridor.pdf)
+14. <span id="ref-14"></span><EvidenceChip tier="precedent" /> [Florida Department of Transportation. "Model Ordinance: Protection of Corridors and Rights-of-Way," amended December 2001.](https://www.cutr.usf.edu/oldpubs/pcm/files/Model%20Ordinance%20for%20Corridor%20Protection%20and%20Rights%20of%20Way.pdf)
+15. <span id="ref-15"></span><EvidenceChip tier="legal" /> [City of Los Angeles. Initiative Ordinance HLA, Ordinance No. 188198, adopted March 5, 2024.](https://cityclerk.lacity.org/onlinedocs/2024/24-1100-S1_ord_188198_4-09-24.pdf)
+16. <span id="ref-16"></span><EvidenceChip tier="legal" /> [City of Cambridge, Massachusetts. "Cycling Safety Ordinance."](https://www.cambridgema.gov/streetsandtransportation/policiesordinancesandplans/cyclingsafetyordinance)

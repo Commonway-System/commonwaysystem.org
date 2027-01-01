@@ -452,6 +452,12 @@
       object-fit: cover;
     }
 
+    /* A screenshot of a page (scripts/part-shots.mjs) is shown whole, so its words aren't cut off. */
+    .dg .dg__panel.has-image > img[src*='/part-'] {
+      align-self: center;
+      height: auto;
+    }
+
     .dg .dg__panel > .dg__words {
       flex: 1;
     }

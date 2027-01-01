@@ -5,7 +5,7 @@ date: 2026-08-28
 llms: Landing page for the About section, linking to what the Commonway System is, its brand guide, contributing, governance, and reporting.
 ---
 
-The Commonway System (CS) is a pattern language for roads and streets. This section covers the project itself: what it is, how it is branded and written, how to get involved, and how it is governed.
+The Commonway System is a pattern language for roads and streets. This section covers the project itself: what it is, how it is branded and written, how to get involved, and how it is governed.
 
 ## In this section
 
@@ -13,7 +13,7 @@ The Commonway System (CS) is a pattern language for roads and streets. This sect
 Every page of the publication in one list, grouped like the navigation, plus other ways to browse.
 
 **[The Commonway System](/about/commonway-system/)**
-What CS is, who compiled it, and how it relates to NACTO, Complete Streets, Strong Towns, and the primary research it cites.
+What the Commonway System is, who compiled it, and how it relates to NACTO, Complete Streets, Strong Towns, and the primary research it cites.
 
 **[Brand Guide](/about/brand-guide/)**
 The full visual and editorial system: colors, typography, voice, illustration rules, citation format, and the Commonway logo.

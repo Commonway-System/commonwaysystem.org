@@ -1,8 +1,8 @@
 ---
 title: Construction Methodology & The Build Spectrum
-description: CS's position on the four-stage build spectrum, demonstration, pilot, quick-build, and permanent, and when a retrofit strategy should test before it pours.
+description: The Commonway System's position on the four-stage build spectrum, demonstration, pilot, quick-build, and permanent, and when a retrofit strategy should test before it pours.
 date: 2026-09-03
-llms: Explains the four-stage build spectrum (demonstration, pilot, quick-build, permanent) used across the tactical urbanism field, states CS's position that a retrofit strategy should move through this spectrum where it can rather than skip straight to permanent construction, and notes that some strategies genuinely cannot be piloted.
+llms: Explains the four-stage build spectrum (demonstration, pilot, quick-build, permanent) used across the tactical urbanism field, states the Commonway System's position that a retrofit strategy should move through this spectrum where it can rather than skip straight to permanent construction, and notes that some strategies genuinely cannot be piloted.
 ---
 
 <script>
@@ -10,7 +10,7 @@ llms: Explains the four-stage build spectrum (demonstration, pilot, quick-build,
   import * as diagrams from '$lib/data/guide-diagrams/construction-methodology-spectrum'
 </script>
 
-A Retrofit Strategy can be built in more than one way. The same road diet can appear overnight as cones and paint, or arrive years later as full curb-to-curb reconstruction. Neither is more legitimate than the other. This page locks CS's position on how these approaches relate, when each is appropriate, and why the choice matters as much as the design itself.
+A Retrofit Strategy can be built in more than one way. The same road diet can appear overnight as cones and paint, or arrive years later as full curb-to-curb reconstruction. Neither is more legitimate than the other. This page locks the Commonway System's position on how these approaches relate, when each is appropriate, and why the choice matters as much as the design itself.
 
 This page sits alongside [How Road Changes Actually Happen](/guide/make-it-happen/) because the build method is as much a part of getting something done as the jurisdictional process is. Knowing who can approve a change matters less if you don't also know what kind of change you can ask for first.
 
@@ -18,7 +18,7 @@ This page sits alongside [How Road Changes Actually Happen](/guide/make-it-happe
 
 ## The four stages
 
-Practitioners in this field, most consistently the Street Plans Collaborative<Citation index={1} /> and cities like Burlington, Vermont,<Citation index={2} /> describe a four-stage build spectrum. CS adopts this framing directly, since it's already well-tested in practice and gives a shared vocabulary for talking about how much commitment a given installation represents.<Citation index={3} />
+Practitioners in this field, most consistently the Street Plans Collaborative<Citation index={1} /> and cities like Burlington, Vermont,<Citation index={2} /> describe a four-stage build spectrum. The Commonway System adopts this framing directly, since it's already well-tested in practice and gives a shared vocabulary for talking about how much commitment a given installation represents.<Citation index={3} />
 
 <Diagram data={diagrams.stages} />
 
@@ -34,9 +34,9 @@ Practitioners in this field, most consistently the Street Plans Collaborative<Ci
 
 </div>
 
-## CS's position: test before you pour
+## The Commonway System's position: test before you pour
 
-Where a Retrofit Strategy can move through this spectrum, CS holds that it should. Skipping directly to permanent construction on an unproven design commits money, political capital, and years of construction disruption to a configuration that hasn't been tested against how people actually use the street. A pilot or quick-build stage costs a fraction of that, is reversible if wrong, and produces the evidence a permanent version will need to justify itself anyway.
+Where a Retrofit Strategy can move through this spectrum, the Commonway System holds that it should. Skipping directly to permanent construction on an unproven design commits money, political capital, and years of construction disruption to a configuration that hasn't been tested against how people actually use the street. A pilot or quick-build stage costs a fraction of that, is reversible if wrong, and produces the evidence a permanent version will need to justify itself anyway.
 
 This isn't a claim that every project must pass through all four stages in sequence. A jurisdiction with strong existing evidence for a given design, or a strategy too small in scope to warrant a formal pilot, can reasonably move faster. The position is narrower than that: skipping the testing stages should be a deliberate choice made with reasons, not a default.
 

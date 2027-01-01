@@ -111,8 +111,8 @@ Grouped by how much authority each one carries.
 | Congress for the New Urbanism (CNU) | Nonprofit with about 2,600 members championing walkable urbanism over sprawl, guided by its Charter of the New Urbanism.<Citation index={19} /> | Urban form and walkable design. |
 | Vision Zero Network | Nonprofit campaign helping communities eliminate traffic deaths and severe injuries, using the Safe System approach.<Citation index={20} /> That approach starts from the premise that people make mistakes, and that those mistakes should never lead to death.<Citation index={21} /> | Forgiving design over relying on perfect drivers. |
 | Project for Public Spaces (PPS) | Since 1975, has practiced placemaking: designing parks, plazas, markets, and streets with the people who use them, in more than 3,500 communities.<Citation index={22} /> | The street as public space, not just a traffic problem. |
-| National Complete Streets Coalition (Smart Growth America) | Nonprofit, nonpartisan alliance working to make streets safe for all users the default.<Citation index={12} /> | The multimodal default CS builds on. |
-| Create Streets | UK social enterprise, design practice, and think tank started by Nicholas Boys Smith in 2012. Promotes "gentle density" and helped shape national policy through the Building Better, Building Beautiful Commission, which Boys Smith co-chaired.<Citation index={23} /> | An international echo. Its focus is building form, distinct from CS density tiers. |
+| National Complete Streets Coalition (Smart Growth America) | Nonprofit, nonpartisan alliance working to make streets safe for all users the default.<Citation index={12} /> | The multimodal default the Commonway System builds on. |
+| Create Streets | UK social enterprise, design practice, and think tank started by Nicholas Boys Smith in 2012. Promotes "gentle density" and helped shape national policy through the Building Better, Building Beautiful Commission, which Boys Smith co-chaired.<Citation index={23} /> | An international echo. Its focus is building form, distinct from Commonway System density tiers. |
 
 ### International frameworks
 

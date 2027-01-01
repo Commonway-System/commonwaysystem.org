@@ -8,7 +8,7 @@ const item: MediaItem = {
   sourceName: 'Strong Towns',
   sourceIcon: '/channel-icons/strong-towns.jpg',
   blurb:
-    'Makes the case, with side-by-side street photos, that a posted number on a sign does not change driver behavior the way lane width, block length, and sightlines do, the same self-enforcing-design principle behind CS\'s own design-speed-equals-posted-speed rule.',
+    'Makes the case, with side-by-side street photos, that a posted number on a sign does not change driver behavior the way lane width, block length, and sightlines do, the same self-enforcing-design principle behind the Commonway System\'s own design-speed-equals-posted-speed rule.',
   endorsementStatus: 'aligned',
   image: '/media-assets/med-021.jpg',
   patternTaxonomyTags: ['Local', 'Collector'],

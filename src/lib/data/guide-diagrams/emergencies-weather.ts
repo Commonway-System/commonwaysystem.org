@@ -38,8 +38,8 @@ export const plow: DiagramData = {
   title: 'What gets plowed first?',
   prompt: 'Pick a plowing order',
   options: [
-    { label: 'Usual', title: 'The usual order', text: 'Car lanes come first. Sidewalks, bus stops and bike lanes can be left for last, sometimes under the snow from the road.' },
-    { label: 'Stockholm', title: 'Stockholm reversed it', text: 'Sidewalks, bike paths, bus stops and routes to daycares first, then main roads. The change is well reasoned but not proven.' },
-    { label: 'Commonway', title: 'The Commonway System’s advice', text: 'On main walking and biking routes, plow these first, and mark a place for the snow that is none of them:', points: ['Sidewalks and curb ramps', 'Crossings', 'Bus stops', 'Protected bike lanes'] },
+    { label: 'Usual', title: 'The usual order', image: '/diagrams/tab-plow-usual.jpg', alt: 'A plow clears the car lanes while a person waits for the bus in deep snow.', text: 'Car lanes come first. Sidewalks, bus stops and bike lanes can be left for last, sometimes under the snow from the road.' },
+    { label: 'Stockholm', title: 'Stockholm reversed it', image: '/diagrams/tab-plow-stockholm.jpg', alt: 'A clear sidewalk, bike lane and bus stop beside car lanes still under snow.', text: 'Sidewalks, bike paths, bus stops and routes to daycares first, then main roads. The change is well reasoned but not proven.' },
+    { label: 'Commonway', title: 'The Commonway System’s advice', image: '/diagrams/tab-plow-commonway.jpg', alt: 'A clear sidewalk, curb ramp, crosswalk, bus stop and bike lane, with the snow piled on the planted strip.', text: 'On main walking and biking routes, plow these first, and mark a place for the snow that is none of them:', points: ['Sidewalks and curb ramps', 'Crossings', 'Bus stops', 'Protected bike lanes'] },
   ],
 }
