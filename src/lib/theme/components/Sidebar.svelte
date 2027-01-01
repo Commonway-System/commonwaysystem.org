@@ -11,6 +11,8 @@
   const sections = options.sidebar ?? {}
   const navLinks = options.navbar ?? []
 
+  let displayOpen = $state(false)
+
   const items = $derived.by(() => {
     const path = page.url.pathname.replace(/\/$/, '')
     const key = Object.keys(sections).find((prefix) => path.startsWith(prefix.replace(/\/$/, '')))
@@ -61,9 +63,9 @@
             {/if}
           </a>
         {/each}
-        <details class="sidebar__display">
+        <details class="sidebar__display" bind:open={displayOpen}>
           <summary>Display settings</summary>
-          <DisplaySettingsPanel />
+          <DisplaySettingsPanel open={displayOpen} />
         </details>
       </div>
     {/if}

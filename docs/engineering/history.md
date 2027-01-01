@@ -2,6 +2,13 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## Quick site review, 2027.01.01
+
+Built site, before publishing. Clean: internal links and anchors on all 355 built pages, duplicate ids and titles, image alt attributes, every `clicks.mjs` group, axe on a sample of page types, the two live redirects tested. Fixed: reading fonts downloading on every page (`DisplaySettingsPanel` takes an `open` prop and previews the fonts only then), a dead `/text/search/` link, a stale Brand Guide line.
+
+- **Open idea:** pattern pages load every drawing type's code in one file (`PatternViewerStage` imports all renderers; 439 KB, 157 KB compressed, about 170 KB of it unused on Collector Default). Loading only the types a page uses would help, but the drawings must still prerender and work without JavaScript.
+- **Not checked:** external links, the facts on content pages, a real phone, a screen reader.
+
 ## Hidden Overview tab on phones, fixed 2027.01.01
 
 The viewer's tab strip scrolled sideways (`overflow-x: auto`) with no sign of more to the right, so at 375 px "Overview" was cut off on most three-tab pages. In `PatternViewerTabs.svelte` the tabs now wrap to a second row, have less side padding below 420 px, and a name wraps inside its tab when it is wider than the row (largest text). In `PatternViewer.svelte` the Expand button is top-aligned, and the full-view drawing height on a phone is `calc(100% - 1rem)` of the body instead of a figure that assumed one row of tabs.

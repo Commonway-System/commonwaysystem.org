@@ -98,7 +98,7 @@
     bind:this={panel}
   >
     <div class="dsb__scroll" bind:this={scroller} onscroll={() => { if (scroller && scroller.scrollTop > 4) scrolled = true }}>
-      <DisplaySettingsPanel />
+      <DisplaySettingsPanel {open} />
     </div>
     <!-- Decorative: the scrollbar and edge shadow are the accessible cues;
          this only points sighted readers at the hidden options. -->

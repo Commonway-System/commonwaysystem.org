@@ -15,8 +15,7 @@
      * comes from the strategy page's own `image:` frontmatter (looked up by
      * `href` from `page.data.pageImages`, supplied by
      * retrofits/+page.server.ts), same as PatternIndexCard.svelte. With
-     * neither, the shared generic placeholder graphic shows (none of the
-     * strategies have an illustration yet).
+     * neither, the shared generic placeholder graphic shows.
      */
     image?: string
   }

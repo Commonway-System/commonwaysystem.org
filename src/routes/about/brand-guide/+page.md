@@ -337,7 +337,7 @@ The accent's text color clears 6:1 on its tint in both themes, and colored bars 
   </div>
 </ExampleCard>
 
-Used on the Retrofit Strategy Index (`/retrofits/`), the same card-grid treatment the Pattern Index card gets above, right down to reusing the same `.pattern-index-grid` layout utility and the same shared placeholder graphic (no Retrofit Strategy has a real illustration yet). No status badge appears here either, for the same reason as the card above. The number circle restarts at 1 within each scale group, following the `RFT-SCALE-##` numbering directly, the same "no separate counter prop needed" mechanism the Pattern Index card uses.
+Used on the Retrofit Strategy Index (`/retrofits/`), the same card-grid treatment the Pattern Index card gets above, right down to reusing the same `.pattern-index-grid` layout utility. Every Retrofit Strategy has its own illustration, set with `image:` in that page's frontmatter; a page without one falls back to the shared placeholder graphic. No status badge appears here either, for the same reason as the card above. The number circle restarts at 1 within each scale group, following the `RFT-SCALE-##` numbering directly, the same "no separate counter prop needed" mechanism the Pattern Index card uses.
 
 ### Citation badge
 

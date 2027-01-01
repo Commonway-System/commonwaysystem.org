@@ -7,6 +7,16 @@
   // name form ONE group across the whole document, so each instance needs its own.
   const uid = $props.id()
 
+  interface Props {
+    /** Whether the reader has this panel open. The font previews wait for it. */
+    open: boolean
+  }
+
+  const { open }: Props = $props()
+
+  // Utility pages (the search page) have no text-only copy to link to.
+  const hasTextCopy = $derived(page.url.pathname !== '/search/')
+
   const sizes: { value: TextSize, label: string, aria: string }[] = [
     { value: 'default', label: 'A', aria: 'Default text size' },
     { value: 'large', label: 'A', aria: 'Large text (112%)' },
@@ -33,7 +43,7 @@
   ]
 </script>
 
-<div class="ds">
+<div class="ds" class:ds--open={open}>
   <fieldset class="ds__group">
     <legend>Text size</legend>
     <div class="ds__sizes">
@@ -171,7 +181,9 @@
     </label>
   </fieldset>
 
-  <a class="ds__textlink" href={`/text${page.url.pathname}`}>Open the text-only version of this page</a>
+  {#if hasTextCopy}
+    <a class="ds__textlink" href={`/text${page.url.pathname}`}>Open the text-only version of this page</a>
+  {/if}
 
   <button type="button" class="ds__reset" onclick={resetDisplaySettings}>Reset to defaults</button>
 </div>
@@ -276,10 +288,12 @@
     accent-color: var(--cw-primary);
   }
 
-  /* Each option's name is drawn in its own font, as a preview. */
-  .ds__check[data-font-option='lexend'] > span { font-family: 'Lexend Variable', Lexend, system-ui, sans-serif; }
-  .ds__check[data-font-option='atkinson'] > span { font-family: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif; }
-  .ds__check[data-font-option='opendyslexic'] > span { font-family: 'OpenDyslexic', system-ui, sans-serif; }
+  /* Each option's name is drawn in its own font, as a preview. Only while the
+     panel is open: otherwise every page view downloads all three fonts
+     (about 190 KB) for a panel nobody opened. */
+  .ds--open .ds__check[data-font-option='lexend'] > span { font-family: 'Lexend Variable', Lexend, system-ui, sans-serif; }
+  .ds--open .ds__check[data-font-option='atkinson'] > span { font-family: 'Atkinson Hyperlegible Next Variable', 'Atkinson Hyperlegible Next', system-ui, sans-serif; }
+  .ds--open .ds__check[data-font-option='opendyslexic'] > span { font-family: 'OpenDyslexic', system-ui, sans-serif; }
 
   .ds__check small {
     display: block;
