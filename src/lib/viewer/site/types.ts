@@ -49,6 +49,30 @@
 // `filters` entry, which works out the clear gaps. A barrier that turns cars
 // (a diverter) is a 'planting' area with `points`; a cut for bikes is two of them.
 //
+// STATIONS, WATER, CABLES, CURBSIDE, WORK ZONES (the transit kit). Everything
+// marked [kit] needs one more line in the config:
+//   import { transitTop } from '$lib/viewer/site/transit'
+//   site: { kind: 'site', kit: transitTop, size: [...], ... }
+// It is a separate file so that only pages using it load it; checkSite says
+// when it is missing. What to build from what:
+//   a station    'walk' for the platform, 'track' for each track, a 'train'
+//                thing, 'screen-doors' along the edge, 'stairs', 'escalator' and
+//                'elevator' areas on the platform, a 'canopy' over it. Track
+//                centers 5.3 ft from the platform's edge for a 10 ft wide train.
+//   a dock       'water' over the whole harbor, then a pier ('walk'), a
+//                'gangway' down to a floating landing ('deck', `open` where
+//                people board), and a 'ferry' beside it. Piles are 'bollard's.
+//   a gondola    one `cables` entry, with a 'canopy' (not a 'building', which
+//                would lie under the rope) at each end for its stations.
+//   deliveries   a loading zone is 'marked' with a label; 'van', 'box-truck' and
+//                'cargo-bike' things stand in it. A scooter corral is 'marked'
+//                with a row of type 'scooter' on it.
+//   a work zone  a 'work-area', a 'detour' area for the walkway, 'barricade's across each end,
+//                'cone's in a line, 'fence's. A covered walkway is 'walk' (or
+//                'detour') with a 'canopy' over it.
+//   land bridge  an 'overpass' area across the street, `open` at the ends where
+//                it meets the land, with trees, shrubs, 'deer' and 'fence's.
+//
 // UP CLOSE. A drawing 10 to 45 ft across (an entry's `close`, view kind
 // 'site-close') shows warning strips' domes at true size and gets a short
 // scale bar. Write its small measurements with `inches: true`.
@@ -57,6 +81,8 @@
 // other, a parking row over a building, a tree on a driving aisle) are printed
 // to the console; checkSite(config) lists them.
 
+import type { Stock } from '../cutaway/types'
+import type { SiteKit } from './kit'
 import type { FeatureType, LaneVehicle, Segment, StripUser, Surface } from '../types'
 
 export type P = [number, number]
@@ -149,6 +175,20 @@ export type AreaType =
   | 'turn-box'
   /** A bike lane's marking across a driveway or side street, along the box's long side: green dashes between dotted white lines, with the bike symbol. `color: 'red'` is the Dutch kind, red without gaps. `facing` turns the symbol; without it there is none. */
   | 'conflict'
+  /** [kit] Open water, under everything else, streets included (a bridge). Lay it first and put piers, decks and land on it. Its edge is drawn as a bank where it ends inside the drawing. */
+  | 'water'
+  /** [kit] A sloped bridge down to a floating landing, with rails on both long sides. Needs a box and `facing`, the way it goes DOWN. `drop`, ft, works out its slope and writes it after the label. */
+  | 'gangway'
+  /** [kit] Steps, or a moving stairway. Needs a box and `facing`: the arrow points UP on stairs, and the way it runs on an escalator (say which in its label). Two escalators are two areas. */
+  | 'stairs' | 'escalator'
+  /** [kit] An elevator car in its shaft, marked with a cross. Needs a box (about 8 by 8) and `facing`, its door's side. */
+  | 'elevator'
+  /** [kit] A temporary walkway on the roadway or beside a work zone, with dashed edges along its long sides. Needs a box. */
+  | 'detour'
+  /** [kit] Ground closed for construction: striped, with a solid edge. */
+  | 'work-area'
+  /** [kit] A bridge planted over a road, for animals or a park: hides the cars under it, and carries the trees, shrubs, people and things you put on it. A wall along every edge but `open`. `surface` paves it. */
+  | 'overpass'
 
 export interface SiteArea extends Named {
   type: AreaType
@@ -160,7 +200,7 @@ export interface SiteArea extends Named {
   surface?: Surface
   /** On the edge. A building's are 6 ft wide unless you say, a room's 4. A door's `label` gets its own line. */
   doors?: { at: P, width?: number, label?: string }[]
-  /** Decks: sides with no railing. */
+  /** Decks: sides with no railing. Overpasses: ends that meet the land. */
   open?: Facing[]
   /** Edges with a 2 ft detectable strip just inside them. */
   warning?: Facing[]
@@ -168,8 +208,10 @@ export interface SiteArea extends Named {
   warningDepth?: number
   /** Island: where the path through it runs, from and to, in the drawing's feet along its long side. */
   cut?: [number, number]
-  /** Bike box, turn box, conflict marking: which way riders head. */
+  /** Bike box, turn box, conflict marking: which way riders head. Kit areas: see each one. */
   facing?: Facing
+  /** Gangway: how far down it goes, ft, at the tide or water level you draw. */
+  drop?: number
   /** Turn box: which way they leave (default 'left'). */
   turn?: 'left' | 'right'
   /** Conflict marking (default 'green'). */
@@ -196,6 +238,7 @@ export interface SiteArea extends Named {
  *   two-tier  two-level bike racks seen from above.
  *   locker    bike lockers.
  *             `facing` is the way the bikes point, so the doors are on the other side.
+ *   scooter   [kit] kick scooters, 2 by 4 ft each, nose toward `facing`. Draw the corral itself as a 'marked' area.
  *   sawtooth  angled bus bays along a curb. `facing` is the side the platform is on. Buses always have it on their
  *             right, where their doors are, and pull out forward: facing 'up' they run left, 'down' right, 'left' down,
  *             'right' up. The row covers its depth plus the 6 ft indent (16 ft in all) and draws its own asphalt and
@@ -203,11 +246,11 @@ export interface SiteArea extends Named {
  * Parking lies on the lot's own paving, or brings its own where there is none.
  */
 export interface SiteRow extends Named {
-  type: 'parking' | 'accessible' | 'rack' | 'dock' | 'two-tier' | 'locker' | 'sawtooth'
+  type: 'parking' | 'accessible' | 'rack' | 'dock' | 'two-tier' | 'locker' | 'sawtooth' | 'scooter'
   at: P
   facing: Facing
   count: number
-  /** Width of one along the run, and its depth, ft. Defaults: parking 9 by 18; accessible 8 by 18 with a 5 ft aisle; rack 4 by 6; dock 2.5 by 6; two-tier 1.5 by 6.5; locker 3 by 6.5; sawtooth 70 by 10 (plus a 6 ft indent). */
+  /** Width of one along the run, and its depth, ft. Defaults: parking 9 by 18; accessible 8 by 18 with a 5 ft aisle; rack 4 by 6; dock 2.5 by 6; two-tier 1.5 by 6.5; locker 3 by 6.5; scooter 2 by 4; sawtooth 70 by 10 (plus a 6 ft indent). */
   pitch?: number
   depth?: number
   aisle?: number
@@ -235,6 +278,22 @@ export interface SiteThing extends Named {
     | 'signal' | 'beacon' | 'stop-sign' | 'yield-sign'
     /** Seen from above, lying along `facing`: a steel guardrail, and a crash cushion with its nose toward `facing`. `size` is the length (30, 20). A concrete barrier is a long 'barrier-block'. */
     | 'guardrail' | 'cushion'
+    /** [kit] `facing` is its front. `stock` and `cars` set its length: metro cars are 75 ft, intercity and high-speed 85, a locomotive 70, freight cars 55 to 70, with 2.5 ft between. Draw a locomotive and its cars as two things. Runs off the drawing's edge if it is longer. */
+    | 'train'
+    /** [kit] `facing` is the bow. `size` is the length and `depth` the width: a walk-on ferry 70 by 22 ft, a car ferry with cars on deck 200 by 60, a barge with railcars 180 by 42. Lies under piers and gangways. */
+    | 'ferry' | 'car-ferry' | 'barge'
+    /** [kit] Platform screen doors: a glass wall `size` ft long (75) on the platform's edge, `facing` the track. Every third 5 ft pane is a pair of doors. */
+    | 'screen-doors'
+    /** [kit] `facing` is its front: the side with the cord, or the locker doors (`size` long, 8 ft). */
+    | 'ev-charger' | 'parcel-locker'
+    /** [kit] `facing` is the front of a parked cargo bike (8.5 ft), a van (7 by 20 ft) or a box truck (8 by 24 ft). */
+    | 'cargo-bike' | 'van' | 'box-truck'
+    /** [kit] Temporary: a cone, and a striped barrier `size` ft long (6) across the way people come at it (`facing`). */
+    | 'cone' | 'barricade'
+    /** [kit] `size` ft long (30), lying along `facing`. */
+    | 'fence'
+    /** [kit] A deer, head toward `facing`. */
+    | 'deer'
   /** One spot or several. */
   at: P | P[]
   /** Which way it faces (a bench, a shelter's open side, a painted arrow, a light's arm, the traffic a wheel stop, barrier block or hump lies across). Default 'down'. */
@@ -249,6 +308,9 @@ export interface SiteThing extends Named {
   seeThrough?: boolean
   /** Shelters: depth (default 5). Humps: length along the street (12), tables 22, cushions 10. */
   depth?: number
+  /** Trains: what kind (default 'metro') and how many cars (default 1). */
+  stock?: Stock
+  cars?: number
   /** Tables: how long each ramp is, inside `depth` (default 6). */
   ramp?: number
 }
@@ -335,6 +397,22 @@ export interface SiteFilter extends Named {
   measure?: string | false
 }
 
+/**
+ * [kit] A gondola line or an aerial tram seen from above: two ropes side by side along `line`, drawn over trees and roofs.
+ * A gondola's rope turns round a wheel at each end, with a small cabin every `every` ft on both sides; a tram has one
+ * large cabin on each side. End the line inside each station.
+ */
+export interface SiteCable extends Named {
+  line: P[]
+  cabin?: 'gondola' | 'tram'
+  /** Spots on the line. */
+  towers?: P[]
+  /** Gondolas: ft between cabins on one rope (default 120). */
+  every?: number
+  /** Ft between the two ropes (default 20; tram 32). */
+  gauge?: number
+}
+
 /** Someone or something at a chosen spot, on top of the people the streets and rows bring. */
 export interface SiteFigure {
   who: StripUser | LaneVehicle
@@ -370,6 +448,8 @@ export interface SiteSpan {
 
 export interface SiteConfig {
   kind: 'site'
+  /** `transitTop` from '$lib/viewer/site/transit': draws everything marked [kit]. */
+  kit?: SiteKit
   size: P
   /** What lies under everything else (default 'grass'). */
   ground?: 'grass' | 'paving' | 'walk'
@@ -381,6 +461,7 @@ export interface SiteConfig {
   rows?: SiteRow[]
   things?: SiteThing[]
   filters?: SiteFilter[]
+  cables?: SiteCable[]
   figures?: SiteFigure[]
   routes?: SiteRoute[]
   spans?: SiteSpan[]

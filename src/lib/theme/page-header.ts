@@ -48,6 +48,7 @@ const PREFIX_ACCENTS: Record<string, string> = {
   COL: 'collector',
   ART: 'arterial',
   FRE: 'freeway',
+  TRN: 'transit',
   INT: 'intersections',
   FAC: 'facility',
   ELM: 'element',

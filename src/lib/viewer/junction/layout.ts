@@ -1,18 +1,19 @@
 // Kind 3: drawings too big for one junction. Pieces (kinds 1 and 2) are set
 // down at points; roads join them. Everything lands in one scene, so roads
 // and pieces melt together where they meet at the same level.
-import type { CircleJunction, LayoutJunction, LegsJunction, Road } from './types'
+import type { CircleJunction, LayoutJunction, LegsJunction, Road, RoadStop } from './types'
 import type { Arm } from './arms'
 import type { Strand, Zone } from './strand'
 import { segmentLabel } from '../geometry'
-import { putCar } from './arms'
+import { paintBikeCrossing, putCar } from './arms'
 import { buildCircle } from './circle'
 import { addIslands } from './compile'
 import { add, len, type P, poly, sub } from './geom'
+import { signFor } from './glyphs'
 import { buildLegs } from './legs'
-import { bikeStencil, paintArrows, paintBreak, paintItems, paintLines, paintMedian, paintParked, paintStrips, patch } from './paint'
+import { bikeStencil, paintArrows, paintBreak, paintItems, paintBars, paintLines, paintMedian, paintParked, paintRamps, paintStrips, paintTeeth, patch } from './paint'
 import { Draw, LEVEL, Z } from './scene'
-import { bent, curblessOf, dirOfLane, edges, isBike, roadSpan, segmentsOf } from './strand'
+import { bent, curblessOf, dirOfLane, edges, isBike, isLane, roadSpan, segmentsOf } from './strand'
 
 export function buildLayout(cfg: LayoutJunction, box: P): { draw: Draw, arms: (Arm & { piece: string })[] } {
   const b = new Draw()
@@ -137,6 +138,8 @@ export function paintRoad(b0: Draw, r: Road, arms: (Arm & { piece: string })[], 
       }
     })
   }
+  for (const s of r.stops ?? [])
+    paintStop(b, st, r, s)
   if (r.break)
     paintBreak(b, st, r.break.at, r.break.text ?? `${r.break.distance} ft`)
   b.scene.busy.push(row)
@@ -147,4 +150,79 @@ export function paintRoad(b0: Draw, r: Road, arms: (Arm & { piece: string })[], 
       b.part({ id: `strip:${r.id}:${x.s.id}`, label: segmentLabel(x.s), facts: [{ name: '', ft: Math.round((x.v1 - x.v0) * 10) / 10 }], at: st.at(m, (x.v0 + x.v1) / 2), outline: poly(patch(st, 0, st.hi, u => st.bands(u)[x.i].v0, u => st.bands(u)[x.i].v1)), rank: 0 })
   }
   b0.take(b.scene)
+}
+
+const CONTROLS = { signal: ['Traffic signal', 'Traffic signals'], stop: ['Stop sign', 'Stop signs'], yield: ['Yield sign', 'Yield signs'] } as const
+
+/** A stop or yield line partway along a road, its signal or sign, and the crosswalk just past it. */
+function paintStop(b: Draw, st: Strand, r: Road, s: RoadStop) {
+  const u = s.at < 0 ? st.hi + s.at : s.at
+  const dir = s.lanes ?? 'outbound'
+  const onward = dir === 'outbound' ? 1 : -1
+  const wide = (x: { v0: number, v1: number }) => x.v1 - x.v0 > 1
+  const lanes = st.bands(u).filter(x => isLane(x.s) && wide(x) && dirOfLane(x.s) === dir)
+  const name = `${r.id}.${s.id}`
+  if (!lanes.length)
+    throw new Error(`Junction drawing: stop "${name}" has no ${dir} lanes to stop.`)
+  const [v0, v1] = [lanes[0].v0, lanes[lanes.length - 1].v1]
+  const [u0, u1] = [Math.min(u, u - onward * 1.7), Math.max(u, u - onward * 1.7)]
+  if (s.control === 'yield')
+    paintTeeth(b, st, u, v0 + 0.4, v1 - 0.4, onward > 0 ? -1 : 1)
+  else if (s.control !== 'none')
+    b.fill(Z.bars, 'bar', patch(st, u0, u1, v0 + 0.4, v1 - 0.4))
+  if (s.control !== 'none') {
+    // On the drivers' right, just off the roadway.
+    const [e0, e1] = edges(st, u, ...roadSpan(st.segs))
+    const at = st.at(u - onward * 2, onward > 0 ? e1 + 4 : e0 - 4)
+    b.put(Z.sign, at, 0, `sign-${s.control}`, (_, px) => signFor(s.control, px), s.control === 'stop' ? 3.6 : 2.6)
+    const [label, many] = CONTROLS[s.control]
+    b.part({ id: `stop:${name}`, label, many, facts: [], at, rank: 3 })
+  }
+  if (!s.crosswalk)
+    return
+  const { width = 10, marking = 'bars', raised = false, bikes } = s.crosswalk
+  // A bike crossing takes its own width and half a foot between.
+  const beside = bikes ? bikes.width + 0.5 : 0
+  const near = u + onward * (4 + (bikes?.side === 'before' ? beside : 0))
+  const [c0, c1] = [Math.min(near, near + onward * width), Math.max(near, near + onward * width)]
+  // A raised crossing lifts the bikes too.
+  const wider = bikes && (bikes.side === 'before') === (onward > 0) ? [beside, 0] : [0, beside]
+  const [t0, t1] = [c0 - wider[0], c1 + wider[1]]
+  const m = (c0 + c1) / 2
+  const [r0, r1] = roadSpan(st.segs)
+  const pieces: [number, number][] = []
+  for (const x of st.bands(m).filter(x => x.i >= r0 && x.i <= r1 && wide(x) && !(x.s.type === 'median' && x.v1 - x.v0 >= 6))) {
+    const last = pieces[pieces.length - 1]
+    if (last && x.v0 - last[1] < 0.1)
+      last[1] = x.v1
+    else pieces.push([x.v0, x.v1])
+  }
+  for (const [p, q] of pieces) {
+    if (raised) {
+      b.fill(Z.table, 'tb', patch(st, t0 - 0.6, t1 + 0.6, p, q))
+      paintRamps(b, st, t0, t1, p, q)
+    }
+    if (bikes) {
+      const c = bikes.side === 'before' ? near - onward * (beside - bikes.width / 2) : near + onward * (width + beside - bikes.width / 2)
+      paintBikeCrossing(b, [st.at(c, p), st.at(c, q)], bikes.width, 'green', raised)
+      b.part({ id: `roadbikes:${name}`, label: 'Bike crossing', many: 'Bike crossings', facts: [{ name: 'width', ft: bikes.width, show: true }], at: st.at(c, p * 0.38 + q * 0.62), rank: 2 })
+    }
+    paintBars(b, st, c0, c1, p, q, marking)
+    b.scene.dims.push({ a: st.at(c0 - 2, p), b: st.at(c0 - 2, q), ft: Math.round(q - p), rank: 2 })
+  }
+  const [p, q] = [pieces[0][0], pieces[pieces.length - 1][1]]
+  const label = raised ? 'Raised crosswalk' : 'Crosswalk'
+  b.part({
+    id: `roadwalk:${name}`,
+    label,
+    many: `${label}s`,
+    facts: [
+      { name: 'width', ft: width, show: true },
+      { name: 'marking', text: marking === 'bars' ? 'high-visibility bars' : 'two lines' },
+      { name: 'pavement to cross', ft: Math.round(pieces.reduce((t, x) => t + x[1] - x[0], 0)) },
+    ],
+    at: st.at(m, p * 0.62 + q * 0.38),
+    outline: poly(patch(st, c0, c1, p, q)),
+    rank: 2,
+  })
 }

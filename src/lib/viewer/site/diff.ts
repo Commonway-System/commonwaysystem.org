@@ -7,7 +7,7 @@ import { routeLength } from './compile'
 import { walkText } from './labels'
 import { formatInches } from '../junction/inches'
 import { planRamp } from './corners'
-import { boundsOf, planFilter, planRow, pointsOf, shapeOf } from './plan'
+import { boundsOf, gangwaySlope, KIT_THINGS, planFilter, planRow, pointsOf, shapeOf } from './plan'
 
 interface Item { /** What it is matched by. */ key: string, marks: string[], label: string, moved?: string, /** What it is measured by: a size, a count. */ size?: string, spot: string, order: number }
 
@@ -15,8 +15,18 @@ const round = (n: number) => Math.round(n * 10) / 10
 /** "7 by 34 ft": the short side first. */
 function sizeOf(a: SiteArea, units: Units): string {
   const [, , w, h] = boundsOf(shapeOf(a))
+  const slope = gangwaySlope(a)
+  if (slope !== undefined)
+    return `${formatLength(round(Math.max(w, h)), units)} long at a ${slope}% slope`
   const [s, l] = [Math.min(w, h), Math.max(w, h)].map(round)
   return `${formatLength(s, units).replace(/ \w+$/, '')} by ${formatLength(l, units)}`
+}
+/** What is worth telling about one big thing: a train's cars, how long a fence or a ferry is. */
+function kitSize(cfg: SiteConfig, t: SiteThing, units: Units): string | undefined {
+  if (t.type === 'train')
+    return `${t.cars ?? 1} ${t.cars && t.cars > 1 ? 'cars' : 'car'}`
+  const long = Math.max(...cfg.kit!.size(t))
+  return long > 5 && t.size ? formatLength(round(long), units) : undefined
 }
 const many = (t: SiteThing) => pointsOf(t).length
 const at = (p: P) => p.map(round).join()
@@ -74,9 +84,13 @@ function items(cfg: SiteConfig, units: Units, together: Set<string>, painted: bo
         old.size = `${Number.parseInt(old.size!) + n}`
         continue
       }
-      const size = n > 1 || together.has(t.label) ? `${n}` : t.type === 'shelter' ? `${formatLength(t.depth ?? 5, units).replace(/ \w+$/, '')} by ${formatLength(t.size ?? 11, units)}` : undefined
+      const size = n > 1 || together.has(t.label) ? `${n}` : t.type === 'shelter' ? `${formatLength(t.depth ?? 5, units).replace(/ \w+$/, '')} by ${formatLength(t.size ?? 11, units)}` : KIT_THINGS.has(t.type) && cfg.kit ? kitSize(cfg, t, units) : undefined
       put({ mark: `thing:${t.id}`, label: t.label, moved: t.moved, size: size ?? '1', spot: pointsOf(t).map(at).join(';'), order: 4 }, key)
     }
+  }
+  for (const c of cfg.cables ?? []) {
+    if (c.label)
+      put({ mark: `cable:${c.id}`, label: c.label, moved: c.moved, size: `${c.towers?.length ?? 0} ${c.towers?.length === 1 ? 'tower' : 'towers'}`, spot: c.line.map(at).join(';'), order: 3 })
   }
   for (const f of cfg.filters ?? []) {
     if (f.label)
@@ -149,6 +163,6 @@ export function diffSites(current: SiteConfig, previous: SiteConfig, units: Unit
 /** "24 spaces", "18 spaces" -> "24 to 18 spaces"; sizes in two directions keep both units. */
 const fromTo = (a: string, b: string) => {
   const unit = b.match(/ [a-z/]+$/)?.[0]
-  return `${unit && a.endsWith(unit) && !a.includes(' by ') ? a.slice(0, -unit.length) : a} to ${b}`
+  return `${unit && a.endsWith(unit) && !/ by | long /.test(a) ? a.slice(0, -unit.length) : a} to ${b}`
 }
 const lower = (s: string) => /^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s

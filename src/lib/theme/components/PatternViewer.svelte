@@ -37,7 +37,7 @@
   //
   // With no data, the frontmatter image becomes a single Overview view; with
   // no image either, the tinted placeholder. So the viewer is never empty.
-  type Classification = 'network' | 'corridor' | 'local' | 'collector' | 'arterial' | 'freeway' | 'intersections' | 'facility' | 'element'
+  type Classification = 'network' | 'corridor' | 'local' | 'collector' | 'arterial' | 'freeway' | 'transit' | 'intersections' | 'facility' | 'element'
 
   interface Props {
     data?: ViewerData
@@ -548,6 +548,8 @@
   .pv-dialog[data-classification='arterial'] { --pv-tint: var(--cw-arterial-suburban); }
   .pv[data-classification='freeway'],
   .pv-dialog[data-classification='freeway'] { --pv-tint: var(--cw-freeway-suburban); }
+  .pv[data-classification='transit'],
+  .pv-dialog[data-classification='transit'] { --pv-tint: var(--cw-transit-suburban); }
   .pv[data-classification='intersections'],
   .pv-dialog[data-classification='intersections'] { --pv-tint: var(--cw-intersections-suburban); }
   .pv[data-classification='network'],

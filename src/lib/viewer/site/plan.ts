@@ -49,6 +49,7 @@ const ROW: Record<SiteRow['type'], { pitch: number, depth: number, aisle: number
   'two-tier': { pitch: 1.5, depth: 6.5, aisle: 0, counts: 'bikes', one: 'bike' },
   'locker': { pitch: 3, depth: 6.5, aisle: 0, counts: 'lockers', one: 'locker' },
   'sawtooth': { pitch: 70, depth: 10, aisle: 0, counts: 'bays', one: 'bay' },
+  'scooter': { pitch: 2, depth: 4, aisle: 0, counts: 'scooters', one: 'scooter' },
 }
 /** How far a sawtooth bay cuts into the platform at its front end. */
 export const INDENT = 6
@@ -181,11 +182,21 @@ export function planStreet(s: SiteStreet, size: P): StreetPlan {
 // What is where
 
 /** What someone would stand on: raised paving, planting, asphalt, a building, or open ground. */
-export type Ground = 'walk' | 'soft' | 'road' | 'building'
-const KIND: Partial<Record<AreaType, Ground>> = { building: 'building', paving: 'road', walk: 'walk', plaza: 'walk', planting: 'soft', grass: 'soft', deck: 'walk', track: 'soft', room: 'walk', apron: 'road', island: 'walk' }
+export type Ground = 'walk' | 'soft' | 'road' | 'building' | 'water'
+const KIND: Partial<Record<AreaType, Ground>> = { building: 'building', paving: 'road', walk: 'walk', plaza: 'walk', planting: 'soft', grass: 'soft', deck: 'walk', track: 'soft', room: 'walk', apron: 'road', island: 'walk', water: 'water', gangway: 'walk', stairs: 'walk', escalator: 'walk', elevator: 'walk', detour: 'walk', 'work-area': 'soft', overpass: 'soft' }
 /** The order kinds of area lie in, lowest first. Grass and paving go under the streets, the rest on top. */
-export const LAYERS: AreaType[] = ['grass', 'paving', 'room', 'track', 'planting', 'walk', 'plaza', 'deck', 'apron', 'island', 'rumble', 'conflict', 'bike-box', 'turn-box', 'marked', 'building', 'canopy']
-export const underStreets = (t: AreaType) => t === 'grass' || t === 'paving'
+export const LAYERS: AreaType[] = ['grass', 'water', 'paving', 'room', 'track', 'planting', 'walk', 'plaza', 'deck', 'gangway', 'stairs', 'escalator', 'elevator', 'work-area', 'detour', 'apron', 'island', 'rumble', 'conflict', 'bike-box', 'turn-box', 'marked', 'building', 'overpass', 'canopy']
+export const underStreets = (t: AreaType) => t === 'grass' || t === 'paving' || t === 'water'
+
+/** What only a drawing kit (site/transit.ts) can draw. */
+export const KIT_AREAS = new Set<AreaType>(['water', 'gangway', 'stairs', 'escalator', 'elevator', 'detour', 'work-area', 'overpass'])
+export const KIT_THINGS = new Set<SiteThing['type']>(['train', 'ferry', 'car-ferry', 'barge', 'screen-doors', 'ev-charger', 'parcel-locker', 'cargo-bike', 'van', 'box-truck', 'cone', 'barricade', 'fence', 'deer'])
+/** In percent, to one decimal, over the length it goes down. */
+export const gangwaySlope = (a: SiteArea): number | undefined => {
+  if (a.type !== 'gangway' || !a.drop || !a.box)
+    return undefined
+  return Math.round((a.drop / (a.facing === 'left' || a.facing === 'right' ? a.box[2] : a.box[3])) * 1000) / 10
+}
 
 /** Paint only: nobody has to keep off it but parked cars. */
 export const isPaint = (t: AreaType) => t === 'conflict' || t === 'bike-box' || t === 'turn-box'
@@ -259,6 +270,11 @@ export function planSite(cfg: SiteConfig): SitePlan {
     ...rows.map(r => r.box),
     ...(cfg.filters ?? []).flatMap(f => planFilter(f).spots.map(([x, y]): Box => [x - 4, y - 4, 8, 8])),
     ...(cfg.things ?? []).filter(t => t.type !== 'arrow' && t.type !== 'tree').flatMap(t => pointsOf(t).map((p): Box => {
+      if (KIT_THINGS.has(t.type)) {
+        const [a, l] = cfg.kit?.size(t) ?? [4, 4]
+        const [bw, bh] = t.facing === 'left' || t.facing === 'right' ? [l, a] : [a, l]
+        return [p[0] - bw / 2 - 0.5, p[1] - bh / 2 - 0.5, bw + 1, bh + 1]
+      }
       const r = t.type === 'shelter' ? (t.size ?? 11) / 2 : t.type === 'speed-hump' || t.type === 'speed-table' ? (t.size ?? 24) / 2 : t.type === 'speed-cushion' ? (t.size ?? 7) / 2 : t.type === 'barrier-block' || t.type === 'wheel-stop' ? (t.size ?? 6) / 2 : 2
       if (t.type === 'guardrail' || t.type === 'cushion' || t.type === 'sharrow' || t.type === 'bike-symbol') {
         // Paint keeps a car's length clear, so the street's own cars don't stop on it.
@@ -294,9 +310,18 @@ export function checkSite(cfg: SiteConfig): string[] {
   const off = (q: P, pad = 0.5) => q[0] < -pad || q[1] < -pad || q[0] > w + pad || q[1] > h + pad
   const offBox = (b: Box) => off([b[0], b[1]]) || off([b[0] + b[2], b[1] + b[3]])
 
-  const ids = [...cfg.streets ?? [], ...cfg.areas ?? [], ...cfg.rows ?? [], ...cfg.things ?? [], ...cfg.filters ?? [], ...cfg.corners ?? [], ...cfg.ramps ?? [], ...cfg.routes ?? [], ...cfg.spans ?? []].map(x => x.id)
+  const ids = [...cfg.streets ?? [], ...cfg.areas ?? [], ...cfg.rows ?? [], ...cfg.things ?? [], ...cfg.filters ?? [], ...cfg.cables ?? [], ...cfg.corners ?? [], ...cfg.ramps ?? [], ...cfg.routes ?? [], ...cfg.spans ?? []].map(x => x.id)
     .concat((cfg.streets ?? []).flatMap(s => (s.features ?? []).map(f => `${s.id}.${f.id}`)))
   for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) out.push(`Two things have the id "${id}".`)
+
+  const kitted = [...(cfg.areas ?? []).filter(a => KIT_AREAS.has(a.type)), ...(cfg.things ?? []).filter(t => KIT_THINGS.has(t.type)), ...(cfg.rows ?? []).filter(r => r.type === 'scooter'), ...cfg.cables ?? []]
+  if (kitted.length && !cfg.kit)
+    out.push(`Nothing draws ${kitted.slice(0, 4).map(x => `"${x.id}"`).join(', ')}: add \`kit: transitTop\` (site/transit.ts) to the config.`)
+  for (const a of cfg.areas ?? []) {
+    if (a.drop !== undefined && a.type !== 'gangway')
+      out.push(`"${a.id}" has a \`drop\`, but only a gangway can.`)
+  }
+  out.push(...cfg.kit?.check(p) ?? [])
 
   for (const s of p.streets) {
     const across = s.box[s.s.along === 'x' ? 3 : 2]
@@ -320,13 +345,13 @@ export function checkSite(cfg: SiteConfig): string[] {
       out.push(`Area "${a.id}" has neither box nor points.`)
   }
   for (const { a, pts } of p.areas) {
-    if (a.type !== 'grass' && a.type !== 'paving' && offBox(boundsOf(pts)))
+    if (!underStreets(a.type) && offBox(boundsOf(pts)))
       out.push(`Area "${a.id}" reaches outside the drawing.`)
     for (const d of a.doors ?? []) {
       if (edgeDistance(pts, d.at) > 1)
         out.push(`A door of "${a.id}" at ${near(d.at)} is not on its edge.`)
     }
-    if (underStreets(a.type)) {
+    if (underStreets(a.type) && a.type !== 'water') {
       const [x, y, aw, ah] = boundsOf(pts)
       const hidden = p.streets.find(s => overlap([x, y, aw, ah], s.box, 1))
       if (hidden)
@@ -406,7 +431,7 @@ export function checkSite(cfg: SiteConfig): string[] {
   function checkPaint() {
     for (const { a, pts } of p.areas) {
       if (!isPaint(a.type)) {
-        if (a.facing || a.turn || a.color)
+        if ((a.facing && !KIT_AREAS.has(a.type)) || a.turn || a.color)
           out.push(`"${a.id}" has \`facing\`, \`turn\` or \`color\`, but only bike paint can.`)
         continue
       }

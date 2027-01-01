@@ -126,7 +126,9 @@ export function straight(id: string, o: P, u: P, segs: Segment[], zones: Zone[],
 
 /** A strand along a line of points with rounded bends. */
 export function bent(id: string, pts: (P | [number, number, number])[], segs: Segment[], zones: Zone[], curbless: boolean): Strand {
-  const line = roundCorners(pts.map((p): P => [p[0], p[1]]), pts.map(p => p[2] ?? 0))
+  // A bend that uses up the whole road to its end puts two points in one spot, and rounding
+  // error then decides the road's direction there, differently in the build and the browser.
+  const line = roundCorners(pts.map((p): P => [p[0], p[1]]), pts.map(p => p[2] ?? 0)).filter((p, i, all) => !i || len(sub(p, all[i - 1])) > 1e-6)
   const s: number[] = [0]
   for (let i = 1; i < line.length; i++) s.push(s[i - 1] + len(sub(line[i], line[i - 1])))
   // The direction at each point: halfway between the pieces that meet there.

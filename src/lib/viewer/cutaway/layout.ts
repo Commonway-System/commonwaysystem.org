@@ -7,7 +7,7 @@ import { spread } from '../geometry'
 import { layoutAnnotations } from '../section-layout'
 import type { AnnotationLayout, LayoutColumn } from '../section-layout'
 import type { Change, Segment, Units } from '../types'
-import { bedsOf, ceilingAt, channelFloor, floorAt, formatHeight, formatSpan, formatVolume, heightAt, isPanel, linerSpan, signalOf, SLAB, slopeOf, slopeText, volumeOf } from './compile'
+import { bedsOf, cableAt, ceilingAt, channelFloor, floorAt, formatHeight, formatSlope, formatSpan, formatVolume, heightAt, isPanel, linerSpan, signalOf, SLAB, slopeOf, slopeText, volumeOf } from './compile'
 import type { CutawayGeometry, Extent } from './compile'
 
 /** What a scene is drawn through: feet to pixels, and the part of the place that shows. */
@@ -59,7 +59,7 @@ export interface CutawayLayout {
 const WIDEST_SCALE = 24
 /** A piece of a curb or a ramp, under 25 ft across, may grow to twice that: its heights are inches. */
 const widestScale = (width: number) => width >= 25 ? WIDEST_SCALE : Math.min(2 * WIDEST_SCALE, (25 * WIDEST_SCALE) / width)
-const SHORT: Record<string, string> = { 'road': 'Lane', 'parking': 'Parking', 'bike-lane': 'Bike lane', 'walk': 'Walk', 'platform': 'Platform', 'deck': 'Deck', 'planting': 'Planting', 'grass': 'Grass', 'track': 'Track', 'floor': 'Floor' }
+const SHORT: Record<string, string> = { 'road': 'Lane', 'parking': 'Parking', 'bike-lane': 'Bike lane', 'walk': 'Walk', 'platform': 'Platform', 'deck': 'Deck', 'planting': 'Planting', 'grass': 'Grass', 'track': 'Track', 'floor': 'Floor', 'water': 'Water', 'stairs': 'Stairs' }
 
 interface Options {
   g: CutawayGeometry
@@ -128,7 +128,7 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
   const cutH = Math.max(grounds ? 30 : 16, Math.min(3.2 * S, 44))
   const boxOf = (b: Extent, base: (z: number) => number): PxBox => ({ x0: X(b.x0), x1: X(b.x1), y0: base(b.z1), y1: base(b.z0) })
   /** Everything that stands there, over a range of px: how far up it reaches, ft. */
-  const solids: Extent[] = [...g.things.map(t => t.box), ...g.people.map(p => p.box), ...g.buildings.map(b => ({ x0: b.x0, x1: b.x1, z0: b.z, z1: b.top }))]
+  const solids: Extent[] = [...g.things.map(t => t.box), ...g.people.map(p => p.box), ...g.buildings.map(b => ({ x0: b.x0, x1: b.x1, z0: b.z, z1: b.top })), ...g.tiers.map(t => ({ x0: t.x0, x1: t.x1, z0: t.bottom, z1: t.top })), ...g.links.map(l => ({ x0: l.x0, x1: l.x1, z0: l.z0, z1: Math.max(l.z0, l.z1) + 3 }))]
   const reach = (a: number, b: number) => Math.max(0, ...solids.filter(q => X(q.x0) < b && X(q.x1) > a).map(q => q.z1), ...[...(o.dimensions ? g.config.heights ?? [] : [])].filter(h => X(h.x) > a && X(h.x) < b).map(h => Math.max(h.from, h.to)), ...(o.dimensions ? g.config.spans ?? [] : []).filter(s => X(Math.min(s.from, s.to)) < b && X(Math.max(s.from, s.to)) > a).map(s => s.z))
 
   // ---- The inset: in the sky, over the place where the least stands, with
@@ -229,6 +229,17 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
     ...g.buildings.map(b => ({ b: { x0: X(b.x0), x1: X(b.x1), y0: Y(b.top), y1: Y(b.z) }, k: 0.15 })),
     ...g.buildings.flatMap(b => b.levels.map(l => ({ b: { x0: X(b.x0), x1: X(b.x1), y0: Y(floorAt(b, l, b.x0)) - 1, y1: Y(floorAt(b, l, b.x0)) + SLAB * S }, k: 0.8 }))),
   ]
+  for (const t of g.tiers)
+    soft.push({ b: { x0: X(t.x0), x1: X(t.x1), y0: Y(t.z), y1: Y(t.bottom) }, k: 0.6 })
+  for (const l of g.links) {
+    // Along the run, so that the space over and under a stair stays free for names.
+    for (let i = 0; i < 6; i++) {
+      const at = (k: number) => l.l.kind === 'elevator' ? l.z0 + (l.z1 + 9 - l.z0) * k : l.z0 + (l.z1 - l.z0) * k
+      const [xa, xb] = l.l.kind === 'elevator' ? [l.x0, l.x1] : [l.x0 + (l.x1 - l.x0) * i / 6, l.x0 + (l.x1 - l.x0) * (i + 1) / 6]
+      const [za, zb] = [at(i / 6), at((i + 1) / 6)]
+      soft.push({ b: { x0: X(xa), x1: X(xb), y0: Y(Math.max(za, zb) + (l.l.kind === 'elevator' ? 0 : 3)), y1: Y(Math.min(za, zb)) }, k: 2 })
+    }
+  }
   // A sign's panel and a signal's housing are what the drawing is about.
   for (const t of g.things) {
     if (t.t.type === 'signal' || (t.t.type === 'sign' && isPanel(t.t))) {
@@ -239,7 +250,7 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
     }
   }
   // Names on the soil itself read badly; the sky is better.
-  const beds = bedsOf(g.pieces)
+  const beds = [...bedsOf(g.pieces), ...g.tiers.flatMap(t => bedsOf(t.pieces))]
   for (const p of g.pieces)
     soft.push({ b: { x0: X(p.x0), x1: X(p.x1), y0: Y(p.g.z) - 2, y1: cutBottom }, k: 0.9 })
   if (inset)
@@ -258,8 +269,12 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
         if (p) {
           strips.push({ x0: X(p.x0) + 1, x1: X(p.x1) - 1, y0: Y(Math.max(p.g.z, p.g.zEnd ?? p.g.z) + (p.g.hump?.height ?? 0)) - 3, y1: cutBottom - 3 })
           inGround.push({ n: c.n, x: X((p.x0 + p.x1) / 2) })
+          continue
         }
-        continue
+        const q = g.tiers.flatMap(t => t.pieces).find(q => q.g.id === id)
+        if (!q)
+          continue
+        box = { x0: X(q.x0) + 3, x1: X(q.x1) - 3, y0: Y(Math.max(q.g.z, q.g.zEnd ?? q.g.z)), y1: Y(q.base) + 5 }
       }
       if (kind === 'layer') {
         const q = beds.find(q => q.id === id)
@@ -271,7 +286,15 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
         }
         continue
       }
-      if (kind === 'thing') {
+      if (kind === 'level' || kind === 'link') {
+        const q = kind === 'level' ? g.tiers.find(q => q.l.id === id) : g.links.find(q => q.l.id === id)
+        box = q && boxOf('bottom' in q ? { x0: q.x0, x1: q.x1, z0: q.bottom, z1: q.top } : { x0: q.x0, x1: q.x1, z0: Math.min(q.z0, q.z1), z1: Math.max(q.z0, q.z1) + (q.l.kind === 'elevator' ? 9 : 3) }, Y)
+      }
+      else if (kind === 'cable') {
+        const q = g.config.cables?.find(q => q.id === id)
+        box = q && boxOf({ x0: Math.min(...q.line.map(p => p[0])), x1: Math.max(...q.line.map(p => p[0])), z0: Math.min(...q.line.map(p => p[1])), z1: Math.max(...q.line.map(p => p[1])) }, Y)
+      }
+      else if (kind === 'thing') {
         const t = g.things.find(q => q.t.id === id)
         box = t && boxOf(t.box, Y)
       }
@@ -461,6 +484,18 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
     }
     // Slopes: an arrow over the surface, pointing downhill.
     const slopes = byRank(g.config.slopes).flatMap((s) => {
+      const run = g.links.find(q => q.l.id === s.on)
+      if (run) {
+        // A ramp's or a gangway's: the arrow goes over its handrail.
+        const at = (k: number) => [X(run.x0 + (run.x1 - run.x0) * k), Y(run.z0 + (run.z1 - run.z0) * k + 4) - 5] as const
+        const [a, b] = run.z0 < run.z1 ? [at(0.8), at(0.2)] : [at(0.2), at(0.8)]
+        const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1
+        const [ux, uy] = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]
+        const wing = (k: number) => `M ${b[0] - ux * 7 - k * uy * 4.5} ${b[1] - uy * 7 + k * ux * 4.5} L ${b[0]} ${b[1]}`
+        lines.push({ d: `M ${a[0]} ${a[1]} L ${b[0]} ${b[1]} ${wing(1)} ${wing(-1)}`, cls: 'dim cw-dim' })
+        soft.push({ b: { x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), y0: Math.min(a[1], b[1]) - 4, y1: Math.max(a[1], b[1]) + 4 }, k: 6 })
+        return [{ s, steep: formatSlope((Math.abs(run.z1 - run.z0) / (run.x1 - run.x0)) * 100), a, b }]
+      }
       const p = g.pieces.find(q => q.g.id === s.on)
       const steep = p && slopeOf(p.g)
       if (!p || steep === undefined)
@@ -557,6 +592,67 @@ function fit(o: Options, S: number, sky: number, spare: number): CutawayLayout {
         }
         put(`structure-${b.s.id}`, [[{ text: b.s.label, num: false }]], spots)
       }
+    }
+    for (const t of g.tiers) {
+      // Its name sits under its ceiling, or over or under it where it has none.
+      const roofed = t.l.kind === 'box' || t.l.kind === 'bored'
+      const spots: Spot[] = []
+      for (const k of [0.5, 0.4, 0.6, 0.3, 0.7, 0.2, 0.8, 0.1, 0.9]) {
+        const x = X(t.x0 + k * (t.x1 - t.x0))
+        for (const dy of [0, 8, 18, 30])
+          spots.push({ x, y: roofed ? Y(t.top) + lineH / 2 + 4 + dy : Y(t.bottom) + lineH / 2 + 5 + dy, at: 0.5, c: (t.l.level ? 30 : 0) + Math.abs(k - 0.5) * 5 + dy * 0.1 }, { x, y: Y(roofed ? t.top + 2 : t.top) - lineH / 2 - 4 - dy * 1.6, at: 0.5, c: (t.l.level ? 0 : 12) + Math.abs(k - 0.5) * 5 + dy * 0.1 })
+      }
+      spots.push({ x: X(t.x1) + 10, y: Y((t.top + t.z) / 2), at: 0, c: 8 }, { x: X(t.x0) - 10, y: Y((t.top + t.z) / 2), at: 1, c: 8 })
+      const outside = (b: PxBox) => roofed && b.y0 > Y(t.top) - 1 && b.y0 < Y(t.z) ? Math.max(0, X(t.x0) + 2 - b.x0, b.x1 - X(t.x1) + 2) * 0.6 : 0
+      if (t.l.label) {
+        const b = put(`level-${t.l.id}`, [[{ text: t.l.label, num: false }]], spots, undefined, outside)
+        if (b && (b.y1 < Y(t.top) - 24 || b.x0 > X(t.x1) || b.x1 < X(t.x0)))
+          lines.push({ d: lead(b, Math.max(X(t.x0) + 4, Math.min(X(t.x1) - 4, (b.x0 + b.x1) / 2)), Y(Math.min(t.top, t.z + 4))), cls: 'cw-lead' })
+      }
+      for (const p of t.pieces) {
+        if (!p.g.label || named.has(p.g.label))
+          continue
+        named.add(p.g.label)
+        const [m, y] = [(X(p.x0) + X(p.x1)) / 2, Y(Math.max(p.g.z, p.g.zEnd ?? p.g.z))]
+        const at: Spot[] = []
+        for (const dx of [0, -40, 40, -90, 90]) {
+          for (const dy of [lineH / 2 + 4, lineH + 6, 2 * lineH + 6, 3 * lineH + 6])
+            at.push({ x: m + dx, y: y + dy, at: 0.5, c: Math.abs(dx) * 0.05 + dy * 0.12 }, { x: m + dx, y: y - dy - 14, at: 0.5, c: 6 + Math.abs(dx) * 0.05 + dy * 0.1 })
+        }
+        const b = put(`ground-${p.g.id}`, o.dimensions ? says(p.g.label, formatSpan(p.g.width, units)) : [[{ text: p.g.label, num: false }]], at)
+        if (b && (b.y0 > y + lineH + 4 || b.y1 < y - 24 || b.x1 < X(p.x0) || b.x0 > X(p.x1)))
+          lines.push({ d: lead(b, m, y + 3), cls: 'cw-lead' })
+      }
+    }
+    for (const q of g.links) {
+      if (!q.l.label || named.has(q.l.label))
+        continue
+      named.add(q.l.label)
+      const lift = q.l.kind === 'elevator'
+      const [mx, my] = [X((q.x0 + q.x1) / 2), Y((q.z0 + q.z1) / 2 + (lift ? 5 : 1.5))]
+      const spots: Spot[] = []
+      for (const dy of [0, -16, 16, -32, 32, -50, 50, -70, 70]) {
+        const half = lift ? X(q.x1) - mx : 0
+        for (const dx of [12, 26, 44, 70])
+          spots.push({ x: mx + half + dx, y: my + dy, at: 0, c: dx * 0.06 + Math.abs(dy) * 0.07 }, { x: mx - half - dx, y: my + dy, at: 1, c: dx * 0.06 + Math.abs(dy) * 0.07 })
+        spots.push({ x: mx, y: my + dy, at: 0.5, c: Math.abs(dy) * 0.07 + 1 })
+      }
+      const b = put(`link-${q.l.id}`, [[{ text: q.l.label, num: false }]], spots)
+      if (b)
+        lines.push({ d: lead(b, lift ? Math.max(X(q.x0) + 2, Math.min(X(q.x1) - 2, b.x0 > mx ? 1e6 : -1e6)) : mx, lift ? Math.max(Y(q.z1 + 8), Math.min(Y(q.z0), (b.y0 + b.y1) / 2)) : my), cls: 'cw-lead' })
+    }
+    for (const c of g.config.cables ?? []) {
+      if (!c.label || named.has(c.label))
+        continue
+      named.add(c.label)
+      const [xa, xb] = [Math.min(...c.line.map(p => p[0])), Math.max(...c.line.map(p => p[0]))]
+      const spots: Spot[] = []
+      for (const k of [0.5, 0.35, 0.65, 0.2, 0.8, 0.1, 0.9]) {
+        const x = xa + (xb - xa) * k
+        for (const dy of [5, 14, 26, 40])
+          spots.push({ x: X(x), y: Y(cableAt(c, x) ?? 0) - lineH / 2 - dy, at: 0.5, c: Math.abs(k - 0.5) * 5 + dy * 0.1 }, { x: X(x), y: Y(cableAt(c, x) ?? 0) + lineH / 2 + dy, at: 0.5, c: 2 + Math.abs(k - 0.5) * 5 + dy * 0.1 })
+      }
+      put(`cable-${c.id}`, [[{ text: c.label, num: false }]], spots)
     }
     for (const t of g.things) {
       const label = t.t.label

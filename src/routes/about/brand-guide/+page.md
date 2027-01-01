@@ -129,7 +129,7 @@ The Commonway System design encodes density _within_ each Scale Hierarchy and Fu
 
 ### Scale ramps
 
-Every Scale prefix in the Pattern ID scheme gets its own 6-step tint/shade ramp across density tiers, lightest at Undeveloped, darkest at Core: nine ramps in total, one per prefix (Network, Corridor, Local, Collector, Arterial, Freeway, Intersections &amp; Crossings, Facility, Element). The hues are placed in spectrum order matching Scale sequence (Network=red through Element=violet), chosen by simulating protanopia, deuteranopia, and tritanopia across candidate layouts and maximizing worst-case separation, then hand-adjusted for wider Local/Collector/Arterial separation specifically. The ramp color itself is aesthetic and for fast wayfinding, not the mechanism that makes classification colorblind-safe &mdash; a text label next to every colored element is what does that. Never color alone.
+Every Scale prefix in the Pattern ID scheme gets its own 6-step tint/shade ramp across density tiers, lightest at Undeveloped, darkest at Core: ten ramps in total, one per prefix (Network, Corridor, Local, Collector, Arterial, Freeway, Transit, Intersections &amp; Crossings, Facility, Element). The first nine hues are placed in spectrum order matching Scale sequence (Network=red through Element=violet), chosen by simulating protanopia, deuteranopia, and tritanopia across candidate layouts and maximizing worst-case separation, then hand-adjusted for wider Local/Collector/Arterial separation specifically. Transit was added on January 1, 2027, in pink, which sits outside that order. Of the two gaps left on the color wheel, it tested better than orange in the same simulations and stays away from the reserved amber. The ramp color itself is aesthetic and for fast wayfinding, not the mechanism that makes classification colorblind-safe &mdash; a text label next to every colored element is what does that. Never color alone.
 
 **Network**
 
@@ -230,11 +230,22 @@ Every Scale prefix in the Pattern ID scheme gets its own 6-step tint/shade ramp 
   <ColorSwatch hex="#791E7F" label="Core" />
 </div>
 
+**Transit**
+
+<div class="swatch-grid">
+  <ColorSwatch hex="#F6D5E6" label="Undeveloped" />
+  <ColorSwatch hex="#EBA3C7" label="Rural" />
+  <ColorSwatch hex="#E071A8" label="Suburban" />
+  <ColorSwatch hex="#D53F8A" label="Compact" />
+  <ColorSwatch hex="#AB2669" label="Urban" />
+  <ColorSwatch hex="#7D1C4D" label="Core" />
+</div>
+
 ### Color symbols
 
 An optional reading aid, switched on from the Display settings panel (Color symbols). A small cream tab with near-black symbols appears in the bottom-left corner of the colored image area on Pattern and Retrofit index cards, and beside the ID in the header of each Pattern and Retrofit Strategy page, so a reader who cannot tell two hues apart can still tell them apart. The symbols come from [ColorSym](https://colorsym.com), a free color-identification system by Chris Eastridge and Luis Francisco (symbols under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), used here unmodified). ColorSym has three primary symbols (red is a dot, yellow is a line, blue is a chevron), and its combined colors join their parents.
 
-ColorSym has no symbol for yellow-green, teal, or magenta, and four of this publication's hues fall between its colors. Those are drawn as two symbols joined by a slash, dominant hue first. This is an extra affordance for people who can use it, not the way classification is communicated: every colored element already carries a text label. The tab is decorative (hidden from screen readers), fixed cream and near-black in both themes so it clears contrast over any card color, and scales with text size.
+ColorSym has no symbol for yellow-green, teal, magenta, or pink, and five of this publication's hues fall between its colors. Those are drawn as two symbols joined by a slash, dominant hue first. This is an extra affordance for people who can use it, not the way classification is communicated: every colored element already carries a text label. The tab is decorative (hidden from screen readers), fixed cream and near-black in both themes so it clears contrast over any card color, and scales with text size.
 
 <ColorSymbolKey />
 
@@ -293,7 +304,7 @@ Since 2026.10.18 the ID card is the page header itself (`PageHeader.svelte`): a 
   </div>
 </ExampleCard>
 
-Used on the Pattern Index (`/patterns/`) in place of a plain bulleted list, one card per Street Typology. The image area recolors per classification with a `mix-blend-mode: color` overlay (Suburban tier at rest, Core tier as the hover border, for every one of the nine Scale ramps). Every pattern has its own illustration, set with `image:` in that page's frontmatter (the card looks it up itself); a page without one falls back to a shared placeholder graphic, and the recolor works the same either way. The number circle restarts at 1 for each Functional Classification group and is always ink-fixed/paper-fixed regardless of theme, the same "constant identity mark" reasoning as the Pattern ID text. The status badge only appears for Situational and Avoid, and on a pattern with two ratings, which shows both; Recommended (the unremarkable default) gets no badge here at all, unlike its quiet pill on the full pattern page.
+Used on the Pattern Index (`/patterns/`) in place of a plain bulleted list, one card per Street Typology. The image area recolors per classification with a `mix-blend-mode: color` overlay (Suburban tier at rest, Core tier as the hover border, for every one of the ten Scale ramps). Every pattern has its own illustration, set with `image:` in that page's frontmatter (the card looks it up itself); a page without one falls back to a shared placeholder graphic, and the recolor works the same either way. The number circle restarts at 1 for each Functional Classification group and is always ink-fixed/paper-fixed regardless of theme, the same "constant identity mark" reasoning as the Pattern ID text. The status badge only appears for Situational and Avoid, and on a pattern with two ratings, which shows both; Recommended (the unremarkable default) gets no badge here at all, unlike its quiet pill on the full pattern page.
 
 ### Retrofit Strategy card
 
@@ -305,7 +316,7 @@ Used on the Pattern Index (`/patterns/`) in place of a plain bulleted list, one 
   <PageHeader demo eyebrow="Retrofits · Intersection" title="Median U-Turn (MUT) retrofit" patternId="RFT-INT-02" accent="intersections" summary="Reroutes left-turn and through movements from a minor approach away from the main intersection, requiring drivers to turn right first, then complete a U-turn at a median opening downstream." />
 </ExampleCard>
 
-Same header as the pattern one above, minus the status badge: a Retrofit Strategy is never Recommended, Situational, or Avoid, it's either applicable to a given street or it isn't, and that judgment lives in each entry's own Applicability and thresholds section rather than a badge. In place of a Functional Classification, the label shows the strategy's Scale (Corridor, Intersection, or Network, matching the `RFT-SCALE-##` ID's own middle segment), and the band's color follows whichever Pattern classification is that scale's functional peer rather than an invented Retrofit-only palette: Intersection strategies use the real Intersections & Crossings ramp, Corridor and Network strategies use Patterns' own real corridor/network ramps, now that all nine Scale prefixes have one (see the Scale ramps above). The ID text is always ink, same "constant identity mark" reasoning as the Pattern ID card.
+Same header as the pattern one above, minus the status badge: a Retrofit Strategy is never Recommended, Situational, or Avoid, it's either applicable to a given street or it isn't, and that judgment lives in each entry's own Applicability and thresholds section rather than a badge. In place of a Functional Classification, the label shows the strategy's Scale (Corridor, Intersection, or Network, matching the `RFT-SCALE-##` ID's own middle segment), and the band's color follows whichever Pattern classification is that scale's functional peer rather than an invented Retrofit-only palette: Intersection strategies use the real Intersections & Crossings ramp, Corridor and Network strategies use Patterns' own real corridor/network ramps, now that every Scale prefix has one (see the Scale ramps above). The ID text is always ink, same "constant identity mark" reasoning as the Pattern ID card.
 
 ### Content page structure
 
@@ -533,7 +544,7 @@ A contrast issue was caught and fixed during design: the citation badge and Evid
 
 The Pattern viewer's amber change outline is below the 3:1 non-text minimum on light paper, so it never carries meaning alone: every outlined change also gets a numbered badge with a dark ring (8.97:1) and the same number in a written "What changed" list. In dark mode the outline itself reaches 8.97:1. The Pattern viewer's zone band ratios above are the text on its fill for each of the three drawing styles, computed from the palette values in `viewer.css`. In Two-ink print, paint on a teal bike lane (the bike symbol, its arrow, a two-way lane's center dots and a conflict marking's edge dots) is drawn in the dark ink, because the paper color used for paint on the road reaches only 2.86:1 on teal in light mode and 2.36:1 in dark.
 
-The nine Scale ramps (see above) are simulated against protanopia, deuteranopia, and tritanopia as part of choosing each hue, maximizing worst-case separation across the palette rather than checking colors one at a time after the fact. Per the site owner: this separation is a wayfinding/aesthetic concern for this palette, not the mechanism that makes classification colorblind-safe, since a text label always accompanies every colored element on the publication.
+The ten Scale ramps (see above) are simulated against protanopia, deuteranopia, and tritanopia as part of choosing each hue, maximizing worst-case separation across the palette rather than checking colors one at a time after the fact. Per the site owner: this separation is a wayfinding/aesthetic concern for this palette, not the mechanism that makes classification colorblind-safe, since a text label always accompanies every colored element on the publication.
 
 **The Modal hierarchy pill's old Arterial exception no longer applies.** Before the 2026.09.23 recolor, Arterial's previous yellow-green hue failed 4.5:1 with both black and white text, and white was kept anyway (3.57:1 light, 2.32:1 dark) with a dark text-shadow glow standing in for the missing margin, a real, flagged exception at the time. The new Arterial hue clears 4.5:1 cleanly both ways in both themes (table above), so the glow hack was removed along with it &mdash; nothing to flag here now.
 

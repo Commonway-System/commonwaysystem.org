@@ -110,6 +110,7 @@ const CLASS_TONES: Record<string, string> = {
   'Collector': 'collector',
   'Arterial': 'arterial',
   'Freeway': 'freeway',
+  'Transit': 'transit',
   'Intersections and Crossings': 'intersections',
   'Facility': 'facility',
   'Element': 'element',

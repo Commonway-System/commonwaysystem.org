@@ -1,12 +1,13 @@
 import { formatDistance } from '../state'
 import type { Change, Units } from '../types'
-import { compileNetwork, measureNetwork } from './compile'
-import type { Area, NetworkConfig, Way, WayKind } from './types'
+import { compileNetwork, measureLines, measureNetwork } from './compile'
+import type { Area, NetworkConfig, Stop, Time, Way, WayKind } from './types'
 
 // What changed between two maps: ways, filters and areas by id, then the two
 // trip distances. Things that changed the same way share one line and one
 // number ("Added: 10 walking and biking paths"). `marks` names what the map
-// lights up: 'way:<id>', 'filter:<id>', 'area:<id>', 'trip:car', 'trip:walk'.
+// lights up: 'way:<id>', 'filter:<id>', 'area:<id>', 'trip:car', 'trip:walk',
+// 'stop:<id>', 'time:<id>', 'weave:<id>', 'control:<id>', 'route'.
 
 /** What each kind is called, one and many. Also the legend's words. */
 export const WAY_WORDS: Record<WayKind, [string, string]> = {
@@ -18,6 +19,15 @@ export const WAY_WORDS: Record<WayKind, [string, string]> = {
   pedestrian: ['pedestrian street', 'pedestrian streets'],
   path: ['walking and biking path', 'walking and biking paths'],
   rail: ['rail line', 'rail lines'],
+  ramp: ['ramp', 'ramps'],
+  distributor: ['collector-distributor road', 'collector-distributor roads'],
+  metro: ['metro line', 'metro lines'],
+  train: ['train line', 'train lines'],
+  highspeed: ['high-speed rail line', 'high-speed rail lines'],
+  ferry: ['ferry route', 'ferry routes'],
+  cable: ['cable car line', 'cable car lines'],
+  stream: ['stream', 'streams'],
+  wildlife: ['wildlife crossing', 'wildlife crossings'],
 }
 export const AREA_WORDS: Record<Area['kind'], [string, string]> = {
   park: ['park', 'parks'],
@@ -26,6 +36,9 @@ export const AREA_WORDS: Record<Area['kind'], [string, string]> = {
   cell: ['area with no through cars', 'areas with no through cars'],
   dense: ['area with more homes and jobs', 'areas with more homes and jobs'],
   cap: ['freeway cap with a park', 'freeway caps with parks'],
+  land: ['land', 'areas of land'],
+  hill: ['steep hillside', 'steep hillsides'],
+  town: ['town', 'towns'],
   freed: ['freed land for homes or a park', 'areas of freed land for homes or a park'],
 }
 /** A line in the street, as "What changed" and the legend say it. */
@@ -90,6 +103,10 @@ export function diffNetworks(current: NetworkConfig, previous: NetworkConfig, un
       if (b?.length)
         bits.push(`no longer goes ${word} ${called(ways, b)}`)
     }
+    if ((old.level ?? 0) !== (w.level ?? 0))
+      bits.push(`level ${old.level ?? 0} to ${w.level ?? 0}`)
+    if ((old.line ?? '') !== (w.line ?? ''))
+      bits.push(w.line ? `now line ${w.line}` : 'no longer lettered')
     if (!!old.transit !== !!w.transit)
       bits.push(w.transit ? 'now with buses or trains' : 'no longer with buses or trains')
     if (old.inStreet !== w.inStreet)
@@ -138,28 +155,116 @@ export function diffNetworks(current: NetworkConfig, previous: NetworkConfig, un
       put('removed', 'station', `station:${s.id}`, `Station ${s.name}`, STATION, removed)
   }
 
+  // Transit stops, travel times; weaving stretches and what stands at a ramp's end.
+  const [stops, stopsWere] = [byId(current.stops), byId(previous.stops)]
+  const STOPS: Record<NonNullable<Stop['kind']>, [string, string]> = { stop: ['stop', 'stops'], transfer: ['stop where lines meet', 'stops where lines meet'], hub: ['timed-transfer hub', 'timed-transfer hubs'] }
+  for (const s of stops.values()) {
+    const old = stopsWere.get(s.id)
+    const [now, was] = [s.kind ?? 'stop', old?.kind ?? 'stop'] as const
+    if (!old) {
+      put('added', `stop|${now}`, `stop:${s.id}`, s.label, STOPS[now], added)
+      continue
+    }
+    const bits: string[] = []
+    if (now !== was)
+      bits.push(`now %stop-${now}`)
+    if (String(old.at) !== String(s.at))
+      bits.push('moved')
+    if (old.label !== s.label)
+      bits.push(`renamed ${s.label}`)
+    if ((old.note ?? '') !== (s.note ?? '') && now === was)
+      bits.push(s.note ? lower(s.note) : 'no longer timed')
+    if ((old.walk ?? 0) !== (s.walk ?? 0))
+      bits.push(s.walk ? `circle of ${formatDistance(s.walk, units)} drawn` : 'circle no longer drawn')
+    if (bits.length)
+      put('changed', `stop|${was}|${bits.join()}`, `stop:${s.id}`, old.label, STOPS[was], name => `${name}: ${bits.join(', ')}`)
+  }
+  for (const s of stopsWere.values()) {
+    if (!stops.has(s.id))
+      put('removed', `stop|${s.kind ?? 'stop'}`, `stop:${s.id}`, s.label, STOPS[s.kind ?? 'stop'], removed)
+  }
+  const [times, timesWere] = [byId(current.times), byId(previous.times)]
+  const between = (t: Time, list: Map<string, Stop>) => `${list.get(t.from)?.label ?? t.from} to ${list.get(t.to)?.label ?? t.to}`
+  for (const t of times.values()) {
+    const old = timesWere.get(t.id)
+    if (old && old.text !== t.text)
+      put('changed', `time|${t.id}`, `time:${t.id}`, between(t, stops), ['', ''], () => `${between(t, stops)}: ${old.text} to ${t.text}`)
+    else if (!old)
+      put('added', `time|${t.id}`, `time:${t.id}`, between(t, stops), ['', ''], () => `Added: ${between(t, stops)} in ${t.text}`)
+  }
+  for (const t of timesWere.values()) {
+    if (!times.has(t.id))
+      put('removed', `time|${t.id}`, `time:${t.id}`, between(t, stopsWere), ['', ''], () => `Removed: ${between(t, stopsWere)} in ${t.text}`)
+  }
+  const [weaves, weavesWere] = [byId(current.weaves), byId(previous.weaves)]
+  const WEAVE: [string, string] = ['weaving stretch', 'weaving stretches']
+  for (const w of weaves.values()) {
+    const old = weavesWere.get(w.id)
+    const place = called(ways, [w.on])
+    if (!old)
+      put('added', 'weave', `weave:${w.id}`, undefined, WEAVE, added)
+    else if (old.on !== w.on)
+      put('changed', `weave|${ways.get(w.on)?.kind}`, `weave:${w.id}`, undefined, WEAVE, name => `${name}: now on ${ways.get(w.on)?.label ? place : `a ${WAY_WORDS[ways.get(w.on)?.kind ?? 'freeway'][0]}`}`)
+    else if (String([old.from, old.to]) !== String([w.from, w.to]))
+      put('changed', 'weave|moved', `weave:${w.id}`, undefined, WEAVE, name => `${name}: moved or new length`)
+  }
+  for (const w of weavesWere.values()) {
+    if (!weaves.has(w.id))
+      put('removed', 'weave', `weave:${w.id}`, undefined, WEAVE, removed)
+  }
+  const [controls, controlsWere] = [byId(current.controls), byId(previous.controls)]
+  const CONTROL = { signal: ['traffic signal at the ramps', 'traffic signals at the ramps'], roundabout: ['roundabout at the ramps', 'roundabouts at the ramps'] } as const
+  for (const c of controls.values()) {
+    const old = controlsWere.get(c.id)
+    if (!old)
+      put('added', `control|${c.kind}`, `control:${c.id}`, undefined, [...CONTROL[c.kind]], added)
+    else if (old.kind !== c.kind)
+      put('changed', `control|${c.kind}`, `control:${c.id}`, undefined, [...CONTROL[old.kind]], name => `${name}: now ${c.kind === 'signal' ? 'signals' : 'roundabouts'}`)
+    else if (String(old.at) !== String(c.at))
+      put('changed', `control|${c.kind}|moved`, `control:${c.id}`, undefined, [...CONTROL[c.kind]], name => `${name}: moved`)
+  }
+  for (const c of controlsWere.values()) {
+    if (!controls.has(c.id))
+      put('removed', `control|${c.kind}`, `control:${c.id}`, undefined, [...CONTROL[c.kind]], removed)
+  }
+
+  // A map with its own legend words for a kind of area means something else by it, so the standard words would be wrong: use the area's own name, or the legend's words.
+  const legend = { ...previous.legend, ...current.legend }
+  const areaWords = (a: Area): [string, string] => {
+    const own = legend[a.kind]
+    return !own ? AREA_WORDS[a.kind] : [a.label ? '' : own, `places marked ${own}`]
+  }
   const [areas, areasWere] = [byId(current.areas), byId(previous.areas)]
   for (const a of areas.values()) {
     const old = areasWere.get(a.id)
     if (!old)
-      put('added', `area|${a.kind}`, `area:${a.id}`, a.label, AREA_WORDS[a.kind], added)
+      put('added', `area|${a.kind}`, `area:${a.id}`, a.label, areaWords(a), added)
     else if (old.kind !== a.kind)
-      put('changed', `area|${old.kind}|${a.kind}`, `area:${a.id}`, old.label, AREA_WORDS[old.kind], name => `${name}: now ${AREA_WORDS[a.kind][0]}`)
+      put('changed', `area|${old.kind}|${a.kind}`, `area:${a.id}`, old.label, areaWords(old), name => `${name}: now ${legend[a.kind] ?? AREA_WORDS[a.kind][0]}`)
     else if (shape(old) !== shape(a))
-      put('changed', `area|${a.kind}|shape`, `area:${a.id}`, a.label, AREA_WORDS[a.kind], name => `${name}: new shape`)
+      put('changed', `area|${a.kind}|shape`, `area:${a.id}`, a.label, areaWords(a), name => `${name}: new shape`)
   }
   for (const a of areasWere.values()) {
     if (!areas.has(a.id))
-      put('removed', `area|${a.kind}`, `area:${a.id}`, a.label, AREA_WORDS[a.kind], removed)
+      put('removed', `area|${a.kind}`, `area:${a.id}`, a.label, areaWords(a), removed)
   }
 
   const out: Omit<Change, 'n'>[] = [...groups.values()].map((g) => {
     const many = g.marks.length > 1
     // "4 local streets: now living streets", but "Elm Street (local street): now a living street".
-    const text = g.say(nameOf(g)).replace('%fire', many ? 'fire routes kept clear' : 'a fire route kept clear').replace(/%(\w+)/, (_, k: WayKind) => many ? WAY_WORDS[k][1] : `${/^[aeiou]/.test(k) ? 'an' : 'a'} ${WAY_WORDS[k][0]}`)
+    const text = g.say(nameOf(g)).replace(/%stop-(\w+)/, (_, k: keyof typeof STOPS) => many ? STOPS[k][1] : `a ${STOPS[k][0]}`).replace('%fire', many ? 'fire routes kept clear' : 'a fire route kept clear').replace(/%(\w+)/, (_, k: WayKind) => many ? WAY_WORDS[k][1] : `${/^[aeiou]/.test(k) ? 'an' : 'a'} ${WAY_WORDS[k][0]}`)
     return { kind: g.kind, text: /: \w/.test(text) ? text.charAt(0).toUpperCase() + text.slice(1) : text, segments: [], marks: g.kind === 'removed' ? [] : g.marks }
   })
 
+  // The lit-up way through: how much of it is on ramps, when the two follow different ones.
+  if (current.route && previous.route) {
+    const [x, y] = [current, previous].map(c => measureLines(c).ramps ?? 0)
+    const [now, was] = [formatDistance(x, units), formatDistance(y, units)]
+    if (now !== was)
+      out.push({ kind: 'changed', text: `${current.route.label}: ${was} of ramps to ${now}`, segments: [], marks: ['route'] })
+    else if (String(current.route.along) !== String(previous.route.along))
+      out.push({ kind: 'changed', text: `${current.route.label}: follows other roads`, segments: [], marks: ['route'] })
+  }
   const [a, b] = [measureNetwork(current), measureNetwork(previous)]
   const trip = (n: NetworkConfig) => !!(compileNetwork(n).from && compileNetwork(n).to)
   if (trip(current) && trip(previous)) {
@@ -175,3 +280,4 @@ export function diffNetworks(current: NetworkConfig, previous: NetworkConfig, un
   }
   return out.map((c, i) => ({ n: i + 1, ...c }))
 }
+const lower = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)

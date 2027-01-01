@@ -19,6 +19,8 @@ const tail = (p: Part, units: Units) => {
 }
 
 export function diffJunctions(current: IntersectionConfig, previous: IntersectionConfig, units: Units): Change[] {
+  if (current.changes)
+    return current.changes.map((c, i) => ({ n: i + 1, kind: c.kind, text: c.text, segments: [], marks: c.marks ?? [] }))
   const [now, was] = [current, previous].map(c => new Map(compile(c).scene.parts.map(p => [p.id, p] as const)))
   const groups = new Map<string, { kind: Change['kind'], ids: string[], parts: Part[], say: (name: string, many: boolean) => string }>()
   const put = (kind: Change['kind'], p: Part, key: string, say: (name: string, many: boolean) => string) => {

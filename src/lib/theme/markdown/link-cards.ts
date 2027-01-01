@@ -27,6 +27,7 @@ const PATTERN_CLASS: Record<string, string> = {
   collectors: 'collector',
   arterials: 'arterial',
   freeways: 'freeway',
+  transit: 'transit',
   intersections: 'intersections',
   facilities: 'facility',
   elements: 'element',

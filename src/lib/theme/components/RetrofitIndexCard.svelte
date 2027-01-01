@@ -61,7 +61,7 @@
      scale/functional peer, per the user's own instruction, rather than
      inventing a separate Retrofit-only palette: same overlay/hover-border
      tiers PatternIndexCard.svelte uses for the matching classification,
-     now that all nine Scale prefixes have a real ramp (see tokens.css). */
+     now that every Scale prefix has a real ramp (see tokens.css). */
   .ric[data-scale='corridor'] {
     --ric-overlay: var(--cw-corridor-suburban);
     --ric-hover-border: var(--cw-corridor-core);

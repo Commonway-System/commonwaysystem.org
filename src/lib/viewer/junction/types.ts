@@ -50,6 +50,23 @@
 // Distances along a leg (`at`, `until`, `length`) are from the middle of the
 // junction. `setback`s are from the crossed street's curb line.
 //
+// INTERCHANGES of a freeway and a street are layouts (form: 'layout'): the
+// freeway and the low ends of its ramps are roads with `level: 'under'`, and
+// the street's bridge is a road with `bridge`.
+//   - Teardrops, roundabouts, a tight diamond: a piece at each ramp end
+//     (src/lib/data/street-configs/int-gsi-10.ts).
+//   - Diverging diamond: no pieces. Each direction of the street is a one-way
+//     road of its own; the two cross twice at the same level, and every
+//     approach to a crossover gets `stops: [{ control: 'signal' }]`. Ramps are
+//     roads that end on the lane they join. Give the two crossing roads only
+//     lanes near the crossovers: planting would lie over the other road.
+//   - Single point: two one-way roads on the bridge, four left-turn roads
+//     ('level', `plain`) that curve through the one middle, and a signal stop
+//     on each approach.
+//   - A partial cloverleaf has loops too big for lane detail: draw it on a
+//     network map (parclo() in network/interchange.ts). The same goes for any
+//     interchange between two freeways.
+//
 // "WHAT CHANGED" compares the parts the renderer really drew, by id
 // ('crosswalk:E', 'corner:SE', 'strip:W:ln-l'). Keep segment ids the same in
 // every version. Parts of your own (islands, roads, moves) need ids that stay
@@ -187,6 +204,11 @@ interface Common {
   /** Your own labels, or changes to the drawing's: part id to text, or false to hide it. Ids are listed at PART IDS below. */
   labels?: Record<string, string | false>
   notes?: Note[]
+  /**
+   * "What changed" in your own words, for a drawing laid out so differently from the version before it that comparing part
+   * by part says little. Replaces the whole list. `marks` are PART IDS to highlight. No lengths in the text: readers may pick meters.
+   */
+  changes?: { kind: 'added' | 'removed' | 'changed', text: string, marks?: string[] }[]
   /** Half the width and height shown on a wide screen, ft. Default: worked out from the streets. */
   view?: [number, number]
   /** The same for a phone, nearer square. Default: worked out from `view`. */
@@ -282,8 +304,33 @@ export interface Road {
   curbless?: boolean
   /** No painted arrows. */
   plain?: boolean
+  /** Signals, stop or yield lines and crosswalks along it, where it crosses or joins another road without a junction piece. */
+  stops?: RoadStop[]
   label?: string
   break?: { at: number, distance: number, text?: string }
+}
+
+/**
+ * What drivers meet partway along a road. The line lies across the lanes of
+ * one direction, with its signal or sign on their right; the crosswalk, if
+ * any, lies just past the line.
+ */
+export interface RoadStop {
+  /** Unique on its road. */
+  id: string
+  /** Where the line is, ft along the road. Below 0 counts back from the road's end. */
+  at: number
+  control: 'signal' | 'stop' | 'yield' | 'none'
+  /** Whose line it is: lanes running with the road's points ('outbound', default) or against them. */
+  lanes?: 'outbound' | 'inbound'
+  /** Across every lane of the road, curb to curb, less a median 6 ft or wider. */
+  crosswalk?: {
+    width?: number
+    marking?: 'bars' | 'lines'
+    raised?: boolean
+    /** A green bike crossing this wide beside it, for a bike path that runs along the sidewalk: drivers meet it 'before' the crosswalk or 'after' it. */
+    bikes?: { width: number, side: 'before' | 'after' }
+  }
 }
 
 /** A raised island of any shape, its corners rounded. */
@@ -332,6 +379,7 @@ export interface Note {
 // PART IDS (for `labels`, and what "What changed" compares). X is a leg, C a corner.
 //   leg:X  strip:X:<segment id>  crosswalk:X  refuge:X  control:X  stopline:X  bikebox:X  uturn:X
 //   extension:X  continuous:X  driveway:X  lot:X  shop:X  corner:C  island:C  apron:C  bikecrossing:X
+//   stop:<road>.<stop id>  roadwalk:<road>.<stop id>
 //   raised  trafficcircle  circle  center  truckapron  tail:X  splitter:X  bikepath  dividers  underpass
 //   and your own roads, islands, moves and notes by their id.
 // In a layout, a piece's parts start with its id: 'west.crosswalk:N'.

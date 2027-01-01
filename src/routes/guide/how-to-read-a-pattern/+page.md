@@ -20,13 +20,13 @@ Every pattern in this guidebook is built from the same handful of parts, repeate
   <PageHeader demo eyebrow="Patterns · Arterials" title="Urban main street" patternId="ART-UMS-09" status="recommended" accent="arterial" summary="An Urban main street is an Arterial typology combining retail frontage access with continuous pedestrian priority along both edges." />
 </ExampleCard>
 
-Each pattern opens with a header that is also its ID card, naming its ID, title, [Functional Classification](/guide/street-types/), and (for most classifications) a status, followed by a one-sentence summary. The header's color matches the classification, Local, Collector, Arterial, Freeway, or Intersections & Crossings, so a reader flipping through the guidebook can tell at a glance what kind of pattern they're looking at, even before reading the title.
+Each pattern opens with a header that is also its ID card, naming its ID, title, [Functional Classification](/guide/street-types/), and (for most classifications) a status, followed by a one-sentence summary. The header's color matches the group, such as Local, Arterial, Transit, or Intersections & Crossings, so a reader flipping through the guidebook can tell at a glance what kind of pattern they're looking at, even before reading the title.
 
 The ID itself follows a fixed format, `[PREFIX]-[CTXCODE]-[##]`, like `LOC-BBG-12`, with an optional trailing `(DENSITY)` suffix once more than one page exists for the same Typology at different density tiers.
 
-The small label above the title shows the pattern's Functional Classification when one applies: Local, Collector, Arterial, Freeway, or Intersections & Crossings. For the four Scales that don't subdivide by classification, Network, Corridor, Facility, and Element, that same label shows the Scale name itself instead. See [Scale Hierarchy](/guide/scale-hierarchy/) for what each of the nine Scale prefixes covers.
+The small label above the title shows the pattern's Functional Classification when one applies: Local, Collector, Arterial, or Freeway. Transit and Intersections & Crossings patterns show their group name. For the four Scales that don't subdivide by classification, Network, Corridor, Facility, and Element, that same label shows the Scale name itself instead. See [Scale Hierarchy](/guide/scale-hierarchy/) for what each of the ten Scale prefixes covers.
 
-Read the [Pattern IDs](/guide/pattern-ids/) page for what each part of the ID means, the full nine-prefix Scale breakdown, and what each status badge means.
+Read the [Pattern IDs](/guide/pattern-ids/) page for what each part of the ID means, the full ten-prefix Scale breakdown, and what each status badge means.
 
 ## The Pattern viewer
 

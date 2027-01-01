@@ -5,7 +5,7 @@
 import type { PedestrianVariant } from '../art/people'
 import type { Units } from '../types'
 import { formatLength } from '../state'
-import type { CutawayConfig, CutawayPerson, CutawayThing, CurbShape, GroundLayer, GroundPiece, Structure } from './types'
+import type { CutawayConfig, CutawayPerson, CutawayThing, CurbShape, CutCable, CutLevel, CutLink, GroundLayer, GroundPiece, Structure } from './types'
 
 export interface Piece { g: GroundPiece, x0: number, x1: number, /** Height of the solid ground (a deck stands above it). */ base: number }
 export type Floor = Structure['floors'][number]
@@ -13,7 +13,11 @@ export interface Level { f: Floor, i: number, /** Floor and ceiling at the struc
 export interface Building { s: Structure, x0: number, x1: number, z: number, top: number, levels: Level[] }
 /** Left, right, bottom and top, ft. */
 export interface Extent { x0: number, x1: number, z0: number, z1: number }
-export interface Placed { t: CutawayThing, x: number, z: number, box: Extent, /** For a bus or train: which side its door is on. */ door?: 1 | -1, floor?: number, /** Seen from the side: degrees it tips, clockwise. */ tip?: number }
+export interface Placed { t: CutawayThing, x: number, z: number, box: Extent, /** For a bus or train: which side its door is on. */ door?: 1 | -1, floor?: number, /** Seen from the side: degrees it tips, clockwise. */ tip?: number, /** What it stands on goes up this much for each ft to the right. */ rise?: number }
+/** A floor under or over the street. Its pieces' ids are 'level/piece' and their heights count from the street. */
+export interface Tier { l: CutLevel, x0: number, x1: number, z: number, /** Its ceiling, or the top of what is on a bridge. */ top: number, /** The underside of its floors, and of the structure under them. */ deck: number, bottom: number, pieces: Piece[] }
+/** A link's two ends, left one first; an elevator's are the left and right of its shaft, with its stops from the bottom up. */
+export interface LinkLine { l: CutLink, x0: number, z0: number, x1: number, z1: number, stops: number[] }
 export interface Stander { p: CutawayPerson, x: number, z: number, box: Extent, /** Seen from the side rather than from the front. */ side: boolean, n: number }
 
 export interface CutawayGeometry {
@@ -23,6 +27,8 @@ export interface CutawayGeometry {
   buildings: Building[]
   things: Placed[]
   people: Stander[]
+  tiers: Tier[]
+  links: LinkLine[]
   /** The tallest thing drawn, ft. */
   tallest: number
   lowest: number
@@ -81,7 +87,13 @@ export const lengthOf = (t: CutawayThing): number => t.length ?? ({ 'barrier-end
 /** A piece's height `u` ft from its left end, without its grooves or curb faces. */
 export function heightAt(g: GroundPiece, u: number): number {
   const w = g.width || 1
-  const k = Math.max(0, Math.min(1, u / w))
+  let k = Math.max(0, Math.min(1, u / w))
+  if (g.type === 'stairs') {
+    // Each tread is flat; the top one is level with what the flight leads to.
+    const n = stepsOf(g)
+    const up = (g.zEnd ?? g.z) > g.z
+    k = (up ? Math.min(n, Math.floor(k * n + 1e-6) + 1) : Math.max(0, Math.ceil(k * n - 1e-6) - 1)) / n
+  }
   let z = g.zEnd === undefined ? g.z : g.z + (g.zEnd - g.z) * k
   if (g.channel) {
     const [a] = channelFloor(g)
@@ -94,6 +106,8 @@ export function heightAt(g: GroundPiece, u: number): number {
   }
   return z
 }
+/** How many risers a flight has: about 6 in each. */
+export const stepsOf = (g: GroundPiece): number => Math.max(1, Math.round(Math.abs((g.zEnd ?? g.z) - g.z) * 2))
 /** How far below the surface a groove reaches `u` ft from the piece's left end. */
 export function grooveAt(g: GroundPiece, u: number): number {
   const r = g.rumble
@@ -120,6 +134,10 @@ export function stations(g: GroundPiece): number[] {
   const over = (a: number, b: number, n: number) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n).forEach(u => u >= 0 && u <= g.width && out.add(u))
   if (g.channel)
     channelFloor(g).forEach(u => out.add(u))
+  if (g.type === 'stairs') {
+    for (let i = 1; i < stepsOf(g); i++)
+      [-0.002, 0.002].forEach(d => out.add((i * g.width) / stepsOf(g) + d))
+  }
   if (g.hump?.shape === 'table')
     [g.hump.ramp ?? 6, g.width - (g.hump.ramp ?? 6)].forEach(u => out.add(u))
   else if (g.hump)
@@ -175,6 +193,8 @@ export function formatVolume(cuft: number, u: Units): string {
 
 /** Width and height of each kind of thing, ft. */
 function sizeOf(t: CutawayThing): [number, number] {
+  // The kit's own things say what room they take (kit.box).
+
   if (isSideOn(t))
     return [SIDE_ON[t.type as 'car'].length, SIDE_ON[t.type as 'car'].height]
   switch (t.type) {
@@ -210,6 +230,7 @@ function sizeOf(t: CutawayThing): [number, number] {
     case 'bike-dock': return [6.4, 3.8]
     case 'two-tier': return [6.8, 8]
     case 'locker': return [6.6, 4.4]
+    default: return [2, 3]
   }
 }
 
@@ -243,25 +264,62 @@ export function linerSpan(b: Building, l: NonNullable<Structure['liners']>[numbe
   return l.side === 'left' ? [b.x0, b.x0 + l.width] : [b.x1 - l.width, b.x1]
 }
 
-export function compileCutaway(config: CutawayConfig): CutawayGeometry {
-  let x = 0
-  const pieces = config.ground.map((g): Piece => {
+/** Ground pieces side by side from `x`. */
+function row(ground: GroundPiece[], x: number): Piece[] {
+  return ground.map((g): Piece => {
     const x0 = x
     x += g.width
     return { g, x0, x1: x, base: Math.min(g.z, g.zEnd ?? g.z) - (g.channel?.depth ?? 0) }
   })
+}
+
+/** How far the middle of a bored tunnel is over its rails, in diameters. */
+export const BORE = 0.31
+
+function tier(l: CutLevel): Tier {
+  const pieces = row(l.ground.map(p => ({ ...p, id: `${l.id}/${p.id}`, z: p.z + l.z, zEnd: p.zEnd === undefined ? undefined : p.zEnd + l.z })), l.x)
+  const wide = l.ground.reduce((t, p) => t + p.width, 0)
+  const thick = l.thick ?? { box: 2, bored: 1, bridge: 4, float: 4 }[l.kind]
+  const deck = Math.min(l.z, ...pieces.map(p => p.base - (p.g.type === 'track' ? 1.2 : 0)), ...bedsOf(pieces).map(b => b.bottom))
+  const up = Math.max(...pieces.map(p => Math.max(p.g.z, p.g.zEnd ?? p.g.z)))
+  const mid = l.z + BORE * wide
+  return { l, x0: l.x, x1: l.x + wide, z: l.z, pieces, deck, top: l.kind === 'box' ? l.z + (l.height ?? 12) : l.kind === 'bored' ? mid + wide / 2 : up + (l.parapet ?? 0), bottom: (l.kind === 'bored' ? mid - wide / 2 : deck) - thick }
+}
+
+/** How high a cable is at x; undefined past its ends. */
+export function cableAt(c: CutCable, x: number): number | undefined {
+  for (const [i, [xb, zb]] of c.line.entries()) {
+    const [xa, za] = c.line[i - 1] ?? [xb, zb]
+    if (!i || x < Math.min(xa, xb) - 0.01 || x > Math.max(xa, xb) + 0.01)
+      continue
+    const k = (x - xa) / (xb - xa || 1)
+    return za + (zb - za) * k - (c.sag ?? (c.kind === 'wire' ? 0 : Math.abs(xb - xa) * 0.02)) * 4 * k * (1 - k)
+  }
+}
+/** How far a vessel's deck is over the water, unless `floor` says. */
+export const DECK: Partial<Record<CutawayThing['type'], number>> = { 'ferry': 4, 'car-ferry': 8, 'barge': 6 }
+
+export function compileCutaway(config: CutawayConfig): CutawayGeometry {
+  const pieces = row(config.ground, 0)
+  const x = pieces.at(-1)?.x1 ?? 0
   // A deck stands on whatever is beside it that is lower: the roadway.
   pieces.forEach((p, i) => {
     if (p.g.type === 'deck')
       p.base = Math.min(0, ...[pieces[i - 1], pieces[i + 1]].flatMap(q => q && q.g.type !== 'deck' && q.g.z < p.g.z ? [q.g.z] : []))
   })
   const buildings = (config.structures ?? []).map(build)
+  const tiers = (config.levels ?? []).map(tier)
+  const all = [...pieces, ...tiers.flatMap(t => t.pieces)]
   /** Height of whatever `on` names, at x. */
   const standAt = (on: string, at: number): number => {
+    const p = all.find(p => p.g.id === on)
+    if (p)
+      return heightAt(p.g, at - p.x0)
     const [id, floor] = on.split('/')
     if (floor === undefined) {
-      const p = pieces.find(p => p.g.id === id)
-      return p ? heightAt(p.g, at - p.x0) : 0
+      const c = config.cables?.find(c => c.id === id)
+      const t = config.things?.find(t => t.id === id && DECK[t.type])
+      return c ? cableAt(c, at) ?? 0 : t ? standAt(t.on, t.x) + (t.floor ?? DECK[t.type]!) : 0
     }
     const b = buildings.find(q => q.s.id === id)
     const l = b?.levels.find(q => q.f.id === floor) ?? b?.levels.find(q => q.f.id === b.s.liners?.find(n => n.id === floor)?.floor)
@@ -284,6 +342,11 @@ export function compileCutaway(config: CutawayConfig): CutawayGeometry {
       const mid = a[1] + lean * (t.x - a[0])
       return { t, x: t.x, z: mid, tip: -Math.atan(lean) * (180 / Math.PI), box: { x0: t.x - w / 2, x1: t.x + w / 2, z0: Math.min(a[1], b[1]), z1: mid + h + Math.abs(lean) * w / 2 } }
     }
+    const row = tiers.find(q => q.pieces.some(p => p.g.id === t.on))?.pieces ?? pieces
+    const rise = config.kit ? (standAt(t.on, t.x + 2) - standAt(t.on, t.x - 2)) / 4 : 0
+    const own = config.kit?.box(t, z, rise)
+    if (own)
+      return { t, x: t.x, z, rise, box: own }
     const out: Placed = { t, x: t.x, z, box: { x0: t.x - w / 2, x1: t.x + w / 2, z0: z, z1: z + h } }
     if (t.type === 'signal' || (t.type === 'street-light' && t.size)) {
       const arm = t.type === 'signal' ? signalOf(t).arm : armOf(t)
@@ -297,7 +360,8 @@ export function compileCutaway(config: CutawayConfig): CutawayGeometry {
       out.box.z1 = Math.max(z, t.size ?? 0.5) + (t.planted ? 0.6 : 0.02)
     if (t.type === 'bus' || t.type === 'train') {
       // The door is on the side of the higher ground, where people wait, unless `facing` says.
-      const [l, r] = [groundAt(out.box.x0 - 2.5), groundAt(out.box.x1 + 2.5)]
+      const beside = (at: number) => row.find(p => at >= p.x0 && at < p.x1)
+      const [l, r] = [beside(out.box.x0 - 2.5), beside(out.box.x1 + 2.5)]
       out.door = t.facing ? (t.facing === 'left' ? -1 : 1) : (l?.g.z ?? -9) > (r?.g.z ?? -9) ? -1 : 1
       out.floor = t.floor ?? DEFAULT_FLOOR[t.type]
     }
@@ -306,15 +370,24 @@ export function compileCutaway(config: CutawayConfig): CutawayGeometry {
   const people = (config.people ?? []).map((p, n): Stander => {
     const z = standAt(p.on, p.x)
     // On a lane the street runs into the page, so a rider is seen end on.
-    const lane = pieces.some(q => q.g.id === p.on && ['road', 'parking', 'bike-lane'].includes(q.g.type))
+    const lane = all.some(q => q.g.id === p.on && ['road', 'parking', 'bike-lane'].includes(q.g.type))
     const side = p.who === 'seated' || (p.who === 'cyclist' ? !lane : p.facing !== undefined)
     const [w, h] = p.who === 'cyclist' ? [side ? 5.8 : 1.8, 6.6] : p.who === 'seated' ? [2, 4.8] : [2, 5.8]
     return { p, x: p.x, z, box: { x0: p.x - w / 2, x1: p.x + w / 2, z0: z, z1: z + h }, side, n }
   })
-  const tallest = Math.max(7, ...things.map(t => t.box.z1), ...people.map(p => p.box.z1), ...buildings.map(b => b.top), ...(config.heights ?? []).map(h => Math.max(h.from, h.to)), ...(config.spans ?? []).map(s => s.z + 1))
+  const links = (config.links ?? []).map((l): LinkLine => {
+    if (l.kind === 'elevator') {
+      const [at, half] = [l.x ?? 0, (l.width ?? 7) / 2]
+      const stops = (l.stops ?? []).map(on => standAt(on, at)).sort((a, b) => a - b)
+      return { l, x0: at - half, x1: at + half, z0: stops[0] ?? 0, z1: stops.at(-1) ?? 0, stops }
+    }
+    const [a, b] = [l.from, l.to].map(e => ({ x: e?.x ?? 0, z: e ? standAt(e.on, e.x) : 0 })).sort((p, q) => p.x - q.x)
+    return { l, x0: a.x, z0: a.z, x1: b.x, z1: b.z, stops: [] }
+  })
+  const tallest = Math.max(7, ...tiers.map(t => t.top), ...links.map(l => Math.max(l.z0, l.z1) + (l.l.kind === 'elevator' ? 10 : 3.5)), ...(config.cables ?? []).flatMap(c => c.line.map(p => p[1] + 1)), ...pieces.map(p => Math.max(p.g.z, p.g.zEnd ?? p.g.z) + 1), ...things.map(t => t.box.z1), ...people.map(p => p.box.z1), ...buildings.map(b => b.top), ...(config.heights ?? []).map(h => Math.max(h.from, h.to)), ...(config.spans ?? []).map(s => s.z + 1))
   const lowest = Math.min(0, ...pieces.map(p => p.base))
-  const deepest = Math.min(lowest, ...bedsOf(pieces).map(b => b.bottom), ...things.map(t => t.t.roots ? t.z - t.t.roots.depth : 0))
-  return { config, width: x, pieces, buildings, things, people, tallest, lowest, deepest }
+  const deepest = Math.min(lowest, ...tiers.map(t => t.bottom), ...links.map(l => Math.min(l.z0, l.z1) - (l.l.kind === 'elevator' ? 4 : 1)), ...pieces.map(p => p.g.type === 'water' ? p.g.z - (p.g.deep ?? 12) : 0), ...bedsOf(pieces).map(b => b.bottom), ...things.map(t => t.t.roots ? t.z - t.t.roots.depth : 0))
+  return { config, width: x, pieces, buildings, things, people, tiers, links, tallest, lowest, deepest }
 }
 
 // ---------------------------------------------------------------------------
@@ -369,13 +442,16 @@ export function checkCutaway(config: CutawayConfig): string[] {
       out.push(`the ${kind} id "${id}" is used twice`)
     seen.add(`${kind}:${id}`)
   }
-  for (const p of config.ground) {
+  const kit = !!config.kit
+  if (!kit && (config.levels || config.links || config.cables || config.ground.some(p => p.type === 'water' || p.type === 'stairs')))
+    out.push("levels, links, cables, water and stairs need `kit: transitSide` (from '$lib/viewer/cutaway/transit')")
+  for (const p of [...config.ground, ...g.tiers.flatMap(t => t.pieces.map(q => q.g))]) {
     unique('ground', p.id)
     if (p.width <= 0)
       out.push(`ground "${p.id}" has no width`)
     if (p.zEnd !== undefined && p.hump)
       out.push(`ground "${p.id}" has both zEnd and a hump: make them two pieces`)
-    if ((p.zEnd !== undefined || p.hump) && ['planting', 'track', 'deck', 'grass'].includes(p.type))
+    if ((p.hump || (p.zEnd !== undefined && !(kit && p.type !== 'deck'))) && ['planting', 'track', 'deck', 'grass'].includes(p.type))
       out.push(`ground "${p.id}" is ${p.type}, which can't slope: only paved pieces do${p.type === 'planting' || p.type === 'grass' ? ', or use a channel' : ''}`)
     const ls = p.layers ?? []
     ls.forEach(l => unique(`layer in "${p.id}"`, l.id))
@@ -446,6 +522,12 @@ export function checkCutaway(config: CutawayConfig): string[] {
   })
   for (const s of config.slopes ?? []) {
     unique('slope', s.id)
+    const link = g.links.find(q => q.l.id === s.on)
+    if (link) {
+      if (link.l.kind !== 'ramp' && link.l.kind !== 'gangway')
+        out.push(`slope "${s.id}" is on a ${link.l.kind}: only a ramp's or a gangway's slope is written`)
+      continue
+    }
     const p = config.ground.find(q => q.id === s.on)
     if (!p)
       out.push(`slope "${s.id}" is on "${s.on}", which isn't a ground piece`)
@@ -486,12 +568,24 @@ export function checkCutaway(config: CutawayConfig): string[] {
       return
     }
     const [id, floor] = on.split('/')
-    if (floor === undefined) {
-      const p = g.pieces.find(q => q.g.id === id)
+    const cable = config.cables?.find(c => c.id === on)
+    if (cable) {
+      if (cableAt(cable, x) === undefined)
+        out.push(`${what} is at ${x} ft, past the end of cable "${on}"`)
+      return
+    }
+    const vessel = g.things.find(t => t.t.id === on && DECK[t.t.type])
+    if (vessel) {
+      if (x < vessel.box.x0 || x > vessel.box.x1)
+        out.push(`${what} is at ${x} ft, but "${on}" runs from ${vessel.box.x0} to ${vessel.box.x1}`)
+      return
+    }
+    if (floor === undefined || g.tiers.some(t => t.l.id === id)) {
+      const p = [...g.pieces, ...g.tiers.flatMap(t => t.pieces)].find(q => q.g.id === on)
       if (!p)
         out.push(`${what} stands on "${on}", which isn't a ground piece${g.buildings.some(b => b.s.id === id) ? `: name the floor, "${id}/floor"` : ''}`)
       else if (x < p.x0 - 0.01 || x > p.x1 + 0.01)
-        out.push(`${what} is at ${x} ft, but "${id}" runs from ${p.x0} to ${p.x1}`)
+        out.push(`${what} is at ${x} ft, but "${on}" runs from ${p.x0} to ${p.x1}`)
       return
     }
     const b = g.buildings.find(q => q.s.id === id)
@@ -504,7 +598,7 @@ export function checkCutaway(config: CutawayConfig): string[] {
   for (const t of g.things) {
     unique('thing', t.t.id)
     footing(`${t.t.type} "${t.t.id}"`, t.t.on, t.x)
-    if (t.t.side && !isSideOn(t.t) && !isBarrier(t.t))
+    if (t.t.side && !isSideOn(t.t) && !isBarrier(t.t) && !(kit && ['train', 'screen-doors', 'barricade', 'covered-walkway'].includes(t.t.type)))
       out.push(`"${t.t.id}": only a car, a bus or a barrier can be seen from the side`)
     checkRoadside(t)
     if (isSideOn(t.t)) {
@@ -533,7 +627,7 @@ export function checkCutaway(config: CutawayConfig): string[] {
         }
       }
     }
-    if (t.t.type !== 'tree' && t.x >= 0 && t.x <= W && (t.box.x0 < -0.3 || t.box.x1 > W + 0.3))
+    if (t.t.type !== 'tree' && !(t.t.type === 'train' && t.t.side) && t.x >= 0 && t.x <= W && (t.box.x0 < -0.3 || t.box.x1 > W + 0.3))
       out.push(`${t.t.type} "${t.t.id}" reaches past the drawing's edge (${t.box.x0.toFixed(1)} to ${t.box.x1.toFixed(1)} ft of ${W})`)
   }
   function checkRoadside({ t, x, z }: Placed) {
@@ -561,7 +655,7 @@ export function checkCutaway(config: CutawayConfig): string[] {
     else if (t.cone) {
       out.push(`${what} has a cone of light, but only a street-light with a \`size\` can`)
     }
-    if ((t.panel || (t.mount !== undefined && t.type !== 'signal')) && t.type !== 'sign')
+    if ((t.panel || (t.mount !== undefined && t.type !== 'signal' && t.type !== 'wire-mast')) && t.type !== 'sign')
       out.push(`${what} has a sign's \`panel\` or \`mount\``)
     if (t.type === 'barrier-end' && !t.end)
       out.push(`${what} doesn't say how it ends: \`end\``)
@@ -619,6 +713,20 @@ export function checkCutaway(config: CutawayConfig): string[] {
     if (Math.min(s.from, s.to) < 0 || Math.max(s.from, s.to) > W)
       out.push(`span "${s.id}" runs outside the drawing`)
   }
+  for (const q of g.links) {
+    unique('link', q.l.id)
+    if (q.l.kind === 'elevator') {
+      if (q.stops.length < 2 || q.l.x === undefined)
+        out.push(`elevator "${q.l.id}" needs \`x\` and two \`stops\` or more`)
+      q.l.stops?.forEach(on => footing(`elevator "${q.l.id}"`, on, q.l.x ?? 0))
+      continue
+    }
+    if (!q.l.from || !q.l.to)
+      out.push(`${q.l.kind} "${q.l.id}" needs \`from\` and \`to\``)
+    for (const e of [q.l.from, q.l.to])
+      e && footing(`${q.l.kind} "${q.l.id}"`, e.on, e.x)
+  }
+  out.push(...config.kit?.check(g) ?? [])
   const d = config.detail
   if (d) {
     if (d.x < 0 || d.x > W)

@@ -110,6 +110,26 @@ If the highway stays, choose the ramp ends in this order:
 
 Single-point interchanges, where all the ramps meet at one large signal, are advised against.
 
+A partial cloverleaf isn't on the list. In a city, its loops take more land and bring turning cars in on a long curve. It is for places outside town where a river, a railroad or a steep slope blocks one or more corners. That placing is the Commonway System's own.
+
+### What the other shapes look like
+
+**Diverging diamond.** Two signals, one at each side of the highway. At the first, the two directions of the street cross over each other, so traffic drives on the left across the bridge. At the second, they cross back. Drivers turning left onto the highway then never meet oncoming cars, and each signal needs only two phases.<Citation index={20} />
+
+- In one Missouri design, the two signals are 550 ft apart.<Citation index={20} /> Texas bends the lanes on curves of 150 to 300 ft.<Citation index={23} />
+- The streams cross at 40 degrees or more.<Citation index={20} /> A flatter angle makes it easier to enter the wrong side.<Citation index={23} />
+- Lanes are about 15 ft wide, for speeds of 25 to 30 mph.<Citation index={20} />
+- The path for walking runs along the outside, or down the middle. Either way it crosses ramps or car lanes in stages.<Citation index={20} />
+
+**Single-point.** One big signal in the middle of the bridge, or under it. All four left turns pass through that one spot, each pair swinging past each other on wide curves around a small diamond-shaped island. It needs one long, costly bridge, and the wide pavement makes for long walks across.<Citation index={21} />
+
+**Partial cloverleaf.** Loops in one, two or three corners replace some left turns. In the two most common layouts, two loops sit in opposite corners:
+
+- **Type A:** the loops lead onto the highway.
+- **Type B:** the loops lead off it.
+
+With loops of 150 ft radius, the two street intersections end up about 700 ft apart.<Citation index={21} /> California's best version for walking brings every ramp in at a right angle with a stop sign or signal.<Citation index={8} /> Where one is built or rebuilt, the Commonway System asks for that version.
+
 ### Why teardrops come first
 
 Carmel, Indiana, rebuilt a four-lane highway through town this way. It had carried 50,000 vehicles a day, with more than 200 crashes a year. The road was lowered by up to 20 ft and the cross streets now pass over it.<Citation index={16} />
@@ -122,8 +142,9 @@ At 25 diamond interchanges in Missouri and Wisconsin, putting roundabouts at the
 
 - **Single-point:** a North Carolina study compared 9 of them with 69 diamonds. They had more than twice the crashes (139% more), and nearly three times the fatal and injury crashes. This compares different places, so other differences between them may play a part.<Citation index={19} /> California notes that the green light can be too short for a person biking to clear.<Citation index={8} />
 - **Diverging diamond:** studies reviewed in the same report found about 41 to 63% fewer fatal and injury crashes than at diamonds.<Citation index={19} /> The original studies were not read. People walking often cross in two stages, and may have to cross fast ramp traffic.<Citation index={20} />
+- **Partial cloverleaf:** in the North Carolina study, type A had about 9% more crashes than a diamond, and 17% more fatal and injury crashes. Type B had no clear difference in all crashes, but 27% more fatal and injury ones. Type AB, with one loop of each kind on the same side of the street, had about 9% fewer crashes and no clear difference in fatal and injury ones.<Citation index={19} /> A Delft University course warns of drivers entering the wrong way.<Citation index={24} />
 
-No crash results for walking or biking were found for any of these shapes. In the Missouri and Wisconsin study, crashes with people walking or biking at the ramps made up about a tenth of the fatal and injury crashes left after the change.<Citation index={18} />
+No before-and-after crash results for walking or biking were found for any of these shapes. In the Missouri and Wisconsin study, crashes with people walking or biking at the ramps made up about a tenth of the fatal and injury crashes left after the change.<Citation index={18} />
 
 ### Walking and biking through
 
@@ -146,6 +167,7 @@ Out of town, an interchange is a normal part of a [freeway](/patterns/freeways/d
 - [Default (Freeway)](/patterns/freeways/default/) <IdPill id="FRE-DEF-01" /> (where freeways belong, and where they don't)
 - [Roundabout (Single / Multi-Lane)](/patterns/intersections/roundabout/) <IdPill id="INT-RAB-01" /> (the rules for the teardrops at the ramp ends)
 - [Turbo-Roundabout](/patterns/intersections/turbo-roundabout/) <IdPill id="INT-TRB-02" /> (the starting point where two very busy Arterials meet, before any interchange)
+- [Freeway-to-Freeway Interchange](/patterns/intersections/freeway-to-freeway-interchange/) <IdPill id="INT-FFI-18" /> (where two freeways meet, and nothing stops)
 - [Displaced Left-Turn](/patterns/intersections/displaced-left-turn/) <IdPill id="INT-DLT-14" /> (a street-level design sometimes built in place of an interchange)
 - [Grade-Separated Walk and Bike Crossing](/patterns/intersections/grade-separated-walk-bike-crossing/) <IdPill id="INT-GSW-16" /> (the underpass that comes first on busy bike routes)
 
@@ -171,7 +193,9 @@ Out of town, an interchange is a normal part of a [freeway](/patterns/freeways/d
 16. <span id="ref-16"></span><EvidenceChip tier="precedent" /> [McBride, "Carmel, Indiana: Roundabout Interchange Corridor Complete...Almost," *ASPIRE* (Summer 2011), page 56.](https://www.aspirebridge.com/magazine/2011Summer/City_Sum11_Web.pdf)
 17. <span id="ref-17"></span><EvidenceChip tier="evidence" /> [Wang and Cicchino, "Safety Effects of Roundabout Conversions in Carmel, Indiana, the Roundabout City," *Journal of Safety Research* (May 2022).](https://www.iihs.org/topics/bibliography/ref/2235) Only the abstract was read.
 18. <span id="ref-18"></span><EvidenceChip tier="evidence" /> [Claros and others, "Are Roundabouts Safe and Economically Viable Replacing Conventional Diamond Interchange Ramp Terminals?" (2021), PDF page 11 for crash types.](https://topslab.wisc.edu/wp-content/uploads/2021/12/Are-Roundabouts-Safe-and-Economically-Viable-Replacing-Conventional-Diamond-Interchange-Ramp-Terminals.pdf)
-19. <span id="ref-19"></span><EvidenceChip tier="evidence" /> [Chakraborty, *Development of Crash Modification Factors for Comparing Standard Diamond Interchange to Other Common Interchange Designs*, draft final report for the North Carolina Department of Transportation, project 2023-19 (July 2025), PDF pages 17 to 19 and 38.](https://connect.ncdot.gov/projects/research/RNAProjDocs/Interchange%20CMF%20Draft_Final_Report_Final.pdf)
-20. <span id="ref-20"></span><EvidenceChip tier="precedent" /> [Federal Highway Administration, *Alternative Intersections/Interchanges: Informational Report*, FHWA-HRT-09-060 (2010), Chapter 7, PDF pages 241 to 257.](https://www.fhwa.dot.gov/publications/research/safety/09060/09060.pdf)
-21. <span id="ref-21"></span><EvidenceChip tier="precedent" /> [South Carolina Department of Transportation, *Roadway Design Manual*, Chapter 10 (February 2021), Section 10.2.5, "Tight-Urban Diamond," page 10.2-6.](https://scdot.org/business/pdf/roadway/revisedChapters/Chapter%2010%20-%20Interchanges.pdf)
+19. <span id="ref-19"></span><EvidenceChip tier="evidence" /> [Chakraborty, *Development of Crash Modification Factors for Comparing Standard Diamond Interchange to Other Common Interchange Designs*, draft final report for the North Carolina Department of Transportation, project 2023-19 (July 2025), PDF pages 17 to 19, 37 and 38.](https://connect.ncdot.gov/projects/research/RNAProjDocs/Interchange%20CMF%20Draft_Final_Report_Final.pdf)
+20. <span id="ref-20"></span><EvidenceChip tier="precedent" /> [Federal Highway Administration, *Alternative Intersections/Interchanges: Informational Report*, FHWA-HRT-09-060 (2010), Chapter 7, PDF pages 241 to 258.](https://www.fhwa.dot.gov/publications/research/safety/09060/09060.pdf)
+21. <span id="ref-21"></span><EvidenceChip tier="precedent" /> [South Carolina Department of Transportation, *Roadway Design Manual*, Chapter 10 (February 2021), Sections 10.2.5, 10.2.6 and 10.2.10, pages 10.2-6, 10.2-7 and 10.2-11 to 10.2-13.](https://scdot.org/business/pdf/roadway/revisedChapters/Chapter%2010%20-%20Interchanges.pdf)
 22. <span id="ref-22"></span><EvidenceChip tier="precedent" /> [DHV Milieu en Infrastructuur for Rijkswaterstaat, *Regionale stroomwegen: Verkenning duurzaam veilige inrichting* (November 1997), pages 22 and 23 (in Dutch).](https://open.rijkswaterstaat.nl/publish/pages/86510/verkenning_duurzaam_veilige_409195.pdf)
+23. <span id="ref-23"></span><EvidenceChip tier="precedent" /> [Texas Department of Transportation, *Roadway Design Manual*, Section 14.10, "Diverging Diamond Interchange," pages 14-67 to 14-71.](https://www.txdot.gov/content/dam/txdotoms/des/rdw/rdw.pdf)
+24. <span id="ref-24"></span><EvidenceChip tier="precedent" /> [Delft University of Technology, course CTB1420, *Geometrisch ontwerp* lecture slides (2017), slide 46 (in Dutch).](https://ocw.tudelft.nl/wp-content/uploads/3.1-Geometrisch-ontwerp-duurzaam-veilig-2017.pdf) Course slides, not a national standard.

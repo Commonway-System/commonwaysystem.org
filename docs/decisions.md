@@ -251,6 +251,7 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - Start Here (`/guide/`) is the front door to the whole publication, not just the Guide.
 - Descriptive patterns show no status badge, on purpose.
 - Bike Highway (COL-BHG-04, formerly "Bike Highway / Greenway") and Multi-Use Trail / Greenway (COL-MUT-06) are told apart by role, priority and design speed, not by whether walkers have their own path. Bike Highway: a through-route, bikes first, about 20 mph. Multi-Use Trail: a destination, walking and biking equal, about 15 mph. (2026-12-26)
+- Transit is its own pattern group, with the tenth ID prefix, `TRN`, and the folder `/patterns/transit/`. It holds lines that run on their own way instead of in a street. Transit in a street stays with its street (LOC-LTR-10, COL-CTR-05, ART-ATR-04), stations stay under Facilities, and interchanges under Intersections. Freeway-scale Transit keeps its ID, FRE-FTR-04, and is listed in both groups. (2027-01-01)
 - Pattern IDs are permanent. One recorded exception: ART-PKY-07, after an index renumbering.
 
 ## Road Agency Directory

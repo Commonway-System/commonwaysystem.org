@@ -6,7 +6,7 @@
 // `turned` gives the same site a quarter turn clockwise, for narrow screens:
 // every point goes through T and every direction through D, so art turns with
 // the site while signs, symbols and words stay upright.
-import type { CrosswalkMarking, P, SiteArea, SiteConfig, SiteFilter, SiteThing } from './types'
+import type { Box, CrosswalkMarking, P, SiteArea, SiteConfig, SiteFilter, SiteThing } from './types'
 import { accessibleSymbol, crosswalkRamp, isVehicle, seatedTop, seedOf, runTop, bikeLaneSymbol, laneArrow, ON_BIKE_STYLE, onBikePaint, sharrow, streetLightTop, userTop, vehicleTop } from '../art'
 import { barrierBlockTop, benchFacing, binTop, dockTop, doorMark, flexPostTop, fountainTop, hydrantTop, kioskTop, lockerTop, outlined, cushionTop, liftRing, paintedArrow, parkedBikeTop, planterBox, postTop, roofUnit, shelterTop, signPlate, siteShrub, siteTree, speedCushionTop, speedHumpTop, speedTableTop, tableTop, twoTierTop, uRackTop, wheelStopTop } from '../art/site-top'
 import { arrowArt, signArt, stopSign } from '../junction/glyphs'
@@ -16,8 +16,9 @@ import { disc, inside, meet, poly, roundCorners, turnOf } from '../junction/geom
 import { bikeStencil, paintArrows, paintBars, paintItems, paintLines, paintMedian, paintParked, paintRamps, paintStrips, patch } from '../junction/paint'
 import { Draw, type Coat, type Scene, Z } from '../junction/scene'
 import { dirOfLane, isBike, isLane, isWalk, roadSpan, type Strand } from '../junction/strand'
+import type { SiteKitScene } from './kit'
 import { arrowLines, planIsland, type RampPlan, rumbleRuns } from './corners'
-import { bayOf, boundsOf, boxPoints, DIR, edgeDistance, type Ground, type Bay, isPaint, planFilter, planSite, pointsOf, type RowPlan, sideOf, type SitePlan, type StreetPlan, within } from './plan'
+import { bayOf, boundsOf, boxPoints, DIR, edgeDistance, type Ground, type Bay, isPaint, KIT_AREAS, KIT_THINGS, planFilter, planSite, pointsOf, type RowPlan, sideOf, type SitePlan, type StreetPlan, within } from './plan'
 
 /** What the shared drawing order (junction/scene.ts, Z) doesn't have: ground under the streets, and everything laid on top of them. */
 const G = {
@@ -135,6 +136,11 @@ function build(p: SitePlan, turned: boolean): Compiled {
   const near = Math.max(w, h) <= CLOSE
   const on = (q: P) => q[0] >= 0 && q[1] >= 0 && q[0] <= w && q[1] <= h
 
+  const { kit } = cfg
+  const pen: SiteKitScene = { b, p, T, all, way }
+  /** Things and people on a land bridge stand over the cars it hides. */
+  const over = (q: P, z: number) => z < Z.tree && p.ground(q).area?.type === 'overpass' ? 70 + z / 100 : z
+
   if (cfg.ground === 'paving')
     b.fill(0, 's-travel-lane', all(boxPoints([-9, -9, w + 18, h + 18])))
   else if (cfg.ground === 'walk')
@@ -165,12 +171,13 @@ function build(p: SitePlan, turned: boolean): Compiled {
   for (const r of p.rows) paintRow(r)
   for (const t of cfg.things ?? []) paintThing(t)
   for (const f of cfg.filters ?? []) paintFilter(f)
+  kit?.cables(pen)
   for (const [i, f] of (cfg.figures ?? []).entries()) {
     const turn = way([0, 1]) + (f.turn ?? 0)
     if (f.seated && !isVehicle(f.who))
-      b.put(Z.mover + 1, T(f.at), turn, `seated-${i % 3}`, () => `<g transform="rotate(90)">${seatedTop(i % 3, true)}</g>`)
+      b.put(over(f.at, Z.mover + 1), T(f.at), turn, `seated-${i % 3}`, () => `<g transform="rotate(90)">${seatedTop(i % 3, true)}</g>`)
     else
-      b.put(isVehicle(f.who) ? Z.mover : Z.mover + 1, T(f.at), turn, `fig-${f.who}-${i % 4}`, () => userTop(f.who, i % 4, true))
+      b.put(over(f.at, isVehicle(f.who) ? Z.mover : Z.mover + 1), T(f.at), turn, `fig-${f.who}-${i % 4}`, () => userTop(f.who, i % 4, true))
   }
 
   ;(cfg.routes ?? []).forEach((r, i) => {
@@ -545,6 +552,13 @@ function build(p: SitePlan, turned: boolean): Compiled {
     flush()
   }
 
+  /** The ground a kit thing covers. */
+  function lies(t: SiteThing, [x, y]: P): Box {
+    const [a, l] = kit!.size(t)
+    const [bw, bh] = t.facing === 'left' || t.facing === 'right' ? [l, a] : [a, l]
+    return [x - bw / 2, y - bh / 2, bw, bh]
+  }
+
   function paintArea(a: SiteArea, pts: P[]) {
     const shape = all(pts)
     const [, , bw, bh] = boundsOf(pts)
@@ -552,15 +566,17 @@ function build(p: SitePlan, turned: boolean): Compiled {
     const coat: Coat | undefined = a.surface === 'red' || a.surface === 'brick-red' ? 'red' : a.surface === 'gravel' ? 'gravel' : a.surface === 'brick' ? 'brick' : a.surface === 'grass' ? 'grass' : undefined
     const sf = a.surface ? ` sf-${a.surface}` : ''
     const strokes = (z: number, cls: string, angle: number, step: number, px: number) => hatchLines(pts, angle, step).forEach(l => b.line(z, cls, all(l), px))
-    const raised = (g: Ground) => g === 'road' ? 'curb' : g === 'soft' ? 'ed' : undefined
+    const raised = (g: Ground) => g === 'road' || g === 'water' ? 'curb' : g === 'soft' ? 'ed' : undefined
 
+    if (KIT_AREAS.has(a.type))
+      kit?.area(pen, a, pts)
     switch (a.type) {
       case 'grass':
         b.fill(G.grass, 's-verge', shape, 'grass')
         break
       case 'paving':
         b.fill(G.pave, `s-travel-lane${sf}`, shape, coat)
-        rims(a, pts, g => g === 'soft' ? 'curb' : undefined)
+        rims(a, pts, g => g === 'soft' || g === 'water' ? 'curb' : undefined)
         break
       case 'planting':
         b.fill(G.planting, 's-furnishing', shape, 'grass')
@@ -721,7 +737,7 @@ function build(p: SitePlan, turned: boolean): Compiled {
     const inCut = (q: P) => !!a.cut && (([l, h]) => l > a.cut![0] - 0.5 && l < h)([bw >= bh ? q[0] : q[1], a.cut[1] + 0.5])
     const bare = (q: P) => a.type === 'building' || a.type === 'canopy' || ((p.ground(q).area === a && !inCut(q) || a.type === 'room' || a.type === 'deck')
       && !p.rows.some(r => within(r.box, q, 1))
-      && !(cfg.things ?? []).some(t => pointsOf(t).some(m => Math.hypot(m[0] - q[0], m[1] - q[1]) < Math.max(1.5, (t.size ?? (t.type === 'tree' ? 24 : 3)) / 2 + 0.5))))
+      && !(cfg.things ?? []).some(t => KIT_THINGS.has(t.type) ? kit && pointsOf(t).some(m => within(lies(t, m), q, 1)) : pointsOf(t).some(m => Math.hypot(m[0] - q[0], m[1] - q[1]) < Math.max(1.5, (t.size ?? (t.type === 'tree' ? 24 : 3)) / 2 + 0.5))))
     const mid = middleOf(pts)
     const grid = Array.from({ length: 81 }, (_, k): P => [x + (bw * ((k % 9) + 1)) / 10, y + (bh * (Math.floor(k / 9) + 1)) / 10])
     const free = [mid, ...grid].filter(q => inside(pts, q) && bare(q)).sort((m, n) => Math.hypot(m[0] - mid[0], m[1] - mid[1]) - Math.hypot(n[0] - mid[0], n[1] - mid[1]))
@@ -730,7 +746,7 @@ function build(p: SitePlan, turned: boolean): Compiled {
     const spots = free.filter((_, k) => k && k % Math.max(1, Math.floor(free.length / 9)) === 0).slice(0, 9)
     if (a.type === 'building')
       roofs.push({ id, label: a.label, sub: a.sub, rank: a.rank ?? 1, pts: shape })
-    b.part({ id, label: a.sub ? `${a.label} · ${a.sub}` : a.label, facts: [], at: T(at), or: all(spots), outline: poly(shape), rank: a.rank ?? 2 })
+    b.part({ id, label: a.sub ? `${a.label} · ${a.sub}` : a.label, facts: kit?.facts(a) ?? [], at: T(at), or: all(spots), outline: poly(shape), rank: a.rank ?? 2 })
   }
 
   /** Green (or Dutch red) paint for people biking: the two waiting boxes and the marking across a driveway or side street. */
@@ -835,7 +851,9 @@ function build(p: SitePlan, turned: boolean): Compiled {
     }
     b.scene.busy.push(shape)
 
-    if (row.type === 'parking' || row.type === 'accessible') {
+    if (row.type === 'scooter')
+      kit?.row(pen, r)
+    else if (row.type === 'parking' || row.type === 'accessible') {
       const g = p.ground(at(0))
       if (!g.area && !g.street)
         b.fill(G.pave + 0.5, 's-travel-lane', shape)
@@ -928,7 +946,10 @@ function build(p: SitePlan, turned: boolean): Compiled {
     spots.forEach((q, i) => {
       const at = T(q)
       const sd = seedOf(t.id, i) % 3
-      const put = (z: number, key: string, art: Parameters<Draw['put']>[4], upright = false) => b.put(z, at, upright ? 0 : turn, `${t.type}-${key}`, art)
+      const put = (z: number, key: string, art: Parameters<Draw['put']>[4], upright = false) => b.put(over(q, z), at, upright ? 0 : turn, `${t.type}-${key}`, art)
+      const mine = KIT_THINGS.has(t.type) ? kit?.thing(t) : undefined
+      if (mine)
+        return put(mine.z, mine.key, mine.art)
       switch (t.type) {
         case 'tree': return put(Z.tree, `${t.size ?? 24}-${sd}${t.seeThrough ? '-s' : ''}`, ids => t.seeThrough ? `<g opacity="0.5">${siteTree(ids, t.size ?? 24, sd + 1)}</g>` : siteTree(ids, t.size ?? 24, sd + 1), true)
         case 'shrub': return put(Z.thing, `${t.size ?? 4}-${sd}`, ids => siteShrub(ids, sd, t.size ?? 4), true)
@@ -971,9 +992,10 @@ function build(p: SitePlan, turned: boolean): Compiled {
     })
     if (!t.label)
       return
+    const kitSize = KIT_THINGS.has(t.type) ? kit?.size(t) : undefined
     const radius = t.type === 'tree' ? (t.size ?? 24) / 2 : t.type === 'table' ? 3 : Math.max(t.type === 'flex-post' || t.type === 'bollard' ? 1.3 : 2.2, (t.size ?? 0) / 2 + 0.5)
     // Long things are outlined as they lie; the rest get a ring.
-    const long = ({ 'shelter': [t.size ?? 11, t.depth ?? 5], 'speed-hump': [t.size ?? 24, t.depth ?? 12], 'speed-table': [t.size ?? 24, t.depth ?? 22], 'speed-cushion': [t.size ?? 7, t.depth ?? 10], 'barrier-block': [t.size ?? 6, 2], 'wheel-stop': [t.size ?? 6, 0.6], 'guardrail': [1.5, t.size ?? 30], 'cushion': [2.6, t.size ?? 20], 'sharrow': [3.6, 9.5], 'bike-symbol': [3.6, 10], 'bench': [5, 1.6], 'planter': [t.size ?? 3, t.size ?? 3] } as Partial<Record<SiteThing['type'], P>>)[t.type]
+    const long = kitSize && Math.max(...kitSize) > 5 ? kitSize : ({ 'shelter': [t.size ?? 11, t.depth ?? 5], 'speed-hump': [t.size ?? 24, t.depth ?? 12], 'speed-table': [t.size ?? 24, t.depth ?? 22], 'speed-cushion': [t.size ?? 7, t.depth ?? 10], 'barrier-block': [t.size ?? 6, 2], 'wheel-stop': [t.size ?? 6, 0.6], 'guardrail': [1.5, t.size ?? 30], 'cushion': [2.6, t.size ?? 20], 'sharrow': [3.6, 9.5], 'bike-symbol': [3.6, 10], 'bench': [5, 1.6], 'planter': [t.size ?? 3, t.size ?? 3] } as Partial<Record<SiteThing['type'], P>>)[t.type]
     const ring = (q: P) => {
       if (!long)
         return disc(T(q), radius)
@@ -983,7 +1005,10 @@ function build(p: SitePlan, turned: boolean): Compiled {
       return poly(([[-x, -y], [x, -y], [x, y], [-x, y]] as P[]).map(([i, j]): P => [m[0] + i * c - j * s, m[1] + i * s + j * c]))
     }
     const mid = Math.floor(spots.length / 2)
-    b.part({ id: `thing:${t.id}`, label: t.label, facts: [], at: T(spots[mid]), or: all(spots.filter((_, i) => i !== mid)), outline: spots.map(ring).join(''), rank: t.rank ?? 2 })
+    // A train's or a ferry's label may point anywhere along it.
+    const d = DIR[t.facing ?? 'down']
+    const more = (kitSize && kitSize[1] > 30 ? [-0.3, 0.3, -0.15, 0.15, -0.42, 0.42].map((k): P => [spots[mid][0] + d[0] * kitSize[1] * k, spots[mid][1] + d[1] * kitSize[1] * k]) : kitSize && kitSize[0] > 30 ? [-0.3, 0.3, -0.45, 0.45].map((k): P => [spots[mid][0] + d[1] * kitSize[0] * k, spots[mid][1] + d[0] * kitSize[0] * k]) : []).filter(on)
+    b.part({ id: `thing:${t.id}`, label: t.label, facts: [], at: T(spots[mid]), or: all([...spots.filter((_, i) => i !== mid), ...more]), outline: spots.map(ring).join(''), rank: t.rank ?? 2 })
   }
 }
 

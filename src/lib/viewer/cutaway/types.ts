@@ -72,9 +72,53 @@
 // fields on CutawayThing. A barrier seen ALONG the road needs `side: true` and a
 // `length`; the ground then runs along the road, so use one long piece.
 //
+// STATIONS, WATER, CABLES, WORK ZONES (added for the transit pages, 2027.01).
+// These parts are a kit that only the pages using them load. Import it and name it on the config:
+//     import { transitSide } from '$lib/viewer/cutaway/transit'
+//     cutaway: { kind: 'cutaway', kit: transitSide, ground: [...], levels: [...], links: [...], cables: [...] }
+// Without `kit`, the parts marked [kit] below don't appear, and the checker says so.
+//
+//   LEVELS. `ground` stays the street on top (z 0). Every floor under or over it is one `levels` entry with a row of
+//   ground pieces of its own, whose z counts from the LEVEL'S z. Things and people stand on 'level/piece':
+//     levels: [
+//       { id: 'mz', kind: 'box', x: 40, z: -18, height: 10, label: 'Mezzanine', ground: [{ id: 'fl', type: 'floor', width: 60, z: 0 }] },
+//       { id: 'st', kind: 'box', x: 20, z: -42, height: 16, label: 'Station', ground: [
+//         { id: 'ta', type: 'track', width: 12, z: 0 },
+//         { id: 'pl', type: 'platform', width: 28, z: 3.25, warning: 'both', label: 'Platform' },
+//         { id: 'tb', type: 'track', width: 12, z: 0 }] },
+//     ]
+//     things: [{ id: 't1', type: 'train', x: 27.3, on: 'st/ta', floor: 3.25 }]
+//   kind 'box' is a concrete room, 'bored' a round tunnel (its width is the diameter inside), 'bridge' a viaduct, an
+//   overpass or a footbridge, 'float' a floating landing. heights and spans still count from the street: a mezzanine
+//   at z -18 is measured from: 0, to: -18. A label on a level piece is written with its width, beside the piece.
+//   SIZE: a two-level station 110 to 150 ft across reads at 1280 and just holds on a phone; over 180 ft it does not.
+//   Seen ALONG the track (stairs and escalators usually run that way), make the platform one long 'platform' piece
+//   and stand trains on it with `side: true`: they are drawn behind it, hidden below the platform's edge.
+//
+//   LINKS join any two surfaces: stairs, an escalator, a ramp, a gangway, an elevator shaft. They cut their own way
+//   through the ground and floors between:
+//     { id: 'es', kind: 'escalator', from: { on: 'st/pl', x: 44 }, to: { on: 'mz/fl', x: 76 }, label: 'Escalator' }
+//     { id: 'el', kind: 'elevator', x: 90, stops: ['st/pl', 'mz/fl', 'sw'], label: 'Elevator' }
+//   Escalators and stairs climb at about 30 degrees: 1.75 ft along for each 1 ft up. `slopes: [{ on: 'gw' }]` also takes a
+//   ramp's or gangway's id, and writes its slope.
+//
+//   WATER. { type: 'water', z: -4, width: 90, deep: 14 }: z is the water's surface. A 'ferry', 'car-ferry' or 'barge'
+//   stands on it and sinks to its own draft; `floor` is its deck's height over the water. A landing is a 'float' level
+//   over the water piece, a gangway a link from shore to it, or to the vessel's own id.
+//
+//   A HILL. Grass, planting, track, stairs and walk pieces may all slope with `zEnd`. A public stair is a row of
+//   'stairs' and short 'walk' landings (`runnel`, `handrail`). An inclined track holds a 'funicular'.
+//
+//   CABLES. A `cables` entry is a rope or an overhead wire through points. 'gondola' and 'tram' cabins hang `on` it;
+//   'tower' and 'wire-mast' things stand under its points. A cable station is a `structure` whose floor is 'open'.
+//
+//   A WILDLIFE OVERPASS: high 'grass' pieces either side of the road, and between them a 'bridge' level whose pieces
+//   are 'grass' or 'planting' with soil `layers`. Trees and 'deer' stand on them; fences are 'railing' with a `size`.
+//
 // MISTAKES go to the console; checkCutaway(config) lists them.
 
 import type { PersonVariant, Surface } from '../types'
+import type { CutawayKit } from './kit'
 
 /**
  * The edge of a piece that stands higher than its neighbor. 'upright' (default): a normal curb face.
@@ -86,6 +130,10 @@ export type CurbShape = 'upright' | 'sloped' | 'low'
 export interface GroundPiece {
   id: string
   type: 'road' | 'parking' | 'bike-lane' | 'walk' | 'platform' | 'deck' | 'planting' | 'grass' | 'track' | 'floor'
+    /** Open water; `z` is its surface and `deep` its depth. */
+    | 'water'
+    /** A flight of steps, from `z` to `zEnd`; risers of about 6 in, as many as fit. */
+    | 'stairs'
   width: number
   /** Height of its top surface, ft (a track's: the top of its rails). Curbs are drawn for you wherever two pieces differ. */
   z: number
@@ -120,9 +168,69 @@ export interface GroundPiece {
   channel?: { depth: number, bottom: number }
   /** Deck only: the drain channel left under it at the curb, ft square. */
   drain?: { side: 'left' | 'right', size: number }
+  /** Water: how deep it is drawn, ft (default 12). Typical unless sourced. */
+  deep?: number
+  /** Track: the drawing runs along it, so its rails are one line. A sloped track always does. */
+  along?: boolean
+  /** Stairs: a narrow sloped channel beside the steps, to roll a bike up. */
+  runnel?: boolean
+  /** Stairs, and walk pieces with `zEnd`: a handrail 3 ft over the surface. */
+  handrail?: boolean
   label?: string
   shortLabel?: string
 }
+
+/** [kit] A floor under or over the street, with its own row of ground. See LEVELS above. */
+export interface CutLevel {
+  id: string
+  kind: 'box' | 'bored' | 'bridge' | 'float'
+  /** Its left end, inside the walls. Its width is the sum of its pieces. */
+  x: number
+  /** Height its pieces' own z counts from: for a tunnel the top of the rails. Negative is under the street. */
+  z: number
+  ground: GroundPiece[]
+  /** Box: clear height over z (default 12). A bored tunnel's comes from its width. */
+  height?: number
+  /** Concrete round a box or tunnel (default 2; 1), the structure under a bridge's top (4), a float's hull (4), ft. Typical unless sourced. */
+  thick?: number
+  /** Bridge: where its piers stand, ft from the drawing's edge (default one under its middle; [] for none). */
+  piers?: number[]
+  /** Bridge: a plain deck of even thickness resting on a wall at each end, its name over it (default: a slab on a tapered girder where it is under 60 ft wide). */
+  level?: boolean
+  /** Bridge: height of a solid wall at both ends of the cut, ft (default none). */
+  parapet?: number
+  label?: string
+}
+
+/** [kit] A way between two surfaces. `on` is anything a thing can stand on, or a vessel's id. */
+export interface CutLink {
+  id: string
+  kind: 'stairs' | 'escalator' | 'ramp' | 'gangway' | 'elevator'
+  /** All but elevators. Either end may be the higher one. */
+  from?: { on: string, x: number }
+  to?: { on: string, x: number }
+  /** Elevators: the middle of the shaft, its width (default 7), and the surfaces it stops at. The car is drawn at the one numbered `at` (default 0). */
+  x?: number
+  width?: number
+  stops?: string[]
+  at?: number
+  /** Elevators: the side its doors open on (default 'right'). */
+  doors?: 'left' | 'right' | 'both'
+  label?: string
+}
+
+/** [kit] A rope or wire through points [x, z], hanging a little between them. */
+export interface CutCable {
+  id: string
+  kind?: 'rope' | 'wire'
+  line: [number, number][]
+  /** How far it hangs down in the middle of each span, ft (default 2% of the span; 0 for a stretched wire). */
+  sag?: number
+  label?: string
+}
+
+/** [kit] What a train is made of. 'metro', 'intercity' and 'high-speed' carry people; the rest is freight. */
+export type Stock = 'metro' | 'intercity' | 'high-speed' | 'locomotive' | 'boxcar' | 'tank-car' | 'container-car'
 
 /**
  * Rumble strip grooves. `cut` is how the drawing cuts them: 'across' (default) is a view across the road, one shallow dip
@@ -191,10 +299,33 @@ export interface CutawayThing {
      * street level or on a raised crosswalk. What the path hides is a dashed outline. `planted` puts low plants on it.
      */
     | 'island-end'
+    // The rest all need the kit.
+    /** On water, side on: a small ferry for people on foot (`length` 70), one with cars on its deck (200), a barge with railcars (180). */
+    | 'ferry' | 'car-ferry' | 'barge'
+    /** Hanging on a cable: a gondola for about 10 people, a big aerial tram cabin (`length` 20). A tower of `size` ft (50) with its arm at the top. */
+    | 'gondola' | 'tram' | 'tower'
+    /** A car with a stepped floor, on a sloped track; `length` along the slope's run (30). */
+    | 'funicular'
+    /** A pole beside a track with an arm (`arm`, 8) toward `facing` and the wire at `mount` (18) over the rails. */
+    | 'wire-mast'
+    /** Glass doors along a platform's edge, `size` high (8; about 5 for half height). Cut across they are one thin panel; `side: true` shows `length` ft (60) of them. */
+    | 'screen-doors'
+    /** Side on, pointing the way it is `facing`: a delivery van (20 ft), a box truck (26 ft), a cargo bike with a box (8.5 ft). */
+    | 'van' | 'box-truck' | 'cargo-bike'
+    /** A charging post, `size` high (5.5), its cable toward `facing`; parcel lockers face on, `length` wide (8) and `size` high (6.5). */
+    | 'ev-charger' | 'parcel-locker'
+    /** Work zones: a temporary barrier people can follow with a cane (end on; `side: true` with `length`, 12), a cone, and a roofed walkway `size` wide (6; `side: true` with `length`, 24). */
+    | 'barricade' | 'cone' | 'covered-walkway'
+    /** A deer, 5 ft long, walking the way it is `facing`. */
+    | 'deer'
   /** Its middle, ft from the drawing's edge. */
   x: number
-  /** Stands on this ground piece, or on this structure floor (`structure/floor`), at its height. */
+  /** Stands on this ground piece, this structure floor (`structure/floor`) or this level's piece (`level/piece`), at its height; a cabin hangs on a cable's id. */
   on: string
+  /** [kit] Trains: what they are (default: the plain cut train). Passenger trains seen end on stay cut open at the door; freight shows its end. */
+  stock?: Stock
+  /** [kit] Trains with `side`: how many cars (default 1); `x` is the middle of them all. */
+  cars?: number
   /**
    * Which way a shelter opens, a bench faces or a bike points (default 'right').
    * A bus or train: the side its door is on (default: the higher ground beside it).
@@ -227,7 +358,10 @@ export interface CutawayThing {
   /** Trees: roots reaching this far to each side and down, ft. Keep them inside the soil you draw. */
   roots?: { left: number, right: number, depth: number }
   planted?: boolean
-  /** Cars and buses: seen from the side, pointing the way it is `facing` (default right). A car is 15 ft long with its front 3 ft past the front axle; a bus is 40 ft. */
+  /**
+   * Trains, with the kit: seen from the side, along the track. One car is 75 ft (metro), 85 (intercity, high-speed), 70 (locomotive, container car) or 55 (boxcar, tank car).
+   * Cars and buses: seen from the side, pointing the way it is `facing` (default right). A car is 15 ft long with its front 3 ft past the front axle; a bus is 40 ft.
+   */
   side?: boolean
   /** Light: height of the lamp. Barrier: height (guardrail 2.6, concrete 2.7, cable 2.9). Shelter: depth (default 5). Canopy: width (12). Railing: height (3). Tree: height (20). Bin: height (3.4); its opening stays 32 in up. Planter and barrier block: width (3, 2). Wheel stop: height (0.5; the usual 4 in is 1 / 3). */
   size?: number
@@ -244,6 +378,11 @@ export interface CutawayPerson { who: PersonVariant | 'cyclist' | 'seated', x: n
 export interface CutawayConfig {
   kind: 'cutaway'
   ground: GroundPiece[]
+  /** `transitSide` from '$lib/viewer/cutaway/transit': draws everything marked [kit]. */
+  kit?: CutawayKit
+  levels?: CutLevel[]
+  links?: CutLink[]
+  cables?: CutCable[]
   structures?: Structure[]
   things?: CutawayThing[]
   people?: CutawayPerson[]

@@ -29,6 +29,7 @@ const PATTERN_CLASSES: Record<string, string> = {
   COL: 'Collector',
   ART: 'Arterial',
   FRE: 'Freeway',
+  TRN: 'Transit',
   INT: 'Intersections and Crossings',
   FAC: 'Facility',
   ELM: 'Element',

@@ -39,6 +39,11 @@
  * chosen for visual balance since raw high-saturation reads garish on some
  * hues and flat on others).
  *
+ * Transit (TRN), the tenth ramp, was added 2027.01.01 at hue 330, outside
+ * the spectrum order above: of the two gaps left on the wheel, pink
+ * separates better than orange in the same simulations (closest neighbor
+ * 13 or more apart in every type) and stays clear of amber and caution.
+ *
  * All contrast ratios below are computed against this file's own
  * --cw-paper / --cw-paper-raised for that theme, per WCAG 2.1 (4.5:1 for
  * text, 3:1 for UI-component/large-swatch use).
@@ -207,6 +212,13 @@
   --cw-element-urban: #a629b0;
   --cw-element-core: #791e7f;
 
+  --cw-transit-undeveloped: #f6d5e6;
+  --cw-transit-rural: #eba3c7;
+  --cw-transit-suburban: #e071a8;
+  --cw-transit-compact: #d53f8a;
+  --cw-transit-urban: #ab2669;
+  --cw-transit-core: #7d1c4d;
+
   /* Representative single color per Scale prefix: the lightest tier that
      still clears (or gets closest to) 4.5:1 text contrast on this
      theme's paper. Used for a border accent or similar UI chrome only
@@ -222,6 +234,7 @@
   --cw-intersections: var(--cw-intersections-compact);
   --cw-facility: var(--cw-facility-compact);
   --cw-element: var(--cw-element-urban);
+  --cw-transit: var(--cw-transit-urban);
 
   --cw-network-soft: var(--cw-network-undeveloped);
   --cw-corridor-soft: var(--cw-corridor-undeveloped);
@@ -232,6 +245,7 @@
   --cw-intersections-soft: var(--cw-intersections-undeveloped);
   --cw-facility-soft: var(--cw-facility-undeveloped);
   --cw-element-soft: var(--cw-element-undeveloped);
+  --cw-transit-soft: var(--cw-transit-undeveloped);
 
   /* Modal Hierarchy pill text/icon color: computed WCAG contrast of
      #FFFFFF vs #000000 against each classification's own representative
@@ -405,6 +419,13 @@
   --cw-element-urban: #a629b0;
   --cw-element-core: #791e7f;
 
+  --cw-transit-undeveloped: #f6d5e6;
+  --cw-transit-rural: #eba3c7;
+  --cw-transit-suburban: #e071a8;
+  --cw-transit-compact: #d53f8a;
+  --cw-transit-urban: #ab2669;
+  --cw-transit-core: #7d1c4d;
+
   /* Dark mode needs a lighter tier than light mode for the same 4.5:1+
      legibility reason --cw-link and --cw-primary do above: the darkest
      tier that still clears 4.5:1 against dark paper, working up from
@@ -419,6 +440,7 @@
   --cw-intersections: var(--cw-intersections-suburban);
   --cw-facility: var(--cw-facility-suburban);
   --cw-element: var(--cw-element-compact);
+  --cw-transit: var(--cw-transit-suburban);
 
   /* Undeveloped (near-white pastel) would look wrong as a "soft"
      background on a dark page, so dark mode gets its own hand-tuned
@@ -433,6 +455,7 @@
   --cw-intersections-soft: #161e3b;
   --cw-facility-soft: #22163b;
   --cw-element-soft: #39163b;
+  --cw-transit-soft: #3b1629;
 
   /* All three clear 4.5:1 with black text here, cleanly, post-2026.09.23
      recolor (black wins ~6.5-8:1 against dark mode's lighter Urban-tier
@@ -593,6 +616,11 @@ html[data-contrast='high'][data-theme='dark'] {
   --cw-accent-bar: var(--cw-element-suburban);
   --cw-accent-ink: #791e7f;
 }
+[data-accent='transit'] {
+  --cw-accent-soft: var(--cw-transit-soft);
+  --cw-accent-bar: var(--cw-transit-suburban);
+  --cw-accent-ink: #7d1c4d;
+}
 [data-theme='dark'] [data-accent='about'] {
   --cw-accent-soft: #22213f;
   --cw-accent-bar: #8580f0;
@@ -633,6 +661,10 @@ html[data-contrast='high'][data-theme='dark'] {
 [data-theme='dark'] [data-accent='element'] {
   --cw-accent-bar: var(--cw-element-compact);
   --cw-accent-ink: var(--cw-element-rural);
+}
+[data-theme='dark'] [data-accent='transit'] {
+  --cw-accent-bar: var(--cw-transit-compact);
+  --cw-accent-ink: var(--cw-transit-rural);
 }
 /* High contrast: text on the tints goes to full ink. */
 html[data-contrast='high'] [data-accent] {

@@ -14,7 +14,8 @@ import type { Segment } from '../types'
 import { armOf, bedsOf, ceilingAt, faceWidth, floorAt, grooveAt, heightAt, isBent, isSideOn, linerSpan, PARAPET, ROOF_EDGE, SLAB, stations, WALL } from './compile'
 import type { Building, CutawayGeometry, Level, Piece } from './compile'
 import type { View } from './layout'
-import type { GroundPiece } from './types'
+import type { KitScene } from './kit'
+import type { CutawayThing, GroundPiece } from './types'
 import { drawBeds, drawRoots, materials } from './underground'
 
 export interface CutawayScene { scene: string, objects: string, plain: string }
@@ -31,6 +32,7 @@ function strip(g: GroundPiece): Segment {
     case 'track': return { ...base, type: 'verge', surface: g.surface ?? 'gravel' }
     case 'walk':
     case 'platform':
+    case 'stairs':
     case 'floor': return { ...base, type: 'sidewalk' }
     default: return { ...base, type: 'travel-lane' }
   }
@@ -53,6 +55,9 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
   /** The end pieces run on to the drawing's edge. */
   const px = (i: number): [number, number] => [i === 0 ? v.left : X(g.pieces[i].x0), i === last ? v.right : X(g.pieces[i].x1)]
   const surface = (p: Piece) => p.g.type === 'track' ? p.base - RAIL : p.base
+  /** Water, stairs and slopes of soil are drawn by the kit. */
+  const kit = g.config.kit
+  const byKit = (p: GroundPiece) => !!kit && (p.type === 'water' || p.type === 'stairs' || (p.zEnd !== undefined && (['grass', 'planting', 'track'].includes(p.type) || Math.abs(p.zEnd - p.z) > 3)))
 
   /** With layers under some pieces, the others keep the depth of ground they always have, over more plain soil. */
   const beds = bedsOf(g.pieces)
@@ -91,7 +96,7 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
   /** Heights at a piece's two ends, and how wide its curb faces are there (0 unless `curb` shapes them). */
   const ends = g.pieces.map((p) => {
     const rail = p.g.type === 'track' ? RAIL : 0
-    return p.g.type === 'deck' || rail ? [surface(p), surface(p)] : [heightAt(p.g, 0), heightAt(p.g, p.g.width)]
+    return p.g.type === 'deck' || (rail && p.g.zEnd === undefined) ? [surface(p), surface(p)] : rail ? [p.g.z - RAIL, p.g.zEnd! - RAIL] : [heightAt(p.g, 0), heightAt(p.g, p.g.width)]
   })
   const face = (i: number, side: 'left' | 'right') => {
     const [mine, q] = side === 'left' ? [ends[i][0], ends[i - 1]?.[1]] : [ends[i][1], ends[i + 1]?.[0]]
@@ -114,11 +119,27 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
     return out
   }
   const shaped = (i: number) => !!g.pieces[i].g.rumble || face(i, 'left') > 0 || face(i, 'right') > 0
+  /** Something the kit drew runs to the bottom, so the whole cut fades out together. */
+  const fading = g.pieces.some(p => byKit(p.g))
+  const inside: KitScene | undefined = kit && {
+    ids,
+    g,
+    v,
+    H,
+    body: `M${r2(v.left)} ${r2(H)} L${g.pieces.flatMap((_, i) => topLine(i)).join(' L')} L${r2(v.right)} ${r2(H)} Z`,
+    dressing: (p, a, b) => dressing(p, a, b),
+    beds: (p, a, b, bottom) => drawBeds(mats, p, bedsOf([p]), { ...v, cutBottom: bottom }, a, b),
+    paving: p => surfacePaint(strip(p.g)),
+  }
   g.pieces.forEach((p, i) => {
     if (!shows(i === 0 ? f0 : p.x0, i === last ? f1 : p.x1))
       return
     const [a, b] = px(i)
     const y = Y(surface(p))
+    if (byKit(p.g)) {
+      s += kit!.ground(inside!, p, a, b)
+      return
+    }
     if (p.g.layers || p.g.channel || p.g.water) {
       s += drawBeds(mats, p, beds, v, a, b)
       return
@@ -126,11 +147,11 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
     if (under)
       s += rect(a - 0.3, shallow - 1, b - a + 0.6, cutBottom - shallow + 1, 'soil')
     const clip = ids.next('gc')
-    s += `<defs><clipPath id="${clip}">${shaped(i) ? `<path d="M${r2(a - 0.3)} ${r2(H)} L${topLine(i).join(' L')} L${r2(b + 0.3)} ${r2(H)} Z"/>` : `<rect x="${r2(a - 0.3)}" y="0" width="${r2(b - a + 0.6)}" height="${r2(H)}"/>`}</clipPath></defs><g clip-path="url(#${clip})">${groundCut(ids, [{ s: strip(p.g), x0: a, x1: b }], { w: v.right, left: a, right: b, road: y, curbH: 0, cutBottom: shallow, S, gs: S, deeper: under })}</g>`
+    s += `<defs><clipPath id="${clip}">${shaped(i) ? `<path d="M${r2(a - 0.3)} ${r2(H)} L${topLine(i).join(' L')} L${r2(b + 0.3)} ${r2(H)} Z"/>` : `<rect x="${r2(a - 0.3)}" y="0" width="${r2(b - a + 0.6)}" height="${r2(H)}"/>`}</clipPath></defs><g clip-path="url(#${clip})">${groundCut(ids, [{ s: strip(p.g), x0: a, x1: b }], { w: v.right, left: a, right: b, road: y, curbH: 0, cutBottom: shallow, S, gs: S, deeper: under || fading })}</g>`
   })
   // Ramps and humps: more of the same paving on top.
   g.pieces.forEach((p, i) => {
-    if (p.g.zEnd === undefined && !p.g.hump)
+    if ((p.g.zEnd === undefined && !p.g.hump) || byKit(p.g))
       return
     const [a, b] = px(i)
     const d = `M${r2(a)} ${r2(Y(p.base) + 0.5)} L${topLine(i).join(' L')} L${r2(b)} ${r2(Y(p.base) + 0.5)} Z`
@@ -140,7 +161,7 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
       s += at(d, fillOf(ids, 'hatch'), ' class="only-ink"')
   })
   s += drawRoots(g, v)
-  if (under || beds.length)
+  if (under || beds.length || fading)
     s += `<g transform="translate(${r2(v.left)} 0)">${cutFade(ids, { w, left: 0, right: w, road: Y(g.lowest), curbH: 0, cutBottom, S, gs: S }, cutBottom - 26)}</g>`
   // Curbs, or a platform's wall, wherever the ground steps.
   const curbW = Math.max(0.5 * S, 3)
@@ -155,6 +176,8 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
     const high = zp > zq
     const [top, low] = [Y(Math.max(zp, zq)), Y(Math.min(zp, zq))]
     const soft = (high ? p : q).g.type
+    if (kit && [p, q].some(k => k.g.type === 'water' || k.g.type === 'stairs'))
+      return
     // Grass and planting meet lower ground at a curb too, but never beside open ballast.
     if (soft === 'grass' && [p, q].some(k => k.g.type === 'track'))
       return
@@ -176,8 +199,10 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
   s += stroke(profile.trim(), 'cut-line', 1)
   g.pieces.forEach((p, i) => {
     if (shows(p.x0, p.x1))
-      s += dressing(p, i)
+      s += dressing(p, ...px(i), face(i, 'left'), face(i, 'right'))
   })
+  if (kit)
+    s += kit.levels(inside!)
   // What the path hides of an island's ends: dashed, as a hidden edge is drawn.
   for (const q of islands) {
     const high = q.t.size ?? 0.5
@@ -206,11 +231,29 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
   }
 
   // ---- What stands there: big things behind, people in front.
-  const depth: Record<string, number> = { 'canopy': 0, 'island-end': 0, 'tree': 1, 'signal': 1, 'street-light': 1, 'shelter': 2, 'sign': 2, 'kiosk': 2 }
-  const things = g.things.filter(t => shows(t.box.x0 - 1, t.box.x1 + 1)).sort((a, b) => (depth[a.t.type] ?? 3) - (depth[b.t.type] ?? 3))
+  const depth: Record<string, number> = { 'ferry': -1, 'car-ferry': -1, 'barge': -1, 'tower': -1, 'canopy': 0, 'island-end': 0, 'tree': 1, 'signal': 1, 'street-light': 1, 'shelter': 2, 'sign': 2, 'kiosk': 2 }
+  const rank = (t: CutawayThing) => t.side && t.type === 'train' ? -3 : t.side && t.type === 'screen-doors' ? -2 : depth[t.type] ?? 3
+  const things = g.things.filter(t => shows(t.box.x0 - 1, t.box.x1 + 1)).sort((a, b) => rank(a.t) - rank(b.t))
+  /** The kit's stairs, lifts and cables go in front of trains and vessels, behind the rest. */
+  let linked = !kit
+  const between = () => {
+    if (linked)
+      return
+    linked = true
+    const art = kit!.links(inside!)
+    objects += art
+    plain += art
+  }
   for (const q of things) {
     const { t } = q
     const seed = seedOf(t.id, t.type)
+    if (rank(t) >= 0)
+      between()
+    const mine = kit?.item(ids, q)
+    if (mine) {
+      put(X(q.x), Y(q.z), mine.art, mine.plain)
+      continue
+    }
     if (isSideOn(t)) {
       const d = sideOn(t.type as 'car', seed, t.facing !== 'left')
       put(X(q.x), Y(q.z), d.art, d.plain, q.tip)
@@ -241,6 +284,7 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
     const d = cutawayItem(ids, t, seed, q.door, q.floor)
     put(X(q.x), Y(q.z), d.art, d.plain)
   }
+  between()
   for (const q of g.people.filter(p => shows(p.box.x0, p.box.x1))) {
     const seed = seedOf('person', q.p.who, q.n)
     const right = q.p.facing !== 'left'
@@ -262,11 +306,10 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
   // -------------------------------------------------------------------------
 
   /** What lies on a piece of ground: rails, a deck on its supports, a warning strip. */
-  function dressing(p: Piece, i: number): string {
-    const [a, b] = px(i)
+  function dressing(p: Piece, a: number, b: number, fl = 0, fr = 0): string {
     const y = Y(p.g.z)
     let out = ''
-    if (p.g.type === 'track') {
+    if (p.g.type === 'track' && !p.g.along && p.g.zEnd === undefined) {
       // The rails are under the train that stands here, if there is one.
       const train = g.things.find(t => t.t.type === 'train' && t.t.on === p.g.id)
       const mid = X(train?.x ?? (p.x0 + p.x1) / 2)
@@ -299,7 +342,7 @@ export function drawCutaway(ids: Ids, g: CutawayGeometry, v: View, H: number): C
     }
     for (const side of p.g.warning === 'both' ? ['left', 'right'] as const : p.g.warning ? [p.g.warning] : []) {
       const d = Math.min((p.g.warningDepth ?? 2) * S, b - a)
-      const x0 = side === 'right' ? X(p.x1) - d - face(i, 'right') * S : X(p.x0) + face(i, 'left') * S
+      const x0 = side === 'right' ? X(p.x1) - d - fr * S : X(p.x0) + fl * S
       const turn = p.g.zEnd === undefined ? '' : ` transform="rotate(${r2(-Math.atan((p.g.zEnd - p.g.z) / p.g.width) * (180 / Math.PI))} ${r2(X(p.x0))} ${r2(y)})"`
       let strip = ''
       if (S >= 90) {

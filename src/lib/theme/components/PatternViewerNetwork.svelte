@@ -3,7 +3,7 @@
   import type { Measure } from '$lib/viewer/art'
   import { makeIds, measureText, measureWith } from '$lib/viewer/art'
   import { compileNetwork } from '$lib/viewer/network/compile'
-  import { BADGE, FONT, layoutNetwork, STATION, SWATCH, TRIP_FONT } from '$lib/viewer/network/layout'
+  import { BADGE, DISC, FONT, layoutNetwork, STATION, SWATCH, TRIP_FONT } from '$lib/viewer/network/layout'
   import { r1 as r } from '$lib/viewer/network/plane'
   import { drawLegend, drawNetwork, tripLine } from '$lib/viewer/network/scene'
   import type { RendererProps } from '$lib/viewer/types'
@@ -101,8 +101,18 @@
         <text class="t t--num" x={r(s.at[0])} y={r(s.at[1] + 4.4)} text-anchor="middle" font-size={TRIP_FONT}>{s.station.name}</text>
       {/each}
 
+      <!-- Letters of the transit lines, and levels on an interchange -->
+      {#each L.discs as t, i (i)}
+        <rect class="n-disc" x={r(t.at[0] - Math.max(2 * DISC, t.text.length * 8 + 6) / 2)} y={r(t.at[1] - DISC)} width={r(Math.max(2 * DISC, t.text.length * 8 + 6))} height={2 * DISC} rx={DISC} />
+        <text class="t n-disc-t" x={r(t.at[0])} y={r(t.at[1] + 4.6)} text-anchor="middle" font-size={TRIP_FONT}>{t.text}</text>
+      {/each}
+      {#each L.tags as t, i (i)}
+        <rect class="n-plate n-tag" x={r(t.at[0] - 10.5)} y={r(t.at[1] - 7.5)} width="21" height="15" rx="2" />
+        <text class="t t--label" x={r(t.at[0])} y={r(t.at[1] + 4.2)} text-anchor="middle" font-size={FONT}>{t.text}</text>
+      {/each}
+
       {#each L.labels as t (t.key)}
-        <text class="t t--label n-name" x={r(t.at[0])} y={r(t.at[1])} dy="4.2" text-anchor="middle" font-size={FONT} letter-spacing="0.01em" transform={t.turn ? `rotate(${r(t.turn)} ${r(t.at[0])} ${r(t.at[1])})` : undefined}>{t.text}</text>
+        <text class="t t--label n-name{t.small ? ' n-note' : ''}" x={r(t.at[0])} y={r(t.at[1])} dy="4.2" text-anchor={t.anchor ?? 'middle'} font-size={FONT} letter-spacing="0.01em" transform={t.turn ? `rotate(${r(t.turn)} ${r(t.at[0])} ${r(t.at[1])})` : undefined}>{t.text}</text>
       {/each}
       {#each L.spanLabels as s (s.key)}
         <rect class="n-plate" x={r(s.box.x)} y={r(s.box.y)} width={r(s.box.w)} height={r(s.box.h)} rx="2" />
@@ -123,6 +133,19 @@
           <text class="badge-t" x={r(p.box.x + 14)} y={r(p.box.y + p.box.h / 2 + 4)} text-anchor="middle" font-size="11">{p.badge}</text>
         {/if}
       {/each}
+
+      {#if L.drivePlate}
+        {@const p = L.drivePlate}
+        {@const x = p.box.x + 8 + (p.badge ? 23 : 0)}
+        <rect class="n-plate n-plate--car" x={r(p.box.x)} y={r(p.box.y)} width={r(p.box.w)} height={r(p.box.h)} rx="5" />
+        <path class="nl n-trip-car" stroke-width="4" d="M{r(x)} {r(p.box.y + 12)}h{SWATCH - 6}" />
+        <path class="n-head" d="M{r(x + SWATCH - 9)} {r(p.box.y + 6.5)}v11l9 -5.5z" />
+        <text class="t t--num" x={r(x + SWATCH + 6)} y={r(p.box.y + 16.6)} font-size={TRIP_FONT}>{p.text}</text>
+        {#if p.badge}
+          <circle class="badge" cx={r(p.box.x + 14)} cy={r(p.box.y + 12)} r={BADGE} />
+          <text class="badge-t" x={r(p.box.x + 14)} y={r(p.box.y + 16)} text-anchor="middle" font-size="11">{p.badge}</text>
+        {/if}
+      {/if}
 
       <!-- Numbered callouts, matching the "What changed" list -->
       {#each L.badges as b, i (i)}

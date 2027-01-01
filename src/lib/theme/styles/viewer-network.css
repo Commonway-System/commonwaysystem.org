@@ -252,6 +252,35 @@ html[data-art='ink'] .pvx .n-tree { stroke: var(--pvx-ink); stroke-width: 0.8; }
 .pvx .n-dense-edge { stroke: var(--pvn-case); }
 .pvx .n-bldg-dense { fill: var(--pvn-bldg-dense); stroke: var(--pvn-case); stroke-width: 0.7; }
 
+/* Interchanges: ramps are freeway pavement; a bridge lies on a pale shadow. */
+.pvx .n-halo { stroke: var(--pvn-land); }
+.pvx .n-weave-edge { stroke: var(--pvx-text); }
+.pvx .n-weave-case { stroke: var(--pvx-text-bg); }
+.pvx .n-head { fill: var(--pvn-car); stroke: var(--pvn-trip-case); stroke-width: 1.5; stroke-linejoin: round; }
+.pvx .n-ring-case { fill: none; stroke: var(--pvx-text); stroke-width: 7; }
+.pvx .n-ring { fill: none; stroke: var(--pvx-text-bg); stroke-width: 4; }
+.pvx .n-ring-in { fill: var(--pvn-tree); stroke: var(--pvx-text); stroke-width: 1.2; }
+.pvx .n-wildlife { stroke: var(--pvn-park); }
+.pvx .n-tuft { stroke: var(--pvx-text); opacity: 0.6; }
+.pvx .n-water-line { stroke: var(--pvn-water); }
+
+/* Transit maps. */
+.pvx .n-line-case { stroke: var(--pvx-text-bg); }
+.pvx .n-line-core { stroke: var(--pvx-text-bg); }
+.pvx .n-transit.ferry { stroke-linecap: round; }
+.pvx .n-halt { fill: var(--pvx-text-bg); stroke: var(--pvx-text); }
+.pvx .n-halt-dot { fill: var(--pvx-text); }
+.pvx .n-halt-hand { fill: none; stroke: var(--pvx-text); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pvx .n-walk-zone { fill: var(--pvn-cell); stroke: var(--pvn-cell-line); stroke-width: 1.6; stroke-dasharray: 5 4; }
+html[data-art='ink'] .pvx .n-walk-zone { fill: none; }
+.pvx .n-disc { fill: var(--pvx-text); stroke: var(--pvx-text-bg); stroke-width: 1.5; }
+.pvx .t.n-disc-t { fill: var(--pvx-text-bg); font-weight: 700; }
+.pvx .n-tag { stroke: var(--pvx-text); stroke-width: 1; }
+.pvx .n-land { fill: var(--pvn-land); }
+.pvx .n-town { fill: var(--pvn-dense); }
+.pvx .n-hill { fill: var(--pvn-bldg); }
+.pvx .n-hill-mark { stroke: var(--pvn-case); }
+
 /* What changed: an amber edge, always with a number on it or a line to one. */
 .pvx .n-lead { stroke: var(--pvx-text); stroke-width: 1.25; }
 .pvx .n-lead-case { stroke: var(--pvx-text-bg); stroke-width: 3.5; }

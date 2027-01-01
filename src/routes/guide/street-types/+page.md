@@ -36,6 +36,8 @@ You'll run into pattern names like "Collector" attached to a bike path, or "Loca
 
 A dedicated bike path connecting one neighborhood to another is doing exactly the job a car Collector does, just for bikes instead of cars, so it's classified as a Collector. A car-free plaza that exists purely so people can walk to shops and linger is doing the same job a residential street does, just without cars, so it's classified as Local. The same logic sorts transit: a neighborhood bus loop plays a Local role, a bus route feeding a larger transit line plays a Collector role, a light-rail spine crossing a whole city plays an Arterial role, and commuter or heavy rail plays a Freeway-scale role. Once you're thinking in terms of the job rather than the vehicle, the classification makes sense for any mode.
 
+A transit line on its own way, such as a metro, isn't a street at all. Those lines have their own group, [Transit](/patterns/#transit-patterns), beside the four classifications.
+
 ## From classification to a specific street
 
 Knowing a street's Functional Classification tells you its general job. It doesn't tell you the specific situation it's handling. That's what a **Street Typology**<Citation index={3} /> is: a named, specific pattern within a classification, built for one clear purpose.
@@ -114,7 +116,7 @@ Every classification above describes a stretch of street. Intersections & Crossi
 
 ## Why this matters once you're reading a pattern page
 
-Every Segment/Intersection-scale pattern's ID starts with its Functional Classification (`LOC`, `COL`, `ART`, `FRE`, or `INT`), follows with a code for its specific Typology, and ends with a number, for example `LOC-DEF-01` for the standard Local street. These five prefixes apply specifically to the Segment/Intersection scale, alongside four other flat Scale prefixes (`NET`, `CDR`, `FAC`, `ELM`) covering Network, Corridor, Facility, and Element patterns, which don't subdivide by classification. See [Pattern IDs](/guide/pattern-ids/) for the full nine-prefix ID scheme, [Scale Hierarchy](/guide/scale-hierarchy/) for what each Scale covers, and [Density Tiers](/guide/density-tiers/) for the other axis every pattern page is sorted by, alongside classification and typology.
+Every Segment/Intersection-scale pattern's ID starts with its Functional Classification (`LOC`, `COL`, `ART`, or `FRE`), or with `TRN` for Transit or `INT` for Intersections & Crossings. It follows with a code for its specific Typology, and ends with a number, for example `LOC-DEF-01` for the standard Local street. These six prefixes apply specifically to the Segment/Intersection scale, alongside four other flat Scale prefixes (`NET`, `CDR`, `FAC`, `ELM`) covering Network, Corridor, Facility, and Element patterns, which don't subdivide by classification. See [Pattern IDs](/guide/pattern-ids/) for the full ten-prefix ID scheme, [Scale Hierarchy](/guide/scale-hierarchy/) for what each Scale covers, and [Density Tiers](/guide/density-tiers/) for the other axis every pattern page is sorted by, alongside classification and typology.
 
 ## For readers coming from Dutch (CROW) practice
 

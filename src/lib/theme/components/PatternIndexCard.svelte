@@ -4,7 +4,7 @@
   import StatusBadge from './StatusBadge.svelte'
   import StatusRatings from './StatusRatings.svelte'
 
-  type Classification = 'network' | 'corridor' | 'local' | 'collector' | 'arterial' | 'freeway' | 'intersections' | 'facility' | 'element'
+  type Classification = 'network' | 'corridor' | 'local' | 'collector' | 'arterial' | 'freeway' | 'transit' | 'intersections' | 'facility' | 'element'
   type Status = 'situational' | 'avoid' | 'descriptive'
 
   interface Props {
@@ -108,6 +108,10 @@
   .pic[data-classification='freeway'] {
     --pic-overlay: var(--cw-freeway-suburban);
     --pic-hover-border: var(--cw-freeway-core);
+  }
+  .pic[data-classification='transit'] {
+    --pic-overlay: var(--cw-transit-suburban);
+    --pic-hover-border: var(--cw-transit-core);
   }
   .pic[data-classification='intersections'] {
     --pic-overlay: var(--cw-intersections-suburban);

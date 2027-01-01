@@ -5,15 +5,15 @@
    color is never the only cue. It is an extra affordance: every colored
    element already carries a text label.
 
-   The nine hues, from their Suburban-tier hex values:
+   The ten hues, from their Suburban-tier hex values:
      network 2 (red)          R        corridor 47 (yellow)        Y
      local 74 (yellow-green)  Y/G      collector 116 (green)       G
      arterial 152             G/B      freeway 197                 B/G
      intersections 227 (blue) B        facility 259 (violet)       V
-     element 296              V/R
+     element 296              V/R      transit 330 (pink)          R/V
    ColorSym has no yellow-green, teal or magenta, so those are drawn as two
    symbols joined by a slash, dominant hue first (arterial is green leaning
-   blue, freeway is blue leaning green). Symbols are decorative (no alt):
+   blue, freeway is blue leaning green, transit is red leaning violet). Symbols are decorative (no alt):
    the visible text label carries the same information for everyone.
    Symbols are used unmodified, as CC BY-SA 4.0 requires.
    --------------------------------------------------------------------- */
@@ -56,6 +56,13 @@
 :is([data-classification='element'], [data-symkey='element']) {
   --sym-1: url('/color-symbols/violet.svg');
   --sym-2: url('/color-symbols/red.svg');
+  --sym-w: 4.2em;
+  --sym-pos: -0.2em center, center, calc(100% + 0.2em) center;
+}
+
+:is([data-classification='transit'], [data-symkey='transit']) {
+  --sym-1: url('/color-symbols/red.svg');
+  --sym-2: url('/color-symbols/violet.svg');
   --sym-w: 4.2em;
   --sym-pos: -0.2em center, center, calc(100% + 0.2em) center;
 }

@@ -19,6 +19,8 @@ A transit station or transfer center where several routes or kinds of transit me
 
 <RelatedMedia id={fm.patternId} />
 
+This page covers the layout for buses and for changing between routes. [Metro Station](/patterns/facilities/metro-station/) <IdPill id="FAC-MST-11" />, [Intercity Train Station](/patterns/facilities/intercity-train-station/) <IdPill id="FAC-ITS-12" />, [Intercity Bus Station](/patterns/facilities/intercity-bus-station/) <IdPill id="FAC-IBS-14" /> and [Ferry Terminal](/patterns/facilities/ferry-terminal/) <IdPill id="FAC-FTM-13" /> cover the station itself.
+
 ## Why this pattern exists
 
 Once a stop grows past one platform and shelter, riders are changing between routes or between bus and train. That calls for clear signs, room to move and often toilets or food. Zuid-Holland, a Dutch province, calls a bus station with many transfers a small hub and a rail station with at least one other kind of transit a large one.<Citation index={1} />

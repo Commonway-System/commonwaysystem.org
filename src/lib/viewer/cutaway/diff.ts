@@ -1,24 +1,26 @@
 import type { Change, Units } from '../types'
-import { bedsOf, compileCutaway, formatHeight, formatSpan, formatVolume, slopeText, volumeOf } from './compile'
+import { bedsOf, compileCutaway, formatHeight, formatSlope, formatSpan, formatVolume, slopeText, volumeOf } from './compile'
 import type { CutawayConfig, CutawayThing, GroundPiece, Structure } from './types'
 
 // What changed between two side views, by id, for everything with a label:
 // ground, buildings with their floors and liners, things (counted where they
 // share a name), and measurements that nothing else explains. `marks` names
 // what gets the number: 'ground:<id>', 'structure:<id>',
-// 'room:<structure>/<floor or liner>', 'thing:<id>', 'height:<id>', 'span:<id>'.
+// 'room:<structure>/<floor or liner>', 'thing:<id>', 'height:<id>', 'span:<id>',
+// 'level:<id>', 'link:<id>', 'cable:<id>'.
 
 type Floor = Structure['floors'][number]
 
 /** Lower case for use inside a sentence, but "ADA space" stays. */
 const lower = (s: string) => /^[A-Z][^A-Z]*(?:\s|$)/.test(s) || s.length === 1 ? s.charAt(0).toLowerCase() + s.slice(1) : s
-const GROUND_WORDS: Record<GroundPiece['type'], string> = { 'road': 'roadway', 'parking': 'parking', 'bike-lane': 'a bike lane', 'walk': 'sidewalk', 'platform': 'a platform', 'deck': 'a deck', 'planting': 'planting', 'grass': 'grass', 'track': 'a track', 'floor': 'floor' }
+const GROUND_WORDS: Record<GroundPiece['type'], string> = { 'road': 'roadway', 'parking': 'parking', 'bike-lane': 'a bike lane', 'walk': 'sidewalk', 'platform': 'a platform', 'deck': 'a deck', 'planting': 'planting', 'grass': 'grass', 'track': 'a track', 'floor': 'floor', 'water': 'water', 'stairs': 'stairs' }
 const HUMP_WORDS = { smooth: 'a smooth hump', round: 'a round-topped hump', table: 'a flat-topped table' }
 const USE_WORDS: Record<string, string> = { shop: 'shops', home: 'homes', office: 'offices', parking: 'parking', bikes: 'bike parking', open: 'open space' }
 const PANEL_WORDS = { 'back': 'a back panel to the ground', 'back-gap': 'a gap under the back panel', 'none': 'no panels' }
 const END_WORDS = { blunt: 'a blunt end', buried: 'buried in a slope', terminal: 'an end whose posts snap', cushion: 'a cushion of folding bays' }
 /** What a thing's `size` measures. */
-const SIZE_WORDS: Partial<Record<CutawayThing['type'], [string, 'height' | 'span']>> = { 'shelter': ['depth', 'span'], 'canopy': ['width', 'span'], 'railing': ['height', 'height'], 'tree': ['height', 'height'], 'planter': ['width', 'span'], 'barrier-block': ['width', 'span'], 'wheel-stop': ['height', 'height'], 'street-light': ['height', 'height'], 'sign': ['panel height', 'height'], 'guardrail': ['height', 'height'], 'concrete-barrier': ['height', 'height'], 'cable-barrier': ['height', 'height'], 'grasses': ['height', 'height'] }
+const SIZE_WORDS: Partial<Record<CutawayThing['type'], [string, 'height' | 'span']>> = { 'shelter': ['depth', 'span'], 'canopy': ['width', 'span'], 'railing': ['height', 'height'], 'tree': ['height', 'height'], 'planter': ['width', 'span'], 'barrier-block': ['width', 'span'], 'wheel-stop': ['height', 'height'], 'street-light': ['height', 'height'], 'sign': ['panel height', 'height'], 'guardrail': ['height', 'height'], 'concrete-barrier': ['height', 'height'], 'cable-barrier': ['height', 'height'], 'grasses': ['height', 'height'], 'screen-doors': ['height', 'height'], 'tower': ['height', 'height'], 'ev-charger': ['height', 'height'], 'parcel-locker': ['height', 'height'], 'covered-walkway': ['width', 'span'] }
+const LINK_WORDS = { stairs: 'stairs', escalator: 'an escalator', ramp: 'a ramp', gangway: 'a gangway', elevator: 'an elevator' }
 
 export function diffCutaways(current: CutawayConfig, previous: CutawayConfig, units: Units): Change[] {
   const out: { kind: Change['kind'], text: string, marks: string[] }[] = []
@@ -39,7 +41,8 @@ export function diffCutaways(current: CutawayConfig, previous: CutawayConfig, un
   }
 
   // ---- Ground
-  const [ga, gb] = [byId(current.ground), byId(previous.ground)]
+  // The pieces of each level count with the street's; their heights are told from their own floor.
+  const [ga, gb] = [current, previous].map(c => byId([...c.ground, ...(c.levels ?? []).flatMap(l => l.ground.map(p => ({ ...p, id: `${l.id}/${p.id}` })))]))
   for (const p of ga.values()) {
     const q = gb.get(p.id)
     if (!p.label)
@@ -53,7 +56,7 @@ export function diffCutaways(current: CutawayConfig, previous: CutawayConfig, un
     if (Math.abs(p.width - q.width) > 0.04)
       parts.push(`width: ${fromTo(formatSpan(q.width, units), formatSpan(p.width, units))}`)
     if (Math.abs(p.z - q.z) > 0.004)
-      parts.push(`height: ${fromTo(high(q.z), high(p.z))}`)
+      parts.push(`height: ${p.id.includes('/') ? fromTo(formatHeight(q.z, units), formatHeight(p.z, units)) : fromTo(high(q.z), high(p.z))}`)
     if (p.type !== q.type || (p.surface ?? '') !== (q.surface ?? ''))
       parts.push(p.type !== q.type ? `now ${GROUND_WORDS[p.type]}, was ${GROUND_WORDS[q.type]}` : `now ${p.surface ? p.surface.replace('-', ' ') : 'its usual surface'}`)
     const [sp, sq] = [slopeText(p), slopeText(q)]
@@ -84,6 +87,12 @@ export function diffCutaways(current: CutawayConfig, previous: CutawayConfig, un
       parts.push(p.pipe ? 'adds a drain pipe' : 'loses its drain pipe')
     if (!!p.soaks !== !!q.soaks)
       parts.push(p.soaks ? 'water now soaks into the ground' : 'water no longer soaks into the ground')
+    if (p.type === 'water' && q.type === 'water' && (p.deep ?? 12) !== (q.deep ?? 12))
+      parts.push(`depth: ${fromTo(formatHeight(q.deep ?? 12, units), formatHeight(p.deep ?? 12, units))}`)
+    if (!!p.runnel !== !!q.runnel)
+      parts.push(p.runnel ? 'adds a channel for bikes' : 'loses its channel for bikes')
+    if (!!p.handrail !== !!q.handrail)
+      parts.push(p.handrail ? 'adds a handrail' : 'loses its handrail')
     if (!!p.drain !== !!q.drain)
       parts.push(p.drain ? 'adds a drain channel' : 'loses its drain channel')
     if (parts.length) {
@@ -96,8 +105,61 @@ export function diffCutaways(current: CutawayConfig, previous: CutawayConfig, un
       add('removed', `Removed: ${lower(q.label)}, ${formatSpan(q.width, units)} wide`)
   }
 
+  // ---- Levels, the ways between them, and cables.
+  const [va, vb] = [compileCutaway(current), compileCutaway(previous)]
+  for (const t of va.tiers) {
+    const was = vb.tiers.find(q => q.l.id === t.l.id)
+    if (!t.l.label)
+      continue
+    const mark = `level:${t.l.id}`
+    if (!was) {
+      add('added', `Added: ${lower(t.l.label)}`, mark)
+      continue
+    }
+    const parts: string[] = []
+    if (Math.abs(t.z - was.z) > 0.04)
+      parts.push(`height: ${fromTo(high(was.z), high(t.z))}`)
+    if (Math.abs(t.x1 - t.x0 - was.x1 + was.x0) > 0.04)
+      parts.push(`width: ${fromTo(formatSpan(was.x1 - was.x0, units), formatSpan(t.x1 - t.x0, units))}`)
+    if (t.l.kind === 'box' && was.l.kind === 'box' && Math.abs((t.top - t.z) - (was.top - was.z)) > 0.04)
+      parts.push(`ceiling: ${fromTo(formatHeight(was.top - was.z, units), formatHeight(t.top - t.z, units))}`)
+    if (t.l.kind !== was.l.kind)
+      parts.push(`now ${{ box: 'a box', bored: 'a round tunnel', bridge: 'on a bridge', float: 'floating' }[t.l.kind]}`)
+    if (parts.length)
+      add('changed', `${t.l.label}: ${parts.join(', ')}`, mark)
+  }
+  for (const t of vb.tiers) {
+    if (t.l.label && !va.tiers.some(q => q.l.id === t.l.id))
+      add('removed', `Removed: ${lower(t.l.label)}`)
+  }
+  const steep = (q: (typeof va.links)[number]) => q.l.kind === 'ramp' || q.l.kind === 'gangway' ? formatSlope((Math.abs(q.z1 - q.z0) / (q.x1 - q.x0)) * 100) : ''
+  for (const q of va.links) {
+    const was = vb.links.find(o => o.l.id === q.l.id)
+    if (!q.l.label)
+      continue
+    const mark = `link:${q.l.id}`
+    if (!was)
+      add('added', `Added: ${lower(q.l.label)}`, mark)
+    else if (was.l.kind !== q.l.kind)
+      add('changed', `${q.l.label}: now ${LINK_WORDS[q.l.kind]}, was ${LINK_WORDS[was.l.kind]}`, mark)
+    else if (steep(q) !== steep(was))
+      add('changed', `${q.l.label} slope: ${fromTo(steep(was), steep(q))}`, mark)
+    else if (q.stops.length !== was.stops.length)
+      add('changed', `${q.l.label}: ${was.stops.length} to ${q.stops.length} stops`, mark)
+  }
+  for (const q of vb.links) {
+    if (q.l.label && !va.links.some(o => o.l.id === q.l.id))
+      add('removed', `Removed: ${lower(q.l.label)}`)
+  }
+  for (const [a, b, kind] of [[current, previous, 'added'], [previous, current, 'removed']] as const) {
+    for (const c of a.cables ?? []) {
+      if (c.label && !b.cables?.some(q => q.id === c.id))
+        add(kind, `${kind === 'added' ? 'Added' : 'Removed'}: ${lower(c.label)}`, ...kind === 'added' ? [`cable:${c.id}`] : [])
+    }
+  }
+
   // ---- Layers under the ground, by piece and id.
-  const [na, nb] = [current, previous].map(c => new Map(bedsOf(compileCutaway(c).pieces).map(b => [b.id, b] as const)))
+  const [na, nb] = [va, vb].map(c => new Map([...bedsOf(c.pieces), ...c.tiers.flatMap(t => bedsOf(t.pieces))].map(b => [b.id, b] as const)))
   for (const b of na.values()) {
     const was = nb.get(b.id)
     if (!b.l.label)
@@ -228,6 +290,10 @@ export function diffCutaways(current: CutawayConfig, previous: CutawayConfig, un
         const say = (n: number) => size[1] === 'height' ? formatHeight(n, units) : formatSpan(n, units)
         add('changed', `${label} ${size[0]}: ${fromTo(say(was.size), say(t.size))}`, `thing:${t.id}`)
       }
+      if ((t.cars ?? 1) !== (was.cars ?? 1))
+        add('changed', `${label}: ${was.cars ?? 1} to ${t.cars ?? 1} cars`, `thing:${t.id}`)
+      if (t.length !== was.length && t.length && was.length && /^(?:ferry|car-ferry|barge|tram|funicular|screen-doors|barricade|covered-walkway|parcel-locker)$/.test(t.type))
+        add('changed', `${label} length: ${fromTo(formatSpan(was.length, units), formatSpan(t.length, units))}`, `thing:${t.id}`)
       if (t.mount !== was.mount && t.mount && was.mount)
         add('changed', `${label}, height of the bottom: ${fromTo(formatHeight(was.mount, units), formatHeight(t.mount, units))}`, `thing:${t.id}`)
       if (!!t.lowerRail !== !!was.lowerRail)

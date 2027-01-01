@@ -46,6 +46,12 @@ Patterns are the destination. Retrofits are the route. The Guide is the map.
 - [How the Transportation Ecosystem Fits Together](/guide/how-the-transportation-ecosystem-fits-together/)
 - [Design Speed & Speed Limits](/guide/design-speed/)
 - [Induced Demand](/guide/induced-demand/)
+- [Traffic Calming](/guide/traffic-calming/)
+- [Pricing and Managing Traffic](/guide/pricing-managing-traffic/)
+- [What Makes Good Transit](/guide/what-makes-good-transit/)
+- [How Freight Moves](/guide/freight-network/)
+- [Emergencies, Floods and Snow](/guide/emergencies-weather/)
+- [Hoofdnet and Plusnet](/guide/hoofdnet-plusnet/)
 
 **[Using the System](/guide/how-to-read-a-pattern/).** How the Commonway System is organized, and how to find and read the pattern or retrofit your street needs.
 

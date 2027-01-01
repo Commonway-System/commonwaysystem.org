@@ -75,9 +75,11 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, end of 2027.01.01:** v2027.01.01 is the published version and everything is in it: the last six Retrofit drawings, the 46 Element drawings with the raised crosswalk default, a featured image on every pattern and Retrofit, the phone fixes, the site review fixes and the faster pattern pages. Nothing is waiting to be published. Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
+**Status, end of 2027.01.01:** v2027.01.01 is the published version and everything is in it: the last six Retrofit drawings, the 46 Element drawings with the raised crosswalk default, a featured image on every pattern and Retrofit, the phone fixes, the site review fixes and the faster pattern pages. Only the Transit group below is newer. Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
 
-**Next session:** no task is in progress. Kevin picks the next one; the open items are in `src/lib/data/roadmap.ts` (the viewer drawings are done and off it), and small leftovers are in `docs/engineering/known-gaps.md`.
+**Transit build-out (started 2027.01.01, not published):** the Transit group and its `TRN` prefix are set up (`docs/decisions.md`; how to add a page: `.claude/rules/patterns.md`). The page list and its order are Roadmap items 40 to 44 in `src/lib/data/roadmap.ts` (approved 2027.01.01): 23 pattern pages and 4 Guide pages, starting with Metro Line and Metro Station. Topics left off it are in `docs/engineering/known-gaps.md`. IDs are assigned as each page is added.
+
+**Next session:** the open items are in `src/lib/data/roadmap.ts` (the viewer drawings are done and off it), and small leftovers are in `docs/engineering/known-gaps.md`.
 
 **Speed:** viewer pages scored 95 to 98 in Lighthouse (mobile) on a local copy. What was done, and what not to undo: history.md, "Faster pattern pages". Before adding an import to a shared component, check what it pulls onto every page.
 

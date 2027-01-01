@@ -25,6 +25,7 @@ const SCALE_FOLDERS: Record<string, string> = {
   'collectors': 'collector',
   'arterials': 'arterial',
   'freeways': 'freeway',
+  'transit': 'transit',
   'intersections': 'intersections',
   'facilities': 'facility',
   'elements': 'element',

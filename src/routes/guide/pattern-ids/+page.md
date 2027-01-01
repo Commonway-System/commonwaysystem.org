@@ -1,8 +1,8 @@
 ---
 title: Pattern IDs
-description: What each part of a Commonway System Pattern ID means, the nine Scale prefixes, and what the status badges mean.
+description: What each part of a Commonway System Pattern ID means, the ten Scale prefixes, and what the status badges mean.
 date: 2026-09-01
-llms: Explains the Commonway System Pattern ID format (PREFIX-CTXCODE-##), the nine Scale prefixes, and the Recommended, Situational / Discouraged, Avoid, and Descriptive status badges.
+llms: Explains the Commonway System Pattern ID format (PREFIX-CTXCODE-##), the ten Scale prefixes, and the Recommended, Situational / Discouraged, Avoid, and Descriptive status badges.
 ---
 
 <script>
@@ -31,7 +31,7 @@ For example, `LOC-BBG-12`, with an optional trailing `(DENSITY)` suffix once mor
 
 ## Scale prefixes
 
-PREFIX is where the ID encodes Scale, one of nine values:
+PREFIX is where the ID encodes Scale, one of ten values:
 
 | Prefix | Meaning | Scale |
 |---|---|---|
@@ -41,13 +41,16 @@ PREFIX is where the ID encodes Scale, one of nine values:
 | `COL` | Collector | Segment/Intersection |
 | `ART` | Arterial | Segment/Intersection |
 | `FRE` | Freeway | Segment/Intersection |
+| `TRN` | Transit | Segment/Intersection |
 | `INT` | Intersections & Crossings | Segment/Intersection |
 | `FAC` | Facility | Facility |
 | `ELM` | Element | Element |
 
-Network, Corridor, Facility, and Element each get exactly one flat prefix, with no further subdivision. Segment/Intersection is the one Scale that subdivides, into five prefixes, because Functional Classification carries real design implications, speed, modal hierarchy, that the other four Scales don't yet have an equivalent for. That's also why every pattern page live in the guidebook today is a Segment/Intersection pattern: `LOC`, `COL`, `ART`, `FRE`, or `INT`.
+Network, Corridor, Facility, and Element each get one prefix. Segment/Intersection is the one Scale that divides further, into six. Four of them are the Functional Classifications (`LOC`, `COL`, `ART` and `FRE`), because a street's classification shapes its speed and who is planned for first. `INT` covers the places where streets meet or are crossed. `TRN` covers transit lines that run on their own way instead of in a street.
 
-See [Scale Hierarchy](/guide/scale-hierarchy/) for what each of the nine Scale prefixes actually covers, and [Street Types & Classifications](/guide/street-types/) for what each Functional Classification and Typology means in plain language.
+Transit that runs in a street keeps that street's prefix: `LOC-LTR-10`, `COL-CTR-05` and `ART-ATR-04`. [Freeway-scale Transit](/patterns/freeways/freeway-transit/) <IdPill id="FRE-FTR-04" /> was added before `TRN` existed. IDs never change, so it keeps its own and is listed in both groups.
+
+See [Scale Hierarchy](/guide/scale-hierarchy/) for what each of the ten Scale prefixes actually covers, and [Street Types & Classifications](/guide/street-types/) for what each Functional Classification and Typology means in plain language.
 
 ## Status badges
 

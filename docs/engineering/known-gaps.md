@@ -34,3 +34,10 @@ These surfaced across several sessions and are documented here plus inline (in `
 - **The Road Agency Directory page is getting heavy.** With North Carolina it is 4.9 MB of HTML, about 380 KB compressed, up from about 195 KB, plus a 159 KB compressed script. Each whole state adds more, because every entry is written into the one page. Decide how to split or load it before adding more whole states.
 
 ## Left after the viewer build-out (2026.12.30)
+
+## Transportation topics left off the Roadmap (2027.01.01)
+
+A keyword search for about 40 topics led to Roadmap items 40 to 44. Left off, as Claude's suggestion rather than a locked decision:
+
+- **Lower priority:** truck stops and rest areas; bus garages and rail yards; drawbridges and road tunnels; unpaved roads; horse, tractor and golf cart routes.
+- **Suggested out of scope:** runways, shipping channels, pipelines and drones.

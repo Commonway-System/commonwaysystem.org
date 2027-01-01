@@ -94,6 +94,21 @@ Freeways are for long trips between cities, and are discouraged inside a city or
   <PatternIndexCard href="/patterns/freeways/freeway-transit/" id="FRE-FTR-04" title="Freeway-scale Transit (Commuter / Heavy Rail)" classification="freeway" />
 </div>
 
+## Transit patterns
+
+Transit patterns are for lines that run on their own way instead of in a street, plus the service with no fixed line at all. Buses, streetcars and light rail that run in a street are with the streets that carry them: [Local Transit](/patterns/local-streets/local-transit/), [Collector Transit](/patterns/collectors/collector-transit/) and [Arterial Transit](/patterns/arterials/arterial-transit/). Commuter rail is [Freeway-scale Transit](/patterns/freeways/freeway-transit/), listed here and with the Freeways. Stations, platforms and shelters are [Facility patterns](#facility-level-patterns).
+
+<div class="pattern-index-grid">
+  <PatternIndexCard href="/patterns/transit/metro-line/" id="TRN-MET-01" title="Metro Line" classification="transit" />
+  <PatternIndexCard href="/patterns/transit/intercity-high-speed-rail/" id="TRN-IHR-02" title="Intercity and High-Speed Rail" classification="transit" />
+  <PatternIndexCard href="/patterns/transit/freight-railroad/" id="TRN-FRR-03" title="Freight Railroad" classification="transit" />
+  <PatternIndexCard href="/patterns/transit/ferry-route/" id="TRN-FER-04" title="Ferry Route" classification="transit" ratings={[{ status: 'recommended', where: 'for walking and biking ferries' }, { status: 'situational', where: 'for car ferries' }]} />
+  <PatternIndexCard href="/patterns/transit/urban-cable-car/" id="TRN-UCC-05" title="Urban Cable Car" classification="transit" status="situational" />
+  <PatternIndexCard href="/patterns/transit/funicular/" id="TRN-FUN-06" title="Funicular" classification="transit" status="situational" />
+  <PatternIndexCard href="/patterns/transit/on-demand-disability-transit/" id="TRN-ODT-07" title="On-Demand and Disability Transit" classification="transit" ratings={[{ status: 'recommended', where: 'for disabled riders and thinly settled places' }, { status: 'situational', where: 'in place of a bus route' }]} />
+  <PatternIndexCard href="/patterns/freeways/freeway-transit/" id="FRE-FTR-04" title="Freeway-scale Transit (Commuter / Heavy Rail)" classification="freeway" showNumber={false} />
+</div>
+
 ## Intersections and crossings
 
 Intersections aren't tied to one Functional Classification, since any two street types can meet at a corner. The default is a one-lane roundabout where two Collector-or-larger streets meet. A very busy Arterial-to-Arterial intersection starts from a turbo-roundabout. Signals are a documented last resort, and where a quiet Local street meets a Collector, the default is a continuous sidewalk.
@@ -116,6 +131,8 @@ Intersections aren't tied to one Functional Classification, since any two street
   <PatternIndexCard href="/patterns/intersections/railroad-grade-crossing/" id="INT-RGC-15" title="Railroad Grade Crossing" classification="intersections" status="situational" />
   <PatternIndexCard href="/patterns/intersections/grade-separated-walk-bike-crossing/" id="INT-GSW-16" title="Grade-Separated Walk and Bike Crossing" classification="intersections" status="situational" />
   <PatternIndexCard href="/patterns/intersections/walk-bike-overpass/" id="INT-OVP-17" title="Walk and Bike Overpass" classification="intersections" status="situational" />
+  <PatternIndexCard href="/patterns/intersections/freeway-to-freeway-interchange/" id="INT-FFI-18" title="Freeway-to-Freeway Interchange" classification="intersections" ratings={[{ status: 'recommended', where: 'between cities' }, { status: 'situational', where: 'in cities and built-up areas' }]} />
+  <PatternIndexCard href="/patterns/intersections/wildlife-crossing/" id="INT-WLX-19" title="Wildlife Crossing" classification="intersections" />
 </div>
 
 ## Facility level patterns
@@ -133,6 +150,17 @@ Facility patterns describe something that attaches to a segment or intersection 
   <PatternIndexCard href="/patterns/facilities/bike-parking-corral/" id="FAC-BPC-08" title="Bike Parking Corral" classification="facility" />
   <PatternIndexCard href="/patterns/facilities/bike-share-station/" id="FAC-BSS-09" title="Bike-Share Station" classification="facility" status="situational" />
   <PatternIndexCard href="/patterns/facilities/secure-bike-parking-bike-station/" id="FAC-SBP-10" title="Secure Bike Parking / Bike Station" classification="facility" status="situational" />
+  <PatternIndexCard href="/patterns/facilities/metro-station/" id="FAC-MST-11" title="Metro Station" classification="facility" />
+  <PatternIndexCard href="/patterns/facilities/intercity-train-station/" id="FAC-ITS-12" title="Intercity Train Station" classification="facility" />
+  <PatternIndexCard href="/patterns/facilities/ferry-terminal/" id="FAC-FTM-13" title="Ferry Terminal" classification="facility" />
+  <PatternIndexCard href="/patterns/facilities/intercity-bus-station/" id="FAC-IBS-14" title="Intercity Bus Station" classification="facility" />
+  <PatternIndexCard href="/patterns/facilities/hillside-stairs-public-elevators/" id="FAC-HSE-15" title="Hillside Stairs and Public Elevators" classification="facility" />
+  <PatternIndexCard href="/patterns/facilities/loading-zone/" id="FAC-LDZ-16" title="Loading Zone" classification="facility" />
+  <PatternIndexCard href="/patterns/facilities/neighborhood-delivery-hub/" id="FAC-NDH-17" title="Neighborhood Delivery Hub" classification="facility" status="situational" />
+  <PatternIndexCard href="/patterns/facilities/pick-up-drop-off-zone/" id="FAC-PDZ-18" title="Pick-Up and Drop-Off Zone" classification="facility" />
+  <PatternIndexCard href="/patterns/facilities/shared-vehicle-parking/" id="FAC-SVP-19" title="Shared Vehicle Parking" classification="facility" />
+  <PatternIndexCard href="/patterns/facilities/electric-vehicle-charging/" id="FAC-EVC-20" title="Electric Vehicle Charging" classification="facility" status="situational" />
+  <PatternIndexCard href="/patterns/facilities/airport-access/" id="FAC-APA-21" title="Airport Access" classification="facility" />
 </div>
 
 ## Element level patterns
@@ -186,4 +214,7 @@ Element patterns describe the physical components a segment, intersection, or fa
   <PatternIndexCard href="/patterns/elements/modal-filter-point-closure/" id="ELM-MFP-44" title="Modal Filter / Point Closure" classification="element" />
   <PatternIndexCard href="/patterns/elements/median-island/" id="ELM-MDI-45" title="Median Island" classification="element" ratings={[{ status: 'recommended', where: 'to control turns' }, { status: 'situational', where: 'to slow local traffic' }]} />
   <PatternIndexCard href="/patterns/elements/neighborhood-traffic-circle-mini-roundabout/" id="ELM-NTC-46" title="Neighborhood Traffic Circle / Mini-Roundabout" classification="element" ratings={[{ status: 'recommended', where: 'for mini-roundabouts' }, { status: 'situational', where: 'for traffic circles' }]} />
+  <PatternIndexCard href="/patterns/elements/bus-lane/" id="ELM-BSL-47" title="Bus Lane" classification="element" />
+  <PatternIndexCard href="/patterns/elements/transit-signal-priority/" id="ELM-TSP-48" title="Transit Signal Priority" classification="element" />
+  <PatternIndexCard href="/patterns/elements/work-zone-walk-bike-route/" id="ELM-WZR-49" title="Work Zone Walking and Biking Route" classification="element" />
 </div>

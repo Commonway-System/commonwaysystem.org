@@ -12,10 +12,12 @@
 
 import type { P } from '../junction/geom'
 import { angle, dot, len, sub, unit } from '../junction/geom'
-import type { Filter, NetworkConfig, Place, Way, WayKind } from './types'
+import type { Filter, NetworkConfig, Place, Stop, Time, Way, WayKind } from './types'
 
 /** An end this close to another way joins it, ft: enough for a street that stops on a curve. */
 const TOUCH = 15
+/** This close to its end a ramp joins what it meets instead of crossing it, ft. */
+const JOIN = 60
 /** An end this close that doesn't join is probably meant to, ft. */
 const NEAR_MISS = 40
 /** Slack at the map's edge, ft. */
@@ -42,8 +44,16 @@ export interface Route {
   to: P
 }
 
+/** One stretch of the lit-up way through an interchange: `from` to `to` ft along a line, and the side it keeps to. */
+export interface Leg { line: number, from: number, to: number }
+
 export interface Network {
   config: NetworkConfig
+  /** How high each way is drawn: 0 passes over nothing, and so on up. */
+  ranks: number[]
+  drive?: Leg[]
+  /** Travel times, each with its spot on the line. */
+  times: { time: Time, line: number, s: number, at: P }[]
   lines: Line[]
   edges: Edge[]
   crossings: Crossing[]
@@ -60,7 +70,12 @@ export interface Network {
 }
 
 export const drives = (k: WayKind): boolean => k === 'arterial' || k === 'collector' || k === 'local' || k === 'living'
-export const walks = (k: WayKind): boolean => k !== 'freeway' && k !== 'rail'
+/** Transit lines lie on a layer of their own: they join nothing and cross anything. */
+export const isLine = (k: WayKind): boolean => k === 'metro' || k === 'train' || k === 'highspeed' || k === 'ferry' || k === 'cable'
+export const isRamp = (k: WayKind): boolean => k === 'ramp' || k === 'distributor'
+export const walks = (k: WayKind): boolean => k !== 'freeway' && k !== 'rail' && k !== 'stream' && k !== 'wildlife' && !isRamp(k) && !isLine(k)
+/** A map with ramps or levels: roads at their real widths, drawn level by level. */
+export const isStacked = (c: NetworkConfig): boolean => c.ways.some(w => isRamp(w.kind) || w.level !== undefined)
 
 // ---------------------------------------------------------------------------
 // Lines
@@ -204,7 +219,7 @@ function build(config: NetworkConfig): Network {
   const problems: string[] = []
   const lines = config.ways.map(lineOf)
   const index = new Map(config.ways.map((w, i) => [w.id, i] as const))
-  const all = [...config.ways, ...(config.filters ?? []), ...(config.places ?? []), ...(config.areas ?? []), ...(config.spans ?? []), ...(config.stations ?? [])].map(x => x.id)
+  const all = [...config.ways, ...(config.filters ?? []), ...(config.places ?? []), ...(config.areas ?? []), ...(config.spans ?? []), ...(config.stations ?? []), ...(config.stops ?? []), ...(config.times ?? []), ...(config.weaves ?? []), ...(config.controls ?? [])].map(x => x.id)
   for (const id of new Set(all.filter((id, i) => all.indexOf(id) !== i))) problems.push(`the id "${id}" is used twice`)
   for (const w of config.ways) {
     for (const id of [...(w.under ?? []), ...(w.over ?? [])]) {
@@ -233,8 +248,12 @@ function build(config: NetworkConfig): Network {
   for (let i = 0; i < lines.length; i++) {
     for (let j = i + 1; j < lines.length; j++) {
       const [a, b] = [lines[i].way, lines[j].way]
+      if (isLine(a.kind) || isLine(b.kind))
+        continue
       const below = a.under?.includes(b.id) || b.over?.includes(a.id)
       const above = a.over?.includes(b.id) || b.under?.includes(a.id)
+      const water = (a.kind === 'stream') !== (b.kind === 'stream')
+      const [ha, hb] = [a.level ?? 0, b.level ?? 0]
       const sealed = !walks(a.kind) || !walks(b.kind)
       let met = 0
       for (const m of meetings(lines[i], lines[j])) {
@@ -242,8 +261,15 @@ function build(config: NetworkConfig): Network {
         if (!onMap(m.at))
           continue
         met++
+        // Where a ramp ends it joins, whatever its level.
+        const joins = ([[a, m.sa, lines[i].length], [b, m.sb, lines[j].length]] as const).some(([w, s, l]) => isRamp(w.kind) && (s < JOIN || s > l - JOIN))
+        if (joins)
+          continue
         if (below || above) {
           crossings.push(above ? { upper: i, lower: j, at: m.at, su: m.sa, sl: m.sb } : { upper: j, lower: i, at: m.at, su: m.sb, sl: m.sa })
+        }
+        else if (water || ha !== hb) {
+          crossings.push((water ? b.kind === 'stream' : ha > hb) ? { upper: i, lower: j, at: m.at, su: m.sa, sl: m.sb } : { upper: j, lower: i, at: m.at, su: m.sb, sl: m.sa })
         }
         else if (sealed) {
           const [street, l, s] = walks(a.kind) ? [a, i, m.sa] : [b, j, m.sb]
@@ -289,6 +315,23 @@ function build(config: NetworkConfig): Network {
     stop(i, l.length, l.way.closed ? start : nodeAt(l.pts[l.pts.length - 1]))
   })
 
+  // ---- How high each way is drawn: above everything it passes over.
+  const ranks = lines.map(() => 0)
+  for (let round = 0, moved = true; moved; round++) {
+    moved = false
+    for (const c of crossings) {
+      if (ranks[c.upper] <= ranks[c.lower]) {
+        ranks[c.upper] = ranks[c.lower] + 1
+        moved = true
+      }
+    }
+    if (round > lines.length) {
+      if (isStacked(config))
+        problems.push('some ways pass over each other in a circle, so no drawing order is right; give them levels')
+      break
+    }
+  }
+
   const closest = (p: P, ok: (k: WayKind) => boolean) => {
     let best: { line: number, s: number, d: number, at: P } | undefined
     lines.forEach((l, line) => {
@@ -329,7 +372,8 @@ function build(config: NetworkConfig): Network {
   type Gate = { node: number, d: number, at: P }
   const ends = [config.trip?.from, config.trip?.to].map((id) => {
     const stop_ = config.stations?.find(s => s.id === id)
-    const place: Place | undefined = config.places?.find(p => p.id === id) ?? (stop_ && { id: stop_.id, at: stop_.at, kind: 'station', label: `Station ${stop_.name}` })
+    const halt = config.stops?.find(s => s.id === id)
+    const place: Place | undefined = config.places?.find(p => p.id === id) ?? (halt && { id: halt.id, at: halt.at, kind: 'station', label: halt.label }) ?? (stop_ && { id: stop_.id, at: stop_.at, kind: 'station', label: `Station ${stop_.name}` })
     if (id && !place)
       problems.push(`the trip names place "${id}", which doesn't exist`)
     if (!place)
@@ -347,11 +391,40 @@ function build(config: NetworkConfig): Network {
   })
   for (const p of config.places ?? []) {
     const near = closest(p.at, walks)
+    if (!near && lines.some(l => isLine(l.way.kind)))
+      continue
     if (!near || near.d > Math.min(PLACE_REACH, Math.hypot(W, H) / 8))
       problems.push(`place "${p.id}" is far from any street or path`)
     if (!onMap(p.at))
       problems.push(`place "${p.id}" is off the map`)
   }
+
+  // ---- Transit: every stop on a line, every time between two stops of one.
+  const reach = Math.max(200, Math.hypot(W, H) / 60)
+  const stopAt = (id: string): Stop | undefined => config.stops?.find(s => s.id === id)
+  for (const st of config.stops ?? []) {
+    const on = closest(st.at, isLine)
+    if (!on || on.d > reach)
+      problems.push(`stop "${st.id}" isn't on a transit line`)
+  }
+  const times = (config.times ?? []).flatMap((time) => {
+    const [p, q] = [stopAt(time.from), stopAt(time.to)]
+    const on = p && q && lines.map((l, line) => ({ line, a: nearest(l, p.at), b: nearest(l, q.at), ok: isLine(l.way.kind) && (!time.on || time.on === l.way.id) })).filter(x => x.ok && x.a.d <= reach && x.b.d <= reach).sort((x, y) => Math.abs(x.a.s - x.b.s) - Math.abs(y.a.s - y.b.s))[0]
+    if (!on) {
+      problems.push(`time "${time.id}": no transit line joins "${time.from}" and "${time.to}"`)
+      return []
+    }
+    const s = (on.a.s + on.b.s) / 2
+    return [{ time, line: on.line, s, at: pointAt(lines[on.line], s) }]
+  })
+
+  // ---- Interchanges: weaving stretches, and the lit-up way through.
+  for (const w of config.weaves ?? []) {
+    const l = lines[index.get(w.on) ?? -1]
+    if (!l || nearest(l, w.from).d > 250 || nearest(l, w.to).d > 250)
+      problems.push(`weave "${w.id}" doesn't lie along way "${w.on}"`)
+  }
+  const drive = driveOf(config, lines, index, problems)
 
   // ---- Stretches between junctions.
   const edges: Edge[] = []
@@ -479,6 +552,64 @@ function build(config: NetworkConfig): Network {
   if (unreachable.length)
     problems.push(`cars can't reach, or can't leave, part of: ${unreachable.join(', ')}`)
 
-  return { config, lines, edges, crossings, filters, from: a?.place, to: b?.place, car, walkBike, straight: a && b && len(sub(a.place.at, b.place.at)), unreachable, problems }
+  return { config, ranks, drive, times, lines, edges, crossings, filters, from: a?.place, to: b?.place, car, walkBike, straight: a && b && len(sub(a.place.at, b.place.at)), unreachable, problems }
 }
 
+
+/** The stretches the lit-up route follows, each from where it joins a way to where it leaves it. */
+function driveOf(config: NetworkConfig, lines: Line[], index: Map<string, number>, problems: string[]): Leg[] | undefined {
+  const along = config.route?.along
+  if (!along)
+    return undefined
+  const on = along.map(x => ({ line: index.get(x.replace(/^-/, '')) ?? -1, back: x.startsWith('-') }))
+  const lost = along.filter((_, i) => on[i].line < 0)
+  if (lost.length || on.length < 2) {
+    problems.push(lost.length ? `the route names ${lost.map(x => `"${x}"`).join(', ')}, which doesn't exist` : 'the route needs at least two ways')
+    return undefined
+  }
+  const heading = (l: Line, s: number) => unit(sub(pointAt(l, Math.min(l.length, s + 20)), pointAt(l, Math.max(0, s - 20))))
+  // Where each way hands over to the next: at the end of whichever one stops there.
+  const joints = on.slice(1).map((next, i) => {
+    const [a, b] = [lines[on[i].line], lines[next.line]]
+    const [end, start] = [nearest(b, pointAt(a, a.length)), nearest(a, pointAt(b, 0))]
+    const d = Math.min(end.d, start.d)
+    if (d > 120)
+      problems.push(`the route can't get from "${along[i]}" to "${along[i + 1]}": they end ${Math.round(d)} ft apart`)
+    return start.d <= end.d ? { out: start.s, into: 0 } : { out: a.length, into: end.s }
+  })
+  const oneWay = (w: Way) => isRamp(w.kind) || !!w.oneWay
+  return on.map(({ line, back }, i) => {
+    const l = lines[line]
+    const [from, to] = [joints[i - 1]?.into, joints[i]?.out]
+    if (from !== undefined && to !== undefined)
+      return { line, from, to }
+    if (back)
+      return { line, from: from ?? l.length, to: to ?? 0 }
+    if (oneWay(l.way))
+      return { line, from: from ?? 0, to: to ?? l.length }
+    // A two-way road is travelled the way the ramp points there.
+    const next = lines[on[from === undefined ? i + 1 : i - 1].line]
+    const forward = dot(heading(l, (from ?? to)!), heading(next, from === undefined ? joints[i].into : joints[i - 1].out)) >= 0
+    return { line, from: from ?? (forward ? 0 : l.length), to: to ?? (forward ? l.length : 0) }
+  })
+}
+
+/**
+ * Lengths for the descriptions of a transit map or an interchange, in feet:
+ * each transit line with its stops in order and the distance between them
+ * (along the line), each weaving stretch, and the ramps the route uses.
+ * Write them with formatDistance() (state.ts).
+ */
+export function measureLines(config: NetworkConfig): { lines: Record<string, { feet: number, stops: string[], gaps: number[] }>, weaves: Record<string, number>, ramps?: number } {
+  const n = compileNetwork(config)
+  const reach = Math.max(200, Math.hypot(...config.size) / 60)
+  const lines = Object.fromEntries(n.lines.filter(l => isLine(l.way.kind)).map((l) => {
+    const on = (config.stops ?? []).map(s => ({ id: s.id, ...nearest(l, s.at) })).filter(x => x.d <= reach).sort((a, b) => a.s - b.s)
+    return [l.way.id, { feet: l.length, stops: on.map(x => x.id), gaps: on.slice(1).map((x, i) => x.s - on[i].s) }]
+  }))
+  const weaves = Object.fromEntries((config.weaves ?? []).flatMap((w) => {
+    const l = n.lines.find(x => x.way.id === w.on)
+    return l ? [[w.id, Math.abs(nearest(l, w.to).s - nearest(l, w.from).s)]] : []
+  }))
+  return { lines, weaves, ramps: n.drive?.reduce((t, g) => t + (isRamp(n.lines[g.line].way.kind) ? Math.abs(g.to - g.from) : 0), 0) }
+}

@@ -11,6 +11,7 @@
     { key: 'collector', reads: 'Green (line and chevron together)', name: 'Collector street', means: 'Green' },
     { key: 'arterial', reads: 'Green, then chevron', name: 'Arterial street', means: 'Green leaning blue' },
     { key: 'freeway', reads: 'Chevron, then green', name: 'Freeway', means: 'Blue leaning green' },
+    { key: 'transit', reads: 'Dot, then violet', name: 'Transit', means: 'Red leaning violet (pink)' },
     { key: 'intersections', reads: 'Chevron', name: 'Intersections and crossings', means: 'Blue' },
     { key: 'facility', reads: 'Violet (dot and chevron together)', name: 'Facility', means: 'Violet' },
     { key: 'element', reads: 'Violet, then dot', name: 'Element', means: 'Violet leaning red' },

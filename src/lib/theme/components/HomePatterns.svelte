@@ -4,7 +4,7 @@
   import HomeSection from './HomeSection.svelte'
   import PatternIndexCard from './PatternIndexCard.svelte'
 
-  type Classification = 'network' | 'corridor' | 'local' | 'collector' | 'arterial' | 'freeway' | 'intersections' | 'facility' | 'element'
+  type Classification = 'network' | 'corridor' | 'local' | 'collector' | 'arterial' | 'freeway' | 'transit' | 'intersections' | 'facility' | 'element'
 
   interface Featured {
     href: string
@@ -26,7 +26,8 @@
 
   const { eyebrow, title, intro, featured, allLabel }: Props = $props()
 
-  // The nine Scales, in Pattern Index order, with that page's section anchors.
+  // The ten groups, in Pattern Index order, with that page's section anchors.
+  // A group with no pages of its own yet (Transit, until its first) is left out.
   const scales: { key: Classification, label: string, anchor: string }[] = [
     { key: 'network', label: 'Network', anchor: 'network-level-patterns' },
     { key: 'corridor', label: 'Corridor', anchor: 'corridor-level-patterns' },
@@ -34,12 +35,14 @@
     { key: 'collector', label: 'Collector street', anchor: 'collector-street-patterns' },
     { key: 'arterial', label: 'Arterial street', anchor: 'arterial-street-patterns' },
     { key: 'freeway', label: 'Freeway', anchor: 'freeway-patterns' },
+    { key: 'transit', label: 'Transit', anchor: 'transit-patterns' },
     { key: 'intersections', label: 'Intersections', anchor: 'intersections-and-crossings' },
     { key: 'facility', label: 'Facility', anchor: 'facility-level-patterns' },
     { key: 'element', label: 'Element', anchor: 'element-level-patterns' },
   ]
 
   const counts = $derived((page.data.home?.scaleCounts ?? {}) as Record<string, number>)
+  const shown = $derived(scales.filter(s => counts[s.key]))
 
   let shelf: HTMLUListElement | undefined = $state()
   let atStart = $state(true)
@@ -69,8 +72,8 @@
 </script>
 
 <HomeSection tone="tint" {eyebrow} {title} {intro}>
-  <ul class="hp__scales" aria-label="Patterns by scale">
-    {#each scales as s (s.key)}
+  <ul class="hp__scales" aria-label="Patterns by scale" style:--cols={shown.length}>
+    {#each shown as s (s.key)}
       <li>
         <a class="hp__scale" href="/patterns/#{s.anchor}" data-classification={s.key}>
           <span class="hp__count">{counts[s.key] ?? ''}</span>
@@ -105,7 +108,7 @@
     margin: 0 0 2rem;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(9, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: 4px;
   }
 
@@ -148,6 +151,7 @@
   .hp__scale[data-classification='collector'] { --c: var(--cw-collector); --cs: var(--cw-collector-soft); }
   .hp__scale[data-classification='arterial'] { --c: var(--cw-arterial); --cs: var(--cw-arterial-soft); }
   .hp__scale[data-classification='freeway'] { --c: var(--cw-freeway); --cs: var(--cw-freeway-soft); }
+  .hp__scale[data-classification='transit'] { --c: var(--cw-transit); --cs: var(--cw-transit-soft); }
   .hp__scale[data-classification='intersections'] { --c: var(--cw-intersections); --cs: var(--cw-intersections-soft); }
   .hp__scale[data-classification='facility'] { --c: var(--cw-facility); --cs: var(--cw-facility-soft); }
   .hp__scale[data-classification='element'] { --c: var(--cw-element); --cs: var(--cw-element-soft); }

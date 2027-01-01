@@ -30,7 +30,7 @@ If more than one push happens on the same calendar day, they share a single vers
 
 **{currentVersion.date}**
 
-The guidebook currently documents {patternPageCount} pattern pages across all nine scales and classifications (Network, Corridor, Local, Collector, Arterial, Freeway, Intersections & Crossings, Facility, and Element), plus {retrofitStrategyCount} Retrofit Strategies at the Network, Corridor and Intersection scales. None are content stubs, every published pattern page carries real modal-hierarchy, density-applicability, and design-notes content, and every one now carries real citations rather than the "Unsourced claim" flag. Find Your Pattern is still the one remaining placeholder page in the Guide, pending its own diagnostic sequence. It is actively expanding, not a finished publication.
+The guidebook currently documents {patternPageCount} pattern pages across ten scales and classifications (Network, Corridor, Local, Collector, Arterial, Freeway, Transit, Intersections & Crossings, Facility, and Element), plus {retrofitStrategyCount} Retrofit Strategies at the Network, Corridor and Intersection scales. None are content stubs, every published pattern page carries real modal-hierarchy, density-applicability, and design-notes content, and every one now carries real citations rather than the "Unsourced claim" flag. Find Your Pattern is still the one remaining placeholder page in the Guide, pending its own diagnostic sequence. It is actively expanding, not a finished publication.
 
 ## Changelog
 

@@ -77,6 +77,18 @@
   --pvx-cw-bin: #4d6b5f;
   --pvx-cw-light: rgba(255, 200, 80, 0.32);
   --pvx-cw-light-edge: #a56a00;
+  /* Stations, water, cables and work zones (cutaway/transit.ts). */
+  --pvx-cw-void: #e9e4d8;
+  --pvx-cw-clear: var(--pvx-furn-glass);
+  --pvx-cw-escalator: #8c9298;
+  --pvx-cw-hull: #47565f;
+  --pvx-cw-hull-low: #6f8f9b;
+  --pvx-cw-pile: #6d5b4a;
+  --pvx-cw-freight: #9c6b4f;
+  --pvx-cw-freight-dk: #6f4a37;
+  --pvx-cw-deer: #7a5638;
+  --pvx-cw-cone: #cf5a1c;
+  --pvx-cw-cone-band: #f6f3ea;
 }
 
 [data-theme='dark'] .pvx {
@@ -144,6 +156,16 @@
   --pvx-cw-bin: #5d8071;
   --pvx-cw-light: rgba(255, 205, 100, 0.2);
   --pvx-cw-light-edge: #ffce6b;
+  --pvx-cw-void: #3a3934;
+  --pvx-cw-escalator: #6c7278;
+  --pvx-cw-hull: #8b9aa3;
+  --pvx-cw-hull-low: #55707b;
+  --pvx-cw-pile: #7d6a53;
+  --pvx-cw-freight: #a8775a;
+  --pvx-cw-freight-dk: #744e3a;
+  --pvx-cw-deer: #c09870;
+  --pvx-cw-cone: #e0702f;
+  --pvx-cw-cone-band: #f6f3ea;
 }
 
 html[data-art='ink'] .pvx,
@@ -217,6 +239,16 @@ html[data-art='print'][data-theme='dark'] .pvx {
   --pvx-cw-bin: var(--pvx-paper);
   --pvx-cw-light: color-mix(in srgb, var(--pvx-accent) 14%, transparent);
   --pvx-cw-light-edge: var(--pvx-ink);
+  --pvx-cw-void: var(--pvx-paper);
+  --pvx-cw-escalator: var(--pvx-paper);
+  --pvx-cw-hull: var(--pvx-paper);
+  --pvx-cw-hull-low: color-mix(in srgb, var(--pvx-ink) 28%, var(--pvx-paper));
+  --pvx-cw-pile: var(--pvx-ink);
+  --pvx-cw-freight: var(--pvx-paper);
+  --pvx-cw-freight-dk: color-mix(in srgb, var(--pvx-ink) 28%, var(--pvx-paper));
+  --pvx-cw-deer: var(--pvx-ink);
+  --pvx-cw-cone: var(--pvx-ink);
+  --pvx-cw-cone-band: var(--pvx-paper);
 }
 
 html[data-art='print'] .pvx,
@@ -238,6 +270,12 @@ html[data-art='print'][data-theme='dark'] .pvx {
   --pvx-cw-sofa: var(--pvx-ink-soft);
   --pvx-cw-sign-stop: var(--pvx-accent);
   --pvx-cw-rock: color-mix(in srgb, var(--pvx-accent) 30%, var(--pvx-paper));
+  --pvx-cw-clear: color-mix(in srgb, var(--pvx-accent) 28%, transparent);
+  --pvx-cw-hull: var(--pvx-ink);
+  --pvx-cw-escalator: color-mix(in srgb, var(--pvx-ink) 28%, var(--pvx-paper));
+  --pvx-cw-freight: var(--pvx-ink);
+  --pvx-cw-freight-dk: var(--pvx-ink-soft);
+  --pvx-cw-cone: var(--pvx-accent);
   --pvx-cw-rail: var(--pvx-accent);
   --pvx-cw-bin: var(--pvx-accent);
 }

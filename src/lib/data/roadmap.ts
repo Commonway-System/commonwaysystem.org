@@ -12,7 +12,7 @@
 //   next         optional: the next 5-to-10-minute step; not rendered
 //   hidden       optional: true keeps an item on the list but off the page
 
-export const highestIdAssigned = 39
+export const highestIdAssigned = 44
 
 export const roadmapCategories = [
   'New content',
@@ -40,6 +40,21 @@ export const roadmap: RoadmapItem[] = [
     description: 'A new Guide page on traffic calming, connected to the patterns and retrofit strategies it relates to.' },
   { id: 3, category: 'New content', title: 'Hoofdnet/Plusnet methodology page',
     description: 'A new Guide page on the Dutch Hoofdnet/Plusnet road-network methodology.' },
+  { id: 40, category: 'New content', title: 'Transit patterns',
+    description: 'New pages for Metro Line, Metro Station, Intercity and High-Speed Rail, Intercity Train Station, Freight Railroad, Ferry Route, Ferry Terminal, Urban Cable Car, Funicular, Hillside Stairs and Public Elevators, Intercity Bus Station, Bus Lane, Transit Signal Priority, and On-Demand and Disability Transit, plus a Guide page on what makes good transit. The Freeway-scale Transit and Transit Hub pages get updated to match.',
+    next: 'Research Metro Line and Metro Station together, then bring Kevin the findings and the decisions to make. Monorails and people movers may be a section on Metro Line.' },
+  { id: 41, category: 'New content', title: 'Freeway-to-freeway interchanges',
+    description: 'A new page on where two freeways meet (stack, turbine, cloverleaf and trumpet), plus drawings of the diverging diamond, single-point and partial cloverleaf on the [Grade-Separated Interchange](/patterns/intersections/grade-separated-interchange/) page.',
+    next: 'After the transit pages. Highways belong between cities, not in them, and teardrop roundabouts stay the first choice (docs/decisions.md).' },
+  { id: 42, category: 'New content', title: 'Curb and freight patterns',
+    description: 'New pages for Loading Zone, Neighborhood Delivery Hub, Pick-Up and Drop-Off Zone, Shared Vehicle Parking, and Electric Vehicle Charging, plus a Guide page on how ports, rail yards, truck routes and local deliveries connect.',
+    next: 'After the transit pages.' },
+  { id: 43, category: 'New content', title: 'Airport access, wildlife crossings and work zones',
+    description: 'Three new pages: getting to and from an airport by train, bus, bike and car; crossings for wildlife; and keeping walking and biking routes open during construction.',
+    next: 'After the curb and freight pages.' },
+  { id: 44, category: 'New content', title: 'Pricing and emergencies Guide pages',
+    description: 'Two new Guide pages: one on tolls, congestion pricing, carpool lanes and speed cameras, and one on evacuation, flooding and snow.',
+    next: 'Use /guide-page for each.' },
   { id: 4, category: 'Structure changes', title: 'Classification overview pages',
     description: 'Landing pages for Local, Collector, Arterial, and Freeway, sitting between the Pattern Index and individual Street Typology pages, which currently jump straight from one to the other.' },
   { id: 5, category: 'Structure changes', title: 'Dutch CROW reconciliation',

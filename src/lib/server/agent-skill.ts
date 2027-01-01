@@ -40,7 +40,7 @@ Commonway System is a public guidebook: a pattern language for roads and streets
 
 ## How the guidebook is organized
 
-- **Pattern IDs** are \`PREFIX-CODE-##\`. The prefix is the Scale: NET (Network), CDR (Corridor), LOC, COL, ART, FRE (Local, Collector, Arterial and Freeway street segments), INT (Intersections and crossings), FAC (Facility), ELM (Element). Numbers are assigned once and not reused.
+- **Pattern IDs** are \`PREFIX-CODE-##\`. The prefix is the Scale: NET (Network), CDR (Corridor), LOC, COL, ART, FRE (Local, Collector, Arterial and Freeway street segments), TRN (Transit lines that run on their own way rather than in a street), INT (Intersections and crossings), FAC (Facility), ELM (Element). Numbers are assigned once and not reused.
 - **Status** on a pattern: Recommended, Situational, Avoid, or Descriptive (describes what exists without endorsing it).
 - **Retrofit Strategies** (\`RFT-CDR-##\`, \`RFT-INT-##\`, \`RFT-NET-##\`) describe how to change an existing street into a target pattern. They carry no status.
 - **Evidence tiers** on every reference: Legal/regulatory, Evidence-based, Precedent-based.

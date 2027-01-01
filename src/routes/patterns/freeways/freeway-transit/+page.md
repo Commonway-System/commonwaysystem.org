@@ -1,11 +1,11 @@
 ---
 title: Freeway-scale Transit (Commuter / Heavy Rail)
-description: Commuter or heavy rail that moves people at Freeway scale without the freeway.
+description: Rail that moves people at Freeway scale without the freeway, mainly commuter rail between a city and its outlying towns.
 patternId: FRE-FTR-04
 status: recommended
 date: 2026-08-29
 image: /patterns/fre-ftr-04-freeway-scale-transit.png
-llms: Commuter or heavy rail that moves people at Freeway scale without the freeway. Heavy rail is always fully separated from streets. Commuter rail may keep the street-level crossings it has, but gets no new ones.
+llms: Rail that moves people at Freeway scale without the freeway, mainly commuter rail between a city and its outlying towns. Commuter rail may keep the street-level crossings it has, but gets no new ones. Heavy rail, or metro, is always fully separated from streets and has its own page, Metro Line.
 ---
 
 <script>
@@ -13,7 +13,7 @@ llms: Commuter or heavy rail that moves people at Freeway scale without the free
   import viewerData from '$lib/data/street-configs/fre-ftr-04'
 </script>
 
-Commuter or heavy rail that moves people at Freeway scale without the freeway. Heavy rail is fully separated from streets; commuter rail may cross them at street level.<Citation index={1} />
+Rail that moves people at Freeway scale without the freeway, mainly commuter rail between a city and its outlying towns. Commuter rail may cross streets at street level; heavy rail, or metro, by definition doesn't.<Citation index={1} />
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="freeway" />
 
@@ -31,12 +31,12 @@ Rural is an edge case. Undeveloped is an unlikely pairing.
 
 ## Design notes
 
-The other Freeway patterns fit best between towns and fade as places get denser. This one is the reverse. Commuter and heavy rail exist to bring large numbers of people into busy centers, so they fit better as density rises.
+The other Freeway patterns fit best between towns and fade as places get denser. This one is the reverse. It exists to bring large numbers of people into busy centers, so it fits better as density rises.
 
 ### Two kinds of rail
 
-- **Heavy rail** is a subway or metro: frequent electric trains, high platforms, and tracks that no street, path or other train crosses.<Citation index={1} />
-- **Commuter rail** links a central city with its outlying towns, often on ordinary railroad tracks.<Citation index={1} /> Stations are far apart. Southern California's operator suggests about five miles,<Citation index={2} /> and the Minneapolis–Saint Paul region averages seven or more.<Citation index={3} />
+- **Heavy rail** is a subway or metro: frequent electric trains, high platforms, and tracks that no street, path or other train crosses.<Citation index={1} /> [Metro Line](/patterns/transit/metro-line/) <IdPill id="TRN-MET-01" /> covers it: how often trains run, branches, tunnels and cost.
+- **Commuter rail** is the subject of this page. It links a central city with its outlying towns, often on ordinary railroad tracks.<Citation index={1} /> Stations are far apart. Southern California's operator suggests about five miles,<Citation index={2} /> and the Minneapolis–Saint Paul region averages seven or more.<Citation index={3} />
 
 Light rail and bus rapid transit in the street belong to [Arterial Transit](/patterns/arterials/arterial-transit/) <IdPill id="ART-ATR-04" />.
 
@@ -48,11 +48,13 @@ The Complete Streets drawing is a state and transit agency example, Seattle's I-
 
 ### Where it makes sense
 
-Both need many people living and working near the stations. A UC Berkeley study found that heavy rail needed about 45 residents per gross acre near its stations to rank among the most cost-effective quarter of US rail projects.<Citation index={4} /> [Transit Alignment Corridor](/patterns/corridors/transit-alignment-corridor/) <IdPill id="CDR-TAC-06" /> has more on density along a line.
+Commuter rail suits trips too long for a metro, into a center where many people work. The Commonway System's own advice is to run trains all day in both directions, not only at rush hour.
+
+Both kinds need many people living and working near the stations. A UC Berkeley study found that heavy rail needed about 45 residents per gross acre near its stations to rank among the most cost-effective quarter of US rail projects.<Citation index={4} /> [Transit Alignment Corridor](/patterns/corridors/transit-alignment-corridor/) <IdPill id="CDR-TAC-06" /> has more on density along a line.
 
 ### Crossing the tracks
 
-Heavy rail never crosses a street at street level. Commuter rail may keep the crossings it has, but gets no new ones. "No new crossings" is the Commonway System's own judgment. Federal track rules go only this far: they ban road crossings where trains run faster than 125 mph, and ask for federal approval of the barriers between 110 and 125.<Citation index={5} /><Citation index={6} />
+In the Commonway System, heavy rail is always fully separated from streets. Not every US line is: three in Chicago have street-level crossings, as [Metro Line](/patterns/transit/metro-line/) <IdPill id="TRN-MET-01" /> notes. Commuter rail may keep the crossings it has, but gets no new ones. "No new crossings" is the Commonway System's own judgment. Federal track rules go only this far: they ban road crossings where trains run faster than 125 mph, and ask for federal approval of the barriers between 110 and 125.<Citation index={5} /><Citation index={6} />
 
 Tracks without crossings can cut a town in two. So where people need a new way across, build a walking and biking link over or under the tracks:
 
@@ -76,12 +78,14 @@ Where a line has no other route, the station needs enclosed waiting areas, sound
 
 ### Getting to the station
 
-People arrive on foot first, then by bike, bus, drop-off, and park and ride, in that order. [Transit Hub / Station](/patterns/facilities/transit-hub-station/) <IdPill id="FAC-THS-03" /> covers the building and its connections. A path along the tracks follows [Rail-with-Trail Corridor](/patterns/corridors/rail-with-trail-corridor/) <IdPill id="CDR-RWT-04" />.
+People arrive on foot first, then by bike, bus, drop-off, and park and ride, in that order. [Transit Hub / Station](/patterns/facilities/transit-hub-station/) <IdPill id="FAC-THS-03" /> covers bus connections, and [Metro Station](/patterns/facilities/metro-station/) <IdPill id="FAC-MST-11" /> covers entrances, elevators and platforms. A path along the tracks follows [Rail-with-Trail Corridor](/patterns/corridors/rail-with-trail-corridor/) <IdPill id="CDR-RWT-04" />.
 
 ## Related patterns
 
 <div class="cw-links">
 
+- [Metro Line](/patterns/transit/metro-line/) <IdPill id="TRN-MET-01" /> (heavy rail: frequent, fully separated city trains)
+- [Intercity and High-Speed Rail](/patterns/transit/intercity-high-speed-rail/) <IdPill id="TRN-IHR-02" /> (longer trips between cities)
 - [Arterial Transit (BRT/LRT)](/patterns/arterials/arterial-transit/) <IdPill id="ART-ATR-04" /> (transit in its own lanes, in the street)
 - [Transit Alignment Corridor](/patterns/corridors/transit-alignment-corridor/) <IdPill id="CDR-TAC-06" /> (planning a whole transit line that runs in the street)
 - [Transit Hub / Station](/patterns/facilities/transit-hub-station/) <IdPill id="FAC-THS-03" /> (where riders reach the train)

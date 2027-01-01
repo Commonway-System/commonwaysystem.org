@@ -34,6 +34,24 @@
   --pvs-light-e: #7a5200;
   --pvs-canopy: rgba(118, 148, 165, 0.36);
   --pvs-canopy-e: #3f5a69;
+  --pvs-van: #dfdbd0;
+  --pvs-scooter-edge: transparent;
+  --pvs-hull: #47565f;
+  --pvs-vessel-deck: #cfcabd;
+  --pvs-bank: #6d6a60;
+  --pvs-unit-dark: #8f979c;
+  --pvs-freight: #9c6b4f;
+  --pvs-freight-dk: #6f4a37;
+  --pvs-deer: #7a5638;
+  --pvs-cone: #cf5a1c;
+  --pvs-cone-band: #f6f3ea;
+  --pvs-fence: #3c4247;
+  --pvs-gang: #b9bcbb;
+  --pvs-esc: #aeb4b8;
+  --pvs-tread: #6b6a64;
+  --pvs-detour: #f0e4cf;
+  --pvs-rope: #1f2428;
+  --pvs-rope-c: rgba(255, 255, 255, 0.6);
 }
 [data-theme='dark'] .pvx {
   --pvs-roof: #5b4c3c;
@@ -66,6 +84,24 @@
   --pvs-light-e: #ffd566;
   --pvs-canopy: rgba(140, 175, 195, 0.3);
   --pvs-canopy-e: #b3cddb;
+  --pvs-van: #c9c5b9;
+  --pvs-scooter-edge: transparent;
+  --pvs-hull: #8b9aa3;
+  --pvs-vessel-deck: #6a675f;
+  --pvs-bank: #c3beb0;
+  --pvs-unit-dark: #5d656b;
+  --pvs-freight: #a8775a;
+  --pvs-freight-dk: #744e3a;
+  --pvs-deer: #d0a87e;
+  --pvs-cone: #e0702f;
+  --pvs-cone-band: #f6f3ea;
+  --pvs-fence: #e3e0d8;
+  --pvs-gang: #75797b;
+  --pvs-esc: #4c5257;
+  --pvs-tread: #c9c5ba;
+  --pvs-detour: #6b5f4b;
+  --pvs-rope: #f4f2ec;
+  --pvs-rope-c: rgba(0, 0, 0, 0.55);
 }
 html[data-art='ink'] .pvx,
 html[data-art='print'] .pvx {
@@ -99,6 +135,24 @@ html[data-art='print'] .pvx {
   --pvs-light-e: var(--pvx-ink);
   --pvs-canopy: color-mix(in srgb, var(--pvx-accent) 16%, transparent);
   --pvs-canopy-e: var(--pvx-ink);
+  --pvs-van: var(--pvx-paper);
+  --pvs-scooter-edge: var(--pvx-paper);
+  --pvs-hull: color-mix(in srgb, var(--pvx-ink) 28%, var(--pvx-paper));
+  --pvs-vessel-deck: var(--pvx-paper);
+  --pvs-bank: var(--pvx-ink);
+  --pvs-unit-dark: color-mix(in srgb, var(--pvx-ink) 28%, var(--pvx-paper));
+  --pvs-freight: var(--pvx-paper);
+  --pvs-freight-dk: color-mix(in srgb, var(--pvx-ink) 28%, var(--pvx-paper));
+  --pvs-deer: var(--pvx-ink);
+  --pvs-cone: var(--pvx-ink);
+  --pvs-cone-band: var(--pvx-paper);
+  --pvs-fence: var(--pvx-ink);
+  --pvs-gang: var(--pvx-paper);
+  --pvs-esc: color-mix(in srgb, var(--pvx-ink) 14%, var(--pvx-paper));
+  --pvs-tread: var(--pvx-ink-soft);
+  --pvs-detour: var(--pvx-paper);
+  --pvs-rope: var(--pvx-ink);
+  --pvs-rope-c: var(--pvx-paper);
 }
 
 .pvx .j-u-roof { fill: var(--pvs-roof); }
@@ -130,6 +184,9 @@ html[data-art='print'] .pvx {
   --pvs-tire: color-mix(in srgb, var(--pvx-p-white) 26%, transparent);
   --pvs-cushion: var(--pvx-p-white);
   --pvs-light: color-mix(in srgb, var(--pvx-p-white) 26%, transparent);
+  --pvs-cone: var(--pvx-accent);
+  --pvs-hull: var(--pvx-ink);
+  --pvs-van: var(--pvx-p-white);
 }
 
 /* Pools of light, and the dotted edges of a conflict marking. */
@@ -149,6 +206,21 @@ html[data-art='print'] .pvx {
 .pvx .j-u-tire { fill: var(--pvs-tire); }
 .pvx .j-dome { stroke: var(--pvx-p-dw-dome); stroke-linecap: round; }
 
+/* Water, gangways, stairs, cables and work zones (site/transit.ts). */
+.pvx .j-u-water { fill: var(--pvx-water); }
+.pvx .j-u-bank { stroke: var(--pvs-bank); }
+.pvx .j-u-gang { fill: var(--pvs-gang); }
+.pvx .j-u-esc { fill: var(--pvs-esc); }
+.pvx .j-u-tread,
+.pvx .j-u-comb { stroke: var(--pvs-tread); }
+.pvx .j-u-go { stroke: var(--pvs-fall); }
+.pvx .j-u-go-c { stroke: var(--pvs-ramp-l); stroke-linecap: round; }
+.pvx .j-u-door { stroke: var(--pvs-tread); }
+.pvx .j-u-detour { fill: var(--pvs-detour); }
+.pvx .j-u-cone { stroke: var(--pvs-cone); }
+.pvx .j-u-rope { stroke: var(--pvs-rope); }
+.pvx .j-u-rope-c { stroke: var(--pvs-rope-c); }
+
 html[data-contrast='high'] .pvx.pvx {
   --pvs-ramp-e: var(--cw-ink);
   --pvs-fall: var(--cw-ink);
@@ -156,4 +228,7 @@ html[data-contrast='high'] .pvx.pvx {
   --pvs-wall: var(--cw-ink);
   --pvs-canopy-e: var(--cw-ink);
   --pvs-light-e: var(--cw-ink);
+  --pvs-rope: var(--cw-ink);
+  --pvs-fence: var(--cw-ink);
+  --pvs-bank: var(--cw-ink);
 }

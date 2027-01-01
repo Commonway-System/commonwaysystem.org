@@ -88,7 +88,7 @@ And you can check the work:
 
 ## How it's organized
 
-Every pattern belongs to one of four Functional Classifications (Local, Collector, Arterial, Freeway) or the cross-cutting Intersections and Crossings set, and sits at one of five scales, from Network down to Element. Each has a permanent ID, such as `LOC-BBG-12`.
+Every pattern belongs to one of four Functional Classifications (Local, Collector, Arterial, Freeway) to Transit, or to the cross-cutting Intersections and Crossings set, and sits at one of five scales, from Network down to Element. Each has a permanent ID, such as `LOC-BBG-12`.
 
 For the full map, see [Start Here](/guide/). For how to read a pattern page, see [Using the System](/guide/how-to-read-a-pattern/).
 

@@ -759,6 +759,7 @@ svg {
 .cw-id[data-kind='intersections'] { --cw-id-dot: var(--cw-intersections); }
 .cw-id[data-kind='facility'] { --cw-id-dot: var(--cw-facility); }
 .cw-id[data-kind='element'] { --cw-id-dot: var(--cw-element); }
+.cw-id[data-kind='transit'] { --cw-id-dot: var(--cw-transit); }
 
 .cw-id__paren {
   position: absolute;
@@ -851,6 +852,7 @@ svg {
 .cw-link-card__img[data-classification='corridor'] { --lc-tint: var(--cw-corridor-suburban); }
 .cw-link-card__img[data-classification='facility'] { --lc-tint: var(--cw-facility-suburban); }
 .cw-link-card__img[data-classification='element'] { --lc-tint: var(--cw-element-suburban); }
+.cw-link-card__img[data-classification='transit'] { --lc-tint: var(--cw-transit-suburban); }
 .cw-link-card__img img {
   display: block;
   width: 100%;
@@ -1295,6 +1297,9 @@ html[data-contrast='high'] .pic[data-classification='intersections'] .pic__meta:
 }
 html[data-contrast='high'] .pic[data-classification='facility'] .pic__meta::after {
   content: 'Facility';
+}
+html[data-contrast='high'] .pic[data-classification='transit'] .pic__meta::after {
+  content: 'Transit';
 }
 html[data-contrast='high'] .pic[data-classification='element'] .pic__meta::after {
   content: 'Element';
