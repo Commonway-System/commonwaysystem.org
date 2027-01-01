@@ -176,6 +176,8 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 - [Local Transit](/patterns/local-streets/local-transit/) <IdPill id="LOC-LTR-10" /> (what a Local street looks like with transit)
 - [Arterial Transit (BRT/LRT)](/patterns/arterials/arterial-transit/) <IdPill id="ART-ATR-04" /> (buses or trains in their own lanes)
 - [Default (Standard Collector)](/patterns/collectors/default/) <IdPill id="COL-DEF-01" /> (the same street without a bus route)
+- [Bus Lane](/patterns/elements/bus-lane/) <IdPill id="ELM-BSL-47" /> (when sharing the lane is no longer enough)
+- [Transit Signal Priority](/patterns/elements/transit-signal-priority/) <IdPill id="ELM-TSP-48" /> (helps where a signal stays)
 
 </div>
 

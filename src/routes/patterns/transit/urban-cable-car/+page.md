@@ -4,6 +4,7 @@ description: "Transit cabins hung from a cable, used to cross a hill, river or o
 patternId: TRN-UCC-05
 status: situational
 date: 2027-01-01
+image: /patterns/trn-ucc-05-urban-cable-car.png
 llms: "Transit cabins hung from a cable (gondolas and aerial trams), used to cross a hill, river or other barrier that makes a street route long or slow. It needs step-free boarding at every station, the same fares and free transfers as other transit, and a plan for wind and evacuation."
 ---
 

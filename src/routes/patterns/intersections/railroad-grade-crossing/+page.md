@@ -144,6 +144,7 @@ The wider trend is not good. Crash rates at US crossings have risen in recent ye
 - [Signal](/patterns/intersections/signal/) <IdPill id="INT-SIG-03" /> (for a nearby intersection linked to the crossing)
 - [Industrial Collector](/patterns/collectors/industrial-collector/) <IdPill id="COL-IND-03" /> (where rail spurs and long trucks are common)
 - [Rural Collector / Farm-to-Market Road](/patterns/collectors/rural-collector/) <IdPill id="COL-FTM-02" /> (rail spurs in farm country)
+- [Freight Railroad](/patterns/transit/freight-railroad/) <IdPill id="TRN-FRR-03" /> (the line that crosses)
 
 </div>
 

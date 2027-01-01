@@ -4,6 +4,7 @@ description: "A marked stretch of curb kept for trucks and vans to load and unlo
 patternId: FAC-LDZ-16
 status: recommended
 date: 2027-01-01
+image: /patterns/fac-ldz-16-loading-zone.png
 llms: "A marked stretch of curb kept for trucks and vans to load and unload, so deliveries don't block travel lanes, bike lanes or sidewalks. About 40 ft long, up to 50 ft, with short time limits."
 ---
 

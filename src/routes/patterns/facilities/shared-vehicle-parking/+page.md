@@ -4,6 +4,7 @@ description: "Marked places to leave shared cars, scooters and dockless bikes, s
 patternId: FAC-SVP-19
 status: recommended
 date: 2027-01-01
+image: /patterns/fac-svp-19-shared-vehicle-parking.png
 llms: "Marked places to leave shared cars, scooters and dockless bikes, so they are easy to find and never block the walking route."
 ---
 

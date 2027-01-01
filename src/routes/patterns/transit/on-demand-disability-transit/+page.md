@@ -8,6 +8,7 @@ ratings:
   - status: situational
     where: in place of a bus route
 date: 2027-01-01
+image: /patterns/trn-odt-07-on-demand-disability-transit.png
 llms: "Shared rides booked on request, for disabled people and for places too thin for a bus route. It never replaces a busy bus route, and it costs far more per trip than a bus."
 ---
 

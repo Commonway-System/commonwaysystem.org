@@ -4,6 +4,7 @@ description: "A small depot near homes and shops where parcels move from trucks 
 patternId: FAC-NDH-17
 status: situational
 date: 2027-01-01
+image: /patterns/fac-ndh-17-neighborhood-delivery-hub.png
 llms: "A small depot near homes and shops where parcels move from trucks to cargo bikes or handcarts, often with parcel lockers. A Seattle pilot cut delivery truck miles and emissions per parcel, but delivered fewer parcels per hour."
 ---
 

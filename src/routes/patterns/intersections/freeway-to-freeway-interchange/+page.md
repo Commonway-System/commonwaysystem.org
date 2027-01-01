@@ -8,6 +8,7 @@ ratings:
   - status: situational
     where: in cities and built-up areas
 date: 2027-01-01
+image: /patterns/int-ffi-18-freeway-to-freeway-interchange.png
 llms: "A place where two freeways meet and ramps carry drivers from one to the other without stopping. It belongs between cities. Shapes with no weaving and no loops (turbine, stack, directional T) come first, a cloverleaf only with collector roads and light turning traffic. In a city, ask first whether it can be removed or shrunk. Every street, path and stream it crosses is carried straight through."
 ---
 

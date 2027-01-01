@@ -4,6 +4,7 @@ description: "A safe, step-free temporary route that keeps people walking and bi
 patternId: ELM-WZR-49
 status: recommended
 date: 2027-01-01
+image: /patterns/elm-wzr-49-work-zone-walk-bike-route.png
 llms: "A safe, step-free temporary route that keeps people walking and biking moving past construction, on the same side of the street wherever possible. Keep the existing width, 5 ft where possible and never under 4 ft, with edges a long cane can find, and take a parking or car lane before closing the sidewalk."
 ---
 

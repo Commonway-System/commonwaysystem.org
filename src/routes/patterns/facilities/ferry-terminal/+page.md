@@ -4,6 +4,7 @@ description: "The place where people get on and off a ferry: a dock, a step-free
 patternId: FAC-FTM-13
 status: recommended
 date: 2027-01-01
+image: /patterns/fac-ftm-13-ferry-terminal.png
 llms: "The place where people get on and off a ferry: a dock, a step-free walkway that follows the water level, somewhere to wait, and links to streets and transit. People walking and biking get their own route and board first, and car lines wait off town streets."
 ---
 

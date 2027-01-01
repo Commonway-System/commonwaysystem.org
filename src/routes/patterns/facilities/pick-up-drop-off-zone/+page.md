@@ -4,6 +4,7 @@ description: "A marked stretch of curb where people get in and out of cars, taxi
 patternId: FAC-PDZ-18
 status: recommended
 date: 2027-01-01
+image: /patterns/fac-pdz-18-pick-up-drop-off-zone.png
 llms: "A marked stretch of curb where people get in and out of cars, taxis and app rides, without stopping in a travel lane, bike lane or bus lane. Includes an accessible space 8 by 20 ft with a 5 ft access aisle."
 ---
 

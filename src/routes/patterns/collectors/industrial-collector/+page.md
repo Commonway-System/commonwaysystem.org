@@ -200,6 +200,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 - [Roundabout (Single / Multi-Lane)](/patterns/intersections/roundabout/) <IdPill id="INT-RAB-01" /> (this pattern's intersection answer depends on that page's freight-street sizing note)
 - [Curb Cut / Driveway Apron](/patterns/elements/curb-cut-driveway-apron/) <IdPill id="ELM-CCA-04" /> (this pattern's property-access answer depends on that Element's forward-entry requirement)
 - [Railroad Grade Crossing](/patterns/intersections/railroad-grade-crossing/) <IdPill id="INT-RGC-15" /> (where an active rail spur crosses this street)
+- [Freight Railroad](/patterns/transit/freight-railroad/) <IdPill id="TRN-FRR-03" /> (the line that often runs beside it)
 
 </div>
 

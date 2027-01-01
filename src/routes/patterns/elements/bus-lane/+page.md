@@ -4,6 +4,7 @@ description: "A lane kept for buses, marked in red and signed, so they can get p
 patternId: ELM-BSL-47
 status: recommended
 date: 2027-01-01
+image: /patterns/elm-bsl-47-bus-lane.png
 llms: "A lane kept for buses, marked in red and signed, so they can get past queued traffic. Normally 11 ft wide, 12 ft against a curb or barrier. It is not a bike lane."
 ---
 

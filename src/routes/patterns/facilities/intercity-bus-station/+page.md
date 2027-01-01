@@ -4,6 +4,7 @@ description: "The place where long-distance buses stop, with shelter, toilets, s
 patternId: FAC-IBS-14
 status: recommended
 date: 2027-01-01
+image: /patterns/fac-ibs-14-intercity-bus-station.png
 llms: "The place where long-distance buses stop, with shelter, toilets, seats and clear information. It belongs beside the train station and local bus hub in the walkable center; a covered curbside stop is the minimum."
 ---
 
@@ -15,6 +16,8 @@ llms: "The place where long-distance buses stop, with shelter, toilets, seats an
 The place where long-distance buses stop, with shelter, toilets, seats and clear information for people between towns.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
+
+The Overview illustration is based on a [photo by Marc A. Hermann, MTA New York City Transit](https://www.flickr.com/photos/mtaphotos/28010255297), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

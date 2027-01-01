@@ -84,6 +84,8 @@ The Commonway System doesn't set lane widths, curves or ramp layouts for freeway
 - [Freeway-scale Transit](/patterns/freeways/freeway-transit/) <IdPill id="FRE-FTR-04" /> (trains and buses along a freeway)
 - [Grade-Separated Interchange](/patterns/intersections/grade-separated-interchange/) <IdPill id="INT-GSI-10" /> (where a freeway meets the street network)
 - [Default (No Parking, No Direct Property Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> (the busiest street the Commonway System designs for cities)
+- [Freeway-to-Freeway Interchange](/patterns/intersections/freeway-to-freeway-interchange/) <IdPill id="INT-FFI-18" /> (where two freeways meet)
+- [Wildlife Crossing](/patterns/intersections/wildlife-crossing/) <IdPill id="INT-WLX-19" /> (a way over or under for animals)
 
 </div>
 

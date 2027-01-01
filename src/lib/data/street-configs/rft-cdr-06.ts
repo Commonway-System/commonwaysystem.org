@@ -8,7 +8,7 @@ import arterialTransit from './art-atr-04'
 // lanes only as a first step; the finished Arterial is the Arterial Transit
 // page's own drawing (114 ft). On a Collector buses share the lane by default
 // and a bus lane comes from about 15 buses in the peak hour plus measured
-// delay; 30 mph; an 11 ft bus lane, 10 ft general lanes; a 10 ft boarding
+// delay; 30 mph; a 12 ft bus lane (it runs against the curb), 10 ft general lanes; a 10 ft boarding
 // island, with the bike lane narrowed to no less than 5 ft behind it.
 // Only typical: both "before" streets (12 ft lanes, sidewalks, planted
 // strips), the Collector's strip widths, and where the island and shelter sit.
@@ -57,13 +57,13 @@ const crossings: StreetFeature[] = [146, 184].map((at, k) => ({ id: `ix-${k}`, t
 const collectorFinished = collector(
   [
     walk('l', 6), bikes('l'), trees('l', 6), lane('ln-l', 'l', 10),
-    lane('ln-r', 'r', 10), bus('lx-r', 'r', 11, 'Bus lane'),
+    lane('ln-r', 'r', 10), bus('lx-r', 'r', 12, 'Bus lane'),
     // Zero wide except at the stop, where the override opens it.
     { id: 'ba-r', type: 'platform', width: 0, label: 'Boarding island', shortLabel: 'Island', items: [{ type: 'transit-shelter', spacing: 1000, start: 165 }] },
-    trees('r', 9), bikes('r'), walk('r', 6),
+    trees('r', 8), bikes('r'), walk('r', 6),
   ],
   {
-    overrides: [{ id: 'bs', type: 'platform', from: 140, to: 190, taper: 8, widths: { 'fs-r': 0, 'ba-r': 10, 'bk-r': 6 }, label: 'Bus stop' }],
+    overrides: [{ id: 'bs', type: 'platform', from: 140, to: 190, taper: 8, widths: { 'fs-r': 0, 'ba-r': 10, 'bk-r': 5 }, label: 'Bus stop' }],
     features: crossings,
     sections: [...collectorSections, { id: 'stop', label: 'At the bus stop', at: 165 }],
   },
@@ -123,7 +123,7 @@ const data: ViewerData = {
     },
     {
       id: 'after',
-      description: 'A Collector with one bus lane, at 30 mph. Buses share the lane by default: add this from about 15 buses in the peak hour, plus measured delay. From left: 6 ft sidewalk, 7 ft raised bike lane, 6 ft strip, two 10 ft general lanes, an 11 ft bus lane in the direction losing more time, 9 ft strip, 7 ft bike lane and 6 ft sidewalk. At the stop a 10 ft island takes the strip and 1 ft of bike lane. No first step is drawn for this one. Right of way: 72 ft, unchanged.',
+      description: 'A Collector with one bus lane, at 30 mph. Buses share the lane by default: add this from about 15 buses in the peak hour, plus measured delay. From left: 6 ft sidewalk, 7 ft raised bike lane, 6 ft strip, two 10 ft general lanes, a 12 ft bus lane in the direction losing more time, 8 ft strip, 7 ft bike lane and 6 ft sidewalk. At the stop a 10 ft island takes the strip and 2 ft of bike lane. No first step is drawn for this one. Right of way: 72 ft, unchanged.',
       config: collectorFinished,
       when: { road: 'collector' },
     },

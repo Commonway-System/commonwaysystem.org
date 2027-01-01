@@ -31,6 +31,7 @@ On a bus route with frequent service and heavy congestion, buses stuck in genera
 - [Local Transit](/patterns/local-streets/local-transit/) <IdPill id="LOC-LTR-10" />
 - [Collector Transit](/patterns/collectors/collector-transit/) <IdPill id="COL-CTR-05" />
 - [Arterial Transit (BRT/LRT)](/patterns/arterials/arterial-transit/) <IdPill id="ART-ATR-04" />
+- [Bus Lane](/patterns/elements/bus-lane/) <IdPill id="ELM-BSL-47" /> (the lane itself)
 
 </div>
 
@@ -44,6 +45,8 @@ Fits streets with frequent buses that lose measurable time in traffic.
 On an Arterial, center lanes come first. Side lanes are the exception: along a park, waterfront or rail line with few driveways, or as a first step before a center rebuild. Never run a transit lane against the traffic. The safety gain comes with the median, shorter crossings and fewer left turns, not from the center position itself. See [Arterial Transit (BRT/LRT)](/patterns/arterials/arterial-transit/) <IdPill id="ART-ATR-04" />.
 
 On a Local or Collector street, a lane beside the curb works where driveways and deliveries are few.
+
+A bus lane right against a curb is 12 ft wide, on any street; elsewhere 11 ft is normal. See [Bus Lane](/patterns/elements/bus-lane/) <IdPill id="ELM-BSL-47" />.
 
 </div>
 <div class="cw-fact">

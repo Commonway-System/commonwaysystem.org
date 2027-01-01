@@ -5,6 +5,7 @@ patternId: TRN-FRR-03
 status: recommended
 llms: "Tracks for trains that carry goods, with the yards, sidings and terminals that go with them. The Commonway System favors moving more freight by train, sets new homes at least 98 ft from a main line and about 1,000 ft from a major yard, and keeps waiting trains from blocking streets."
 date: 2027-01-01
+image: /patterns/trn-frr-03-freight-railroad.png
 ---
 
 <script>

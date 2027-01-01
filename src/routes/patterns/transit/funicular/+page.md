@@ -4,6 +4,7 @@ description: "A short cable railway up a steep slope, with two cars joined by on
 patternId: TRN-FUN-06
 status: situational
 date: 2027-01-01
+image: /patterns/trn-fun-06-funicular.png
 llms: "A short cable railway up a steep slope (an incline), with two cars joined by one cable so the car going down helps pull the car going up. It needs level, step-free cars, safety checks by someone independent of the operator, a brake that holds without the cable, and a rescue plan."
 ---
 

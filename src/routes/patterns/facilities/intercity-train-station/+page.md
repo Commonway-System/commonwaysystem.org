@@ -5,6 +5,7 @@ patternId: FAC-ITS-12
 status: recommended
 llms: "A station for trains between cities, in the walkable center of a town, with entrances on both sides of the tracks. Platforms are level with the train floor, an underpass at least 14 ft wide links both sides of town, and walking, biking and local transit come before parking."
 date: 2027-01-01
+image: /patterns/fac-its-12-intercity-train-station.png
 ---
 
 <script>

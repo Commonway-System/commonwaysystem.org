@@ -4,6 +4,7 @@ description: "Frequent electric trains on tracks that no street, path or other k
 patternId: TRN-MET-01
 status: recommended
 date: 2027-01-01
+image: /patterns/trn-met-01-metro-line.png
 llms: "Frequent electric trains on tracks that no street, path or other kind of train crosses, for busy city routes that need more room than buses or trams can give. The Commonway System asks for a train at least every 6 minutes through the day, and every 10 early and late, on every branch."
 ---
 

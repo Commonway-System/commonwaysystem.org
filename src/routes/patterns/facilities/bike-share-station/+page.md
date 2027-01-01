@@ -79,6 +79,7 @@ Comparing cities with and without bike share, the arrival of a program went with
 - [Secure Bike Parking / Bike Station](/patterns/facilities/secure-bike-parking-bike-station/) <IdPill id="FAC-SBP-10" /> (guarded parking for riders' own bikes)
 - [Bike Parking / Rack](/patterns/elements/bike-parking-rack/) <IdPill id="ELM-BPR-40" /> (racks for short stops)
 - [Transit Hub / Station](/patterns/facilities/transit-hub-station/) <IdPill id="FAC-THS-03" /> (a common place for a station)
+- [Shared Vehicle Parking](/patterns/facilities/shared-vehicle-parking/) <IdPill id="FAC-SVP-19" /> (parking for shared scooters and cars)
 
 </div>
 

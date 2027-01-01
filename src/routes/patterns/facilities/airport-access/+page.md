@@ -4,6 +4,7 @@ description: "The ways people get between an airport terminal and the places aro
 patternId: FAC-APA-21
 status: recommended
 date: 2027-01-01
+image: /patterns/fac-apa-21-airport-access.png
 llms: "The ways people get between an airport terminal and the places around it, with rail or bus at the door first and private cars last. A station in or beside the terminal, direct and frequent service at every shift time, and walking and biking routes to the door. Runways and airfields are not covered."
 ---
 

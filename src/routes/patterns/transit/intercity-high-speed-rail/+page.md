@@ -5,6 +5,7 @@ patternId: TRN-IHR-02
 status: recommended
 llms: "Trains between cities and towns, fast enough and often enough to replace many car trips and short flights. The Commonway System writes the timetable first and then builds what it needs, checks an upgraded line before a new one, stops in walkable centers, and allows no new street-level crossings."
 date: 2027-01-01
+image: /patterns/trn-ihr-02-intercity-high-speed-rail.png
 ---
 
 <script>

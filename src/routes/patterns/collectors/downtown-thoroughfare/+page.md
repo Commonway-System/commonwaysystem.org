@@ -249,6 +249,8 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 - [Arterial Transit (BRT/LRT)](/patterns/arterials/arterial-transit/) <IdPill id="ART-ATR-04" /> (the same, where transit leads)
 - [Protected Intersection](/patterns/intersections/protected-intersection/) <IdPill id="INT-PRI-11" /> (for tight downtown corners)
 - [Midblock Crossing](/patterns/intersections/midblock-crossing/) <IdPill id="INT-MPC-08" /> (where corners are more than about 300 ft apart)
+- [Loading Zone](/patterns/facilities/loading-zone/) <IdPill id="FAC-LDZ-16" /> (where deliveries stop)
+- [Pick-Up and Drop-Off Zone](/patterns/facilities/pick-up-drop-off-zone/) <IdPill id="FAC-PDZ-18" /> (where riders get in and out)
 
 </div>
 

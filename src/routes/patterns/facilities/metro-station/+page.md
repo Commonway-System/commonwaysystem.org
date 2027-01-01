@@ -4,6 +4,7 @@ description: "Where people get on and off a metro: a platform beside fully separ
 patternId: FAC-MST-11
 status: recommended
 date: 2027-01-01
+image: /patterns/fac-mst-11-metro-station.png
 llms: "Where people get on and off a metro: a platform beside fully separated tracks, joined to the street by several entrances, stairs, escalators and elevators. The Commonway System asks for at least two entrances, two elevators on every level change, and a layout that empties the platform in 4 minutes."
 ---
 
@@ -86,6 +87,8 @@ llms: "Where people get on and off a metro: a platform beside fully separated tr
 Where people get on and off a metro: a platform beside fully separated tracks, joined to the street by several entrances, stairs, escalators and elevators.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="facility" />
+
+The Overview illustration is based on a [photo by Jenny Andersson, News Øresund](https://www.flickr.com/photo.gne?id=31832360250), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

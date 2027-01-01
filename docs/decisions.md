@@ -239,6 +239,8 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - A tight downtown protected corner: a 10 ft bike crossing setback with the full sidewalk is the normal answer. The drawing also offers 14 ft with the building corner cut back, and 14 ft with a narrower sidewalk. (2026-12-30)
 - Facilities drawings show the Commonway System beside a typical US version labeled typical; NACTO, Dutch and federal versions only where a source gives a real layout. (2026-12-30)
 - Lane diet: narrowing lanes frees room for a planted strip, wider sidewalk or buffer. It can help make room for a bike lane only when combined with removing a lane or parking. (2026-12-30)
+- A bus lane against a curb or barrier, or beside an oncoming bus, with no buffer, is 12 ft on every street, not only on Arterial Transit; elsewhere 11 ft is normal. (2027-01-01)
+- The pages from the Transit build-out keep the positions they label as the Commonway System's own; the list is in `docs/engineering/history.md`, "Transit build-out". (2027-01-01)
 
 ## Privacy and analytics
 
@@ -251,7 +253,7 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - Start Here (`/guide/`) is the front door to the whole publication, not just the Guide.
 - Descriptive patterns show no status badge, on purpose.
 - Bike Highway (COL-BHG-04, formerly "Bike Highway / Greenway") and Multi-Use Trail / Greenway (COL-MUT-06) are told apart by role, priority and design speed, not by whether walkers have their own path. Bike Highway: a through-route, bikes first, about 20 mph. Multi-Use Trail: a destination, walking and biking equal, about 15 mph. (2026-12-26)
-- Transit is its own pattern group, with the tenth ID prefix, `TRN`, and the folder `/patterns/transit/`. It holds lines that run on their own way instead of in a street. Transit in a street stays with its street (LOC-LTR-10, COL-CTR-05, ART-ATR-04), stations stay under Facilities, and interchanges under Intersections. Freeway-scale Transit keeps its ID, FRE-FTR-04, and is listed in both groups. (2027-01-01)
+- Transit is its own pattern group, with the tenth ID prefix, `TRN`, and the folder `/patterns/transit/`. It holds lines that run on their own way instead of in a street, plus on-demand service, which has no fixed line. Transit in a street stays with its street (LOC-LTR-10, COL-CTR-05, ART-ATR-04), stations stay under Facilities, and interchanges under Intersections. Freeway-scale Transit keeps its ID, FRE-FTR-04, and is listed in both groups. (2027-01-01)
 - Pattern IDs are permanent. One recorded exception: ART-PKY-07, after an index renumbering.
 
 ## Road Agency Directory

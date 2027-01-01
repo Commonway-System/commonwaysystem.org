@@ -184,6 +184,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 - [Pedestrian Street](/patterns/local-streets/pedestrian-plaza/) <IdPill id="LOC-PED-09" /> (a shopping street without cars)
 - [Plaza / Parklet](/patterns/facilities/plaza-parklet/) <IdPill id="FAC-PLZ-07" /> (seating, and where parklets are allowed)
 - [Stroad (Commercial Arterial)](/patterns/arterials/stroad/) <IdPill id="ART-STD-05" /> (the contrast: shops along a fast, wide road)
+- [Loading Zone](/patterns/facilities/loading-zone/) <IdPill id="FAC-LDZ-16" /> (where deliveries stop)
 
 </div>
 

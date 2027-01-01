@@ -102,6 +102,29 @@ Line drawings for Pattern and Retrofit pages, started 2026.12.31. The 64 drawing
 | Shared-Use Path (LOC-SUP-13) | [Rutgers University walkway](https://commons.wikimedia.org/wiki/File:Rutgers_University_view_walkway_College_campus.JPG) (houses added) | Tomwsulcer | CC0 |
 | Multi-Use Trail / Greenway (COL-MUT-06) | [Katy Trail, Missouri](https://commons.wikimedia.org/wiki/File:Katy_Trail_Fall_Colors_Tram_Tour_-_030.jpg) (gravel made pavement, railroad bridge added) | mostateparks | Public domain |
 | Boulevard (ART-BLV-02) | [Grand Concourse, the Bronx](https://commons.wikimedia.org/wiki/File:Grand_Concourse_197_jeh.JPG) (one lane each way in the center, side lanes and bike lanes added) | Jim.henderson | Public domain |
+| Metro Line (TRN-MET-01) | None: our own 3D model of the viaduct street in the Pattern viewer | Commonway | Our own |
+| Metro Station (FAC-MST-11) | [Metro Norreport 20170109](https://www.flickr.com/photo.gne?id=31832360250) (stairs, glass elevator, skylights and a wheelchair user added; the page links CC BY 2.0, though its text says CC BY 3.0) | Jenny Andersson, News Øresund | CC BY 2.0, credited on the page |
+| Intercity and High-Speed Rail (TRN-IHR-02) | None: our own 3D model of the raised line and path | Commonway | Our own |
+| Intercity Train Station (FAC-ITS-12) | None: our own 3D model of the city station's side platform | Commonway | Our own |
+| Freight Railroad (TRN-FRR-03) | None: our own 3D model of the Pattern viewer plan | Commonway | Our own |
+| Intercity Bus Station (FAC-IBS-14) | [Wheelchair Ramp Express Bus Demo](https://www.flickr.com/photos/mtaphotos/28010255297) (a New York street; the waiting room, roof, bays and train station were added) | Marc A. Hermann, MTA New York City Transit | CC BY 2.0, credited on the page |
+| On-Demand and Disability Transit (TRN-ODT-07) | None: our own 3D model of the pick-up point | Commonway | Our own |
+| Bus Lane (ELM-BSL-47) | None: our own 3D model of the curb lane street in the Pattern viewer | Commonway | Our own |
+| Ferry Route (TRN-FER-04) | None: our own 3D model of the landing, gangway and bus stop | Commonway | Our own |
+| Ferry Terminal (FAC-FTM-13) | None: our own 3D model of the floating dock and waterfront | Commonway | Our own |
+| Urban Cable Car (TRN-UCC-05) | None: our own 3D model of the station, river and hill | Commonway | Our own |
+| Funicular (TRN-FUN-06) | None: our own 3D model of the two-track incline and stairs beside it | Commonway | Our own |
+| Hillside Stairs and Public Elevators (FAC-HSE-15) | None: our own 3D model of the stairs, elevator and walkway | Commonway | Our own |
+| Freeway-to-Freeway Interchange (INT-FFI-18) | None: our own 3D model of the turbine in the page's map (two merge lines tidied by hand) | Commonway | Our own |
+| Wildlife Crossing (INT-WLX-19) | [Banff Wildlife Overpass](https://www.flickr.com/photos/184829900@N06/48963997161/) (trees, deer and roadside fence added; the bridge fence raised by hand) | Christopher Eugene Lee | Public Domain Mark 1.0 |
+| Airport Access (FAC-APA-21) | None: our own 3D model of the terminal door, bus stop and train station | Commonway | Our own |
+| Loading Zone (FAC-LDZ-16) | None: our own 3D model of the Pattern viewer plan (no bike lane) | Commonway | Our own |
+| Pick-Up and Drop-Off Zone (FAC-PDZ-18) | None: our own 3D model of the Pattern viewer plan (no bike lane) | Commonway | Our own |
+| Neighborhood Delivery Hub (FAC-NDH-17) | None: our own 3D model of the Pattern viewer plan (indoors) | Commonway | Our own |
+| Shared Vehicle Parking (FAC-SVP-19) | None: our own 3D model of the Pattern viewer plan (former car space) | Commonway | Our own |
+| Electric Vehicle Charging (FAC-EVC-20) | None: our own 3D model of the Pattern viewer plan (off the street) | Commonway | Our own |
+| Transit Signal Priority (ELM-TSP-48) | None: our own 3D model of the Pattern viewer layout, simplified (the corner, bus stop and crossings) | Commonway | Our own |
+| Work Zone Walking and Biking Route (ELM-WZR-49) | None: our own 3D model of the Pattern viewer plan (covered walkway) | Commonway | Our own |
 
 Stormwater Planter (ELM-FTP-20) uses the older `elm-bio-19-bioswale.png`, which was first made for Bioswale but shows a walled planter with a low fence. Replaced drawings stay in `static/patterns/`; the new files end in `-2`.
 

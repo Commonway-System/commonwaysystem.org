@@ -4,6 +4,7 @@ description: "A bridge, underpass or tunnel that lets animals get across a road,
 patternId: INT-WLX-19
 status: recommended
 date: 2027-01-01
+image: /patterns/int-wlx-19-wildlife-crossing.png
 llms: "A bridge, underpass or tunnel that lets animals get across a road, with fencing that keeps them off the pavement and leads them to it. Fencing with crossings cut road-killed large mammals by 83% across studies; crossings without fencing showed no detectable effect on road-kill."
 ---
 

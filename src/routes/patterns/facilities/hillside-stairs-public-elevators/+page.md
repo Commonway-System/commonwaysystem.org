@@ -4,6 +4,7 @@ description: "Public stairs, elevators and outdoor escalators that carry a walki
 patternId: FAC-HSE-15
 status: recommended
 date: 2027-01-01
+image: /patterns/fac-hse-15-hillside-stairs-public-elevators.png
 llms: "Public stairs, elevators and outdoor escalators that carry a walking route up a slope too steep or too long for a sidewalk. Stairs are kept as public streets, lit and maintained, and a step-free way up is always provided."
 ---
 

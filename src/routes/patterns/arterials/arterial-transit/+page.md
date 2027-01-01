@@ -185,6 +185,8 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 - [Local Transit](/patterns/local-streets/local-transit/) <IdPill id="LOC-LTR-10" /> (what a Local street looks like when it has transit)
 - [Transit Alignment Corridor](/patterns/corridors/transit-alignment-corridor/) <IdPill id="CDR-TAC-06" /> (the whole line, and the homes and jobs around it)
 - [Freeway-scale Transit (Commuter / Heavy Rail)](/patterns/freeways/freeway-transit/) <IdPill id="FRE-FTR-04" /> (rail on its own right of way)
+- [Bus Lane](/patterns/elements/bus-lane/) <IdPill id="ELM-BSL-47" /> (the lane itself: width, hours and enforcement)
+- [Transit Signal Priority](/patterns/elements/transit-signal-priority/) <IdPill id="ELM-TSP-48" /> (keeps buses and trains from waiting at signals)
 
 </div>
 

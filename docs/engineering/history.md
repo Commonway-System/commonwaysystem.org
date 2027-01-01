@@ -2,6 +2,18 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## Transit build-out, 2027.01.01
+
+Kevin asked for the missing transportation topics in full: Roadmap items 2, 3 and 40 to 44. 23 pattern pages, six Guide pages, updates to Freeway-scale Transit, Transit Hub and Grade-Separated Interchange. Agents researched and wrote, other agents fact-checked against the sources, and every drawing was looked at and some sent back. Notes, briefs and fact-check logs: `docs/review/patterns/transit-2027/` and `docs/review/guide-2027/`.
+
+- **Positions written as the Commonway System's own listed for Kevin on 2027.01.01, who asked for no changes:** metro every 6 minutes, 10 early and late; driverless trains and platform doors on new lines; passenger rail lines get no new street-level crossings, and none above 110 mph; freight setbacks of 98, 49 and 985 ft (one Canadian guideline); walking ferries every 15 minutes; cable cars only across a real barrier; signal priority never shortens a walk phase; no taxis in bus lanes; the loading, scooter and charger placement rules; camera fines; plowing walking and biking routes first; wildlife crossing sizes; the interchange order and two ratings; a street's place on a map never lowers its safety.
+- **Featured images:** Kevin approved all 23 on 2027.01.01.
+- **Settled:** a bus lane against a curb is 12 ft on every street. The Transit priority lane retrofit's Collector drawing went from 11 to 12 ft; the planted strip gave 1 ft, and the bike lane is 5 ft at the stop.
+- **Our own arithmetic:** New York traffic down 3.6% (Pricing and Managing Traffic), summed from the state's public counts and labeled so. Kevin agreed to keep it.
+- **To revisit:** the final Lisbon funicular report (expected about the end of March 2027); the page uses the preliminary one.
+- **Not confirmed at the source:** FRA, FTA, GAO, NACTO and TxDOT pages refuse automated visits. NACTO figures rest on the digest saved earlier.
+- **Not checked:** a real phone, a screen reader.
+
 ## Faster pattern pages, 2027.01.01
 
 Kevin asked for 95 or higher in Lighthouse (mobile, performance) on the viewer pages. On a local HTTP/2 copy of the build, Collector Default went from 84 to 97, Roundabout from 79 to 96, and every viewer page sampled (14, all drawing types) scored 95 to 98. The live score was 88 before this and has to be measured again after the publish.

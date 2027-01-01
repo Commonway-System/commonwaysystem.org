@@ -8,6 +8,7 @@ ratings:
   - status: situational
     where: for car ferries
 date: 2027-01-01
+image: /patterns/trn-fer-04-ferry-route.png
 llms: A scheduled boat service that carries people, and sometimes cars or rail cars, across water where there is no bridge or tunnel. Walking and biking ferries are recommended; car ferries depend on the place. People walking and biking board first.
 ---
 
@@ -15,6 +16,7 @@ llms: A scheduled boat service that carries people, and sometimes cars or rail c
   import viewerData from '$lib/data/street-configs/trn-fer-04'
   import { Citation, DensityChip, EvidenceChip, GuidanceTable, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 
+  const columns = [{ label: 'Commonway System', highlight: true }, { label: 'Federal / State rules' }, { label: 'US agency practice' }, { label: 'Practice abroad' }, { label: 'Dutch practice' }]
   const guidanceRows = [
     {
       label: 'Who gets on first',
@@ -97,7 +99,7 @@ Suburban is an edge case. The water decides more than the density does.
 
 Few national rules cover ferries, so much of this table is practice by one operator or one country.
 
-<GuidanceTable columns={[{ label: 'Commonway System', highlight: true }, { label: 'Federal / State rules' }, { label: 'US agency practice' }, { label: 'Practice abroad' }, { label: 'Dutch practice' }]} rows={guidanceRows} caption="Ferry route guidance by source: the Commonway System answer, federal and state rules, US agency practice, practice abroad and Dutch practice" />
+<GuidanceTable columns={columns} rows={guidanceRows} caption="Ferry route guidance by source: the Commonway System answer, federal and state rules, US agency practice, practice abroad and Dutch practice" />
 
 ## Design notes
 

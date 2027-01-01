@@ -75,9 +75,9 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, end of 2027.01.01:** v2027.01.01 is the published version and everything is in it: the last six Retrofit drawings, the 46 Element drawings with the raised crosswalk default, a featured image on every pattern and Retrofit, the phone fixes, the site review fixes and the faster pattern pages. Only the Transit group below is newer. Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
+**Status, end of 2027.01.01:** v2027.01.01 is the published version and everything is in it: the last six Retrofit drawings, the 46 Element drawings with the raised crosswalk default, a featured image on every pattern and Retrofit, the phone fixes, the site review fixes and the faster pattern pages. Only the Transit build-out and the North Carolina agencies are newer. Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
 
-**Transit build-out (started 2027.01.01, not published):** the Transit group and its `TRN` prefix are set up (`docs/decisions.md`; how to add a page: `.claude/rules/patterns.md`). The page list and its order are Roadmap items 40 to 44 in `src/lib/data/roadmap.ts` (approved 2027.01.01): 23 pattern pages and 4 Guide pages, starting with Metro Line and Metro Station. Topics left off it are in `docs/engineering/known-gaps.md`. IDs are assigned as each page is added.
+**Transit build-out (built 2027.01.01, not published):** 23 new pattern pages (seven `TRN`, eleven Facilities, two Intersections, three Elements) and six new Guide pages, each researched, fact-checked and drawn, with featured images. What wasn't checked, and the positions the pages take: history.md, "Transit build-out". Before publishing, recheck PROWAG's legal status and the New York congestion-pricing appeal. Before editing one of these pages, read its notes in `docs/review/patterns/transit-2027/` (Guide pages: `docs/review/guide-2027/`).
 
 **Next session:** the open items are in `src/lib/data/roadmap.ts` (the viewer drawings are done and off it), and small leftovers are in `docs/engineering/known-gaps.md`.
 

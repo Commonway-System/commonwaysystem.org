@@ -72,6 +72,7 @@ These three are the Commonway System's own advice.
 - [Default (Freeway)](/patterns/freeways/default/) <IdPill id="FRE-DEF-01" /> (where freeways belong, noise, air and crossings)
 - [Radial](/patterns/network/radial/) <IdPill id="NET-RAD-03" /> (the street network that ring roads are usually added to)
 - [Grade-Separated Interchange](/patterns/intersections/grade-separated-interchange/) <IdPill id="INT-GSI-10" /> (where the ring meets other roads)
+- [Freeway-to-Freeway Interchange](/patterns/intersections/freeway-to-freeway-interchange/) <IdPill id="INT-FFI-18" /> (where it meets another freeway)
 
 </div>
 

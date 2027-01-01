@@ -166,6 +166,7 @@ The Insurance Institute for Highway Safety suggests two fixes.<Citation index={2
 - [Median U-Turn](/patterns/intersections/median-u-turn/) <IdPill id="INT-MUT-12" />
 - [Restricted Crossing U-Turn](/patterns/intersections/restricted-crossing-u-turn/) <IdPill id="INT-RCU-13" />
 - [Displaced Left-Turn](/patterns/intersections/displaced-left-turn/) <IdPill id="INT-DLT-14" /> (these three move left turns away from the main intersection, and their signals need the same written reasons)
+- [Transit Signal Priority](/patterns/elements/transit-signal-priority/) <IdPill id="ELM-TSP-48" /> (where a bus or train gets help at the signal)
 
 </div>
 

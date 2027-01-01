@@ -78,6 +78,7 @@ Federal rules set how many spaces are accessible, starting at 1 for a lot of up 
 - [Street Tree](/patterns/elements/street-tree/) <IdPill id="ELM-STT-28" />
 - [Pervious Pavement](/patterns/elements/pervious-pavement/) <IdPill id="ELM-PVP-22" />
 - [Bioswale](/patterns/elements/bioswale/) <IdPill id="ELM-BIO-19" />
+- [Electric Vehicle Charging](/patterns/facilities/electric-vehicle-charging/) <IdPill id="FAC-EVC-20" /> (chargers in a lot or at the curb)
 
 </div>
 

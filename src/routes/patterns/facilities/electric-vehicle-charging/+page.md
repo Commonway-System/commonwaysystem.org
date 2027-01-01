@@ -4,6 +4,7 @@ description: "Places to charge electric cars, placed so that chargers and cables
 patternId: FAC-EVC-20
 status: situational
 date: 2027-01-01
+image: /patterns/fac-evc-20-electric-vehicle-charging.png
 llms: "Places to charge electric cars, placed so chargers and cables never block walking or biking, with spaces disabled drivers can use. Fast chargers belong at highway stops and garages, not main streets."
 ---
 

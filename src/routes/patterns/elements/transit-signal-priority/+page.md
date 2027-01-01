@@ -4,6 +4,7 @@ description: "A traffic signal setting that holds a green a little longer, or br
 patternId: ELM-TSP-48
 status: recommended
 date: 2027-01-01
+image: /patterns/elm-tsp-48-transit-signal-priority.png
 llms: "A traffic signal setting that holds a green a little longer, or brings it sooner, when a bus or train approaches. It never shortens the walk phase. Queue jumps use an existing lane, never new pavement."
 ---
 

@@ -479,6 +479,11 @@ svg {
   margin: 0;
 }
 
+/* On phones, small enough that a long word such as "Neighborhood" isn't cut in two. */
+@media (max-width: 480px) {
+  .cw-content .page-head h1 { font-size: 2.3rem; }
+}
+
 .cw-content .page-head__eyebrow {
   margin: 0 0 0.6rem;
   font-family: var(--cw-font-body);
