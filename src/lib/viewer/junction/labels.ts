@@ -74,13 +74,22 @@ function wrap(text: string, wide: (t: string) => number, max: number): string[] 
 /** `clearDims` keeps labels off the measured lines too, not only off their numbers, and the scale bar off numbered routes (site plans). */
 export interface Options { labels: boolean, dimensions: boolean, units: Units, changes: Change[], measure: Measure, clearDims?: boolean }
 
+/** The corners and the middles of the long sides of a label's box. */
+const BOX_POINTS: P[] = [[0, 0], [0.5, 0], [1, 0], [0, 1], [0.5, 1], [1, 1]]
+
 export function layoutLabels(scene: Scene, f: Frame, opt: Options): Layout {
   const { units } = opt
   const small = f.w < 480
   const wide = (t: string) => opt.measure(t, { size: FONT })
   const px = (p: P): P => [f.X(p[0]), f.Y(p[1])]
   const shown = (p: P, m = 6) => p[0] > m && p[1] > m && p[0] < f.w - m && p[1] < f.h - m
-  const busy = scene.busy.map(b => b.map(px))
+  // Each with its bounds: most points tried are nowhere near most shapes.
+  const busy = scene.busy.map((b) => {
+    const pts = b.map(px)
+    const [xs, ys] = [pts.map(p => p[0]), pts.map(p => p[1])]
+    return { pts, x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }
+  })
+  const onBusy = (q: P) => busy.some(b => q[0] >= b.x0 && q[0] <= b.x1 && q[1] >= b.y0 && q[1] <= b.y1 && inside(b.pts, q))
   const taken: Box[] = []
   const signs: Box[] = []
   const tags: Tag[] = []
@@ -183,18 +192,19 @@ export function layoutLabels(scene: Scene, f: Frame, opt: Options): Layout {
         const box = { x, y, w, h }
         if (taken.some(t => hits(box, t)))
           continue
-        let over = 0
-        for (const [i, j] of [[0, 0], [0.5, 0], [1, 0], [0, 1], [0.5, 1], [1, 1]]) {
-          const q: P = [x + w * i, y + h * j]
-          if (busy.some(b => inside(b, q)))
-            over++
-        }
+        // How many of the box's six points sit on the street. Slow to work out,
+        // so only once a spot could still win without it.
+        let over = -1
         const onTrip = trail.some(p => p[0] > x - 4 && p[0] < x + w + 4 && p[1] > y - 4 && p[1] < y + h + 4) ? 130 : 0
         for (const s of spots) {
           if (ends.some(e => Math.hypot(e[0] - s[0], e[1] - s[1]) < 13))
             continue
           const e = nearest(box, s)
           const d = Math.hypot(e[0] - s[0], e[1] - s[1])
+          if (Math.abs(d - ideal) + onTrip + (d < 5 ? 60 : 0) > (best?.cost ?? limit))
+            continue
+          if (over < 0)
+            over = BOX_POINTS.filter(([i, j]) => onBusy([x + w * i, y + h * j])).length
           let cost = Math.abs(d - ideal) + over * onStreet + onTrip + (d < 5 ? 60 : 0)
           if (cost > (best?.cost ?? limit))
             continue

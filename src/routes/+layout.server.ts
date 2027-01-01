@@ -1,5 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { dev } from '$app/env'
+import { getMediaItemsFor } from '$lib/data/media/index.js'
+import { getSitePages } from '$lib/server/content.js'
 import { lastCommitDate, pageSourcePath } from '$lib/server/git-dates.js'
 import { formatCalVer } from '$lib/site.js'
 import type { LayoutServerLoad } from './$types'
@@ -64,6 +66,8 @@ function siteVersion(): string {
   }
 }
 
+const sitePages = new Map(getSitePages().map(p => [p.routePath, p]))
+
 /**
  * The date each +page.md was last committed, read from git history at
  * build time so it's always the true last-edit date rather than a
@@ -78,6 +82,11 @@ function siteVersion(): string {
  * isn't available, rather than showing a wrong or misleading date.
  */
 export const load: LayoutServerLoad = ({ route }) => {
+  const path = !route.id || route.id === '/' ? '/' : `${route.id}/`
+  const sitePage = sitePages.get(path)
+  // The id the page's Related Media row is given: its Pattern or Retrofit
+  // Strategy ID, or else its route path.
+  const mediaId = sitePage?.patternId ?? path
   const output = route.id === null ? null : lastCommitDate(pageSourcePath(route.id))
   const version = siteVersion()
 
@@ -90,5 +99,7 @@ export const load: LayoutServerLoad = ({ route }) => {
     lastModified: output ? formatCommitDate(output) : null,
     lastModifiedISO: output ? output.slice(0, 10) : null,
     siteVersion: version,
+    relatedMedia: { [mediaId]: getMediaItemsFor(mediaId) },
+    hasSections: sitePage?.hasSections ?? false,
   }
 }

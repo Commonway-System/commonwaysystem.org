@@ -2,17 +2,8 @@
   import type { Component } from 'svelte'
   import { onMount } from 'svelte'
   import { thumbUrl } from '$lib/thumbs'
-  import type { Annotations, Change, ConfigEntry, RendererProps, Units, ViewKind, ViewSpec } from '$lib/viewer/types'
+  import type { Annotations, Change, ConfigEntry, RendererProps, Units, ViewerData, ViewKind, ViewSpec } from '$lib/viewer/types'
   import PatternViewerPending from './PatternViewerPending.svelte'
-  import PatternViewerJunction from './PatternViewerJunction.svelte'
-  import PatternViewerCorridor from './PatternViewerCorridor.svelte'
-  import PatternViewerCutaway from './PatternViewerCutaway.svelte'
-  import PatternViewerFaces from './PatternViewerFaces.svelte'
-  import PatternViewerSite from './PatternViewerSite.svelte'
-  import PatternViewerNetwork from './PatternViewerNetwork.svelte'
-  import PatternViewerProfile from './PatternViewerProfile.svelte'
-  import PatternViewerPlan from './PatternViewerPlan.svelte'
-  import PatternViewerSection from './PatternViewerSection.svelte'
   import '../styles/viewer.css'
 
   // The drawing area. Picks a renderer for the view's kind from the registry
@@ -31,6 +22,7 @@
 
   interface Props {
     view: ViewSpec
+    renderers?: ViewerData['renderers']
     /** One pane normally, two in compare mode (lower rung first). Empty for image and placeholder views. */
     panes: Pane[]
     units: Units
@@ -43,22 +35,11 @@
     title: string
   }
 
-  const { view, panes, units, annotations, expanded, cut, descriptionId, title }: Props = $props()
+  const { view, renderers = {}, panes, units, annotations, expanded, cut, descriptionId, title }: Props = $props()
 
-  // SVG renderers: imported normally so they prerender and work without JS.
-  // Add each one here as it is built (step 2: cross-section and plan).
-  const renderers: Partial<Record<ViewKind, Component<RendererProps>>> = {
-    'cross-section': PatternViewerSection,
-    'plan': PatternViewerPlan,
-    'intersection-plan': PatternViewerJunction,
-    'profile': PatternViewerProfile,
-    'network-map': PatternViewerNetwork,
-    'corridor-strip': PatternViewerCorridor,
-    'site-plan': PatternViewerSite,
-    'site-close': PatternViewerSite,
-    'cutaway': PatternViewerCutaway,
-    'faces': PatternViewerFaces,
-  }
+  // SVG renderers arrive with the page's data (`renderers`, added by
+  // viewerRenderers() in vite.config.ts), so each page ships only the drawing
+  // types it uses, and they still prerender and work without JS.
 
   // Canvas/3D renderers: loaded only when that view is opened, so their
   // library never ships to a page that doesn't use it. Until it loads (and

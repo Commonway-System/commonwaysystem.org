@@ -1,8 +1,8 @@
 <script lang="ts">
   import { externalLinkAttrs, isExternalHref } from '$lib/site.js'
   import { thumbUrl } from '$lib/thumbs.js'
-  import { endorsementFor } from '$lib/data/media/index.js'
-  import type { EndorsementStatus, MediaItem, MediaType } from '$lib/data/media/index.js'
+  import { endorsementFor } from '$lib/data/media/types.js'
+  import type { EndorsementStatus, MediaItem, MediaType } from '$lib/data/media/types.js'
   import Icon from './Icon.svelte'
 
   interface Props {

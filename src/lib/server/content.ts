@@ -15,6 +15,8 @@ export interface PageMeta {
   date?: string
   /** Pattern ID / Retrofit Strategy ID, when the page has one. */
   patternId?: string
+  /** Two or more headings of its own, so it gets the "On this page" bar on phones. */
+  hasSections: boolean
   /** Featured image (site-relative path, e.g. "/patterns/foo.png") from frontmatter `image:`. */
   image?: string
 }
@@ -62,6 +64,7 @@ export function getSitePages(): PageMeta[] {
       utility: fm.utility === true,
       date: typeof fm.date === 'string' ? fm.date : undefined,
       patternId: typeof fm.patternId === 'string' ? fm.patternId : undefined,
+      hasSections: (raw.match(/^#{2,3} /gm) ?? []).length >= 2,
       image: typeof fm.image === 'string' ? fm.image : undefined,
     }
   })

@@ -1,7 +1,6 @@
 <script lang="ts">
   import { page } from '$app/state'
-  import { getMediaItems } from '$lib/data/media/index.js'
-  import type { MediaType } from '$lib/data/media/index.js'
+  import type { MediaItem, MediaType } from '$lib/data/media/types.js'
   import {
     mediaSearch,
     mediaSelectedPatterns,
@@ -40,7 +39,7 @@
 
   const { variant = 'desktop' }: Props = $props()
 
-  const allItems = getMediaItems()
+  const allItems: MediaItem[] = page.data.mediaItems ?? []
 
   const typeOptions: { value: MediaType, label: string }[] = [
     { value: 'video', label: 'Video' },

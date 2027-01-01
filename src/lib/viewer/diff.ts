@@ -1,36 +1,23 @@
-// "What changed" between two versions, whatever kind of drawing they are.
-// Kept out of geometry.ts on purpose: the homepage loads geometry.ts, and the
-// junction, side view and network map code would come with it.
+// "What changed" between two versions, whatever kind of drawing they are. The
+// code that compares each kind comes in with the page's data (`differs`, added
+// beside the renderers by viewerRenderers() in vite.config.ts), so a page with
+// two street drawings doesn't download the network map or cutaway code.
+// StreetBeforeAfter calls diffStreets directly and doesn't need this file.
 
-import { diffCorridors } from './corridor/diff'
-import { diffCutaways } from './cutaway/diff'
-import { diffFaces } from './faces/diff'
-import { diffStreets } from './geometry'
-import { diffJunctions } from './junction/diff'
-import { diffNetworks } from './network/diff'
-import { diffProfiles } from './profile/diff'
-import { diffSites } from './site/diff'
-import type { Change, ConfigEntry, Units } from './types'
+import type { Change, ConfigEntry, Units, ViewerData } from './types'
 
 /** Changes between two entries of the same kind, or none when their kinds differ. */
-export function diffEntries(current: ConfigEntry | undefined, previous: ConfigEntry | undefined, units: Units): Change[] {
+export function diffEntries(differs: ViewerData['differs'], current: ConfigEntry | undefined, previous: ConfigEntry | undefined, units: Units): Change[] {
   const a = current?.config
   const b = previous?.config
-  if (a?.kind === 'street' && b?.kind === 'street')
-    return diffStreets(a, b, units)
-  if (a?.kind === 'intersection' && b?.kind === 'intersection')
-    return diffJunctions(a, b, units)
-  if (a?.kind === 'profile' && b?.kind === 'profile')
-    return diffProfiles(a, b, units)
-  if (a?.kind === 'network' && b?.kind === 'network')
-    return diffNetworks(a, b, units)
-  if (a?.kind === 'corridor' && b?.kind === 'corridor')
-    return diffCorridors(a, b, units)
-  if (a?.kind === 'site' && b?.kind === 'site')
-    return diffSites(a, b, units)
-  if (a?.kind === 'cutaway' && b?.kind === 'cutaway')
-    return diffCutaways(a, b, units)
-  if (a?.kind === 'faces' && b?.kind === 'faces')
-    return diffFaces(a, b)
-  return []
+  if (!a || !b || a.kind !== b.kind)
+    return []
+  const diff = differs?.[a.kind]
+  if (!diff) {
+    // Without this, a missing one would only look like "nothing changed".
+    if (import.meta.env.SSR)
+      throw new Error(`PatternViewer: no "what changed" code for ${a.kind} drawings on this page. See viewerRenderers() in vite.config.ts.`)
+    return []
+  }
+  return diff(a, b, units)
 }

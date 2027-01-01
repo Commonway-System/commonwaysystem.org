@@ -7,7 +7,12 @@ llms: Chronological blog covering research notes, structural decisions, and upda
 
 <script>
   import { BlogIndex } from '$lib/theme/components'
+  import JsonLd from '$lib/theme/components/JsonLd.svelte'
+  import { buildBlogSchemas } from '$lib/theme/schema/blog.js'
+  const blogSchemas = buildBlogSchemas(fm)
 </script>
+
+<JsonLd schemas={blogSchemas} />
 
 Notes on how the Commonway System gets built: research, structural decisions, new patterns as they're added, and corrections when something earlier turns out to be wrong. Newest first.
 

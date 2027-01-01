@@ -1,5 +1,5 @@
 import { writable } from 'svelte/store'
-import type { MediaType } from '$lib/data/media/index.js'
+import type { MediaType } from '$lib/data/media/types.js'
 
 // Shared filter state between MediaFilters.svelte (the control panel,
 // rendered in GlobalLayout's toc-column slot on /media/, see isMedia

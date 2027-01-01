@@ -4,7 +4,6 @@
   import type { Annotations, ArtStyle, Change, CompareTarget, ConfigEntry, ConfigId, Units, ViewerData, ViewSpec } from '$lib/viewer/types'
   import { CONFIG_LABELS, CONFIG_SHORT_LABELS } from '$lib/viewer/types'
   import { diffEntries } from '$lib/viewer/diff'
-  import { facesInWords } from '$lib/viewer/faces/words'
   import {
     artStyle,
     configIds,
@@ -73,6 +72,14 @@
 
   const views = $derived.by((): ViewSpec[] => {
     const list: ViewSpec[] = [...(data?.views ?? [])]
+    // A view with no drawing code would show a stand-in box, and only on its
+    // own tab, where nobody might look. Fail the build instead.
+    if (import.meta.env.SSR) {
+      for (const v of list) {
+        if (v.kind !== 'image' && !data?.renderers?.[v.kind])
+          throw new Error(`PatternViewer: ${data?.id} has no renderer for its "${v.label}" view (${v.kind}). See viewerRenderers() in vite.config.ts.`)
+      }
+    }
     if (image && !list.some(v => v.kind === 'image')) {
       list.push({
         id: 'overview',
@@ -176,8 +183,8 @@
       const capA = `${labelFor(config)} (${choiceText(opt.facet, facetValues[opt.facet])})`
       const capB = `${labelFor(config)} (${choiceText(opt.facet, opt.option)})`
       return [
-        { key: 'a', entry: a, changedFrom: below, changedLabel: below ? labelFor(below.id) : undefined, caption: capA, changes: annotations.changes ? diffEntries(a, below, $units) : [] },
-        { key: 'b', entry: b, changedFrom: a, changedLabel: capA, caption: capB, changes: annotations.changes ? diffEntries(b, a, $units) : [] },
+        { key: 'a', entry: a, changedFrom: below, changedLabel: below ? labelFor(below.id) : undefined, caption: capA, changes: annotations.changes ? diffEntries(data.differs, a, below, $units) : [] },
+        { key: 'b', entry: b, changedFrom: a, changedLabel: capA, caption: capB, changes: annotations.changes ? diffEntries(data.differs, b, a, $units) : [] },
       ]
     }
     const ids = (compareActive ? [config, compareActive as ConfigId] : [config])
@@ -188,7 +195,7 @@
       if (!entry)
         return []
       const changedFrom = entryFor(rungBelow(data, id))
-      const changes = annotations.changes ? diffEntries(entry, changedFrom, $units) : []
+      const changes = annotations.changes ? diffEntries(data.differs, entry, changedFrom, $units) : []
       return [{ key: id, entry, changedFrom, changedLabel: changedFrom ? labelFor(changedFrom.id) : undefined, caption: labelFor(id), changes }]
     })
   })
@@ -414,7 +421,7 @@
       aria-labelledby={views.length > 1 ? `${uid}-tab-${view.id}` : undefined}
       tabindex={views.length > 1 ? 0 : undefined}
     >
-      <PatternViewerStage {view} {panes} units={$units} {annotations} {expanded} {cut} {descriptionId} {title} />
+      <PatternViewerStage {view} renderers={data?.renderers} {panes} units={$units} {annotations} {expanded} {cut} {descriptionId} {title} />
     </div>
     <div class="pv__panel">
       {#if isConfigView}
@@ -489,7 +496,7 @@
   {#snippet allText(entry: ConfigEntry)}
     {entry.description}{#each entry.cite ?? [] as n (n)}<Citation index={n} />{/each}{#if entry.link}{' '}<a href={entry.link.href}>{entry.link.label}</a>{/if}{#if entry.faces}
       <ul class="pv__variants">
-        {#each facesInWords(entry.faces) as step, i (i)}
+        {#each data?.facesInWords?.(entry.faces) ?? [] as step, i (i)}
           <li>{#if step.head}<strong>{step.head}.</strong>{' '}{/if}{step.text}</li>
         {/each}
       </ul>

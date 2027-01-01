@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte'
-  import { getMediaItemsFor } from '$lib/data/media/index.js'
+  import { page } from '$app/state'
+  import type { MediaItem } from '$lib/data/media/types.js'
   import MediaCard from './MediaCard.svelte'
 
   interface Props {
@@ -11,7 +12,14 @@
   const { id }: Props = $props()
 
   // Already ordered Aligned, then Context only, then Counterexample.
-  const items = $derived(getMediaItemsFor(id))
+  // Picked at build time by the root +layout.server.ts, so a page carries its
+  // own few items and not the whole gallery.
+  const items: MediaItem[] = $derived.by(() => {
+    const found = page.data.relatedMedia?.[id]
+    if (!found && import.meta.env.SSR)
+      throw new Error(`RelatedMedia: "${id}" is not this page's Pattern ID or route path, so it has no items.`)
+    return found ?? []
+  })
 
   // One or two items fit in a single row of the grid as-is. Three or more
   // become a one-row carousel: a native horizontal scroller with snap points

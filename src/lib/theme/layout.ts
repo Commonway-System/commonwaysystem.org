@@ -9,6 +9,9 @@ export const sidebarOpen = writable(false)
 /** Anchors for the current page's "On this page" rail, set by PageLayout per page. */
 export const pageAnchors = writable<{ id: string, text: string, depth: number }[]>([])
 
+/** False until PageLayout has first read a page's headings (see TocMobile's placeholder). */
+export const anchorsRead = writable(false)
+
 /** True once the reader has picked a color scheme, either from storage or system preference. */
 export const isDark = writable(false)
 

@@ -1,6 +1,5 @@
 import type {
   AboutPage,
-  Blog,
   BlogPosting,
   CollectionPage,
   DefinedTerm,
@@ -12,11 +11,9 @@ import type {
   WebSite,
   WithContext,
 } from 'schema-dts'
-import { getMediaItems } from '$lib/data/media/index.js'
 import { buildAuthorPerson } from './organization.js'
 import { SITE_URL } from '$lib/site.js'
 import type { SidebarLink } from '../config.js'
-import { getBlogPosts } from '../blog.js'
 
 // Plain WebSite, no @context: this is only ever nested inside another
 // object's isPartOf below, never emitted as its own top-level JSON-LD block
@@ -177,52 +174,16 @@ export function buildPageSchemas({ pathname, fm, dateModifiedISO, sidebar }: Pag
     })]
   }
 
-  if (pathname === '/media/') {
-    const items = getMediaItems()
-    const itemListElement: ListItem[] = items.map((item, i) => ({
-      '@type': 'ListItem',
-      'position': i + 1,
-      'name': item.title,
-      'url': item.url,
-    }))
-    const collectionPage: WithContext<CollectionPage> = {
-      '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      'name': fm.title,
-      ...(fm.description ? { description: fm.description } : {}),
-      'mainEntity': {
-        '@type': 'ItemList',
-        itemListElement,
-      },
-    }
-    return [collectionPage]
-  }
-
-  // The Road Agency Directory's CollectionPage is built by schema/agencies.ts
-  // and rendered by its own +page.md. Never import $lib/data/agencies here:
-  // PageLayout imports this file on every page, so the whole directory would
-  // ship in a chunk every page preloads.
-  if (pathname === '/references/road-agencies/')
+  // These three build their own JSON-LD (schema/agencies.ts, media.ts, blog.ts)
+  // and render it from their own +page.md. Never import the agency, media or
+  // blog data here: PageLayout imports this file on every page, so all of it
+  // would ship in a chunk every page preloads. (Media and the blog's YAML
+  // parser did until 2027.01.01, about 78 KB compressed.)
+  if (pathname === '/references/road-agencies/' || pathname === '/media/' || pathname === '/blog/')
     return []
 
   if (pathname.startsWith('/guide/') || pathname === '/references/')
     return [buildTechArticle(fm, dateModifiedISO)]
-
-  if (pathname === '/blog/') {
-    const posts = getBlogPosts()
-    const blog: WithContext<Blog> = {
-      '@context': 'https://schema.org',
-      '@type': 'Blog',
-      'name': fm.title,
-      ...(fm.description ? { description: fm.description } : {}),
-      'blogPost': posts.map(post => ({
-        '@type': 'BlogPosting',
-        headline: post.title,
-        url: `${SITE_URL}${post.routePath}`,
-      })),
-    }
-    return [blog]
-  }
 
   if (pathname.startsWith('/blog/')) {
     const blogPosting: WithContext<BlogPosting> = {

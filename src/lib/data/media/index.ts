@@ -1,12 +1,13 @@
+import { endorsementFor } from './types.js'
 import type { EndorsementStatus, MediaItem } from './types.js'
 
 // One file per entry (src/lib/data/media/entries/*.ts), globbed at build
 // time - same import.meta.glob mechanism $lib/server/content.ts and
 // $lib/theme/blog.ts already use for +page.md frontmatter, applied to plain
-// data modules instead. Not under $lib/server/: this is imported by
-// client-rendered components (MediaGallery, RelatedMedia), and $lib/server/*
-// is off-limits to client code even on a fully static build (see blog.ts's
-// own note on the same constraint).
+// data modules instead. Not under $lib/server/: the Media Gallery's own
+// +page.ts imports it in the browser too. Nothing else that runs in the
+// browser may import this file, or that page downloads all the items: a
+// component takes them from page.data, and types and helpers from ./types.js.
 const modules = import.meta.glob('./entries/*.ts', { eager: true }) as Record<string, { default: MediaItem }>
 
 const allItems: MediaItem[] = Object.values(modules).map(mod => mod.default)
@@ -33,10 +34,5 @@ export function getMediaItemsFor(pageId: string): MediaItem[] {
 
 const statusRank: Record<EndorsementStatus, number> = { 'aligned': 0, 'context-only': 1, 'counterexample': 2 }
 
-/** An item's endorsement on a given page: the per-page override if it has one, else its base status. */
-export function endorsementFor(item: MediaItem, pageId?: string): EndorsementStatus {
-  return (pageId && item.endorsementOverrides?.[pageId]) || item.endorsementStatus
-}
-
-export { isExternalAsset } from './types.js'
+export { endorsementFor, isExternalAsset } from './types.js'
 export type { EndorsementStatus, MediaItem, MediaTag, MediaType } from './types.js'

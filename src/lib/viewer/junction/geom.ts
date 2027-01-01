@@ -115,12 +115,15 @@ export function roundCorners(pts: P[], radius: number | number[], closed = false
   return out
 }
 
-/** Whether a point is inside a closed shape. */
-export function inside(pts: P[], [x, y]: P): boolean {
+/** Whether a point is inside a closed shape. Runs many thousands of times per drawing, so it makes no arrays. */
+export function inside(pts: P[], q: P): boolean {
+  const x = q[0]
+  const y = q[1]
   let hit = false
   for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) {
-    const [[xi, yi], [xj, yj]] = [pts[i], pts[j]]
-    if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi)
+    const a = pts[i]
+    const b = pts[j]
+    if ((a[1] > y) !== (b[1] > y) && x < ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]) + a[0])
       hit = !hit
   }
   return hit

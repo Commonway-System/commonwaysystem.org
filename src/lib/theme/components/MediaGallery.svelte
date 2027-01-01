@@ -2,7 +2,6 @@
   import { tick, untrack } from 'svelte'
   import { goto } from '$app/navigation'
   import { page } from '$app/state'
-  import { getMediaItems } from '$lib/data/media/index.js'
   import type { MediaItem } from '$lib/data/media/types.js'
   import {
     mediaForPage,
@@ -16,7 +15,7 @@
   } from '../media-filters.js'
   import MediaCard from './MediaCard.svelte'
 
-  const allItems = getMediaItems()
+  const allItems: MediaItem[] = page.data.mediaItems ?? []
 
   // A site-search result for a media item lands here as /media/?q=<title>.
   // Effects don't run during prerendering, so reading the query is safe.

@@ -729,6 +729,83 @@ function sideEffectFreeBarrel(): Plugin {
   }
 }
 
+// What each kind of Pattern viewer view needs: the component that draws it, and
+// the "what changed" function for its configurations (by their own `kind`).
+interface ViewerPart { component: string, config: string, diff: [name: string, file: string] }
+const street = { config: 'street', diff: ['diffStreets', 'geometry'] } satisfies Partial<ViewerPart>
+const site = { component: 'PatternViewerSite', config: 'site', diff: ['diffSites', 'site/diff'] } satisfies ViewerPart
+const VIEWER_PARTS: Record<string, ViewerPart> = {
+  'cross-section': { component: 'PatternViewerSection', ...street },
+  'plan': { component: 'PatternViewerPlan', ...street },
+  'intersection-plan': { component: 'PatternViewerJunction', config: 'intersection', diff: ['diffJunctions', 'junction/diff'] },
+  'profile': { component: 'PatternViewerProfile', config: 'profile', diff: ['diffProfiles', 'profile/diff'] },
+  'network-map': { component: 'PatternViewerNetwork', config: 'network', diff: ['diffNetworks', 'network/diff'] },
+  'corridor-strip': { component: 'PatternViewerCorridor', config: 'corridor', diff: ['diffCorridors', 'corridor/diff'] },
+  'site-plan': site,
+  'site-close': site,
+  'cutaway': { component: 'PatternViewerCutaway', config: 'cutaway', diff: ['diffCutaways', 'cutaway/diff'] },
+  'faces': { component: 'PatternViewerFaces', config: 'faces', diff: ['diffFaces', 'faces/diff'] },
+}
+
+/**
+ * Gives each page only the drawing code its own Pattern viewer needs. When a
+ * +page.md imports a file from src/lib/data/street-configs/, it gets that
+ * file's data plus the drawing and "what changed" code for the view kinds it lists (or, if
+ * it lists none itself, those of the files it takes its views from). Before
+ * this, every pattern page downloaded all nine renderers, about 157 KB
+ * compressed. Only page imports are wrapped: the homepage imports two data
+ * files from components and picks its own renderer. PatternViewer fails the
+ * build if a view ends up with no renderer.
+ */
+function viewerRenderers(): Plugin {
+  const dir = resolve(process.cwd(), 'src/lib/data/street-configs')
+  const prefix = '\0viewer-data:'
+
+  function kindsIn(name: string, seen = new Set<string>()): string[] {
+    if (seen.has(name))
+      return []
+    seen.add(name)
+    const code = readFileSync(resolve(dir, `${name}.ts`), 'utf8')
+    const own = [...code.matchAll(/\blabel:\s*(?:'[^'\n]*'|"[^"\n]*"),\s*kind:\s*'([\w-]+)'/g)].map(m => m[1]).filter(k => k in VIEWER_PARTS)
+    if (own.length)
+      return own
+    return [...code.matchAll(/from '\.\/([\w-]+)'/g)].flatMap(m => kindsIn(m[1], seen))
+  }
+
+  return {
+    name: 'commonway-viewer-renderers',
+    enforce: 'pre',
+    resolveId(source, importer) {
+      const name = source.match(/\/data\/street-configs\/([\w-]+)(?:\.ts)?$/)?.[1]
+      if (name && importer?.split('?')[0].endsWith('/+page.md'))
+        return prefix + name
+    },
+    load(id) {
+      if (!id.startsWith(prefix))
+        return
+      const name = id.slice(prefix.length)
+      this.addWatchFile(resolve(dir, `${name}.ts`))
+      const kinds = [...new Set(kindsIn(name))].sort()
+      const parts = kinds.map(k => VIEWER_PARTS[k])
+      const from = (path: string) => JSON.stringify(resolve(process.cwd(), 'src/lib', path))
+      const components = [...new Set(parts.map(p => p.component))]
+      const diffs = [...new Map(parts.map(p => [p.config, p.diff]))]
+      const faces = kinds.includes('faces')
+      return [
+        `import data from ${JSON.stringify(resolve(dir, `${name}.ts`))}`,
+        ...components.map(c => `import ${c} from ${from(`theme/components/${c}.svelte`)}`),
+        ...diffs.map(([, [fn, file]]) => `import { ${fn} } from ${from(`viewer/${file}.ts`)}`),
+        faces ? `import { facesInWords } from ${from('viewer/faces/words.ts')}` : '',
+        `export default { ...data,`,
+        `  renderers: { ${kinds.map(k => `${JSON.stringify(k)}: ${VIEWER_PARTS[k].component}`).join(', ')} },`,
+        `  differs: { ${diffs.map(([config, [fn]]) => `${config}: ${fn}`).join(', ')} },`,
+        faces ? '  facesInWords,' : '',
+        '}',
+      ].join('\n')
+    },
+  }
+}
+
 // SvelteKit 3 no longer reads svelte.config.js: its options go to the
 // sveltekit() plugin, which sveltepress() sets up internally and forwards
 // svelteKitOptions to.
@@ -784,6 +861,7 @@ export default defineConfig({
   plugins: [
     devSearchIndex(),
     sideEffectFreeBarrel(),
+    viewerRenderers(),
     sveltepress({
       // Narrow cast: the rehype plugins are typed against hast `Root` (and
       // rehype-external-links' own types), while SveltePress's `ResolvedTheme`

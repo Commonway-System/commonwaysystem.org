@@ -1,7 +1,8 @@
 <script lang="ts">
   import { tick } from 'svelte'
   import { afterNavigate } from '$app/navigation'
-  import { pageAnchors } from '../layout.js'
+  import { page } from '$app/state'
+  import { anchorsRead, pageAnchors } from '../layout.js'
   import { tocState } from '../toc-tracking.js'
 
   let open = $state(false)
@@ -80,6 +81,10 @@
       </nav>
     {/if}
   </div>
+{:else if !$anchorsRead && page.data.hasSections}
+  <!-- Holds the bar's space until the script has read the headings, so the
+       page doesn't jump down under someone already reading. -->
+  <div class="toc-mobile toc-mobile--waiting" data-pagefind-ignore aria-hidden="true"><div class="toc-mobile__toggle"></div></div>
 {/if}
 
 <style>
@@ -99,6 +104,21 @@
       border: 1px solid var(--cw-hairline-strong);
       border-radius: 0.5rem;
       font-size: 0.875rem;
+    }
+  }
+
+  .toc-mobile--waiting .toc-mobile__toggle {
+    cursor: default;
+  }
+
+  .toc-mobile--waiting .toc-mobile__toggle::before {
+    content: '\00a0';
+  }
+
+  /* No script, no bar to wait for. */
+  @media (scripting: none) {
+    .toc-mobile--waiting {
+      display: none;
     }
   }
 

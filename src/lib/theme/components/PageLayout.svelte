@@ -5,7 +5,7 @@
   import type { Snippet } from 'svelte'
   import { SITE_URL, externalLinkAttrs, isExternalHref, jsonldPath, markdownPath } from '$lib/site.js'
   import options from 'virtual:commonway/options'
-  import { pageAnchors } from '../layout.js'
+  import { anchorsRead, pageAnchors } from '../layout.js'
   import { patternClassOf, searchSectionOf } from '../search-meta.js'
   import { buildBreadcrumbs } from '../schema/breadcrumbs.js'
   import { buildPageSchemas } from '../schema/page.js'
@@ -102,6 +102,7 @@
         }
       }),
     )
+    anchorsRead.set(true)
   }
 
   onMount(collectAnchors)

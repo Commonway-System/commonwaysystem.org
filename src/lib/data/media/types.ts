@@ -59,3 +59,8 @@ export interface MediaItem {
 export function isExternalAsset(value: string): boolean {
   return value.startsWith('http')
 }
+
+/** An item's endorsement on a given page: the per-page override if it has one, else its base status. */
+export function endorsementFor(item: MediaItem, pageId?: string): EndorsementStatus {
+  return (pageId && item.endorsementOverrides?.[pageId]) || item.endorsementStatus
+}

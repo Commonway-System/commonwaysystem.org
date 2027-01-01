@@ -2,11 +2,20 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## Faster pattern pages, 2027.01.01
+
+Kevin asked for 95 or higher in Lighthouse (mobile, performance) on the viewer pages. On a local HTTP/2 copy of the build, Collector Default went from 84 to 97, Roundabout from 79 to 96, and every viewer page sampled (14, all drawing types) scored 95 to 98. The live score was 88 before this and has to be measured again after the publish.
+
+- **What was slow, and the fix:** (1) every page loaded all nine renderers and the "what changed" code: `viewerRenderers()` in `vite.config.ts` now gives each page only its own. (2) All media data and a YAML parser shipped on every page through `PageLayout` and `GlobalLayout`: the items now come from `page.data`, and `/media/` and `/blog/` build their own JSON-LD. (3) About 30 script preloads competed with the page's text: `src/hooks.server.ts` marks them low priority. (4) Label placement on intersection drawings blocked the browser for up to 2 seconds on a slowed processor: `layoutLabels` now skips work that can't change the result. (5) The phone "On this page" bar pushed the page down 50 px when it appeared: `TocMobile` holds its space.
+- **Tried and dropped:** removing the preloads scores 98 to 99, but the viewer's controls then start working about 0.35 seconds later. Don't trade that for the score.
+- **Checked:** the HTML of all 355 pages, the JSON-LD and the markdown copies match the build from before, apart from the bar's placeholder; every tab on all 136 viewer pages; drawings with JavaScript off; every `clicks.mjs` group; moving between pages without a reload; axe on nine pages.
+- **Left as is:** `/about/sitemap/` and `/about/website-audit/` still get the small jump, because their headings come from components (`hasSections` in `content.ts` counts headings in the markdown). The Road Agency Directory is a separate, slower page (about 88 locally).
+- **Not checked:** a real phone, the live site.
+
 ## Quick site review, 2027.01.01
 
 Built site, before publishing. Clean: internal links and anchors on all 355 built pages, duplicate ids and titles, image alt attributes, every `clicks.mjs` group, axe on a sample of page types, the two live redirects tested. Fixed: reading fonts downloading on every page (`DisplaySettingsPanel` takes an `open` prop and previews the fonts only then), a dead `/text/search/` link, a stale Brand Guide line.
 
-- **Open idea:** pattern pages load every drawing type's code in one file (`PatternViewerStage` imports all renderers; 439 KB, 157 KB compressed, about 170 KB of it unused on Collector Default). Loading only the types a page uses would help, but the drawings must still prerender and work without JavaScript.
 - **Not checked:** external links, the facts on content pages, a real phone, a screen reader.
 
 ## Hidden Overview tab on phones, fixed 2027.01.01

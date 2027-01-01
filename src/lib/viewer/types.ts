@@ -18,6 +18,8 @@
 //   4. Intersections: legs (each a segment list) plus a junction type.
 // Lengths are always stored in feet; the reader's ft/m choice is display only.
 
+import type { Component } from 'svelte'
+
 import type { IntersectionConfig } from './junction/types'
 import type { CorridorConfig } from './corridor/types'
 import type { NetworkConfig } from './network/types'
@@ -669,6 +671,12 @@ export interface ViewerData {
   defaultConfig?: ConfigId
   /** The partner offered first in compare mode; the lowest rung (or "before") if omitted. */
   defaultCompare?: ConfigId
+  /** The drawing code for this file's view kinds. Never written by hand: viewerRenderers() in vite.config.ts adds it. */
+  renderers?: Partial<Record<ViewKind, Component<RendererProps>>>
+  /** Added the same way: the "what changed" code, by the kind of configuration it compares. */
+  differs?: Record<string, (current: any, previous: any, units: Units) => Change[]>
+  /** Added the same way, only for files with a `faces` view: its steps in words. */
+  facesInWords?: (config: FacesConfig) => { head?: string, text: string }[]
 }
 
 // ---------------------------------------------------------------------------
