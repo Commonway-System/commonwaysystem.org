@@ -6,7 +6,9 @@ llms: Explains the Commonway System's carry-over rule, that a bridge or a rail v
 ---
 
 <script>
-  import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import BridgeCarry from '$lib/theme/components/diagrams/BridgeCarry.svelte'
+  import * as diagrams from '$lib/data/guide-diagrams/streets-on-bridges'
 </script>
 
 _Why a street's sidewalks and bike lanes should cross the bridge with it_
@@ -14,6 +16,8 @@ _Why a street's sidewalks and bike lanes should cross the bridge with it_
 Portland's Hawthorne Bridge opened in 1910 and is the oldest working vertical lift bridge in the United States. In 1999, Multnomah County replaced its steel deck. While the deck was out, the county widened the bridge's path from 6 to 10 ft and added sidewalks and ramps at the west end.<Citation index={1} />
 
 That year, about 3,150 people biked across the bridge each day. By 2016, about 8,000 did, alongside 30,000 cars and trucks and 800 buses. Of all the work done on the bridge over the years, the biggest rise in walking and biking followed that one.<Citation index={1} />
+
+<Diagram data={diagrams.hawthorne} />
 
 The wider path wasn't a separate project. The county had started planning the rehabilitation with 14 agencies in 1996, and the path went into the deck work it was doing anyway.<Citation index={1} /> A bridge gets that kind of chance only once in decades.
 
@@ -38,9 +42,13 @@ The same holds where a street passes under a rail line. Wisconsin DOT counts the
 
 That change hasn't happened yet. Bend still lists the 2016 study as needing further study.<Citation index={8} /> In 2024 the city did take Greenwood to two lanes with bike lanes, but only west of Second Street, short of the underpass. East of Third Street, Greenwood becomes a state highway, so the Oregon DOT has to be part of any change.<Citation index={9} /> A bridge or underpass often belongs to someone other than the city, which is one reason these fixes take years.
 
+<Diagram data={diagrams.bend} />
+
 ## What the Commonway System does
 
 A bridge, or a rail viaduct a street passes under, carries the same pattern as the street on either side. Its sidewalks, bike lanes, separation and speed continue across the structure unchanged. Where a bridge has to be narrower than its approaches, the width comes out of travel lanes and shoulders, not out of the walking and biking space. Every Local, Collector and Arterial pattern says so.
+
+<BridgeCarry />
 
 <div class="cw-fields">
 
@@ -78,6 +86,8 @@ Bridge projects are planned years ahead, and the walking and biking space is eas
 - Ask when the deck is due for work, and comment during the alternatives analysis and public meetings, when the cross-section is still open.<Citation index={1} />
 - If federal money is involved, cite 23 U.S.C. 217(e).<Citation index={5} />
 - Ask for the pattern of the street on either side, not the minimum.
+
+<Diagram data={diagrams.ask} />
 
 See [How Road Changes Actually Happen](/guide/make-it-happen/) for how to raise this at a public meeting.
 

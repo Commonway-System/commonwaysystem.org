@@ -6,7 +6,8 @@ llms: Covers Intersection Control Evaluation (ICE) and the Road Safety Audit (RS
 ---
 
 <script>
-  import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/decision-evaluation-processes'
 </script>
 
 Not every tool in this publication is a design or a piece of legislation. Some are procedures, formal, staged processes a jurisdiction follows to decide which design to build in the first place, or to check a design's safety before or after it's built. This page catalogs two of the most established: Intersection Control Evaluation and the Road Safety Audit.
@@ -15,7 +16,11 @@ Both are procedural rather than physical or legal. Neither one is a Retrofit Str
 
 <RelatedMedia id="/guide/decision-evaluation-processes/" />
 
+<Diagram data={diagrams.compare} />
+
 ## Intersection Control Evaluation (ICE)
+
+<Diagram data={diagrams.ice} />
 
 <div class="cw-fields">
 
@@ -42,6 +47,8 @@ Both are procedural rather than physical or legal. Neither one is a Retrofit Str
 **Why it matters here.** ICE is the formal version of a question this publication raises informally throughout the Pattern catalog: given a choice of intersection control, which one actually performs better for this specific location. ICE is how a jurisdiction answers that question with evidence rather than habit.<Citation index={8} />
 
 ## Road Safety Audit (RSA)
+
+<Diagram data={diagrams.rsa} />
 
 <div class="cw-fields">
 

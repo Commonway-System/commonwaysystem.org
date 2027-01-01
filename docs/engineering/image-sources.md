@@ -117,6 +117,7 @@ Line drawings for Pattern and Retrofit pages, started 2026.12.31. The 64 drawing
 | Hillside Stairs and Public Elevators (FAC-HSE-15) | None: our own 3D model of the stairs, elevator and walkway | Commonway | Our own |
 | Freeway-to-Freeway Interchange (INT-FFI-18) | None: our own 3D model of the turbine in the page's map (two merge lines tidied by hand) | Commonway | Our own |
 | Wildlife Crossing (INT-WLX-19) | [Banff Wildlife Overpass](https://www.flickr.com/photos/184829900@N06/48963997161/) (trees, deer and roadside fence added; the bridge fence raised by hand) | Christopher Eugene Lee | Public Domain Mark 1.0 |
+| Safer crossing upgrade (RFT-INT-05) | No photo: a simple 3D model built from `src/lib/data/street-configs/rft-int-05.ts` (method, step 5), with our own `int-mpc-08-midblock-crossing.png` as a style reference only | Commonway System | Our own |
 | Airport Access (FAC-APA-21) | None: our own 3D model of the terminal door, bus stop and train station | Commonway | Our own |
 | Loading Zone (FAC-LDZ-16) | None: our own 3D model of the Pattern viewer plan (no bike lane) | Commonway | Our own |
 | Pick-Up and Drop-Off Zone (FAC-PDZ-18) | None: our own 3D model of the Pattern viewer plan (no bike lane) | Commonway | Our own |
@@ -137,3 +138,7 @@ Retrofit pictures always show the finished street, never the "before" or the pai
 No openly licensed photo of these four was found on 2026.12.31 (Wikimedia Commons, Flickr, StockSnap). Earlier drafts traced pictures from Indiana DOT and Wisconsin DOT, whose sites say "All rights reserved". Kevin chose not to ask for permission, so those drafts were dropped and three layouts were drawn from our own plans. Don't reuse the old drafts.
 
 Distances along the roads are shortened. The Restricted Crossing U-Turn picture leaves out the walk and bike underpass, and the Displaced Left-Turn picture leaves out the corner islands at the main intersection.
+
+## Scenes in Guide diagrams
+
+`node scripts/color-scene.mjs <pattern image name>` colors an approved line drawing from `static/patterns/` in the Design Speed picture's style and writes `static/diagrams/scene-<name>.jpg` plus thumbs (6 to 9 cents each). The source photo and license are the pattern image's own, above. Compare each result with its source before using it: the model has added lane lines, a tree branch and greenery that weren't there. To redo one, delete it first. `node scripts/qa/diagram-shots.mjs <out dir> <pages>` photographs every diagram on a page at 1280 and 375 and reports overflow and broken images.

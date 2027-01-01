@@ -6,7 +6,8 @@ llms: "Explains design speed, operating speed and posted speed limit and why the
 ---
 
 <script>
-  import { Citation, EvidenceChip, GuideDiagram, RelatedMedia } from '$lib/theme/components'
+  import { Citation, EvidenceChip, GuideDiagram, RelatedMedia, Diagram } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/design-speed'
 </script>
 
 _Why the sign doesn't set the speed_
@@ -60,6 +61,8 @@ These three numbers often disagree.<Citation index={5} /> The strongest link amo
 
 </div>
 
+<Diagram data={diagrams.ratchet} />
+
 ## How strong is the evidence
 
 :::note
@@ -67,6 +70,8 @@ The faster a car is going when it hits someone on foot, the likelier that person
 :::
 
 These figures come from a 2011 AAA Foundation study of U.S. crashes, weighted to correct older studies' habit of oversampling the worst crashes, so they run lower than some widely quoted older estimates. Even so, risk climbs steeply across the speeds most city streets are posted at.<Citation index={11} />
+
+<Diagram data={diagrams.deathRisk} />
 
 The design side is less tidy. A federal research project found no reliable link between design speed and operating speed, but found that driveway density, medians, parking, and pedestrian activity did affect how fast people drove.<Citation index={10} /> FHWA's own guide notes that the design process has no systematic consistency check and is suspected of encouraging speeds above the design speed.<Citation index={9} />
 
@@ -195,6 +200,8 @@ CS takes the Dutch rule over the federal standard on purpose. The law-and-econom
 CS's noise and access modifiers are not independent. Both stand in for the same thing: how much a road's surroundings, not its through-traffic job, should pull its speed down. Applying only the larger follows the same conservative logic safety practice already uses.
 
 **Floor: 30 mph.** The result never drops below 30 mph except through a documented exception, the same default-plus-documented-exception structure CS uses for roundabout-first intersection control and its crash-investigation process. Because Core's baseline is already 30 mph, a Core Arterial that qualifies for either modifier needs a documented exception to go lower. One pattern has its own lower speeds: a [One-Way Street](/patterns/arterials/one-way-street/) is 30 mph in Compact places and 25 in Urban and Core.
+
+<Diagram data={diagrams.arterial} />
 
 ## References
 

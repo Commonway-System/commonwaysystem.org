@@ -160,6 +160,7 @@ An underpass has to feel safe to be used. Pedestrians in one UK study would walk
 
 - [Barrier-crossing / network reconnection retrofit](/retrofits/network/barrier-crossing-network-reconnection-retrofit/) <IdPill id="RFT-NET-03" /> (adds a crossing where none exists)
 - [Freeway cap](/retrofits/network/freeway-cap/) <IdPill id="RFT-NET-04" /> (covers a sunken freeway so people cross at ground level)
+- [Safer crossing upgrade](/retrofits/intersection/safer-crossing-upgrade/) <IdPill id="RFT-INT-05" /> (when an underpass is the answer, and what to do until then)
 
 </div>
 

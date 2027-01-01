@@ -6,7 +6,8 @@ llms: Explains the four-stage build spectrum (demonstration, pilot, quick-build,
 ---
 
 <script>
-  import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/construction-methodology-spectrum'
 </script>
 
 A Retrofit Strategy can be built in more than one way. The same road diet can appear overnight as cones and paint, or arrive years later as full curb-to-curb reconstruction. Neither is more legitimate than the other. This page locks CS's position on how these approaches relate, when each is appropriate, and why the choice matters as much as the design itself.
@@ -18,6 +19,8 @@ This page sits alongside [How Road Changes Actually Happen](/guide/make-it-happe
 ## The four stages
 
 Practitioners in this field, most consistently the Street Plans Collaborative<Citation index={1} /> and cities like Burlington, Vermont,<Citation index={2} /> describe a four-stage build spectrum. CS adopts this framing directly, since it's already well-tested in practice and gives a shared vocabulary for talking about how much commitment a given installation represents.<Citation index={3} />
+
+<Diagram data={diagrams.stages} />
 
 <div class="cw-fields">
 
@@ -48,6 +51,8 @@ Each Retrofit Strategy page states plainly, in its Getting it built section, whe
 The distinction between stages isn't only how long an installation lasts. It's also what it's built from. A demonstration uses materials meant to be removed by hand: chalk, tape, delineators. A quick-build uses materials meant to survive years outdoors but still be pulled up if needed: modular curbs, durable paint systems, movable planters. A permanent installation uses materials that assume the design is final: poured concrete, underground conduit, fixed signal infrastructure.
 
 This matters because a design that looks identical at the pilot and permanent stages can represent very different levels of commitment underneath. Reading a strategy's stage tells you not just how new it is, but how easily it could still change.
+
+<Diagram data={diagrams.commitment} />
 
 ## References
 

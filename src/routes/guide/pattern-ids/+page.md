@@ -6,7 +6,8 @@ llms: Explains the Commonway System Pattern ID format (PREFIX-CTXCODE-##), the t
 ---
 
 <script>
-  import { IdPill, RelatedMedia } from '$lib/theme/components'
+  import { Diagram, IdPill, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/pattern-ids'
 </script>
 
 Every pattern in this guidebook carries a unique ID, shown in the header at the top of its page (its Pattern ID card) as described on the [How to Read a Pattern](/guide/how-to-read-a-pattern/) page. This page explains what each part of that ID means, why it's structured the way it is, and what the status badge next to it tells you.
@@ -20,6 +21,8 @@ Every pattern ID follows a fixed format:
 **`[PREFIX]-[CTXCODE]-[##]`**
 
 For example, `LOC-BBG-12`, with an optional trailing `(DENSITY)` suffix once more than one page exists for the same Typology at different density tiers.
+
+<Diagram data={diagrams.idParts} />
 
 <div class="cw-tiles">
 

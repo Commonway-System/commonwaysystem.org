@@ -6,7 +6,8 @@ llms: Explains the six Commonway System density tiers (Undeveloped, Rural, Subur
 ---
 
 <script>
-  import { Citation, DensityChip, EvidenceChip, GuideDiagram, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, DensityChip, EvidenceChip, GuideDiagram, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/density-tiers'
 </script>
 
 Every pattern page in this guidebook notes which density tiers it's typical for, using chips like <DensityChip tier="Suburban" /> shown on the [How to Read a Pattern](/guide/how-to-read-a-pattern/) page. This page explains what those six tiers mean, where the names and numbers come from, and how to read them.
@@ -29,6 +30,8 @@ Density here means how much housing and activity sit on the land around a given 
 | <DensityChip tier="Core" />        | COR  | C6 Urban Core      | The highest density in the system, downtown-scale, continuous urban fabric. |
 
 The six-zone structure itself, and the C1-C6 naming, comes from a joint ITE and CNU practice guide.<Citation index={1} />
+
+<Diagram data={diagrams.tiers} />
 
 ## How the numbers work
 

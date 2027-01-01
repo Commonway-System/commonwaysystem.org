@@ -10,6 +10,7 @@ export const retrofitProblems = [
   { value: 'speeding', label: 'Cars go too fast' },
   { value: 'biking', label: 'No safe place to bike' },
   { value: 'walking', label: 'Not enough room to walk' },
+  { value: 'crossing', label: 'Hard to walk across' },
   { value: 'lanes', label: 'Too many lanes, or lanes too wide' },
   { value: 'crashes', label: 'Crashes or risky turns' },
   { value: 'cut-through', label: 'Cut-through traffic' },
@@ -24,12 +25,12 @@ export const problemsByStrategy: Record<string, RetrofitProblem[]> = {
   'RFT-NET-01': ['cut-through', 'biking'],
   // Through traffic goes around the edge; inside streets go to people walking and biking.
   'RFT-NET-02': ['cut-through', 'walking', 'biking'],
-  // A new walking and biking link across a highway, rail line or cul-de-sacs.
-  'RFT-NET-03': ['barrier', 'walking', 'biking'],
+  // A new walking and biking link across a highway, rail line or cul-de-sacs: "adding a dedicated crossing directly addresses that fragmentation".
+  'RFT-NET-03': ['barrier', 'walking', 'crossing', 'biking'],
   // People cross at ground level where the freeway divided the neighborhood. The page gives safer, more direct walking and biking as a benefit.
-  'RFT-NET-04': ['barrier', 'walking'],
-  // Joins the cross streets the freeway cut. Two lanes each way at most on the new street.
-  'RFT-NET-05': ['barrier'],
+  'RFT-NET-04': ['barrier', 'walking', 'crossing'],
+  // Joins the cross streets the freeway cut. Two lanes each way at most on the new street. "A street people can cross takes its place."
+  'RFT-NET-05': ['barrier', 'crossing'],
   // Removes a lane; 19 to 47 percent fewer crashes; the width usually goes to a bike lane or wider sidewalk.
   'RFT-CDR-01': ['lanes', 'crashes', 'biking', 'walking'],
   // Removes through lanes; fewer conflict points and better sight lines for turning drivers.
@@ -64,4 +65,6 @@ export const problemsByStrategy: Record<string, RetrofitProblem[]> = {
   'RFT-INT-03': ['crashes'],
   // Tagged for the risky left turn it takes out of the intersection. Its crash studies conflict, and the page says so.
   'RFT-INT-04': ['crashes'],
+  // "Makes an existing crossing safe to use, or adds one where people already cross"; usually takes out lanes; 25 to 55 percent fewer crashes with people walking, by treatment.
+  'RFT-INT-05': ['crossing', 'lanes', 'crashes'],
 }

@@ -35,11 +35,12 @@ These surfaced across several sessions and are documented here plus inline (in `
 
 ## Index, directory and Link and Place work (2027.01.01)
 
-- **No Retrofit Strategy covers safer crossings on an existing street,** so "Hard to walk across" couldn't be a problem filter on `/retrofits/`. Only two answer "Cars go too fast". A crossing retrofit is the clearest next strategy to write; the crossing rules are already in decisions.md.
+- **Safer crossing upgrade (RFT-INT-05), for Kevin:** five choices made while writing it are listed in `docs/review/rft-int-05.md`. NCHRP 841 and the 2013 cost review were read only through other sources, and the page says so.
+- **Only two Retrofit Strategies answer "Cars go too fast"** on `/retrofits/`.
+- **The name "CS" is still used for the Commonway System** on Construction Methodology, Design Speed, Street Types and the ecosystem page's tables, against the Brand Guide. Seen 2027.01.01, not changed: ask Kevin.
+- **Design Speed's heading "Local: 20 mph, no exceptions"** sits above the state-law exception for three Local patterns. Legal & Planning Mechanisms has no citations for concurrency, developer reservation, density transfer or setbacks. Both seen 2027.01.01, not changed.
 - **Link and Place:** the 2007 book and three of its authors' papers (IATSS Research 2008, LTA Journeys 2011, EJTIR 2009) couldn't be read. What was tried: `docs/review/guide-2027/link-and-place-research.md`.
-- **Street Types diagram is out of date** (`static/diagrams/functional-classification-diagram.png`, a picture, so text searches miss it). Two misspellings: "Modal Seperation" and "Seperate roads". Its figures don't match decisions.md: Local 1,000 vehicles a day (now 2,000 for most, up to 6,000 on a Main Street) and under 25 mph (now 20 on most); Collector 5,000 (Downtown Thoroughfare alone is normally up to 6,000); Arterial 30,000 (one lane each way is normal up to about 20,000; two each way is the most). Ask Kevin for the right figures, then redraw it.
 - **Agency link checker** (`scripts/check-agency-links.mjs`, monthly in `.github/workflows/agency-links.yml`): a 404 can be a false alarm (Ohio DOT answers 404 only to scripts). It can't see a hijacked domain that doesn't redirect. The monthly workflow has never run on GitHub; check its first run after publishing.
-- **Ask Kevin:** tag MED-102 (New South Wales, Movement and Place) to the Link and Place page? Recheck its blurb's "four environments" and "22 street types" first.
 - **Default Collector's Design notes** still describe other Collectors as an "override" of a "Typology", wording the indexes dropped.
 - **Not tested:** a screen reader, a real phone, Safari or Firefox; 52 of the 55 state pages weren't scanned with axe (all share one component); the `/references/road-agencies/us/` redirect works only once deployed.
 

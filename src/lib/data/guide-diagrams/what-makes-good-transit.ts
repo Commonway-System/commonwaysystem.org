@@ -1,0 +1,45 @@
+import type { DiagramData } from './types'
+
+export const needs: DiagramData = {
+  kind: 'grid',
+  title: 'What riders need, at a glance',
+  items: [
+    { title: 'It comes often', text: 'Every 10 or 15 minutes, you can just go.' },
+    { title: 'It runs when you do', text: 'There for the trip out and the trip home.' },
+    { title: 'It shows up on time', text: 'An uncertain wait feels longer.' },
+    { title: 'It isn’t stuck in traffic', text: 'Bus lanes and signals that favor the bus.' },
+    { title: 'You can walk to it', text: 'With a safe crossing at every stop.' },
+    { title: 'Changing is easy', text: 'Short walks, short waits, one fare.' },
+    { title: 'Everyone can use it', text: 'Step-free, with announcements to hear and see.' },
+    { title: 'It treats you with respect', text: 'A seat, shade, light and a clean vehicle.' },
+  ],
+}
+
+export const vehicles: DiagramData = {
+  kind: 'pick',
+  title: 'Start from the job',
+  prompt: 'Pick the job to be done',
+  options: [
+    { label: 'Almost any town', title: 'Bus', href: '/patterns/local-streets/local-transit/', text: 'Cheap to start and easy to change. Watch for: it gets stuck in traffic without help.' },
+    { label: 'Busy main route', title: 'Bus in its own lanes', href: '/patterns/arterials/arterial-transit/', text: 'Watch for: it needs street space for most of the route.' },
+    { label: 'Building around a line', title: 'Streetcar and light rail', href: '/patterns/corridors/transit-alignment-corridor/', text: 'For busy routes. Watch for: it costs more, and is as slow as traffic if it shares the lane.' },
+    { label: 'Busiest big-city routes', title: 'Metro', href: '/patterns/transit/metro-line/', text: 'Watch for: it is very costly and takes years.' },
+    { label: 'Suburbs and nearby towns', title: 'Commuter rail', href: '/patterns/freeways/freeway-transit/', text: 'Watch for: it often runs only at rush hour. All day is better.' },
+    { label: 'City to city', title: 'Intercity rail', href: '/patterns/transit/intercity-high-speed-rail/', text: 'Watch for: it needs good local transit at each end.' },
+    { label: 'Crossing water', title: 'Ferry', href: '/patterns/transit/ferry-route/', text: 'Where there is no bridge, or a long way around. Watch for: weather, and docks far from where people live.' },
+    { label: 'Hills and valleys', title: 'Cable car or funicular', href: '/patterns/transit/urban-cable-car/', text: 'A cable car handles hills, valleys and rivers, but stops are hard to add later. A funicular serves one short, steep hill.' },
+    { label: 'Sparse areas', title: 'On-demand van', href: '/patterns/transit/on-demand-disability-transit/', text: 'Also for riders who can’t use the bus. Watch for: more riders means more vans.' },
+  ],
+  caption: 'These matches are the Commonway System’s own summary.',
+}
+
+export const safety: DiagramData = {
+  kind: 'bars',
+  title: 'Deaths per billion passenger miles in the US',
+  bars: [
+    { label: 'Cars and light trucks (2000 to 2009)', value: 7.3, display: 'about 7.3' },
+    { label: 'Buses of all kinds (2000 to 2009)', value: 0.1, display: 'about 0.1', strong: true },
+    { label: 'Urban rail (2002 to 2009)', value: 0.2, display: 'about 0.2', strong: true, note: 'Includes violence on board.' },
+  ],
+  caption: 'Older data, and it leaves out the walk to the stop. Figures: see reference 18 below.',
+}

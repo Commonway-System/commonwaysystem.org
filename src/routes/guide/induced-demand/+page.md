@@ -7,7 +7,8 @@ llms: Explains induced demand, the finding that added road capacity brings more 
 ---
 
 <script>
-  import { Citation, EvidenceChip, GuideDiagram, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, EvidenceChip, GuideDiagram, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/induced-demand'
 </script>
 
 _Why wider roads don't fix traffic_
@@ -68,6 +69,8 @@ No. New capacity can open access to places that were hard to reach before.<Citat
 The evidence is strongest for highways and major roads. The effect may be smaller at first in rural areas, and less is known about local streets.<Citation index={5} />
 
 ## What works
+
+<Diagram data={diagrams.cures} />
 
 <div class="cw-options cw-options--pair">
 

@@ -672,6 +672,10 @@ const theme = commonwayTheme({
             title: 'Displaced Left-Turn (DLT) retrofit',
             to: '/retrofits/intersection/displaced-left-turn-dlt-retrofit/',
           },
+          {
+            title: 'Safer crossing upgrade',
+            to: '/retrofits/intersection/safer-crossing-upgrade/',
+          },
         ],
       },
     ],

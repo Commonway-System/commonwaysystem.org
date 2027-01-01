@@ -200,6 +200,7 @@ On a bridge, or where it passes under a rail viaduct, this pattern carries throu
 - [Protected bike lane retrofit via parking reduction](/retrofits/corridor/protected-bike-lane-parking-reduction/) <IdPill id="RFT-CDR-09" />
 - [Bridge deck reallocation](/retrofits/corridor/bridge-deck-reallocation/) <IdPill id="RFT-CDR-12" />
 - [Bridge replacement cross-section](/retrofits/corridor/bridge-replacement-cross-section/) <IdPill id="RFT-CDR-13" /> (where this street crosses a bridge)
+- [Safer crossing upgrade](/retrofits/intersection/safer-crossing-upgrade/) <IdPill id="RFT-INT-05" /> (one lane each way, a raised median and a raised crosswalk)
 
 </div>
 

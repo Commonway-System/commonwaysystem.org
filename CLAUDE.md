@@ -26,6 +26,7 @@ node scripts/qa/qa.mjs http://localhost:5180 / /about/   # axe + console warning
 node scripts/qa/viewer-shots.mjs --out=<scratch dir> --pages=col,colplan   # Pattern viewer screenshots per drawing style, theme and width (dev server by default; --base for the built site); see the file header
 node scripts/qa/sweep.mjs /some/page/ /another/       # built site on :5180: sideways scroll, broken images, and code showing as text, which check, build and axe all miss
 node scripts/qa/index-pages.mjs                      # uses /patterns/ and /retrofits/ on the built site: search, filters, Back, no JavaScript (under a minute)
+node scripts/qa/diagram-shots.mjs <out dir> <pages>   # photographs every Guide diagram at 1280 and 375; reports overflow and broken images (dev server)
 python3 scripts/qa/check-headers.py                  # after a build: flags any header two _headers rules both set (Netlify merges them into invalid values)
 ```
 
@@ -79,13 +80,15 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 **Status, end of 2027.01.01:** the live site is v2027.01.01 as pushed that morning. Newer work is committed on `main` but NOT pushed: North Carolina in the Road Agency Directory, the Transit build-out, the new Pattern and Retrofit indexes, the directory split into state pages, the agency link checker, and the Link and Place Guide page. Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
 
+**Guide diagrams and Safer crossing upgrade (finished, NOT committed or published):** 60 diagrams on 24 Guide pages and the new Retrofit `RFT-INT-05`. Done and checked: history.md, "Guide diagrams". Questions for Kevin: `docs/review/rft-int-05.md`.
+
 **Indexes, directory and Link and Place (finished, not published):** built, tested and approved by Kevin. How it was done: history.md, "Indexes, directory split and Link and Place"; what's left: known-gaps.md, "Index, directory and Link and Place work".
 
 **Transit build-out (finished, not published):** 23 new pattern pages (seven `TRN`, eleven Facilities, two Intersections, three Elements) and six new Guide pages, all drawn and pictured; Kevin approved the pictures and asked for no changes to the positions. Details, and what wasn't checked: history.md, "Transit build-out". Before editing one of these pages, read its notes in `docs/review/patterns/transit-2027/` (Guide pages: `docs/review/guide-2027/`).
 
 **Before publishing it,** besides the usual steps under Publishing: recheck PROWAG's legal status (pages state it as of a date) and the New York congestion-pricing appeal (`/guide/pricing-managing-traffic/`); if the push is after 2027.01.01, move the unpublished changelog entries to that day's block (`.claude/rules/releases.md`; compare with `git show origin/main:src/lib/data/releases.ts`). Speed was compared with the published version and matches (history.md, "Indexes, directory split").
 
-**Next session:** Kevin said on 2027.01.01 that he isn't ready to publish; wait for him to say so. Open items are in `src/lib/data/roadmap.ts`, small leftovers in `docs/engineering/known-gaps.md`. The next piece suggested to him, not yet agreed, is a Retrofit Strategy for safer crossings on an existing street.
+**Next session:** Kevin said on 2027.01.01 that he isn't ready to publish; wait for him to say so. Open items are in `src/lib/data/roadmap.ts`, small leftovers in `docs/engineering/known-gaps.md`.
 
 **Speed:** viewer pages scored 95 to 98 in Lighthouse (mobile) on a local copy. What was done, and what not to undo: history.md, "Faster pattern pages". Before adding an import to a shared component, check what it pulls onto every page.
 

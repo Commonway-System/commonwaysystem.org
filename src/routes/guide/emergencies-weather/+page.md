@@ -6,7 +6,8 @@ llms: "How streets work on their worst day: fire and ambulance access on narrow,
 ---
 
 <script>
-  import { Citation, EvidenceChip, IdPill, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, EvidenceChip, IdPill, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/emergencies-weather'
 </script>
 
 _What a street is for when everything goes wrong_
@@ -29,6 +30,8 @@ Calm streets and fire access can both be had, if the widths are set on purpose:
 | Beside a median | 20 ft on each side where local code says so |
 
 The two narrow cases need the fire department's written agreement every time. Speed cushions on main fire routes need its agreement too, and those routes get no traffic circles. The fire department also checks [roundabout](/patterns/intersections/roundabout/) aprons and corners on those routes. A [Modal Filter](/patterns/elements/modal-filter-point-closure/) <IdPill id="ELM-MFP-44" /> can use a lockable post that a fire crew removes.
+
+<Diagram data={diagrams.widths} />
 
 ### The trade-off
 
@@ -58,6 +61,8 @@ The Commonway System asks for streets no more than about 530 ft apart, and a wal
 
 No study was found showing how much a connected grid speeds a real evacuation, and connections don't help much where a whole town funnels into a few roads out.
 
+<Diagram data={diagrams.ways} />
+
 ## Floods
 
 Streets are part of a town's drainage whether anyone plans it or not. Pipes are often sized for something like the storm with a 1 in 10 chance each year. Bigger storms run over the surface, along streets and ditches. Federal guidance asks designers to consider where that water goes, and to test low spots against rarer storms.<Citation index={10} />
@@ -72,6 +77,8 @@ Streets are part of a town's drainage whether anyone plans it or not. Pipes are 
 
 </div>
 
+<Diagram data={diagrams.storm} />
+
 Moving water is more dangerous than it looks. The National Weather Service says 6 inches of fast water can knock an adult over and 12 inches can carry away most cars, and that over half of flood drownings involve a vehicle driven into floodwater.<Citation index={12} />
 
 ## Snow and ice
@@ -85,6 +92,8 @@ The harm is large either way. In Sweden, slips on ice and snow accounted for 9% 
 In the US, clearing is also an access duty. Public agencies must keep accessible features usable,<Citation index={15} /> and the Federal Highway Administration has said that includes reasonable snow removal from walkways.<Citation index={16} />
 
 The Commonway System's own advice: plow sidewalks, curb ramps, crossings, bus stops and protected bike lanes on main walking and biking routes first, and mark a place for snow that is none of those. Planted strips can hold it. A lane or path narrower than the town's plow needs a smaller machine, bought before the lane is built.
+
+<Diagram data={diagrams.plow} />
 
 ## Heat
 

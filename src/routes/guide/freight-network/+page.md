@@ -6,7 +6,8 @@ llms: Explains how freight moves from ports and rail yards through truck routes 
 ---
 
 <script>
-  import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/freight-network'
 </script>
 
 _How goods reach a town, and what they pass on the way_
@@ -19,7 +20,11 @@ In between, London did something unusual. It rated trucks on how much a driver c
 
 Most goods make several trips. A container may arrive at a port, ride a train to a rail yard, go by truck to a warehouse, and leave in a smaller truck or van for a shop or a front door. The last step is called the last mile, whatever its real length.
 
+<Diagram data={diagrams.chain} />
+
 Trucks do most of the carrying. In the United States, roughly 65 percent of freight by weight moves by truck alone and 8 percent by rail. Measured in ton-miles (weight times distance), trucks carry 44 percent and rail 19 percent, because trains tend to go farther.<Citation index={2} />
+
+<Diagram data={diagrams.share} />
 
 A town can be part of every link, or only the last one. Either way, the links meet its streets.
 
@@ -41,6 +46,8 @@ A truck driver sits high, behind a long hood or a deep dashboard, with areas clo
 **Direct vision** means lower seats, bigger windows and glass doors, so the driver sees a person directly and not only in a mirror or camera. London's rule is one example, and the European Union has since written direct vision into its vehicle safety rules.<Citation index={1} />
 
 **Side guards** are panels or rails that close the gap between a truck's front and rear wheels. About half of people on bikes and a quarter of people walking who are killed by trucks first hit the side of the truck. After Britain required side guards, a study found that the share of these side crashes that were deadly fell 61 percent for people biking and 20 percent for people walking.<Citation index={5} /> That study compared years before and after, so other changes may share the credit.
+
+<Diagram data={diagrams.sideGuards} />
 
 Streets matter as much as trucks. A turning trailer cuts inside the path of the cab. A very wide corner lets every car turn fast, and a very tight one pushes a trailer over the curb. The Commonway System's answer is a small corner with a **truck apron**: a raised, textured strip that a trailer can roll over but a car won't take at speed. [Curb (ELM-CRB-01)](/patterns/elements/curb/) and [Industrial Collector (COL-IND-03)](/patterns/collectors/industrial-collector/) give the details.
 
@@ -79,6 +86,8 @@ California's air regulator advises against putting new homes, schools or other s
 **The curb and the last mile.** A [Loading Zone (FAC-LDZ-16)](/patterns/facilities/loading-zone/) gives deliveries a legal place to stop. A [Neighborhood Delivery Hub (FAC-NDH-17)](/patterns/facilities/neighborhood-delivery-hub/) is a place where parcels change to smaller vehicles, carts or cargo bikes, or wait to be picked up.
 
 </div>
+
+<Diagram data={diagrams.streets} />
 
 ## Fair questions
 

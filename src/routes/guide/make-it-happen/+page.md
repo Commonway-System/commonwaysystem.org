@@ -7,6 +7,8 @@ llms: "A four-question method for getting a street change made, opened through K
 
 <script>
   import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import { Diagram } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/make-it-happen'
 </script>
 
 _Whose road it is decides who can change it, and how_
@@ -43,6 +45,8 @@ Reserving land for a future road, or changing local law, is covered in [Legal & 
 | <span class="cw-num">3<span class="cw-num__dot">.</span></span> Which government has authority? | Ownership is the start. Signals, sidewalks and sovereignty can split it. |
 | <span class="cw-num">4<span class="cw-num__dot">.</span></span> How does that government process it? | Seven tracks, from a work order to a capital project. |
 
+<Diagram data={diagrams.fourQuestions} />
+
 ## <span class="cw-num">1<span class="cw-num__dot">.</span></span> What are you asking for?
 
 <div class="cw-options">
@@ -54,6 +58,8 @@ Reserving land for a future road, or changing local law, is covered in [Legal & 
 **Change the standard everywhere.** If the problem is the rule itself, not one street, the path runs through your local government's comprehensive plan or ordinances. See [Legal & Planning Mechanisms](/guide/legal-planning-mechanisms/). The rest of this page covers the first two.
 
 </div>
+
+<Diagram data={diagrams.typeOfAsk} />
 
 ## <span class="cw-num">2<span class="cw-num__dot">.</span></span> Is the road public or private?
 
@@ -77,9 +83,13 @@ Not sure which you have? Some states publish ownership lookups. Maryland's lets 
 
 </div>
 
+<Diagram data={diagrams.stateOwnership} />
+
 If the answers keep getting stranger, your area may be one of the documented exceptions. See [When Jurisdiction Doesn't Follow the Pattern](/guide/make-it-happen/jurisdiction-variants/).
 
 Once you know which government it is, look up its website and request channels in the [Road Agency Directory](/references/road-agencies/).
+
+<Diagram data={diagrams.whoseRoad} />
 
 ## <span class="cw-num">4<span class="cw-num__dot">.</span></span> How does that government process it?
 

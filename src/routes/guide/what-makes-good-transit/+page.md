@@ -6,7 +6,9 @@ llms: "A beginner's guide to good public transit, opened through Houston's 2015 
 ---
 
 <script>
-  import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/what-makes-good-transit'
+  import RidershipCoverage from '$lib/theme/components/diagrams/RidershipCoverage.svelte'
 </script>
 
 _Why people trust some buses and trains, and skip others_
@@ -31,6 +33,8 @@ So no miracle. But the biggest gains came on weekends, when service grew most.<C
 </div>
 
 ## What riders need
+
+<Diagram data={diagrams.needs} />
 
 <div class="cw-options">
 
@@ -81,6 +85,8 @@ With a fixed budget, an agency can aim for two different things.<Citation index=
 
 Both are fair goals, and there is no technical answer. It depends on what your town values.<Citation index={13} /> Houston moved from about 55 percent of its service aimed at ridership to about 75.<Citation index={1} /> The Commonway System's own advice: pick the split in public, write it down, and judge each route by the goal it was given.
 
+<RidershipCoverage />
+
 ## The right vehicle for the job
 
 A bus that comes often beats a train that doesn't. The matches below are the Commonway System's own summary; each pattern has the details.
@@ -97,6 +103,8 @@ A bus that comes often beats a train that doesn't. The matches below are the Com
 | **Urban cable car** | Steep hills, valleys and rivers | Hard to add stops or branches later | [Urban Cable Car](/patterns/transit/urban-cable-car/) |
 | **Funicular** | One short, steep hill | Serves only that hill | [Funicular](/patterns/transit/funicular/) |
 | **On-demand van** | Sparse areas, and riders who can't use the bus | Each van carries few people, so more riders means more vans | [On-Demand and Disability Transit](/patterns/transit/on-demand-disability-transit/) |
+
+<Diagram data={diagrams.vehicles} />
 
 ## How a whole country fits together
 
@@ -120,6 +128,8 @@ It rarely does, and it isn't designed to.<Citation index={11} /> The useful ques
 
 **Is it safe?**
 Far safer than driving, by deaths. From 2000 to 2009, people in cars and light trucks died at a rate of about 7.3 per billion passenger miles. On buses of all kinds it was about 0.1, and on urban rail about 0.2 (2002 to 2009), a figure that includes violence on board.<Citation index={18} /> The data is older and leaves out the walk to the stop. Feeling safe matters too.
+
+<Diagram data={diagrams.safety} />
 
 **Will it fix traffic?**
 Not [by itself](/guide/induced-demand/).

@@ -6,7 +6,8 @@ llms: "What traffic calming is and why speed matters, using the AAA Foundation's
 ---
 
 <script>
-  import { Citation, EvidenceChip, IdPill, RelatedMedia } from '$lib/theme/components'
+  import { Citation, EvidenceChip, IdPill, RelatedMedia, Diagram } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/traffic-calming'
 </script>
 
 _Streets that ask drivers to slow down, and mean it_
@@ -28,6 +29,8 @@ A slower driver has more time to see a child step out, needs less room to stop, 
 | 90% | 46 mph | 58 mph |
 
 These are averages from US crashes between 1994 and 1998, adjusted to match people hit in 2007 to 2009.<Citation index={1} /> Older people are at greater risk at every speed: a 70-year-old hit at 25 mph faces about the same risk of severe injury or death as a 30-year-old hit at 35.<Citation index={1} />
+
+<Diagram data={diagrams.risks} />
 
 ## The ideas behind it
 
@@ -53,6 +56,8 @@ These are averages from US crashes between 1994 and 1998, adjusted to match peop
 | [Modal Filter](/patterns/elements/modal-filter-point-closure/) | Stops through cars; walking and biking carry on | Streets used as shortcuts |
 | [Rural-to-Town Gateway](/patterns/corridors/rural-to-town-gateway/) | Marks where a fast road becomes a town street | The edge of town |
 
+<Diagram data={diagrams.tools} />
+
 Bigger changes have their own Retrofit Strategies:
 
 <div class="cw-links">
@@ -67,6 +72,8 @@ Bigger changes have their own Retrofit Strategies:
 The Federal Highway Administration credits the four-to-three lane road diet with 19 to 47% fewer crashes.<Citation index={4} />
 
 ## Choosing by street type
+
+<Diagram data={diagrams.streetTypes} />
 
 <div class="cw-options">
 

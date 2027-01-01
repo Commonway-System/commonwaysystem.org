@@ -2,6 +2,17 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## Guide diagrams, 2027.01.01
+
+60 diagrams on 24 Guide pages, 24 of them with buttons. Kevin asked for diagrams because the pages read as a wall of text, and said not to cut text as they go in. Plan: `docs/review/guide-2027/diagram-plan.md`.
+
+- **How:** the main session built one `Diagram` kit and did one page as a sample; subagents then filled in data files for two to seven pages each. The main session compared every figure with its page and looked at every picture.
+- **Why real text and not pictures of text:** the old Street Types picture had misspellings nobody could fix, and went out of date. Gemini now draws only scenes.
+- **What review caught:** labels that changed a claim ("Four ways out" of congestion, one of which is widening), dots for "walking and biking" that read as a score, and two recolored scenes with road markings the original didn't have.
+- **Checked:** every figure against its page; axe on the built copy, 32 pages, light and dark at 1280 and 375, plus other button choices and Simplified view with high contrast on a sample, no violations; buttons by keyboard; all diagram words on the text-only pages; `sweep`, `index-pages` and all six `clicks` groups. **Not checked:** a screen reader, a real phone, Safari or Firefox, Lighthouse.
+- **Safer crossing upgrade (RFT-INT-05)** was written the same day; notes in `docs/review/rft-int-05.md`. Its main figures were reread at their sources by the main session.
+- **Dev server under load:** four scans at once knocked it over, so scans of many pages belong on the built copy (:5180).
+
 ## Indexes, directory split and Link and Place, 2027.01.01
 
 Built by subagents with separate files, reviewed and combined in one session.
@@ -555,3 +566,7 @@ Until 2027.01.01 both index pages listed their cards by hand in the markdown. Tw
 
 - **`PatternIndexCard`**: a card on the Pattern Index (`/patterns/`), the homepage pattern shelf and the Brand Guide. Props `href`, `id`, `title`, `classification` (the nine Scale values), optional `status` (`situational | avoid | descriptive`; Recommended shows no badge here), `image` (an override; by default the image comes from the target page's frontmatter via `page.data.pageImages`, falling back to the tinted placeholder), and `showNumber` (default true; the number comes from the ID's last two digits, and the homepage turns it off).
 - **`RetrofitIndexCard`**: the same card for the Retrofit Strategy Index (`/retrofits/`) and the Brand Guide, with `scale` (`corridor | intersection | network`) instead of `classification` and never a status. Intersection strategies use the Intersections & Crossings colors, Corridor and Network strategies use the Corridor and Network colors.
+
+## Street Types diagram rebuilt (2027.01.01)
+
+`static/diagrams/functional-classification-diagram.png` was replaced by `StreetTypesDiagram.svelte`: real text with four scenes. The picture had two misspellings and figures the decisions had overtaken (Local 1,000 vehicles a day and under 25 mph, Collector 5,000, Arterial 30,000 and 35 to 55 mph, Freeway 72,000+). The new figures come from the four Default pages. The scenes are the approved featured images, colored by Gemini from the line drawing plus a crop of the Design Speed diagram as a style sample.

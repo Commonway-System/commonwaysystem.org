@@ -6,7 +6,8 @@ llms: Explains the five-level Commonway System scale hierarchy (Network, Corrido
 ---
 
 <script>
-  import { GuideDiagram, RelatedMedia } from '$lib/theme/components'
+  import { Diagram, GuideDiagram, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/scale-hierarchy'
 </script>
 
 <GuideDiagram priority src="/diagrams/scale-hierarchy-diagram.png" alt="Commonway System scale hierarchy diagram showing five levels: Network, Corridor, Segment or Intersection, Facility, and Element, arranged from top to bottom with arrows connecting each scale, on a clean white background with the text Commonway System Scale Hierarchy" width={1280} height={720} />
@@ -20,6 +21,8 @@ Every pattern in the Commonway System exists at one of five scales:
 - **Segment or Intersection.** Siblings, not nested; the network is made of segments connected by intersections. This is where most patterns in the system live: a specific stretch of street between two intersections, or the intersection itself. A stretch of transit line between two stations counts too.
 - **Facility.** Something that attaches to a segment or intersection rather than being one: a bus shelter, a parking garage, a plaza. Internally complex enough to have its own element-level layout inside it.
 - **Element.** The physical components a segment, intersection, or facility is built from: curbs, medians, signage, striping, signals, street trees, lighting.
+
+<Diagram data={diagrams.scales} />
 
 A pattern's ID starts with a prefix naming its Scale: `NET` for Network, `CDR` for Corridor, `FAC` for Facility, `ELM` for Element, and one of `LOC`/`COL`/`ART`/`FRE`/`TRN`/`INT` for Segment/Intersection, the one Scale that divides further: by Functional Classification, plus Transit and Intersections & Crossings. `LOC-BBG-12`, for example, is a Segment/Intersection-scale pattern, specifically a Local one, Bicycle Boulevard. See [Pattern IDs](/guide/pattern-ids/) for the full ten-prefix breakdown. Knowing where a pattern sits on this scale, alongside its classification, is what makes the rest of the Guide, and the diagnostic and process walkthrough still to come, make sense.
 

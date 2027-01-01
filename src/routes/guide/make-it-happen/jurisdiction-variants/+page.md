@@ -7,6 +7,9 @@ llms: "Ten documented exceptions to the jurisdiction method in How Road Changes 
 
 <script>
   import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import { Diagram } from '$lib/theme/components'
+  import ExceptionsMap from '$lib/theme/components/diagrams/ExceptionsMap.svelte'
+  import * as diagrams from '$lib/data/guide-diagrams/jurisdiction-variants'
 </script>
 
 _Where the usual city, county and state stack breaks, and what to do about it_
@@ -44,6 +47,8 @@ The four questions in [How Road Changes Actually Happen](/guide/make-it-happen/)
 | On a parkway through federal parkland | A federal land agency | The agency decides, not the city |
 | In Puerto Rico or a U.S. territory | A territorial government | Different federal funding rules |
 
+<ExceptionsMap cases={diagrams.exceptions} />
+
 ## Consolidated city-counties
 
 When a city and county merge, some towns usually stay out. In 1968, Jacksonville merged with Duval County, Florida. Baldwin, Atlantic Beach, Neptune Beach and Jacksonville Beach opted out and kept their own governments.<Citation index={2} /> Baldwin, the only one surrounded by Jacksonville, now gets its policing from the Jacksonville Sheriff's Office.<Citation index={2} />
@@ -67,6 +72,8 @@ This one doesn't change who owns the road. It changes what that government may d
 Under Dillon's Rule, from an 1868 court opinion, a local government has only three kinds of power: those the state grants in so many words, those fairly implied from them, and those essential to its purpose.<Citation index={9} /> Virginia is one of about half the states that follow it. There, an act the General Assembly hasn't authorized is void.<Citation index={10} />
 
 Home rule flips the presumption: a local government can act unless state law forbids it. Some states tie home rule to size. In Washington, only cities over 10,000 people qualify; in Texas, cities over 5,000 can vote to adopt it.<Citation index={11} />
+
+<Diagram data={diagrams.localPower} />
 
 **For your request:** "We don't have the authority" may be accurate. If it is, the next step is the legislature, not more local pressure.
 
@@ -101,6 +108,8 @@ Roads split between towns and the state. Glastonbury publishes which of its stre
 ## Michigan road commissions
 
 Michigan townships have no direct authority over local roads.<Citation index={24} /> County road commissions do, under a 1909 state law, and they are separate from general county government. In Wayne and Macomb counties, a county department fills that role.<Citation index={25} /> Road commissions can't levy taxes; they run mainly on fuel taxes and registration fees. They hold about 75 percent of Michigan's road miles; the state holds 8 percent, and cities and villages 17 percent.<Citation index={25} /><Citation index={26} /> Some also maintain state highways under contract.<Citation index={25} />
+
+<Diagram data={diagrams.michiganMiles} />
 
 Townships can still pay for road work, through a millage or special assessment.<Citation index={24} />
 

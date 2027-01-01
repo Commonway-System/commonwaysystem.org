@@ -185,6 +185,14 @@ The study couldn't say how the results change with lanes, traffic or speed. None
 
 </div>
 
+## Getting there: Retrofit path options
+
+<div class="cw-links">
+
+- [Safer crossing upgrade](/retrofits/intersection/safer-crossing-upgrade/) <IdPill id="RFT-INT-05" /> (how to get an existing crossing there, one step at a time)
+
+</div>
+
 ## References
 
 1. <span id="ref-1"></span><EvidenceChip tier="legal" /> [MUTCD 11th Edition with Revision 1 (FHWA, December 2025), Section 3C.02, "Application of Crosswalk Markings," and Section 3C.03, "Design of Crosswalk Markings."](https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/mutcd11theditionr1hl.pdf)

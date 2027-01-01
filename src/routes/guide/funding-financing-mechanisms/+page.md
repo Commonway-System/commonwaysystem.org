@@ -6,7 +6,8 @@ llms: Catalogs eight funding and financing mechanisms, special assessment distri
 ---
 
 <script>
-  import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/funding-financing-mechanisms'
 </script>
 
 [Legal & Planning Mechanisms](/guide/legal-planning-mechanisms/) answers whether a jurisdiction can control the land or commit to a policy. This page answers a different question: how the money for a retrofit actually gets raised. The two are often confused because a single project uses both, but they're handled by different staff, different processes, and different legislative authority.
@@ -14,6 +15,8 @@ llms: Catalogs eight funding and financing mechanisms, special assessment distri
 Unlike that page, most of these mechanisms are described consistently across their primary sources using the same four attributes, so this page uses a structured format throughout rather than free-form profiles.
 
 <RelatedMedia id="/guide/funding-financing-mechanisms/" />
+
+<Diagram data={diagrams.whoPays} />
 
 ## Special assessment district
 
@@ -46,6 +49,8 @@ Unlike that page, most of these mechanisms are described consistently across the
 **Leveraging.** Frequently used to back long-term debt, since the revenue stream is projected over the life of the TIF district.
 
 </div>
+
+<Diagram data={diagrams.tif} />
 
 ## Development impact fee
 

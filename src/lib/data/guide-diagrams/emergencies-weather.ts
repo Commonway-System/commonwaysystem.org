@@ -1,0 +1,45 @@
+import type { DiagramData } from './types'
+
+export const widths: DiagramData = {
+  kind: 'bars',
+  title: 'Clear width for fire trucks, to scale',
+  max: 20,
+  bars: [
+    { label: 'Normal street', value: 20, display: '20 ft', strong: true },
+    { label: 'Yield Street', value: 12, display: '12 ft', note: 'With a 20 ft gap at least every 300 ft. Needs the fire department’s written agreement every time.' },
+    { label: 'Living Street', value: 12, display: '12 ft', note: 'With open areas of 20 by 50 ft (one source so far). Needs the fire department’s written agreement every time.' },
+    { label: 'Beside a median, each side', value: 20, display: '20 ft', note: 'Where local code says so.' },
+  ],
+  caption: 'Figures: see the table above.',
+}
+
+export const ways: DiagramData = {
+  kind: 'grid',
+  title: 'One way out, or several',
+  items: [
+    { title: 'One way out', text: 'A dead end has one exit. So does a large subdivision with one entrance.', image: '/diagrams/scene-loc-cds-03-cul-de-sac.jpg', alt: 'Houses around the round end of a dead-end street.' },
+    { title: 'A path through the end', text: 'Gets people out on foot when cars are stuck.', href: '/patterns/local-streets/cul-de-sac/', image: '/diagrams/scene-loc-cds-03-cul-de-sac-2.jpg', alt: 'People walking and biking on a path that leads out of the end of a cul-de-sac.' },
+    { title: 'Connected streets', text: 'More than one way out. No study shows how much a grid speeds a real evacuation.', href: '/patterns/network/grid/', image: '/diagrams/scene-net-grd-01-grid.jpg', alt: 'A map of a street grid with many connected blocks.' },
+  ],
+}
+
+export const storm: DiagramData = {
+  kind: 'steps',
+  title: 'Where the water goes in a big storm',
+  items: [
+    { title: 'Pipes', text: 'Often sized for something like the storm with a 1 in 10 chance each year.' },
+    { title: 'Streets and ditches', text: 'Water from bigger storms runs over the surface.' },
+    { title: 'Low spots', text: 'Underpasses and dips can empty only through drains or pumps. Know which flood, and have a way to close them.' },
+  ],
+}
+
+export const plow: DiagramData = {
+  kind: 'pick',
+  title: 'What gets plowed first?',
+  prompt: 'Pick a plowing order',
+  options: [
+    { label: 'Usual', title: 'The usual order', text: 'Car lanes come first. Sidewalks, bus stops and bike lanes can be left for last, sometimes under the snow from the road.' },
+    { label: 'Stockholm', title: 'Stockholm reversed it', text: 'Sidewalks, bike paths, bus stops and routes to daycares first, then main roads. The change is well reasoned but not proven.' },
+    { label: 'Commonway', title: 'The Commonway System’s advice', text: 'On main walking and biking routes, plow these first, and mark a place for the snow that is none of them:', points: ['Sidewalks and curb ramps', 'Crossings', 'Bus stops', 'Protected bike lanes'] },
+  ],
+}

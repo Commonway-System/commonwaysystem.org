@@ -6,7 +6,8 @@ llms: Explains road and curb pricing and automated enforcement. Opens with Stock
 ---
 
 <script>
-  import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/pricing-managing-traffic'
 </script>
 
 _Charging for road space, and making the limits real_
@@ -15,9 +16,13 @@ In January 2006, Stockholm started charging cars to drive into its center, on tr
 
 Then the charge began, and traffic fell. When the trial ended, traffic came back almost to its old level. In September, city voters chose to keep the charge, with 53 percent in favor, though most referendum votes cast across the wider county were against. It returned for good in 2007. By 2011, polls showed more than 70 percent support.<Citation index={1} />
 
+<Diagram data={diagrams.stockholm} />
+
 ## Why a price works
 
 A free road at rush hour is like a free concert: the cost is the wait. A price asks each driver to decide whether this trip, at this hour, is worth it. Some trips move to another time, bus or bike, or get combined, and the rest move faster.
+
+<Diagram data={diagrams.tools} />
 
 ## Why you should care
 
@@ -33,6 +38,8 @@ A free road at rush hour is like a free concert: the cost is the wait. A price a
 ## Congestion charges
 
 A **congestion charge** is a fee to drive into a busy area at busy times.
+
+<Diagram data={diagrams.cities} />
 
 <div class="cw-options">
 
@@ -59,6 +66,8 @@ A **high-occupancy toll lane** is free for carpools and open to solo drivers for
 ## Parking prices
 
 A meter priced so a space or two stays open on each block cuts the circling. San Francisco's SFpark test adjusted rates block by block. Average meter rates fell slightly, from $2.69 to $2.58 an hour, the target fill level was met 31 percent more often (against 6 percent in comparison areas), and miles driven while searching fell 30 percent (against 6 percent).<Citation index={12} />
+
+<Diagram data={diagrams.sfpark} />
 
 ## Speed cameras
 

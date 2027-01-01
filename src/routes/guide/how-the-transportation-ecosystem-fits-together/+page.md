@@ -6,7 +6,8 @@ llms: "Explains the three kinds of documents that shape streets (binding rules, 
 ---
 
 <script>
-  import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/how-the-transportation-ecosystem-fits-together'
 </script>
 
 _Which rules your city must follow, and which it can choose to ignore_
@@ -30,6 +31,8 @@ Every document that shapes your street is one of three things:
 </div>
 
 The name on the cover won't tell you which is which. AASHTO's Green Book calls itself *A Policy on Geometric Design*, yet federal regulation makes it the required standard for National Highway System projects.<Citation index={3} /> NACTO's *Urban Street Design Guide* comes from an association of cities and transit agencies, and FHWA treats it as one of many sources to inform design, not a requirement.<Citation index={4} /><Citation index={5} />
+
+<Diagram data={diagrams.documents} />
 
 ## Why you should care
 
@@ -56,9 +59,13 @@ The name on the cover won't tell you which is which. AASHTO's Green Book calls i
 
 </div>
 
+<Diagram data={diagrams.prowag} />
+
 :::note
 **Quick test:** When someone cites a document, ask two questions. Has a government adopted it where you live? And does the line they're citing say *shall*, *should*, or *may*?<Citation index={6} /><Citation index={11} />
 :::
+
+<Diagram data={diagrams.wording} />
 
 ## Fair questions
 
@@ -77,6 +84,8 @@ The name on the cover won't tell you which is which. AASHTO's Green Book calls i
 ## Who's who
 
 Grouped by how much authority each one carries.
+
+<Diagram data={diagrams.who} />
 
 ### Binding regulation
 

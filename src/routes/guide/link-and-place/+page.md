@@ -6,7 +6,8 @@ llms: Explains Link and Place, the British street planning method by Peter Jones
 ---
 
 <script>
-  import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/link-and-place'
 </script>
 
 _Score a street twice: as a way through, and as a place to be_
@@ -49,9 +50,13 @@ The Link score can stay the same along a route while the Place score changes fro
 - **Where it is mostly homes,** the street is about 87 ft wide. Bikes, cars and trams each get their own lanes, with parking on one side.
 - **Where it is a shopping district,** it is only about 71 ft wide. Bikes keep their lanes. Trams and cars share, with signals that let trams go first. Both sides get parking and loading.
 
+<Diagram data={diagrams.freiburg} />
+
 ### When both don't fit
 
 Each use of the street gets a minimum width and a more generous one. If everything fits at the minimum, the two scores guide who gets the rest. If not even the minimums fit, the authors say the best answer is likely to be lowering one score: choose which job this street will stop doing so well.<Citation index={3} />
+
+<Diagram data={diagrams.fit} />
 
 ## Why you should care
 
@@ -109,6 +114,8 @@ Score the street, then find the row. This table is the Commonway System's own re
 | **Medium** | High | [Downtown Thoroughfare](/patterns/collectors/downtown-thoroughfare/): 20 mph, for a downtown street the network depends on |
 | **High** | Low | [Default Arterial](/patterns/arterials/default/): carries through traffic, with no driveways or parking |
 | **High** | High | First try to cut or move the through traffic, then use a row above. If it has to stay, a [Boulevard](/patterns/arterials/boulevard/) gives shops and homes their own calm side lanes |
+
+<Diagram data={diagrams.matrix} />
 
 Score each stretch on its own. Where the answer changes along the road, [Character Transect](/patterns/corridors/character-transect/) shows how to plan the changes.
 

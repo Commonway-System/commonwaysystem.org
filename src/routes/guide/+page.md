@@ -7,6 +7,8 @@ llms: Start Here, a front door to the whole publication. Where to begin by goal,
 
 <script>
   import { patternPageCount, retrofitStrategyCount } from '$lib/pattern-count'
+  import { Diagram } from '$lib/theme/components'
+  import * as diagrams from '$lib/data/guide-diagrams/start-here'
 </script>
 
 *Find your way around the Commonway System*
@@ -24,6 +26,8 @@ The Commonway System gathers the best evidence on those choices into one system.
 - **You want to know how the system is organized.** [Using the System](/guide/how-to-read-a-pattern/) explains pattern pages, IDs, density tiers, and street types.
 - **You'd rather watch or listen.** The [Media](/media/) gallery collects videos, podcasts, and articles, each linked to the pages it supports.
 - **You're checking the work.** [Reference](/references/) holds the technical layer beneath each pattern, and [Project Governance](/about/governance/) explains how disputes over evidence are settled.
+
+<Diagram data={diagrams.goals} />
 
 ## How the publication fits together
 

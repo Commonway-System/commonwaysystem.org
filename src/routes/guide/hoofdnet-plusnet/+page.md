@@ -6,7 +6,9 @@ llms: Explains Hoofdnet (main network) and Plusnet (plus network), the Dutch pra
 ---
 
 <script>
-  import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import TownNetworks from '$lib/theme/components/diagrams/TownNetworks.svelte'
+  import * as diagrams from '$lib/data/guide-diagrams/hoofdnet-plusnet'
 </script>
 
 _Draw a best network for each way of getting around, then decide who goes first where they meet_
@@ -47,6 +49,8 @@ Plusnet is Amsterdam's word. Utrecht does a similar job with main bike routes an
 
 Drawing the maps is the easy half. Lay them over each other, Utrecht's plan says, and they cross all over the city, so choices have to be made again and again.<Citation index={7} /> Both cities wrote down how.
 
+<TownNetworks />
+
 ### Utrecht: three steps, then the place
 
 For a crossing that can't serve everyone well, Utrecht works through three steps in order:<Citation index={7} />
@@ -54,6 +58,8 @@ For a crossing that can't serve everyone well, Utrecht works through three steps
 1. Redesign the crossing or retime its signals for the people who should go first.
 2. If that isn't enough, steer some traffic to other routes.
 3. If it still doesn't work, take one way of getting around out of that crossing.
+
+<Diagram data={diagrams.utrecht} />
 
 Who goes first depends on where you are:<Citation index={7} />
 
@@ -63,6 +69,8 @@ Who goes first depends on where you are:<Citation index={7} />
 - **Drivers** wait longer. The plan's reason is that cars take a lot of room, cause nuisance, and already offer a fast, comfortable trip. It still times signals so the main car routes stay quicker than cutting through neighborhoods.
 
 Priority means something different for each. For walking it is a short wait and a direct path. For biking it is a steady ride. For transit it is not stopping between stops.<Citation index={7} />
+
+<Diagram data={diagrams.priority} />
 
 ### Amsterdam: weigh the street
 

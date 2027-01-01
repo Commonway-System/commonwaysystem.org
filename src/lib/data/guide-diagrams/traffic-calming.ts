@@ -1,0 +1,43 @@
+import type { DiagramBar, DiagramData } from './types'
+
+const risk = (mph: number[]): DiagramBar[] =>
+  [10, 25, 50, 75, 90].map((chance, i) => ({ label: `Hit at ${mph[i]} mph`, value: chance, display: `${chance}% chance` }))
+
+export const risks: DiagramData = {
+  kind: 'pick',
+  title: 'Speed and harm to a person walking',
+  prompt: 'Pick the outcome',
+  max: 100,
+  start: 1,
+  options: [
+    { label: 'Severe injury', title: 'Chance of severe injury', bars: risk([16, 23, 31, 39, 46]) },
+    { label: 'Death', title: 'Chance of death', bars: risk([23, 32, 42, 50, 58]) },
+  ],
+  caption: 'Averages from US crashes. Older people are at greater risk at every speed. Figures: see reference 1 below.',
+}
+
+export const tools: DiagramData = {
+  kind: 'grid',
+  title: 'Four of the tools',
+  wide: true,
+  items: [
+    { title: 'Vertical speed control', href: '/patterns/elements/vertical-speed-control/', text: 'Humps, tables, cushions and raised crosswalks.', image: '/diagrams/scene-elm-vsc-06-vertical-speed-control.jpg', alt: 'Three speed cushions in a row across a street of houses.' },
+    { title: 'Curb extension', href: '/patterns/elements/curb-extension/', text: 'Narrows the crossing and tightens the corner.', image: '/diagrams/scene-elm-cbe-02-curb-extension.jpg', alt: 'A planted curb juts into a street at a crosswalk where an adult and child wait.' },
+    { title: 'Mini-roundabout or traffic circle', href: '/patterns/elements/neighborhood-traffic-circle-mini-roundabout/', text: 'Makes drivers steer around a center island.', image: '/diagrams/scene-elm-ntc-46-neighborhood-traffic-circle-mini-roundabout.jpg', alt: 'A small planted circle in the middle of a neighborhood intersection.' },
+    { title: 'Modal filter', href: '/patterns/elements/modal-filter-point-closure/', text: 'Stops through cars. Walking and biking carry on.', image: '/diagrams/scene-rft-net-01-modal-filtering-low-traffic-neighborhood-retrofit.jpg', alt: 'Two planters and a post close a street to cars while people ride bikes through.' },
+  ],
+}
+
+export const streetTypes: DiagramData = {
+  kind: 'pick',
+  title: 'Which tools fit which street',
+  prompt: 'Pick your kind of street',
+  options: [
+    { label: 'Local', title: 'Local streets', href: '/patterns/local-streets/default/', text: 'This is where calming does most of its work.', points: ['On a straight 20 mph street, slowing features come every 200 to 250 ft.', 'The normal hump is a smooth one, 3 in high and 12 to 14 ft long.', 'Raised corners, mini-roundabouts and traffic circles count toward the spacing.'] },
+    { label: 'Shared', title: 'Shared streets', href: '/patterns/local-streets/living-street-woonerf/', text: 'A Living Street is designed for 10 mph.', points: ['Features come about every 100 ft.', 'Humps alone won’t do it: drivers cross a 3 in hump at about 13 to 15 mph.'] },
+    { label: 'Bus route', title: 'Bus routes', text: 'No rows of full-width humps.', points: ['Start with a narrower roadway.', 'Then speed cushions and long flat tables with a top at least 24 ft.', 'No study was found showing that cushions alone hold 20 mph on a bus route.'] },
+    { label: 'Fire route', title: 'Main fire routes', href: '/guide/emergencies-weather/', points: ['Speed cushions only if the fire department agrees.', 'No traffic circles.'] },
+    { label: 'Collector', title: 'Collectors', text: 'Narrower lanes, curb extensions and safe crossings do more here than humps.', points: ['Raised crosswalks: 30 mph or less, two or three lanes, under 9,000 vehicles a day. Roundabout legs keep their own rule.', 'Mini-roundabouts go up to 30 mph, with a separate path around the circle for people biking.'] },
+    { label: 'Arterial or town edge', title: 'Arterials and town edges', text: 'Humps are not the tool.', points: ['Lane width: 10 ft at 30 to 35 mph.', 'Roundabouts and fewer lanes.', 'A gateway where a rural road enters town.'] },
+  ],
+}
