@@ -95,6 +95,13 @@ Line drawings for Pattern and Retrofit pages, started 2026.12.31. The 64 drawing
 | Barrier crossing / network reconnection (RFT-NET-03) | [City Park flooded underpass, New Orleans](https://commons.wikimedia.org/wiki/File:CityPark25Jan06FloodedUnderpass.jpg) (houses and path added) | Infrogmation of New Orleans | CC BY 2.5, credited on the page |
 | Freeway cap (RFT-NET-04) | [I-5 Olive Way overpass, Seattle](https://commons.wikimedia.org/wiki/File:I-5_olive_wy_overpass_-_panoramio.jpg) (the park on top was added) | Craig Mcintosh | CC BY 3.0, credited on the page |
 | Freeway removal (RFT-NET-05) | [Muni 1053 at the Ferry Building](https://commons.wikimedia.org/wiki/File:Muni_1053_at_the_Ferry_Building,_September_2010.jpg) (bike lanes added, clock tower moved into view) | William Redmond | CC BY 3.0, credited on the page |
+| Roundabout (INT-RAB-01) | [Adams Roundabout, Massachusetts](https://commons.wikimedia.org/wiki/File:Adams_Roundabout,_July_12,_2016_%2827651533054%29.jpg) (raised crossing and bike path added; listed as public domain under the PD-MAGov tag) | MassDOT | Public domain |
+| Protected Bike Lane (ELM-PBL-37) | [Dunwoody bike path, Minneapolis](https://commons.wikimedia.org/wiki/File:Dunwoody_bike_path.jpg) (mirrored; two-way path made one-way, planted divider added) | Taylor Dahlin | CC BY 4.0, credited on the page |
+| Frontage / Service Road (LOC-FSR-04) | [Ocean Parkway, Brooklyn](https://commons.wikimedia.org/wiki/File:2011-05-05_Ocean_Pkwy_005_%285691009729%29.jpg) (side street opened up, planted strip added) | Violette79 | CC BY 2.0, credited on the page |
+| Cul-de-sac (LOC-CDS-03) | None: our own 3D model of the Pattern viewer plan (the circle) | Commonway | Our own |
+| Shared-Use Path (LOC-SUP-13) | [Rutgers University walkway](https://commons.wikimedia.org/wiki/File:Rutgers_University_view_walkway_College_campus.JPG) (houses added) | Tomwsulcer | CC0 |
+| Multi-Use Trail / Greenway (COL-MUT-06) | [Katy Trail, Missouri](https://commons.wikimedia.org/wiki/File:Katy_Trail_Fall_Colors_Tram_Tour_-_030.jpg) (gravel made pavement, railroad bridge added) | mostateparks | Public domain |
+| Boulevard (ART-BLV-02) | [Grand Concourse, the Bronx](https://commons.wikimedia.org/wiki/File:Grand_Concourse_197_jeh.JPG) (one lane each way in the center, side lanes and bike lanes added) | Jim.henderson | Public domain |
 
 Stormwater Planter (ELM-FTP-20) uses the older `elm-bio-19-bioswale.png`, which was first made for Bioswale but shows a walled planter with a low fence. Replaced drawings stay in `static/patterns/`; the new files end in `-2`.
 

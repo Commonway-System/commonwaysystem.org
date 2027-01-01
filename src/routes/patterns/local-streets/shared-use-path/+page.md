@@ -4,7 +4,7 @@ description: A short, local path away from the roadway, shared by people walking
 patternId: LOC-SUP-13
 status: recommended
 date: 2026-08-31
-image: /patterns/loc-sup-13-shared-use-path.png
+image: /patterns/loc-sup-13-shared-use-path-2.png
 llms: A short, local path away from the roadway, shared by people walking and biking as equals, that links streets, schools, parks and stops. It is 10 ft wide, or 12 ft where busy, and splits walkers from riders above 300 people in the busiest hour.
 ---
 

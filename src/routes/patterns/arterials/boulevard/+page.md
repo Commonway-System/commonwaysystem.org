@@ -4,7 +4,7 @@ description: An Arterial with a center roadway for through traffic and a calm si
 patternId: ART-BLV-02
 status: recommended
 date: 2026-08-29
-image: /patterns/art-blv-02-boulevard.png
+image: /patterns/art-blv-02-boulevard-2.png
 llms: An Arterial with a center roadway for through traffic and a calm side lane on each edge, set apart by planted medians, where parking, deliveries and driveways go. It generally needs more than 100 ft of width, and has not been shown to be safer than a Default Arterial.
 ---
 

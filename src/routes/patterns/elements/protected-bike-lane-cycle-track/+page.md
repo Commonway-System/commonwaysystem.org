@@ -4,7 +4,7 @@ description: "A bike lane kept apart from moving cars and trucks by a solid divi
 patternId: ELM-PBL-37
 status: recommended
 date: 2026-08-31
-image: /patterns/elm-pbl-37-protected-bike-lane-cycle-track.png
+image: /patterns/elm-pbl-37-protected-bike-lane-cycle-track-2.png
 llms: "A bike lane kept apart from moving cars and trucks by a solid divider, such as a raised lane, a curb or a concrete barrier, not by paint alone. One-way, one on each side of the street, 7 ft wide."
 ---
 
@@ -16,6 +16,8 @@ llms: "A bike lane kept apart from moving cars and trucks by a solid divider, su
 A bike lane kept apart from moving cars and trucks by a solid divider, such as a raised lane, a curb or a concrete barrier, not by paint alone.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="element" />
+
+The Overview illustration is based on a [photo by Taylor Dahlin](https://commons.wikimedia.org/wiki/File:Dunwoody_bike_path.jpg), used under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

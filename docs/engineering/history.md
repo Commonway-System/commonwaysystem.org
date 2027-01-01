@@ -474,3 +474,15 @@ Fixed and published: the Oregon sentence on Downtown Thoroughfare, the 2+1 road 
 ## Featured image replacements (2026.12.31)
 
 Bike Highway's old picture showed a shared recreational trail (the Pere Marquette Rail-Trail), with a post edited out on 2026.12.30; Yield Street's showed curbs nearly full of parked cars. Both were replaced, with six others, by drawings made from real photos. Method and sources: `image-sources.md`.
+
+## Featured images finished (2027.01.01)
+
+Every pattern and all 22 Retrofits now have a featured image, and seven older pictures were replaced: Roundabout, Protected Bike Lane, Frontage / Service Road, Cul-de-sac, Shared-Use Path, Multi-Use Trail and Boulevard. Old files stay in `static/patterns/`; replacements end in `-2`.
+
+- **How the work ran:** Sonnet subagents found photos and made first drawings; the main session checked each one, corrected it, and sent Kevin a sheet per batch. Nothing went on a page before Kevin approved it.
+- **Mistakes the checks caught:** a streetcar facing the wrong way, a dead end that looked like a street corner, Boulevard side lanes running into the intersection (they rejoin the main road before it), an extra car lane, stray signs.
+- **Checked:** `pnpm run check`, thumbnails, axe in light and dark at 1280 and 375 with the Overview tab open on each page that changed, and each new Retrofit and replacement picture viewed on its page.
+- **Not checked:** the full site build, a screen reader, the largest text size, and some index cards by eye.
+- **Known small flaws:** Roundabout's bike path is hard to follow after the crossing on the right; Shared-Use Path and Protected Bike Lane look wider than their rules; Modal filtering's gap looks narrower than 20 ft with the post out; Superblock shows Berlin, not Barcelona; Restricted Crossing and Displaced Left-Turn are seen from above eye level.
+- **Cost:** about $17 in all, with roughly $12.50 of Google credit left by our own count.
+- The 3D renderer and prompt files were working files in a temporary folder and are not in the repo.

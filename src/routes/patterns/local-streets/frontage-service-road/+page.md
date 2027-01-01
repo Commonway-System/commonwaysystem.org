@@ -4,7 +4,7 @@ description: A calm 20 mph access lane beside a faster road, so homes and shops 
 patternId: LOC-FSR-04
 status: recommended
 date: 2026-08-29
-image: /patterns/loc-fsr-04-frontage-service-road.png
+image: /patterns/loc-fsr-04-frontage-service-road-2.png
 llms: A calm 20 mph access lane beside a faster road, so homes and shops are reached from here and not from the fast lanes. It runs one-way for cars and both ways for bikes.
 ---
 
@@ -89,6 +89,8 @@ llms: A calm 20 mph access lane beside a faster road, so homes and shops are rea
 A calm access lane beside a faster road, so homes and shops are reached from here and not from the fast lanes.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="local" />
+
+The Overview illustration is based on a [photo by Violette79](https://commons.wikimedia.org/wiki/File:2011-05-05_Ocean_Pkwy_005_%285691009729%29.jpg), used under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) and changed.
 
 <RelatedMedia id={fm.patternId} />
 

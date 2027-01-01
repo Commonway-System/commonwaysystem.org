@@ -4,7 +4,7 @@ description: A circular intersection where drivers slow down, yield on the way i
 patternId: INT-RAB-01
 status: recommended
 date: 2026-08-29
-image: /patterns/int-rab-01-roundabout.png
+image: /patterns/int-rab-01-roundabout-2.png
 llms: A circular intersection where drivers slow down, yield on the way in and travel one way around a center island. It is the default where two Collector or Arterial streets meet, with one lane as the normal form (up to about 25,000 vehicles a day entering) and a raised crossing on every leg.
 ---
 

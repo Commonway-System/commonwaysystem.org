@@ -4,7 +4,7 @@ description: A short street that is a dead end for cars, with a walking and biki
 patternId: LOC-CDS-03
 status: situational
 date: 2026-08-29
-image: /patterns/loc-cds-03-cul-de-sac.png
+image: /patterns/loc-cds-03-cul-de-sac-2.png
 llms: A short street that is a dead end for cars, with a walking and biking path through the end wherever there is somewhere to go. A new one is at most 500 ft long and serves about 25 homes, whichever comes first.
 ---
 
