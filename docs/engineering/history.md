@@ -12,7 +12,9 @@ Kevin asked for the missing transportation topics in full: Roadmap items 2, 3 an
 - **Our own arithmetic:** New York traffic down 3.6% (Pricing and Managing Traffic), summed from the state's public counts and labeled so. Kevin agreed to keep it.
 - **To revisit:** the final Lisbon funicular report (expected about the end of March 2027); the page uses the preliminary one.
 - **Not confirmed at the source:** FRA, FTA, GAO, NACTO and TxDOT pages refuse automated visits. NACTO figures rest on the digest saved earlier.
-- **Not checked:** a real phone, a screen reader.
+- **Weakest pictures, approved as they are:** Urban Cable Car (plain houses, people cropped at the bottom) and Freight Railroad (seen from above).
+- **Lesson:** Ferry Route's guidance table showed as raw code while check, build and axe all passed. `scripts/qa/sweep.mjs` now catches that.
+- **Not checked:** a real phone, a screen reader, page speed after the viewer changes.
 
 ## Faster pattern pages, 2027.01.01
 

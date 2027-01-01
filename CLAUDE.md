@@ -24,6 +24,7 @@ node scripts/qa/netlify-like.mjs build 5180          # serve the BUILT site like
 node scripts/qa/clicks.mjs                           # click-through of the built site on :5180 (search, directory, media filters, Pattern viewer, Back); PASS/FAIL per check. Not finished after 110 seconds in one go (2026.12.30): run its groups side by side (`clicks.mjs search`, `dialog`, `agencies`, `media`, `viewer`, `nav`)
 node scripts/qa/qa.mjs http://localhost:5180 / /about/   # axe + console warnings (CSP, hydration) in light/dark at 1280 and 375; see the file header for --modes/--storage/--setup
 node scripts/qa/viewer-shots.mjs --out=<scratch dir> --pages=col,colplan   # Pattern viewer screenshots per drawing style, theme and width (dev server by default; --base for the built site); see the file header
+node scripts/qa/sweep.mjs /some/page/ /another/       # built site on :5180: sideways scroll, broken images, and code showing as text, which check, build and axe all miss
 python3 scripts/qa/check-headers.py                  # after a build: flags any header two _headers rules both set (Netlify merges them into invalid values)
 ```
 
@@ -75,17 +76,19 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, end of 2027.01.01:** v2027.01.01 is the published version and everything is in it: the last six Retrofit drawings, the 46 Element drawings with the raised crosswalk default, a featured image on every pattern and Retrofit, the phone fixes, the site review fixes and the faster pattern pages. Only the Transit build-out and the North Carolina agencies are newer. Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
+**Status, end of 2027.01.01:** the live site is v2027.01.01 as pushed that morning. Newer work is committed on `main` but NOT pushed: North Carolina in the Road Agency Directory, and the Transit build-out. Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
 
-**Transit build-out (built 2027.01.01, not published):** 23 new pattern pages (seven `TRN`, eleven Facilities, two Intersections, three Elements) and six new Guide pages, each researched, fact-checked and drawn, with featured images. What wasn't checked, and the positions the pages take: history.md, "Transit build-out". Before publishing, recheck PROWAG's legal status and the New York congestion-pricing appeal. Before editing one of these pages, read its notes in `docs/review/patterns/transit-2027/` (Guide pages: `docs/review/guide-2027/`).
+**Transit build-out (finished, not published):** 23 new pattern pages (seven `TRN`, eleven Facilities, two Intersections, three Elements) and six new Guide pages, all drawn and pictured; Kevin approved the pictures and asked for no changes to the positions. Details, and what wasn't checked: history.md, "Transit build-out". Before editing one of these pages, read its notes in `docs/review/patterns/transit-2027/` (Guide pages: `docs/review/guide-2027/`).
 
-**Next session:** the open items are in `src/lib/data/roadmap.ts` (the viewer drawings are done and off it), and small leftovers are in `docs/engineering/known-gaps.md`.
+**Before publishing it,** besides the usual steps under Publishing: recheck PROWAG's legal status (pages state it as of a date) and the New York congestion-pricing appeal (`/guide/pricing-managing-traffic/`); if the push is after 2027.01.01, move the unpublished changelog entries to that day's block (`.claude/rules/releases.md`; compare with `git show origin/main:src/lib/data/releases.ts`); run Lighthouse on a few viewer pages, since speed wasn't measured after the viewer gained its transit parts.
+
+**Next session:** ask Kevin whether to publish. After that, the open items are in `src/lib/data/roadmap.ts`, and small leftovers are in `docs/engineering/known-gaps.md`.
 
 **Speed:** viewer pages scored 95 to 98 in Lighthouse (mobile) on a local copy. What was done, and what not to undo: history.md, "Faster pattern pages". Before adding an import to a shared component, check what it pulls onto every page.
 
-**Pattern viewers:** every pattern is drawn, the 46 Elements included, every Retrofit Strategy is drawn, and every page that should have a guidance table has one. How it was done: `docs/engineering/history.md`, "The last six retrofit drawings", "Facilities drawings", "Corridor retrofit drawings", "Corridor drawings", "Network maps", "Intersection drawings" and "Pattern viewer build-out".
+**Pattern viewers:** every pattern is drawn, the 49 Elements included, every Retrofit Strategy is drawn, and every page that should have a guidance table has one. How it was done: `docs/engineering/history.md`, "The last six retrofit drawings", "Facilities drawings", "Corridor retrofit drawings", "Corridor drawings", "Network maps", "Intersection drawings" and "Pattern viewer build-out".
 
-**Featured images:** finished 2027.01.01. Every pattern and every Retrofit has one. Method, sources and licenses: `docs/engineering/image-sources.md`; what wasn't checked: history.md, "Featured images finished".
+**Featured images:** finished 2027.01.01. Every pattern and every Retrofit has one. New ones: `node scripts/gen-image.mjs <prompt.txt> <out.png> [photo or model]`. Method, sources and licenses: `docs/engineering/image-sources.md`; what wasn't checked: history.md, "Featured images finished".
 
 **Element drawings:** method and lessons: `docs/review/patterns/viewer-inputs/elements/BRIEF.md`; what wasn't checked and known weak spots: history.md, "Element drawings".
 
