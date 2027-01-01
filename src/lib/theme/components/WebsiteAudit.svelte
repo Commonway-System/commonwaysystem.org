@@ -175,11 +175,13 @@
     gap: 0.3rem;
     padding: 0.1rem 0.55rem;
     border: 1px solid currentColor;
-    border-radius: 999px;
+    border-radius: 0.9rem;
     font-size: 0.75rem;
     font-weight: 700;
     line-height: 1.5;
-    white-space: nowrap;
+    /* Wraps between words only, when a phone at the largest text needs it. */
+    max-width: 100%;
+    overflow-wrap: normal;
   }
 
   .wa-badge--pass {

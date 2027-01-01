@@ -58,16 +58,18 @@
 {/if}
 
 <style>
+  /* Tabs that don't fit go to a second row. They must not scroll sideways:
+     on a phone that hid the last tab, with nothing to show it was there. */
   .pvt {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.25rem;
     min-width: 0;
-    overflow-x: auto;
-    scrollbar-width: thin;
   }
 
   .pvt__tab {
-    flex: 0 0 auto;
+    flex: 0 1 auto;
+    min-width: 0;
     min-height: 2.25rem;
     padding: 0.35rem 0.8rem;
     border: 1px solid transparent;
@@ -78,7 +80,9 @@
     font-size: var(--cw-text-sm, 0.9rem);
     font-weight: 600;
     cursor: pointer;
-    white-space: nowrap;
+    /* At the largest text size a name can be wider than the whole row. */
+    text-align: start;
+    overflow-wrap: anywhere;
   }
 
   .pvt__tab:hover {
@@ -90,6 +94,13 @@
     color: var(--cw-primary);
     border-color: var(--cw-primary);
     background: var(--cw-primary-soft);
+  }
+
+  /* Same breakpoint as the icon-only Expand button in PatternViewer. */
+  @container pv (max-width: 420px) {
+    .pvt__tab {
+      padding-inline: 0.35rem;
+    }
   }
 
   @media (forced-colors: active) {

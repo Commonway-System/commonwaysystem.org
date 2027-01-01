@@ -563,9 +563,10 @@
     background: var(--cw-paper-raised);
   }
 
+  /* Top-aligned, so Expand stays in the corner when the tabs take two rows. */
   .pv__bar {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: space-between;
     gap: 0.5rem;
     min-width: 0;
@@ -779,8 +780,9 @@
 
   /* Full view on a phone: the drawing takes the whole screen below the tab
      bar, tall, and the controls and description sit below it, reached by
-     scrolling the full view. (Capping the panel at 45% left the drawing close
-     to a square.) */
+     scrolling the full view. The height follows the tab bar, which can take
+     one row or more; the last 1rem lets what comes next show. (Capping the
+     panel at 45% left the drawing close to a square.) */
   @container pv (max-width: 559px) {
     .pv__box--expanded .pv__body {
       overflow-y: auto;
@@ -789,7 +791,7 @@
 
     .pv__box--expanded .pv__stage {
       flex: 0 0 auto;
-      height: calc(100dvh - 5.5rem - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      height: calc(100% - 1rem);
     }
 
     .pv__box--expanded .pv__panel {

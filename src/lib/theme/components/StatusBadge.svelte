@@ -30,13 +30,16 @@
     display: inline-flex;
     align-items: center;
     padding: 0.15rem 0.55rem;
-    border-radius: 999px;
+    /* Fully rounded on one line, still clear of the words on two. */
+    border-radius: 0.9rem;
     font-size: 0.7rem;
     font-weight: 600;
     letter-spacing: 0.01em;
-    /* One line always: on a narrow card "Recommended" would otherwise
-       break mid-word into "Recomm / ended". */
-    white-space: nowrap;
+    /* One line where it fits. On a phone at the largest text size the long
+       label may wrap, but only between words: the body's overflow-wrap would
+       otherwise break "Recommended" into "Recomm / ended". */
+    max-width: 100%;
+    overflow-wrap: normal;
   }
 
   .status-badge[data-status='recommended'] {

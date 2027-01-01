@@ -2,6 +2,17 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## Hidden Overview tab on phones, fixed 2027.01.01
+
+The viewer's tab strip scrolled sideways (`overflow-x: auto`) with no sign of more to the right, so at 375 px "Overview" was cut off on most three-tab pages. In `PatternViewerTabs.svelte` the tabs now wrap to a second row, have less side padding below 420 px, and a name wraps inside its tab when it is wider than the row (largest text). In `PatternViewer.svelte` the Expand button is top-aligned, and the full-view drawing height on a phone is `calc(100% - 1rem)` of the body instead of a figure that assumed one row of tabs.
+
+- **Checked:** all 138 pages with a viewer tab row, at 320, 375, 430 and 1280 px, in default text, largest text, and largest text with OpenDyslexic: no tab cut off or under the Expand button. Arrow keys, Home, End and full view on Collector Default; axe with Overview open on four pages.
+- **Not checked:** a real phone, a screen reader, forced colors.
+
+## Sideways scroll at the largest text, fixed 2027.01.01
+
+A sweep of all 177 pages at 320 and 375 px (default text, largest text, largest text with OpenDyslexic) found four causes. `StatusBadge` and the `WebsiteAudit` status labels were `white-space: nowrap`; they now wrap between words only (`overflow-wrap: normal` undoes the body's `anywhere`) with a 0.9rem corner. `TypeSample` text got `max-width: 100%`, so "Commonway" at 40px breaks mid-word at the very largest setting on a 320 px screen. `.pattern-index-grid` (base.css) kept three columns however large the text, leaving cards 94 to 127 px wide; it now has an 11rem minimum card width, and the column counts at the default text size are unchanged.
+
 ## Element drawings, 2026.12.31
 
 - All 46 Elements drawn, which finishes the Pattern viewers. Kevin's answers, the plan and the lessons: `docs/review/patterns/viewer-inputs/elements/BRIEF.md`.

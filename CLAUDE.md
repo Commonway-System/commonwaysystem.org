@@ -75,12 +75,11 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, end of 2027.01.01:** v2026.12.31 is the published version. Five commits after it wait on local `main`, **not pushed**: the last six Retrofit drawings, the 46 Element drawings with the raised crosswalk default, Roadmap item 24 taken off the list, the featured images, and seven older pictures replaced. Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
+**Status, end of 2027.01.01:** v2026.12.31 is the published version. Five commits after it wait on local `main`, **not pushed**, plus two sets of phone fixes from 2027.01.01 (history.md, "Hidden Overview tab on phones" and "Sideways scroll at the largest text"): the last six Retrofit drawings, the 46 Element drawings with the raised crosswalk default, Roadmap item 24 taken off the list, the featured images, and seven older pictures replaced. Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
 
 **Next session, in this order (Kevin's plan):**
-1. Fix the hidden "Overview" tab on phones, where the new featured images live. Cause and ideas: `docs/engineering/known-gaps.md`, "Pattern viewer: hidden tab on phones".
-2. Anything else Kevin wants before publishing.
-3. Get ready to publish: move the unpublished changelog lines out of the 2026.12.31 entry in `src/lib/data/releases.ts` into an entry for the publish day (`git diff origin/main -- src/lib/data/releases.ts` shows which; add a line for the tab fix), run the full `pnpm run build` (not run since the featured images went in), then `clicks.mjs` and `check-headers.py` on the built site. Push only when Kevin says so.
+1. Anything else Kevin wants before publishing.
+2. Get ready to publish: move the unpublished changelog lines out of the 2026.12.31 entry in `src/lib/data/releases.ts` into an entry for the publish day (`git diff origin/main -- src/lib/data/releases.ts` shows which), run the full `pnpm run build` (its steps passed without the version stamp on 2027.01.01), then `clicks.mjs` and `check-headers.py` on the built site. Push only when Kevin says so.
 
 **Pattern viewers:** every pattern is drawn, the 46 Elements included, every Retrofit Strategy is drawn, and every page that should have a guidance table has one. How it was done: `docs/engineering/history.md`, "The last six retrofit drawings", "Facilities drawings", "Corridor retrofit drawings", "Corridor drawings", "Network maps", "Intersection drawings" and "Pattern viewer build-out".
 

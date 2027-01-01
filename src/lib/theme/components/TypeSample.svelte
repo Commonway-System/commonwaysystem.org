@@ -59,6 +59,7 @@
     color: var(--cw-ink);
     line-height: 1.25;
     min-width: 0;
+    max-width: 100%;
     overflow-wrap: break-word;
   }
 
