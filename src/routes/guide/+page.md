@@ -52,6 +52,7 @@ Patterns are the destination. Retrofits are the route. The Guide is the map.
 - [How Freight Moves](/guide/freight-network/)
 - [Emergencies, Floods and Snow](/guide/emergencies-weather/)
 - [Hoofdnet and Plusnet](/guide/hoofdnet-plusnet/)
+- [Link and Place](/guide/link-and-place/)
 
 **[Using the System](/guide/how-to-read-a-pattern/).** How the Commonway System is organized, and how to find and read the pattern or retrofit your street needs.
 

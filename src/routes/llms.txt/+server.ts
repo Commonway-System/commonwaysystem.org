@@ -23,7 +23,7 @@ function sectionOf(routePath: string): string {
 }
 
 export function GET() {
-  const pages = getSitePages().filter(page => !page.utility)
+  const pages = getSitePages().filter(page => !page.utility && !page.partOf)
 
   // Pages flagged llmsOptional (stub/placeholder content) go in their own
   // "## Optional" section at the end, per the llms.txt spec's convention

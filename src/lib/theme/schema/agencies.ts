@@ -1,64 +1,66 @@
 import type { CollectionPage, GovernmentOrganization, WithContext } from 'schema-dts'
-import { altNames, countries, getAgencies, regionName } from '$lib/data/agencies/index.js'
+import { altNames, countries, getAgencies } from '$lib/data/agencies/index.js'
 import type { Agency } from '$lib/data/agencies/index.js'
+import { DIRECTORY, regionPath } from '$lib/data/agencies/countries.js'
 import { SITE_URL } from '$lib/site.js'
 
-// The Road Agency Directory's JSON-LD. Imported only by
-// src/routes/references/road-agencies/+page.md, which renders it with
-// <JsonLd>, never by schema/page.ts: PageLayout imports page.ts on every
-// page, so importing the agency data there would bundle all of it into a
-// chunk every page preloads (it did until 2026.11.10, about 525 KB raw).
+// The Road Agency Directory's JSON-LD, built at build time only: each state
+// page carries its own agencies (render.ts writes the script tag beside the
+// list), and the front door lists the state pages and the federal agencies
+// (its +page.server.ts). Never import this from schema/page.ts or a component:
+// it pulls in every agency in the country.
 
 /**
- * One Road Agency Directory entry as a GovernmentOrganization. Its @id is the
- * entry's anchor on the directory page; `url` is the agency's own site.
- * Office phone and email only (the data never holds a named person's), and
- * only unlabeled ones.
+ * One entry as a GovernmentOrganization: its anchor as @id, its names, and its
+ * own site. Kept this short because a big state repeats it over a thousand
+ * times; the phone numbers, area and what to contact it about are in the
+ * visible entry right beside it. In North Carolina those extra fields cost
+ * about 10 KB compressed.
  */
 function buildAgency(a: Agency): GovernmentOrganization {
   const website = a.contacts.find(c => c.type === 'website')?.url
-  // Only a general line or inbox: a labeled one is for something narrower
-  // (Alabama's planning inbox), not the agency's own number.
-  const phone = a.contacts.find(c => c.type === 'phone' && !c.label)?.phone
-  const email = a.contacts.find(c => c.type === 'email' && !c.label)?.email
   const alternateName = [a.abbr, ...altNames(a).map(n => n.name)].filter((n): n is string => !!n)
-  const country = countries[a.country]?.name ?? a.country
-  const region = regionName(a)
   return {
     '@type': 'GovernmentOrganization',
-    '@id': `${SITE_URL}/references/road-agencies/#${a.id}`,
+    '@id': `${SITE_URL}${a.region ? regionPath(a.region) : DIRECTORY}#${a.id}`,
     'name': a.name,
     ...(alternateName.length ? { alternateName } : {}),
     ...(website ? { url: website } : {}),
-    ...(a.handles ? { description: a.handles } : {}),
-    'areaServed': a.area
-      ? { '@type': 'AdministrativeArea', 'name': `${a.area}, ${region}` }
-      : region
-        ? { '@type': 'AdministrativeArea', 'name': region, 'containedInPlace': { '@type': 'Country', name: country } }
-        : { '@type': 'Country', 'name': country },
-    ...(phone ? { telephone: phone } : {}),
-    ...(email ? { email } : {}),
   }
 }
 
-/**
- * The directory page's CollectionPage, every agency in its ItemList. Every
- * agency is in the prerendered table, so marking them up here describes what
- * the page already shows. `fm` is the page's frontmatter and
- * `dateModifiedISO` the same git date PageLayout uses (page.data.lastModifiedISO).
- */
-export function buildAgencyDirectorySchemas(fm: Record<string, any>, dateModifiedISO: string | null): WithContext<CollectionPage>[] {
-  const agencies = [...getAgencies()].sort((x, y) => x.name.localeCompare(y.name, 'en'))
-  return [{
+/** A state page's CollectionPage, every agency on it in its ItemList, as a script tag. */
+export function agencyLdScript(region: string, agencies: Agency[], dateModifiedISO: string | null): string {
+  const schema: WithContext<CollectionPage> = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    'name': `Road Agencies in ${countries[region.slice(0, 2)].regions[region]}`,
+    'url': `${SITE_URL}${regionPath(region)}`,
+    'about': { '@type': 'AdministrativeArea', 'name': countries[region.slice(0, 2)].regions[region], 'containedInPlace': { '@type': 'Country', 'name': countries[region.slice(0, 2)].name } },
+    'isPartOf': { '@type': 'CollectionPage', 'name': 'Road Agency Directory', 'url': `${SITE_URL}${DIRECTORY}` },
+    ...(dateModifiedISO ? { dateModified: dateModifiedISO } : {}),
+    'mainEntity': { '@type': 'ItemList', 'numberOfItems': agencies.length, 'itemListElement': agencies.map(buildAgency) },
+  }
+  return `<script type="application/ld+json">${JSON.stringify(schema).replace(/</g, '\\u003c')}</script>`
+}
+
+/** The front door's CollectionPage: a link to each state's page, and the national agencies, which it lists in full. */
+export function buildDirectorySchema(fm: { title?: string, description?: string }, regions: string[], dateModifiedISO: string | null): WithContext<CollectionPage> {
+  return {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     'name': fm.title,
     ...(fm.description ? { description: fm.description } : {}),
     ...(dateModifiedISO ? { dateModified: dateModifiedISO } : {}),
+    'hasPart': regions.map(code => ({
+      '@type': 'CollectionPage',
+      'name': `Road Agencies in ${countries[code.slice(0, 2)].regions[code]}`,
+      'url': `${SITE_URL}${regionPath(code)}`,
+    })),
     'mainEntity': {
       '@type': 'ItemList',
-      'numberOfItems': agencies.length,
-      'itemListElement': agencies.map((a, i) => ({ '@type': 'ListItem', 'position': i + 1, 'item': buildAgency(a) })),
+      'name': 'Federal agencies',
+      'itemListElement': getAgencies().filter(a => a.level === 'national').map(buildAgency),
     },
-  }]
+  }
 }

@@ -1,11 +1,11 @@
 ---
 title: Industrial Collector
-description: A Collector Typology serving industrial land use, where freight movement outranks vehicle, pedestrian, bicycle, and transit priority.
+description: "A 30 mph street through an area of warehouses, freight yards or factories, where trucks come first."
 patternId: COL-IND-03
 status: recommended
 date: 2026-08-29
 image: /patterns/col-ind-03-industrial-collector.png
-llms: A Collector street typology serving industrial land use, where freight movement is prioritized above vehicle, pedestrian, bicycle, and transit use.
+llms: "A 30 mph Collector street through an area of warehouses, freight yards or factories. Trucks come first here, ahead of cars and people walking."
 ---
 
 <script>
@@ -127,7 +127,7 @@ llms: A Collector street typology serving industrial land use, where freight mov
   ]
 </script>
 
-A Collector road serving warehouses, freight yards, or manufacturing land use, designed around truck movement and loading rather than the base Collector priority order.
+A 30 mph Collector street through an area of warehouses, freight yards or factories. Trucks come first here, ahead of cars and people walking.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="collector" />
 

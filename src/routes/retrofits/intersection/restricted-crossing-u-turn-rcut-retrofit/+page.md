@@ -1,6 +1,6 @@
 ---
 title: "Restricted Crossing U-Turn (RCUT) retrofit"
-description: "Reroutes both left-turn and through movements from the minor road, requiring drivers to turn right onto the major road first, then complete a U-turn at a designated median crossover."
+description: "Stops side road drivers from turning left or going straight across a bigger road. They turn right, then make a U-turn through an opening in the median."
 patternId: RFT-INT-03
 date: 2026-09-03
 image: /patterns/rft-int-03-restricted-crossing-u-turn-rcut-retrofit.png
@@ -12,7 +12,7 @@ llms: "Also known as a J-turn or superstreet, reroutes both left-turn and throug
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Reroutes both left-turn and through movements from the minor road, requiring drivers to turn right onto the major road first, then complete a U-turn at a designated median crossover. Also known as a J-turn or superstreet.
+Stops side road drivers from turning left or going straight across a bigger road. They turn right, then make a U-turn through an opening in the median. Also known as a J-turn or superstreet.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" retrofit />
 

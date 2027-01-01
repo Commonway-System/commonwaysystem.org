@@ -1,26 +1,26 @@
 <script lang="ts">
-  import type { RegionMap } from '$lib/data/agencies/maps/index.js'
+  import type { MapRegion, RegionMap } from '$lib/data/agencies/maps/index.js'
 
-  // The Road Agency Directory's map view: one link per state or territory,
-  // shaded by how many agencies have been researched there. Choosing one
-  // filters the list to it. Each link's name carries the place and its count,
-  // and the list is the full text alternative, so the shading is never the
-  // only way to read it.
+  // The Road Agency Directory's map: a link per state or territory to its
+  // page, shaded by how many agencies have been researched there. Each link's
+  // name carries the place and its count, and the list beneath the map is the
+  // full text alternative, so the shading is never the only way to read it. A
+  // place with nothing yet is drawn but isn't a link.
 
   interface Props {
     map: RegionMap
-    /** Region code to name. */
-    names: Record<string, string>
-    /** Region code to the number of researched agencies based there. */
-    counts: Record<string, number>
-    selected: string
-    onselect: (code: string) => void
+    /** Region code to its name, its number of agencies, and its page when it has one. */
+    places: Record<string, { name: string, count: number, href?: string }>
   }
 
-  const { map, names, counts, selected, onselect }: Props = $props()
+  const { map, places }: Props = $props()
 
   // Screen readers and the Tab key meet the places in alphabetical order.
-  const regions = $derived([...map.regions].sort((a, b) => (names[a.code] ?? a.code).localeCompare(names[b.code] ?? b.code)))
+  const regions = $derived([...map.regions].sort((a, b) => nameOf(a.code).localeCompare(nameOf(b.code))))
+
+  function nameOf(code: string): string {
+    return places[code]?.name ?? code
+  }
 
   function step(n: number): 0 | 1 | 2 | 3 {
     if (n <= 0)
@@ -38,19 +38,26 @@
   ]
 
   function label(code: string): string {
-    const n = counts[code] ?? 0
-    const name = names[code] ?? code
-    return n === 0 ? `${name}: none researched yet` : `${name}: ${n} ${n === 1 ? 'agency' : 'agencies'}`
-  }
-
-  function choose(event: MouseEvent, code: string) {
-    // Let a modified click open the filtered list in a new tab, as a link would.
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
-      return
-    event.preventDefault()
-    onselect(code)
+    const n = places[code]?.count ?? 0
+    return n === 0 ? `${nameOf(code)}: none researched yet` : `${nameOf(code)}: ${n} ${n === 1 ? 'agency' : 'agencies'}`
   }
 </script>
+
+{#snippet shape(r: MapRegion)}
+  {@const s = step(places[r.code]?.count ?? 0)}
+  {#if r.inset}
+    <rect class="ram__inset" x={r.inset.x} y={r.inset.y} width={r.inset.w} height={r.inset.h} rx="6" />
+    <text class="ram__inset-name" x={r.label[0]} y={r.label[1]} aria-hidden="true">{nameOf(r.code)}</text>
+  {/if}
+  <path d={r.d} class="ram__shape ram__s{s}" />
+  {#if r.callout}
+    <line class="ram__leader" x1={r.callout.from[0]} y1={r.callout.from[1]} x2={r.callout.x} y2={r.callout.y + r.callout.h / 2} aria-hidden="true" />
+    <rect class="ram__shape ram__s{s}" x={r.callout.x} y={r.callout.y} width={r.callout.w} height={r.callout.h} rx="4" />
+  {/if}
+  {#if !r.inset}
+    <text class="ram__label" x={r.label[0]} y={r.label[1]} aria-hidden="true">{r.abbr}</text>
+  {/if}
+{/snippet}
 
 <figure class="ram">
   <svg viewBox={map.viewBox.join(' ')} role="group" aria-label="Map of states and territories">
@@ -61,29 +68,17 @@
       </pattern>
     </defs>
     {#each regions as r (r.code)}
-      {@const s = step(counts[r.code] ?? 0)}
-      <a
-        href="?region={r.code}"
-        class="ram__region"
-        class:ram__region--selected={selected === r.code}
-        aria-label={label(r.code)}
-        aria-current={selected === r.code ? 'true' : undefined}
-        onclick={e => choose(e, r.code)}
-      >
-        <title>{label(r.code)}</title>
-        {#if r.inset}
-          <rect class="ram__inset" x={r.inset.x} y={r.inset.y} width={r.inset.w} height={r.inset.h} rx="6" />
-          <text class="ram__inset-name" x={r.label[0]} y={r.label[1]} aria-hidden="true">{names[r.code]}</text>
-        {/if}
-        <path d={r.d} class="ram__shape ram__s{s}" />
-        {#if r.callout}
-          <line class="ram__leader" x1={r.callout.from[0]} y1={r.callout.from[1]} x2={r.callout.x} y2={r.callout.y + r.callout.h / 2} aria-hidden="true" />
-          <rect class="ram__shape ram__s{s}" x={r.callout.x} y={r.callout.y} width={r.callout.w} height={r.callout.h} rx="4" />
-        {/if}
-        {#if !r.inset}
-          <text class="ram__label" x={r.label[0]} y={r.label[1]} aria-hidden="true">{r.abbr}</text>
-        {/if}
-      </a>
+      {#if places[r.code]?.href}
+        <a href={places[r.code].href} class="ram__region" aria-label={label(r.code)}>
+          <title>{label(r.code)}</title>
+          {@render shape(r)}
+        </a>
+      {:else}
+        <g role="img" aria-label={label(r.code)}>
+          <title>{label(r.code)}</title>
+          {@render shape(r)}
+        </g>
+      {/if}
     {/each}
   </svg>
   <figcaption>
@@ -178,11 +173,9 @@
     outline: none;
   }
 
-  /* Hover, keyboard focus and the chosen state all get a heavy ink outline
-     (3.5:1 or more against every shade, in every theme). Focus adds a dash
-     so it stays distinct from the chosen state. */
+  /* Hover and keyboard focus get a heavy ink outline (3.5:1 or more against
+     every shade, in every theme). Focus adds a dash. */
   .ram__region:hover .ram__shape,
-  .ram__region--selected .ram__shape,
   .ram__region:focus-visible .ram__shape,
   .ram__region:focus-visible .ram__inset {
     stroke: var(--cw-ink);

@@ -14,13 +14,15 @@ A Pattern describes what a street should be; a Retrofit Strategy describes how t
 
 - IDs are `RFT-SCALE-##`, with SCALE `NET` (Network), `CDR` (Corridor) or `INT` (Intersection). Numbers are permanent within each scale, never reused or reordered. Frontmatter `patternId` holds the ID (the field name is shared with patterns).
 - Pages live at `src/routes/retrofits/{network,corridor,intersection}/<slug>/+page.md`. `retrofitStrategyCount` in `src/lib/pattern-count.ts` counts them; never hardcode the count.
-- A new strategy needs: its sidebar entry in `sidebar['/retrofits/']` (`vite.config.ts`), a card on the index, and reciprocal links (below).
+- A new strategy needs: its sidebar entry in `sidebar['/retrofits/']` (`vite.config.ts`), at least one problem in `src/lib/data/retrofit-problems.ts` (its index card then appears by itself), and reciprocal links (below).
 
 ## The index, `/retrofits/`
 
-`src/routes/retrofits/+page.md` is a **card grid**, laid out like the Pattern Index: two short intro paragraphs (linking How to read a retrofit strategy and Patterns), then one `##` section per scale in the order **Network, Corridor, Intersection** (the same order as the sidebar), each with a one-paragraph description and a `<div class="pattern-index-grid">` of hand-written `<RetrofitIndexCard href="..." id="RFT-..." title="..." scale="..." />` tags, one per strategy, in ID order.
+Rebuilt 2027.01.01 on the same parts as the Pattern Index (`.claude/rules/patterns.md`, "Pattern Index"): cards come from each strategy page's frontmatter through `src/lib/server/index-cards.ts`, and `src/routes/retrofits/+page.md` holds only a short intro and one `<IndexGroup>` per scale with its `##` heading and description, in the order **Network, Corridor, Intersection**. Cards run in ID order within a scale.
 
-`RetrofitIndexCard` shows the ID, the title, a number circle (the ID's last two digits, so it restarts at 1 in each scale) and an image. The image comes from the strategy page's own `image:` frontmatter through `page.data.pageImages`, which `src/routes/retrofits/+page.server.ts` builds at prerender time; no strategy has an image yet, so every card shows the shared placeholder tinted in its scale's color. Colors follow each scale's Pattern peer: Network and Corridor strategies use the Network and Corridor ramps, Intersection strategies the Intersections & Crossings ramp. There is never a status badge. The index gets `CollectionPage`/`ItemList` JSON-LD from the sidebar.
+The main filter is by problem, in everyday words. `src/lib/data/retrofit-problems.ts` holds the problems and each strategy's tags, with the words on its page that support them. **A new strategy needs at least one tag there, or the build stops**; when a page is rewritten, check its tags. Add a tag only for something the page itself claims.
+
+Cards take each scale's Pattern peer's colors: Network and Corridor use those ramps, Intersection the Intersections & Crossings ramp. There is never a status badge. The `description` shows on the card: one or two plain sentences, the same words as the page's first paragraph. `RetrofitIndexCard` is a thin wrapper around `PatternIndexCard`, used on the Brand Guide. The index gets `CollectionPage`/`ItemList` JSON-LD from the sidebar.
 
 ## A strategy page
 
@@ -41,4 +43,4 @@ All 22 strategies follow this order. Pages get `TechArticle` JSON-LD with `ident
 
 - Every Target pattern a strategy names should carry a `## Getting there: Retrofit path options` section pointing back to it (right after `## Related patterns`, before `## References`). 24 pattern pages have one. Don't add an empty one to a pattern nothing retrofits into. Default (No Parking, No Direct Property Access) and Scenic Highway / Byway don't yet link back to `RFT-CDR-11`.
 - **Network strategies** (`RFT-NET-01` to `05`) change a property of the area they're applied to (permeability, interior-street use, connectivity) rather than producing a new pattern. Keep the standard headings; the prose says the strategy applies *within* a pattern rather than leading to one. Network topology patterns (Grid, Dendritic) get no "Getting there" entry; the Local patterns these strategies produce do.
-- A target can be a Segment pattern plus an Element, written as one entry, for example "Default (No Parking, No Direct Access) `ART-DEF-01` with Protected Bike Lane / Cycle Track `ELM-PBL-37`" on the protected bike lane retrofits. That's the one case where a `cw-links` entry holds two links.
+- A target can be a Segment pattern plus an Element, written as one entry, for example "Default (No Parking, No Direct Property Access) `ART-DEF-01` with Protected Bike Lane / Cycle Track `ELM-PBL-37`" on the protected bike lane retrofits. That's the one case where a `cw-links` entry holds two links.

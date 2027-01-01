@@ -1,6 +1,6 @@
 ---
 title: "Transit priority lane retrofit"
-description: "Converts an existing general travel lane or on-street parking lane into a lane dedicated to bus travel, curbside or center-running."
+description: "Turns a general traffic lane or a parking lane into a lane for buses, along the curb or in the center of the street."
 patternId: RFT-CDR-06
 date: 2026-09-03
 image: /patterns/rft-cdr-06-transit-priority-lane-retrofit.png
@@ -12,7 +12,7 @@ llms: "Converts an existing general travel lane or on-street parking lane into a
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Converts an existing general travel lane or on-street parking lane into a lane dedicated to bus travel, curbside or center-running.
+Turns a general traffic lane or a parking lane into a lane for buses, along the curb or in the center of the street.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 

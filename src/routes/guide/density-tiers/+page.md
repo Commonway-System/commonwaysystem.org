@@ -13,7 +13,7 @@ Every pattern page in this guidebook notes which density tiers it's typical for,
 
 <GuideDiagram priority src="/diagrams/density-tier-diagram.png" alt="Commonway System density tiers diagram showing six levels of development from Undeveloped to Core." width={1280} height={720} />
 
-Density here means how much housing and activity sit on the land around a given street, not the street itself. The same Street Typology can look different at different densities, and the tier system exists so the guidebook can say precisely which context it's describing without a paragraph of throat-clearing every time.
+Density here means how much housing and activity sit on the land around a given street, not the street itself. ([Link and Place](/guide/link-and-place/) is one way to score the street itself as a place.) The same Street Typology can look different at different densities, and the tier system exists so the guidebook can say precisely which context it's describing without a paragraph of throat-clearing every time.
 
 <RelatedMedia id="/guide/density-tiers/" />
 

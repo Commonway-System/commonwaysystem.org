@@ -53,6 +53,7 @@ const theme = commonwayTheme({
           { title: 'How Freight Moves', to: '/guide/freight-network/' },
           { title: 'Emergencies, Floods and Snow', to: '/guide/emergencies-weather/' },
           { title: 'Hoofdnet and Plusnet', to: '/guide/hoofdnet-plusnet/' },
+          { title: 'Link and Place', to: '/guide/link-and-place/' },
         ],
       },
       {

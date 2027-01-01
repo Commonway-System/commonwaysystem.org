@@ -175,11 +175,11 @@ export function buildPageSchemas({ pathname, fm, dateModifiedISO, sidebar }: Pag
   }
 
   // These three build their own JSON-LD (schema/agencies.ts, media.ts, blog.ts)
-  // and render it from their own +page.md. Never import the agency, media or
+  // and render it themselves (the agencies' on the server only). Never import the agency, media or
   // blog data here: PageLayout imports this file on every page, so all of it
   // would ship in a chunk every page preloads. (Media and the blog's YAML
   // parser did until 2027.01.01, about 78 KB compressed.)
-  if (pathname === '/references/road-agencies/' || pathname === '/media/' || pathname === '/blog/')
+  if (pathname.startsWith('/references/road-agencies/') || pathname === '/media/' || pathname === '/blog/')
     return []
 
   if (pathname.startsWith('/guide/') || pathname === '/references/')

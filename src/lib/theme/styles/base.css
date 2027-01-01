@@ -531,14 +531,17 @@ svg {
 }
 
 /* Section headings: a short accent bar instead of the full-width rule.
-   Only the page's own headings (direct children of .cw-content), never a
-   heading inside a component. */
-.cw-content > h2 {
+   Only the page's own headings (direct children of .cw-content, or of an
+   IndexGroup section on the two index pages), never a heading inside a
+   component. */
+.cw-content > h2,
+.cw-content > .ixg > h2 {
   padding-top: 1.1rem;
   border-top: 0;
 }
 
-.cw-content > h2::before {
+.cw-content > h2::before,
+.cw-content > .ixg > h2::before {
   content: '';
   position: absolute;
   left: 0;
@@ -1262,7 +1265,6 @@ html[data-contrast='high'] .navbar {
 
 /* Cards and panels: solid, visible edges instead of near-invisible hairlines. */
 html[data-contrast='high'] .pic,
-html[data-contrast='high'] .ric,
 html[data-contrast='high'] .mc {
   border-color: var(--cw-ink);
   box-shadow: none;
@@ -1271,13 +1273,16 @@ html[data-contrast='high'] .mc {
 /* Classification and scale carried in text too, not just tint and border:
    printed as a label on every index card (the card itself only shows the
    ID code and a colored overlay otherwise). */
-html[data-contrast='high'] .pic__meta::after,
-html[data-contrast='high'] .ric__meta::after {
+html[data-contrast='high'] .pic__meta::after {
   flex-basis: 100%;
   font-family: var(--cw-font-display);
   font-size: var(--cw-text-sm);
   font-weight: 600;
   color: var(--cw-ink);
+}
+/* A list row has room for it beside the ID. */
+html[data-contrast='high'] .pic--row .pic__meta::after {
+  flex-basis: auto;
 }
 html[data-contrast='high'] .pic[data-classification='network'] .pic__meta::after {
   content: 'Network';
@@ -1309,15 +1314,6 @@ html[data-contrast='high'] .pic[data-classification='transit'] .pic__meta::after
 html[data-contrast='high'] .pic[data-classification='element'] .pic__meta::after {
   content: 'Element';
 }
-html[data-contrast='high'] .ric[data-scale='corridor'] .ric__meta::after {
-  content: 'Corridor scale';
-}
-html[data-contrast='high'] .ric[data-scale='intersection'] .ric__meta::after {
-  content: 'Intersection scale';
-}
-html[data-contrast='high'] .ric[data-scale='network'] .ric__meta::after {
-  content: 'Network scale';
-}
 
 
 /* ---------------------------------------------------------------------
@@ -1348,7 +1344,6 @@ html[data-view='simple'] .hero-glow,
 html[data-view='simple'] .hero__mark,
 html[data-view='simple'] .hero__motion,
 html[data-view='simple'] .pic__image,
-html[data-view='simple'] .ric__image,
 html[data-view='simple'] .mc__image img {
   display: none !important;
 }
@@ -1386,10 +1381,12 @@ html[data-view='simple'] .cw-content .page-head + p:has(> em:only-child) {
 html[data-view='simple'] .cw-content .page-head {
   margin-bottom: 1.25rem;
 }
-html[data-view='simple'] .cw-content > h2 {
+html[data-view='simple'] .cw-content > h2,
+html[data-view='simple'] .cw-content > .ixg > h2 {
   border-top: 1px solid var(--cw-hairline);
 }
-html[data-view='simple'] .cw-content > h2::before {
+html[data-view='simple'] .cw-content > h2::before,
+html[data-view='simple'] .cw-content > .ixg > h2::before {
   display: none;
 }
 html[data-view='simple'] .cw-content > h2#references,
@@ -1524,7 +1521,6 @@ html[data-font='opendyslexic'] {
   .citation,
   .modal-pill,
   .pic,
-  .ric,
   .mc,
   .cw-table-wrap {
     outline: 1px solid CanvasText;

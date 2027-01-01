@@ -1,6 +1,6 @@
 ---
 title: "Depaving / pavement-to-gravel conversion"
-description: "Converts a paved roadway to a gravel or unpaved surface, typically on a low-volume rural or exurban road, reducing both construction cost and vehicle speed."
+description: "Turns a paved road into a gravel one, usually on a quiet rural road, which lowers both building costs and speeds."
 patternId: RFT-CDR-10
 date: 2026-09-03
 image: /patterns/rft-cdr-10-depaving-pavement-to-gravel.png
@@ -12,7 +12,7 @@ llms: "Converts a paved roadway to a gravel or unpaved surface on a low-volume r
   import viewerData from '$lib/data/street-configs/rft-cdr-10'
 </script>
 
-Converts a paved roadway to a gravel or unpaved surface, typically on a low-volume rural or exurban road, reducing both construction cost and vehicle speed.
+Turns a paved road into a gravel one, usually on a quiet rural road, which lowers both building costs and speeds.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 

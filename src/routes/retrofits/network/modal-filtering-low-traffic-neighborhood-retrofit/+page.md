@@ -1,6 +1,6 @@
 ---
 title: "Modal filtering / Low Traffic Neighborhood retrofit"
-description: "Installs a scattered set of point closures across a residential area, restricting motor vehicle through-traffic on interior streets while preserving full access for residents, deliveries, and emergency services, and full passage for pedestrians and bicyclists."
+description: "Closes chosen points on neighborhood streets to through car traffic. Residents, deliveries and emergency services can still reach every address, and people walking and biking pass freely."
 patternId: RFT-NET-01
 date: 2026-09-03
 image: /patterns/rft-net-01-modal-filtering-low-traffic-neighborhood-retrofit.png
@@ -12,7 +12,7 @@ llms: "Installs a scattered set of point closures across a residential area, res
   import viewerData from '$lib/data/street-configs/rft-net-01'
 </script>
 
-Installs a scattered set of point closures across a residential area, restricting motor vehicle through-traffic on interior streets while preserving full access for residents, deliveries, and emergency services, and full passage for pedestrians and bicyclists.
+Closes chosen points on neighborhood streets to through car traffic. Residents, deliveries and emergency services can still reach every address, and people walking and biking pass freely.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="network" retrofit />
 

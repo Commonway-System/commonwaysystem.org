@@ -1,6 +1,6 @@
 ---
 title: "Protected bike lane retrofit via parking reduction"
-description: "Installs a physically separated bike lane by removing or reconfiguring on-street parking, often placing the bike lane where parking used to be and shifting parking, if retained, to the outside of a physical buffer."
+description: "Builds a protected bike lane by removing street parking, or by moving it to the other side of a physical buffer."
 patternId: RFT-CDR-09
 date: 2026-09-03
 image: /patterns/rft-cdr-09-protected-bike-lane-parking-reduction.png
@@ -12,7 +12,7 @@ llms: "Installs a physically separated bike lane by removing or reconfiguring on
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Installs a physically separated bike lane by removing or reconfiguring on-street parking, often placing the bike lane where parking used to be and shifting parking, if retained, to the outside of a physical buffer.
+Builds a protected bike lane by removing street parking, or by moving it to the other side of a physical buffer.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 

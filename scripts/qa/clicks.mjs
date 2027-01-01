@@ -88,61 +88,116 @@ async function dialogCheck() {
 }
 
 async function agencyChecks() {
-  const R = '/references/road-agencies/'
-  // Back test: come in from another page client-side
+  const R = '/references/road-agencies/', NC = R + 'us/north-carolina/', SC = R + 'us/south-carolina/', OR = R + 'us/oregon/'
+  const addLink = (href, id) => p.evaluate((href, id) => { const a = document.createElement('a'); a.href = href; a.id = id; a.textContent = 'x'; document.querySelector('main').append(a) }, href, id)
+  // The list's state as the page shows it: entries not hidden, groups not hidden, the count line.
+  const list = () => p.evaluate(() => ({ all: document.querySelectorAll('#agency-list li[id]').length, shown: [...document.querySelectorAll('#agency-list li[id]')].filter(l => !l.closest('[hidden]')).length, groups: [...document.querySelectorAll('#agency-list > [data-level]')].filter(g => !g.hidden).map(g => g.dataset.level).join(','), count: document.querySelector('.rad__count')?.textContent, first: [...document.querySelectorAll('#agency-list li[id]')].find(l => !l.closest('[hidden]'))?.id }))
+
+  // --- Front door: search across every state, the map and the list of states
   await go('/references/')
-  await p.evaluate(R => { const a = document.createElement('a'); a.href = R; a.id = 'cwqa-in'; a.textContent = 'x'; document.querySelector('main').append(a) }, R)
+  await addLink(R, 'cwqa-in')
   await p.click('#cwqa-in'); await sleep(1500); navs = 0
-  const S = 'input[type=search][aria-label], main input[type=search]'
-  const sel = await p.evaluate(() => { const i = [...document.querySelectorAll('main input[type=search]')].find(i => i.offsetParent); i.id ||= 'cwqa-q'; return '#' + i.id })
-  await p.click(sel)
-  for (const ch of 'oregon') await p.type(sel, ch, { delay: 80 })
-  await sleep(500)
-  let st = await p.evaluate(sel => ({ focus: document.activeElement === document.querySelector(sel) }), sel)
-  line('agencies type', (await url()).includes('?q=oregon') && st.focus && navs < 15 && await settled() === 0, `url=${await url()} focus=${st.focus} navs=${navs}`)
-  // clear the query, then select region
-  await p.click(sel, { clickCount: 3 }); await p.keyboard.press('Backspace'); await sleep(400); navs = 0
-  const selects = await p.evaluate(() => [...document.querySelectorAll('main select')].filter(s => s.offsetParent).map((s, i) => { s.id ||= 'cwqa-s' + i; return { id: s.id, opts: [...s.options].map(o => o.value) } }))
-  const regionSel = selects.find(s => s.opts.includes('US-OR')), sortSel = selects.find(s => s.opts.includes('name'))
-  await p.select('#' + regionSel.id, 'US-OR'); await sleep(500)
-  line('agencies region', (await url()).includes('region=US-OR') && navs < 4 && await settled() === 0, `url=${await url()} navs=${navs}`)
-  navs = 0
-  await clickInputByLabel('main', 'State or territory (')
-  line('agencies level', (await url()).includes('level=') && navs < 4 && await settled() === 0, `url=${await url()} navs=${navs}`)
-  navs = 0
-  const sortVal = sortSel.opts.find(v => v !== 'name')
-  await p.select('#' + sortSel.id, sortVal); await sleep(500)
-  line('agencies sort', (await url()).includes('sort=' + sortVal) && navs < 4 && await settled() === 0, `url=${await url()} navs=${navs}`)
-  navs = 0
-  await clickButton('Cards'); const uc = await url()
-  await clickButton('Map'); await sleep(800); const um = await url()
-  line('agencies view', uc.includes('view=cards') && um.includes('view=map') && navs < 6 && await settled() === 0, `cards=${uc} map=${um} navs=${navs}`)
-  navs = 0
-  await clickButton('Clear filters'); await sleep(500)
-  line('agencies clear', !/region=|level=/.test(await url()) && navs < 4 && await settled() === 0, `url=${await url()} navs=${navs}`)
-  // type something then Back: should land on /references/ in one step
-  await p.click(sel); await p.type(sel, 'dot', { delay: 50 }); await sleep(500)
+  const S = '#ras-input'
+  await p.click(S); await p.type(S, 'abbeville', { delay: 80 }); await sleep(1200)
+  const hits = () => p.evaluate(() => [...document.querySelectorAll('.ras__hits a')].map(a => a.getAttribute('href')))
+  const h = await hits(); const fo = await p.evaluate(() => document.activeElement?.id)
+  line('agencies search all', h.some(x => x.startsWith(SC + '#us-sc-abbeville')) && (await url()) === R + '?q=abbeville' && fo === 'ras-input' && navs < 15 && await settled() === 0, `hits=${h.length} first=${h[0]} url=${await url()} focus=${fo} navs=${navs}`)
+  await p.click('.ras__hits a[href*="#us-sc-abbeville"]'); await sleep(1800)
+  const hit = await p.evaluate(() => ({ active: document.activeElement?.id, top: document.activeElement?.getBoundingClientRect().top }))
+  const l0 = await list()
+  line('agencies open a hit', (await url()).startsWith(SC + '#us-sc-abbeville') && hit.active?.startsWith('us-sc-abbeville') && hit.top > 0 && hit.top < 400 && l0.all > 300, `url=${await url()} active#${hit.active} top=${Math.round(hit.top)} entries=${l0.all}`)
+  await p.goBack(); await sleep(1500)
+  const back = await p.evaluate(() => document.querySelector('#ras-input')?.value)
+  line('agencies back to search', (await url()) === R + '?q=abbeville' && back === 'abbeville' && (await hits()).length > 0, `url=${await url()} input="${back}"`)
   await p.goBack(); await sleep(1200)
   line('agencies back one step', (await url()) === '/references/', `after Back url=${await url()}`)
-  // forward again: are the filters restored from the address bar?
-  await p.goForward(); await sleep(1500)
-  const fw = await p.evaluate(sel => ({ u: location.pathname + location.search, v: document.querySelector('main input[type=search]')?.value }), sel)
-  line('agencies forward-restore', fw.v === 'dot', `url=${fw.u} input="${fw.v}"`)
+  await go(R)
+  await p.evaluate(() => document.querySelector('.ram a[aria-label^="Oregon"]').focus()); await p.keyboard.press('Enter'); await sleep(1500)
+  const fromMap = await url(); const l1 = await list()
+  await go(R)
+  await p.click('.ras-places a[href$="/us/oregon/"]'); await sleep(1500)
+  line('agencies map and list', fromMap === OR && (await url()) === OR && l1.all > 0 && (await list()).all === l1.all, `map=${fromMap} list=${await url()} entries=${l1.all}`)
 
-  await go(R + '?region=US-OR&view=cards')
-  const dc = await p.evaluate(() => ({ region: [...document.querySelectorAll('main select')].map(s => s.value).join(','), cardsPressed: [...document.querySelectorAll('.rad__btn')].filter(b => b.getAttribute('aria-pressed') === 'true' || b.getAttribute('aria-current')).map(b => b.textContent.trim()).join(',') }))
-  line('agencies direct', dc.region.includes('US-OR') && /Cards/.test(dc.cardsPressed) && await settled() === 0 && (await url()) === R + '?region=US-OR&view=cards', `selects=${dc.region} pressed=${dc.cardsPressed} url=${await url()}`)
+  // --- Old addresses, from when every agency was on one page
+  for (const [name, from, to] of [
+    ['hash', R + '#us-sc-abbeville-county', SC + '#us-sc-abbeville-county'],
+    ['region', R + '?region=US-NC&level=county&has=ada&q=wake&sort=checked&view=cards', NC + '?level=county&has=ada&q=wake&sort=checked&view=cards'],
+    ['map view', R + '?region=US-OR&view=map', OR],
+    ['federal hash', R + '?region=US-OR#us-fhwa', R + '?region=US-OR#us-fhwa'],
+    ['unknown region', R + '?region=US-AS', R + '?region=US-AS'],
+  ]) {
+    await go('/references/')
+    await p.goto(BASE + from, { waitUntil: 'networkidle0' }); await sleep(900); navs = 0
+    const u = await url(); const idle = await settled()
+    const norm = x => { const v = new URL(x, 'http://x'); return v.pathname + [...v.searchParams].sort().join('&') + v.hash }
+    await p.goBack(); await sleep(1000)
+    line(`agencies old ${name}`, norm(u) === norm(to) && idle === 0 && (await url()) === '/references/', `${from} -> ${u}; Back -> ${await url()}`)
+  }
+  // The same, followed as a link inside the site
+  await go('/references/')
+  await addLink(R + '#us-nc-wake-county', 'cwqa-old')
+  await p.click('#cwqa-old'); await sleep(2500)
+  const inside = await p.evaluate(() => document.activeElement?.id)
+  const uIn = await url(); await p.goBack(); await sleep(1200)
+  line('agencies old link inside', uIn === NC + '#us-nc-wake-county' && inside === 'us-nc-wake-county' && (await url()) === '/references/', `url=${uIn} active#${inside}; Back -> ${await url()}`)
 
-  await go(R + '#us-or-odot'); await sleep(800)
-  const f = await p.evaluate(() => ({ active: document.activeElement?.id, exists: !!document.getElementById('us-or-odot') }))
-  line('agencies hash focus', f.active === 'us-or-odot', `exists=${f.exists} activeElement#${f.active} url=${await url()}`)
-  // filtered + permalink click
-  await go(R + '?region=US-OR'); await sleep(500)
-  const link = await p.evaluateHandle(() => [...document.querySelectorAll('a.rad__fix[href^="#"]')].find(a => a.offsetParent))
+  // --- A state's page: filters, sort, view
+  await addLink(NC, 'cwqa-nc')
+  await p.click('#cwqa-nc'); await sleep(2000); navs = 0
+  const n0 = await list()
+  const Q = '.rad input[type=search]'
+  await p.click(Q); await p.type(Q, 'orange', { delay: 80 }); await sleep(400)
+  const n1 = await list(); const focus = await p.evaluate(Q => document.activeElement === document.querySelector(Q), Q)
+  line('agencies type', (await url()) === NC + '?q=orange' && focus && n1.shown > 0 && n1.shown < 50 && n1.count === `${n1.shown} of ${n0.all} agencies` && navs < 15 && await settled() === 0, `url=${await url()} ${n1.count} focus=${focus} navs=${navs}`)
+  await p.click(Q, { clickCount: 3 }); await p.keyboard.press('Backspace'); await sleep(400); navs = 0
+  line('agencies untype', (await list()).shown === n0.all && (await url()) === NC, `${(await list()).count} url=${await url()}`)
+  await clickInputByLabel('.rad', 'County (')
+  const n2 = await list(); const toc = await p.evaluate(() => [...document.querySelectorAll('.toc__link')].map(a => a.textContent).join(' | '))
+  line('agencies level', (await url()) === NC + '?level=county' && n2.groups === 'county' && !toc.includes('Cities') && navs < 4 && await settled() === 0, `url=${await url()} groups=${n2.groups} toc="${toc}"`)
+  await clickInputByLabel('.rad', 'ADA coordinator'); const n3 = await list()
+  line('agencies has', (await url()).includes('has=ada') && n3.shown > 0 && n3.shown < n2.shown, `url=${await url()} ${n3.count}`)
+  await p.select('.rad select', 'checked'); await sleep(400)
+  line('agencies sort', (await url()).includes('sort=checked') && (await list()).shown === n3.shown && await settled() === 0, `url=${await url()}`)
+  await clickButton('Cards'); const uc = await url()
+  const cards = await p.evaluate(() => getComputedStyle(document.querySelector('#agency-list li[id]')).display)
+  await p.reload({ waitUntil: 'networkidle0' }); await sleep(600)
+  const re = await list()
+  line('agencies reload', uc.includes('view=cards') && cards === 'flex' && (await url()) === uc && re.shown === n3.shown, `url=${await url()} ${re.count} display=${cards}`)
+  await clickButton('Clear filters'); await sleep(300)
+  line('agencies clear', !/level=|has=/.test(await url()) && (await list()).shown === n0.all && await settled() === 0, `url=${await url()} ${(await list()).count}`)
+  await clickButton('List'); await p.select('.rad select', 'name'); await sleep(300)
+  line('agencies sort back', (await list()).first === n0.first && (await url()) === NC, `first=${(await list()).first} was ${n0.first} url=${await url()}`)
+  // Leave with a filter on, and come Back: is it restored?
+  await p.type(Q, 'durham', { delay: 40 }); await sleep(400); const d0 = await list()
+  await p.evaluate(() => scrollTo(0, 0)); await p.click('.rad__back a'); await sleep(1500)
+  const away = await url(); await p.goBack(); await sleep(2000)
+  const d1 = await list(); const v = await p.evaluate(Q => document.querySelector(Q)?.value, Q)
+  line('agencies back-restore', away === R && v === 'durham' && d1.shown === d0.shown && (await url()) === NC + '?q=durham', `away=${away} url=${await url()} input="${v}" ${d1.count}`)
+
+  // --- Entry links
+  await go(NC + '?level=county')
+  const link = await p.evaluateHandle(() => [...document.querySelectorAll('#agency-list footer a[href^="#"]')].find(a => !a.closest('[hidden]')))
   const href = await link.evaluate(a => a.getAttribute('href'))
   await link.asElement().click(); await sleep(800)
   const u = await url(); const ae = await p.evaluate(() => document.activeElement?.id)
-  line('agencies permalink', u === R + '?region=US-OR' + href && ae === href.slice(1) && await settled() === 0, `href=${href} url=${u} active#${ae}`)
+  line('agencies permalink', u === NC + '?level=county' + href && ae === href.slice(1) && await settled() === 0, `href=${href} url=${u} active#${ae}`)
+  // A link to an entry the filters hide clears them
+  await addLink('#us-nc-ncdot', 'cwqa-dot')
+  await p.click('#cwqa-dot'); await sleep(900)
+  const dot = await p.evaluate(() => document.activeElement?.id)
+  line('agencies hidden target', dot === 'us-nc-ncdot' && (await list()).shown === n0.all && !(await url()).includes('level='), `active#${dot} url=${await url()}`)
+
+  // --- No JavaScript
+  await p.setJavaScriptEnabled(false)
+  await p.goto(BASE + R, { waitUntil: 'networkidle0' })
+  await p.setJavaScriptEnabled(true)
+  const nojsHref = await p.$$eval('.ras-places a', as => as.length)
+  await p.setJavaScriptEnabled(false)
+  await p.goto(BASE + OR, { waitUntil: 'networkidle0' })
+  const nojs = await p.$$eval('#agency-list li[id]', ls => ls.length)
+  const formShown = await p.$eval('.rad', r => !!r.querySelector('form') && getComputedStyle(r.querySelector('form')).display !== 'none')
+  await p.setJavaScriptEnabled(true)
+  line('agencies no script', nojsHref > 50 && nojs === l1.all && !formShown, `state links=${nojsHref} Oregon entries=${nojs} controls shown=${formShown}`)
 }
 
 async function mediaChecks(w) {

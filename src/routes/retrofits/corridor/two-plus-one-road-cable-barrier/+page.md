@@ -1,6 +1,6 @@
 ---
 title: "2+1 road with cable median barrier"
-description: "Converts an undivided rural two-lane road into a continuous three-lane cross section with an alternating passing lane and a cable median barrier, within the existing right-of-way."
+description: "Turns a rural two-lane road into three lanes on the land it already has, with a passing lane that switches between the two directions and a cable barrier between them."
 patternId: RFT-CDR-11
 date: 2026-09-25
 image: /patterns/rft-cdr-11-two-plus-one-road-cable-barrier.png
@@ -12,7 +12,7 @@ llms: "Converts an undivided rural two-lane road into a continuous three-lane cr
   import viewerData from '$lib/data/street-configs/rft-cdr-11'
 </script>
 
-Converts an undivided rural two-lane road into a continuous three-lane cross section, with an alternating passing lane and a cable median barrier, built within the existing right-of-way.
+Turns a rural two-lane road into three lanes on the land it already has, with a passing lane that switches between the two directions and a cable barrier between them.
 
 <PatternViewer image={fm.image} title={fm.title} classification="corridor" retrofit data={viewerData} />
 

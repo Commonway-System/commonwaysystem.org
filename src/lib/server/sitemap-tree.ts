@@ -80,8 +80,9 @@ export function buildSiteMap(options: CommonwayThemeOptions, pages: PageMeta[]):
     sections.push(section)
   }
 
-  // Anything not reached above (utility pages like /search/ are deliberately not part of the map).
-  const orphans = pages.filter(p => !seen.has(p.routePath) && !p.utility)
+  // Anything not reached above. Utility pages like /search/ are deliberately not part of the map,
+  // and a page that is one part of another (a state in the Road Agency Directory) is reached from it.
+  const orphans = pages.filter(p => !seen.has(p.routePath) && !p.utility && !p.partOf)
   if (orphans.length) {
     console.warn(
       `Site map: ${orphans.length} page(s) are not in the sidebar or navbar and are listed under "Other pages": ${orphans.map(p => p.routePath).join(', ')}`,

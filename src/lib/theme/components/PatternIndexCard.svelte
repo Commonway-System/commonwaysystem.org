@@ -34,13 +34,23 @@
     image?: string
     /** The numbered circle (the ID's own number within its section); off outside the Pattern Index, where neighbors come from different sections. */
     showNumber?: boolean
+    /** One plain line on what it is (index pages only), cut short on screen when it's long. */
+    description?: string
+    /** A compact row instead of a picture card: small picture, title, ID, rating and one line. */
+    row?: boolean
+    /** Recommended carries no badge on a card; a row says so, since a list is for comparing. */
+    recommended?: boolean
   }
 
-  const { href, id, title, classification, status, ratings, image, showNumber = true }: Props = $props()
+  const { href, id, title, classification, status, ratings, image, showNumber = true, description, row = false, recommended = false }: Props = $props()
+
+  // With a description, the whole card would be one very long link name. Name
+  // the link by its title, ID and rating, and give the rest as a description.
+  const uid = $props.id()
 
   const source = $derived(image ?? (page.data.pageImages?.[href] as string | undefined))
   // The 480px copy (pnpm run thumbs); placeholder when the page has no image.
-  const src = $derived(source ? thumbUrl(source, 480) : '/patterns/pattern-placeholder.svg')
+  const src = $derived(source ? thumbUrl(source, row ? 160 : 480) : '/patterns/pattern-placeholder.svg')
 
   // Falls back to the full-size original if the small copy is missing (a
   // forgotten `pnpm run thumbs`; the build warns about it too).
@@ -61,22 +71,27 @@
   const number = $derived(Number(id.split('-').pop()))
 </script>
 
-<a class="pic" {href} data-classification={classification}>
+<a class="pic" class:pic--row={row} {href} data-classification={classification} aria-labelledby={description ? `${uid}-title ${uid}-meta` : undefined} aria-describedby={description ? `${uid}-desc` : undefined}>
   <div class="pic__image">
     <img {src} alt="" loading="lazy" decoding="async" onerror={useOriginal} />
     <div class="pic__overlay"></div>
-    {#if showNumber}
+    {#if showNumber && !row}
       <span class="pic__number">{number}</span>
     {/if}
   </div>
   <div class="pic__body">
-    <h3 class="pic__title">{title}</h3>
-    <div class="pic__meta">
+    <h3 class="pic__title" id={description ? `${uid}-title` : undefined}>{title}</h3>
+    {#if description}
+      <p class="pic__desc" id="{uid}-desc">{description}</p>
+    {/if}
+    <div class="pic__meta" id={description ? `${uid}-meta` : undefined}>
       <code class="pic__id" translate="no">{id}</code>
       {#if ratings}
         <StatusRatings {ratings} />
       {:else if status}
         <StatusBadge {status} />
+      {:else if row && recommended}
+        <StatusBadge status="recommended" />
       {/if}
     </div>
   </div>
@@ -242,5 +257,85 @@
        base.css's global .cw-content code rule, the real reuse this is
        meant to get: no separate pill styling declared here. */
     color: var(--cw-ink);
+  }
+
+  .pic__desc {
+    display: -webkit-box;
+    margin: 0;
+    overflow: hidden;
+    font-size: var(--cw-text-sm);
+    line-height: 1.45;
+    color: var(--cw-ink-soft);
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  /* Row: the picture beside the words, and the line of text under both the
+     title and the ID. */
+  .pic--row {
+    flex-direction: row;
+    align-items: center;
+    border-radius: var(--cw-radius-md);
+  }
+
+  .pic--row:hover {
+    transform: none;
+  }
+
+  .pic--row .pic__image {
+    flex: 0 0 min(5rem, 22vw);
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-height: 3.75rem;
+  }
+
+  .pic--row .pic__image img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .pic--row .pic__body {
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 0.2rem 0.75rem;
+    min-width: 0;
+    padding: 0.55rem min(0.85rem, 3vw);
+  }
+
+  .pic--row .pic__title {
+    font-size: var(--cw-text-base);
+    line-height: 1.3;
+  }
+
+  .pic--row .pic__meta {
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .pic--row .pic__desc {
+    order: 1;
+    flex: 1 0 100%;
+    -webkit-line-clamp: 1;
+    line-clamp: 1;
+  }
+
+  /* One line of a phone's width says too little. */
+  @media (max-width: 560px) {
+    .pic--row .pic__desc {
+      -webkit-line-clamp: 2;
+      line-clamp: 2;
+    }
+  }
+
+  /* Nothing is cut short where there's no reason to save room. */
+  :global(html[data-view='simple']) .pic__desc {
+    display: block;
+  }
+
+  @media print {
+    .pic__desc {
+      display: block;
+    }
   }
 </style>

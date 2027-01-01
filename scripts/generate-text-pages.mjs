@@ -31,12 +31,17 @@ const DROP_SELECTORS = [
   // Pattern viewer: controls and the live drawing have no meaning on a static
   // page; its description and "All configurations, in words" list stay.
   '.pv__bar', '.pv__controls', '.pv__live', '.pv__away', '.pvp', '.pvx', 'dialog',
+  // Pattern and Retrofit indexes: the group chips and filters.
+  '.ixd', '.ixc',
   // Release History changelog: the "Show the N changes" toggle of an older
   // release says nothing once every <details> is open.
   '.cl-more__summary', '.cl-chevron',
   // Homepage: the before/after drawing's switch and its "Showing ..." live
   // line, the decorative "Instead" between the two compared streets.
   '.sba__live', '.hc__joiner', '.hpo__n',
+  // Road Agency Directory: the map repeats the list of states under it, and
+  // the empty search box's status line.
+  '.ram', '.ras',
 ]
 
 function findPages(dir, out = []) {
@@ -313,6 +318,11 @@ function toMarkdown(file, route, title, td) {
 const turndown = makeTurndown()
 let mdCount = 0
 const fullDocs = []
+// One part of a page that stands for it (`partOf` frontmatter: a state in the
+// Road Agency Directory). It gets its own text and markdown copies but stays
+// out of llms-full.txt, which whole states' phone lists would swamp.
+const isPart = doc => !!doc.querySelector('main#main-content[data-part-of]')
+let partCount = 0
 
 const listing = []
 let count = 0
@@ -338,7 +348,10 @@ for (const file of findPages(buildDir)) {
 
   const md = toMarkdown(file, route, title, turndown)
   writeFileSync(join(buildDir, markdownPath(route).slice(1)), md)
-  fullDocs.push({ route, md })
+  if (isPart(doc))
+    partCount++
+  else
+    fullDocs.push({ route, md })
   mdCount++
 }
 
@@ -360,6 +373,6 @@ fullDocs.sort((a, b) => (a.route === '/' ? -1 : b.route === '/' ? 1 : a.route.lo
 const fullText = fullDocs
   .map(({ route, md }) => `Source: ${SITE_URL}${route}\n\n${md.replace(/^---\n[\s\S]*?\n---\n/, '').trim()}`)
   .join('\n\n---\n\n')
-writeFileSync(join(buildDir, 'llms-full.txt'), `# Commonway System, full text\n\nEvery page of the Commonway System guidebook as markdown, concatenated. Index and per-page files: ${SITE_URL}/llms.txt\n\n---\n\n${fullText}\n`)
+writeFileSync(join(buildDir, 'llms-full.txt'), `# Commonway System, full text\n\nEvery page of the Commonway System guidebook as markdown, concatenated, apart from the Road Agency Directory's page for each state (linked from its own entry below). Index and per-page files: ${SITE_URL}/llms.txt\n\n---\n\n${fullText}\n`)
 
-console.log(`Markdown pages: wrote ${mdCount} .md files next to their pages, plus build/llms-full.txt`)
+console.log(`Markdown pages: wrote ${mdCount} .md files next to their pages, plus build/llms-full.txt (without ${partCount} state pages of the Road Agency Directory)`)

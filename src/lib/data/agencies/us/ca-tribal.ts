@@ -205,7 +205,6 @@ const agencies: Agency[] = [
     contacts: [
       { type: 'website', url: 'https://sir-nsn.gov/public-works.html', label: 'Public Works Department' },
       { type: 'safety-plan', url: 'https://sir-nsn.gov/pdf/public-works-sir-TTSA-2023.pdf', label: 'Tribal Transportation Safety Assessment, 2023' },
-      { type: 'plan', url: 'https://sir-nsn.gov/wp-content/uploads/2024/07/Susanville-LRTP-FINAL-23July24.pdf', label: 'Long Range Transportation Plan, 2024 to 2043' },
       { type: 'phone', phone: '(530) 257-1128', label: 'Public Works' },
     ],
     checked: '2026-10-26',

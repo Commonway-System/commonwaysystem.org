@@ -2,15 +2,15 @@
   import { page } from '$app/state'
   import { onMount } from 'svelte'
   import HomeSection from './HomeSection.svelte'
+  import { patternScales } from '../scales.js'
+  import type { PatternScale } from '../scales.js'
   import PatternIndexCard from './PatternIndexCard.svelte'
-
-  type Classification = 'network' | 'corridor' | 'local' | 'collector' | 'arterial' | 'freeway' | 'transit' | 'intersections' | 'facility' | 'element'
 
   interface Featured {
     href: string
     id: string
     title: string
-    classification: Classification
+    classification: PatternScale
     status?: 'situational' | 'avoid' | 'descriptive'
     ratings?: { status: 'recommended' | 'situational' | 'avoid' | 'descriptive', where: string }[]
   }
@@ -26,23 +26,9 @@
 
   const { eyebrow, title, intro, featured, allLabel }: Props = $props()
 
-  // The ten groups, in Pattern Index order, with that page's section anchors.
-  // A group with no pages of its own yet (Transit, until its first) is left out.
-  const scales: { key: Classification, label: string, anchor: string }[] = [
-    { key: 'network', label: 'Network', anchor: 'network-level-patterns' },
-    { key: 'corridor', label: 'Corridor', anchor: 'corridor-level-patterns' },
-    { key: 'local', label: 'Local street', anchor: 'local-street-patterns' },
-    { key: 'collector', label: 'Collector street', anchor: 'collector-street-patterns' },
-    { key: 'arterial', label: 'Arterial street', anchor: 'arterial-street-patterns' },
-    { key: 'freeway', label: 'Freeway', anchor: 'freeway-patterns' },
-    { key: 'transit', label: 'Transit', anchor: 'transit-patterns' },
-    { key: 'intersections', label: 'Intersections', anchor: 'intersections-and-crossings' },
-    { key: 'facility', label: 'Facility', anchor: 'facility-level-patterns' },
-    { key: 'element', label: 'Element', anchor: 'element-level-patterns' },
-  ]
-
   const counts = $derived((page.data.home?.scaleCounts ?? {}) as Record<string, number>)
-  const shown = $derived(scales.filter(s => counts[s.key]))
+  // A group with no pages of its own yet is left out.
+  const shown = $derived(patternScales.filter(s => counts[s.key]))
 
   let shelf: HTMLUListElement | undefined = $state()
   let atStart = $state(true)
@@ -72,7 +58,8 @@
 </script>
 
 <HomeSection tone="tint" {eyebrow} {title} {intro}>
-  <ul class="hp__scales" aria-label="Patterns by scale" style:--cols={shown.length}>
+  <div class="hp__scales-wrap">
+    <ul class="hp__scales" aria-label="Patterns by scale" style:--cols={shown.length}>
     {#each shown as s (s.key)}
       <li>
         <a class="hp__scale" href="/patterns/#{s.anchor}" data-classification={s.key}>
@@ -82,6 +69,7 @@
       </li>
     {/each}
   </ul>
+  </div>
 
   <div class="hp__shelf-wrap">
     <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
@@ -103,12 +91,18 @@
 </HomeSection>
 
 <style>
+  /* A container, not the window: its rem widths grow with the Text size
+     setting, so "Intersections" always has room for the whole word. */
+  .hp__scales-wrap {
+    container-type: inline-size;
+  }
+
   .hp__scales {
     list-style: none;
     margin: 0 0 2rem;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 4px;
   }
 
@@ -143,6 +137,39 @@
 
   .hp__label {
     font-size: 0.8125rem;
+    overflow-wrap: normal;
+  }
+
+  @container (min-width: 66rem) {
+    .hp__scales {
+      grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+    }
+  }
+
+  @container (max-width: 33rem) {
+    .hp__scales {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @container (max-width: 20rem) {
+    .hp__scales {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  /* The largest text on the smallest phones, where half the row is too
+     narrow for the word "Intersections". Same width as IndexControls. */
+  @container (max-width: 13.25rem) {
+    .hp__scales {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .hp__scale {
+      flex-direction: row;
+      align-items: baseline;
+      gap: 0.6rem;
+    }
   }
 
   .hp__scale[data-classification='network'] { --c: var(--cw-network); --cs: var(--cw-network-soft); }
@@ -216,12 +243,6 @@
   .hp__btns button[aria-disabled='true'] {
     opacity: 0.4;
     cursor: default;
-  }
-
-  @media (max-width: 1000px) {
-    .hp__scales {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 
   @media (max-width: 640px) {

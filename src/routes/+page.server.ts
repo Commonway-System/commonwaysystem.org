@@ -1,6 +1,7 @@
 import { getMediaItems } from '$lib/data/media/index.js'
 import { releases } from '$lib/data/releases.js'
 import { getSitePages } from '$lib/server/content.js'
+import { patternScales } from '$lib/theme/scales.js'
 
 // Everything the homepage shows that comes from elsewhere in the repo:
 // counted or looked up at prerender time so the numbers can't go stale.
@@ -18,18 +19,7 @@ const NEWS_COUNT = 3
 const pageSources = import.meta.glob('/src/routes/**/+page.md', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
 
 // One folder per Scale under patterns/ (patterns/<scale folder>/<slug>/).
-const SCALE_FOLDERS: Record<string, string> = {
-  'network': 'network',
-  'corridors': 'corridor',
-  'local-streets': 'local',
-  'collectors': 'collector',
-  'arterials': 'arterial',
-  'freeways': 'freeway',
-  'transit': 'transit',
-  'intersections': 'intersections',
-  'facilities': 'facility',
-  'elements': 'element',
-}
+const SCALE_FOLDERS: Record<string, string> = Object.fromEntries(patternScales.map(s => [s.folder, s.key]))
 
 export function load() {
   const scaleCounts: Record<string, number> = {}

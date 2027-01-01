@@ -29,6 +29,14 @@ function findSidebarPath(items: SidebarLink[], pathname: string, trail: Crumb[] 
   return null
 }
 
+/** The deepest sidebar page whose address `pathname` sits under, other than the section's own front page. */
+function findSidebarParent(items: SidebarLink[], pathname: string, sectionRoot: string): SidebarLink | undefined {
+  const all = (list: SidebarLink[]): SidebarLink[] => list.flatMap(i => [i, ...all(i.items ?? [])])
+  return all(items)
+    .filter(i => i.to && i.to !== sectionRoot && pathname.startsWith(i.to))
+    .sort((a, b) => b.to!.length - a.to!.length)[0]
+}
+
 /**
  * BreadcrumbList for every page except the homepage (see PageLayout.svelte,
  * which skips calling this for `/`). Built entirely from data already
@@ -67,8 +75,14 @@ export function buildBreadcrumbs(
 
     if (extra.length > 0)
       crumbs.push(...extra)
-    else if (pathname !== section.to)
+    else if (pathname !== section.to) {
+      // Not in the sidebar, but under a page that is (a state's page in the
+      // Road Agency Directory): that page goes in between.
+      const parent = sectionSidebar ? findSidebarParent(sectionSidebar, pathname, section.to) : undefined
+      if (parent)
+        crumbs.push({ name: parent.title, url: `${SITE_URL}${parent.to}` })
       crumbs.push({ name: pageTitle, url: `${SITE_URL}${pathname}` })
+    }
   }
 
   const itemListElement: ListItem[] = crumbs.map((crumb, i) => ({

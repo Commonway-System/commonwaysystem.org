@@ -30,12 +30,16 @@ function compute() {
   // behind it isn't counted as "current"/visible.
   const bar = document.querySelector<HTMLElement>('.toc-mobile')
   const barH = bar && bar.offsetParent !== null ? bar.offsetHeight + 12 : 0
-  const top = navbar + barH + 20
+  // Or wherever a jump to a heading lands, when a page reserves more room than
+  // that (the index pages' sticky chip row, IndexControls.svelte).
+  const landing = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+  const top = Math.max(navbar + barH + 20, landing + 4)
   const visible: string[] = []
   let current: string | null = null
   for (const a of get(pageAnchors)) {
     const el = document.getElementById(a.id)
-    if (!el)
+    // A section hidden by a filter has no box, and would read as y = 0.
+    if (!el || el.getClientRects().length === 0)
       continue
     const y = el.getBoundingClientRect().top
     if (y <= top)

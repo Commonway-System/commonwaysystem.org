@@ -1,0 +1,55 @@
+# Looks for broken links in the Road Agency Directory. It only reports: the
+# report is in the run's summary and as a downloadable artifact. Nothing is
+# edited, committed, opened as an issue or sent anywhere.
+#
+# Each month checks one twelfth of the links, so all are checked in a year. A
+# manual run with a region (e.g. US-SC) checks all of that region's links.
+name: Agency links
+
+on:
+  schedule:
+    - cron: '23 7 3 * *'
+  workflow_dispatch:
+    inputs:
+      region:
+        description: 'Region to check, e.g. US-SC (blank: this month''s twelfth)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agency-links
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check links
+        env:
+          REGION: ${{ inputs.region }}
+        run: |
+          if [ -n "$REGION" ]; then
+            SCOPE="--region=$REGION"
+          else
+            SCOPE="--shard=$(date -u +%-m)/12"
+          fi
+          node scripts/check-agency-links.mjs "$SCOPE" --out=agency-links.md --json=agency-links.json
+          # A job summary holds 1 MiB; the least urgent group is last.
+          head -c 1000000 agency-links.md >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: agency-links
+          path: |
+            agency-links.md
+            agency-links.json

@@ -17,6 +17,8 @@ Every pattern page in this guidebook is sorted two ways: by its Functional Class
 
 Every street is pulled between two competing jobs: helping people move through quickly, and helping people access the homes and businesses along it. A street can't fully do both at once. A road built for fast through-traffic works badly as a place with driveways and parked cars every few feet; a residential street built for slow, safe access to houses works badly as a high-speed route across town.
 
+Some planners score the two jobs separately, on two scales. A busy shopping street can then rate high on both, and many real streets do. [Link and Place](/guide/link-and-place/) is a British method that works this way. The two views meet at the same point: a street has only so much room, so when both jobs won't fit, one has to come first.
+
 **Functional Classification is just naming where a street sits on that trade-off.** Commonway System uses four, the same categories used to classify roads across the US highway system:<Citation index={1} />
 
 | Classification | Job it's built to do                                                                                          |

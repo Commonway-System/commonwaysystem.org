@@ -1,6 +1,6 @@
 ---
 title: "Five-plus lane reallocation"
-description: "Reduces the through-lane count on a roadway of five or more lanes, applying road diet principles at a larger scale than the standard four-to-three conversion."
+description: "Takes through lanes out of a road with five or more lanes: a road diet on a bigger scale."
 patternId: RFT-CDR-02
 date: 2026-09-03
 image: /patterns/rft-cdr-02-five-plus-lane-reallocation.png
@@ -12,7 +12,7 @@ llms: "Reduces the through-lane count on a roadway of five or more lanes, applyi
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Reduces the through-lane count on a roadway of five or more lanes, applying road diet principles at a larger scale than the standard four-to-three conversion.
+Takes through lanes out of a road with five or more lanes: a road diet on a bigger scale.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
@@ -28,7 +28,7 @@ Wider roadways, five lanes and up, carry enough volume and turning complexity th
 
 <div class="cw-links">
 
-- [Default (No Parking, No Direct Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" />
+- [Default (No Parking, No Direct Property Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" />
 - [Boulevard](/patterns/arterials/boulevard/) <IdPill id="ART-BLV-02" />
 
 </div>

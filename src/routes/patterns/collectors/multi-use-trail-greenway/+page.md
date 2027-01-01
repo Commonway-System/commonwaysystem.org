@@ -1,11 +1,11 @@
 ---
 title: Multi-Use Trail / Greenway
-description: An off-street Collector Typology shared by pedestrians and bicyclists under roughly equal priority, longer-distance and often a destination in its own right.
+description: "A long path away from cars, where people walking and biking are equals, and often a destination in its own right."
 patternId: COL-MUT-06
 status: recommended
 date: 2026-08-31
 image: /patterns/col-mut-06-multi-use-trail-greenway-2.png
-llms: A Collector street typology for an off-street path shared by pedestrians and bicyclists under roughly equal priority, longer-distance and often a destination in its own right, such as a rail-trail or linear park path.
+llms: "A long path away from cars, where people walking and biking are equals. It is often a destination in its own right, such as a rail-trail or a river park path."
 ---
 
 <script>
@@ -76,7 +76,7 @@ llms: A Collector street typology for an off-street path shared by pedestrians a
   ]
 </script>
 
-An off-street path shared by pedestrians and bicyclists under roughly equal priority, similar to Shared-Use Path but longer-distance and often a destination in its own right, such as a rail-trail or linear park path.
+A long path away from cars, where people walking and biking are equals. It is often a destination in its own right, such as a rail-trail or a river park path.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="collector" />
 

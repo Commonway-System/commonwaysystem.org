@@ -1,6 +1,6 @@
 ---
 title: "Signal-to-roundabout conversion"
-description: "Replaces an existing signalized intersection with a roundabout, removing signal equipment and phasing entirely in favor of continuous yield-controlled circulation."
+description: "Replaces a traffic signal with a roundabout, where drivers yield on the way in instead of waiting for a green light."
 patternId: RFT-INT-01
 date: 2026-09-03
 image: /patterns/rft-int-01-signal-to-roundabout-conversion.png
@@ -12,7 +12,7 @@ llms: "Replaces an existing signalized intersection with a roundabout, removing 
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Replaces an existing signalized intersection with a roundabout, removing signal equipment and phasing entirely in favor of continuous yield-controlled circulation.
+Replaces a traffic signal with a roundabout, where drivers yield on the way in instead of waiting for a green light.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" retrofit />
 
@@ -26,7 +26,7 @@ A signal manages conflict by separating movements in time; a roundabout manages 
 
 <div class="cw-links">
 
-- [Roundabout (Single/Multi-Lane)](/patterns/intersections/roundabout/) <IdPill id="INT-RAB-01" />
+- [Roundabout (Single / Multi-Lane)](/patterns/intersections/roundabout/) <IdPill id="INT-RAB-01" />
 - [Turbo-Roundabout](/patterns/intersections/turbo-roundabout/) <IdPill id="INT-TRB-02" /> (where two Arterials meet and more than 25,000 vehicles a day pass through)
 
 </div>

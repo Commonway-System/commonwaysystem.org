@@ -1,6 +1,6 @@
 ---
 title: "Displaced Left-Turn (DLT) retrofit"
-description: "Shifts the left-turn lane to the opposing side of oncoming traffic upstream of the main intersection, letting left-turning and opposing through traffic move simultaneously without a dedicated protected phase."
+description: "Moves left-turning cars to the far side of oncoming traffic before they reach the main intersection, so they can turn while oncoming traffic keeps moving."
 patternId: RFT-INT-04
 date: 2026-09-03
 image: /patterns/rft-int-04-displaced-left-turn-dlt-retrofit.png
@@ -12,7 +12,7 @@ llms: "Also known as a continuous flow intersection, shifts the left-turn lane t
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Shifts the left-turn lane to the opposing side of oncoming traffic upstream of the main intersection, letting left-turning and opposing through traffic move simultaneously without a dedicated protected phase.
+Moves left-turning cars to the far side of oncoming traffic before they reach the main intersection, so they can turn while oncoming traffic keeps moving.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="intersections" retrofit />
 

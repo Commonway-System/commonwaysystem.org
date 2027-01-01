@@ -1,6 +1,6 @@
 ---
 title: "Lane diet"
-description: "Narrows existing travel lane widths without removing a lane, reclaiming the width difference for a planted strip, wider sidewalk or buffer. It can help make room for a bike lane when combined with removing a lane or parking."
+description: "Makes travel lanes narrower without removing one, and gives the width to a planted strip, wider sidewalk or buffer. It can help make room for a bike lane when combined with removing a lane or parking."
 patternId: RFT-CDR-03
 date: 2026-09-03
 image: /patterns/rft-cdr-03-lane-diet.png
@@ -12,7 +12,7 @@ llms: "Narrows existing travel lane widths, typically to 10-10.5 feet, without r
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Narrows existing travel lane widths without removing a lane, reclaiming the width difference for a planted strip, wider sidewalk or buffer. It can help make room for a bike lane when combined with removing a lane or parking.
+Makes travel lanes narrower without removing one, and gives the width to a planted strip, wider sidewalk or buffer. It can help make room for a bike lane when combined with removing a lane or parking.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
@@ -29,7 +29,7 @@ Where a road diet removes a whole lane, a lane diet keeps the same lane count bu
 <div class="cw-links">
 
 - [Default (Standard Collector)](/patterns/collectors/default/) <IdPill id="COL-DEF-01" />
-- [Default (No Parking, No Direct Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" />
+- [Default (No Parking, No Direct Property Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" />
 
 </div>
 

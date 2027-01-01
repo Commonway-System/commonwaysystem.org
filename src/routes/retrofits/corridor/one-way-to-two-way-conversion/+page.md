@@ -1,6 +1,6 @@
 ---
 title: "One-way to two-way conversion"
-description: "Converts a one-way street back to two-way operation, typically reducing lane width and count in the process."
+description: "Turns a one-way street back into a two-way one, usually with narrower and fewer lanes."
 patternId: RFT-CDR-04
 date: 2026-09-03
 image: /patterns/rft-cdr-04-one-way-to-two-way-conversion.png
@@ -12,7 +12,7 @@ llms: "Converts a one-way street back to two-way operation, typically reducing l
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Converts a one-way street back to two-way operation, typically reducing lane width and count in the process.
+Turns a one-way street back into a two-way one, usually with narrower and fewer lanes.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
@@ -28,7 +28,7 @@ Many one-way streets were converted from an original two-way configuration in th
 
 <div class="cw-links">
 
-- [Default (No Parking, No Direct Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" />
+- [Default (No Parking, No Direct Property Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" />
 - [Main Street](/patterns/local-streets/main-street/) <IdPill id="LOC-MST-05" />
 - [Downtown Thoroughfare](/patterns/collectors/downtown-thoroughfare/) <IdPill id="COL-DTH-07" />
 

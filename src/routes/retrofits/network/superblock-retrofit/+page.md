@@ -1,6 +1,6 @@
 ---
 title: "Superblock retrofit"
-description: "Groups several existing blocks into a single traffic cell, routing through-traffic around the perimeter while reclaiming the interior streets for pedestrians, bicyclists, and local access only."
+description: "Groups several blocks so that through traffic goes around the edge, and gives the streets inside to walking, biking and local access."
 patternId: RFT-NET-02
 date: 2026-09-03
 image: /patterns/rft-net-02-superblock-retrofit.png
@@ -12,7 +12,7 @@ llms: "Groups several existing blocks into a single traffic cell, routing throug
   import viewerData from '$lib/data/street-configs/rft-net-02'
 </script>
 
-Groups several existing blocks into a single traffic cell, routing through-traffic around the perimeter while reclaiming the interior streets for pedestrians, bicyclists, and local access only.
+Groups several blocks so that through traffic goes around the edge, and gives the streets inside to walking, biking and local access.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="network" retrofit />
 

@@ -31,7 +31,17 @@ These surfaced across several sessions and are documented here plus inline (in `
   - **Left out on purpose:** Speed (dissolved June 30, 2026), East Laurinburg (dissolved June 30, 2022), Spencer Mountain (charter suspended to June 30, 2029) and Dellview (inactive). The MPO around Myrtle Beach that reaches into North Carolina (GSATS) is listed once, under South Carolina.
   - **Don't link `nbampo.org`**, the Craven County MPO's old domain: it redirects to an unrelated tracking site. The MPO's page is on `cravencountync.gov`.
   - **Recheck by hand:** Shelby (a bot check appeared partway through) and Newport (no phone on its site).
-- **The Road Agency Directory page is getting heavy.** With North Carolina it is 4.9 MB of HTML, about 380 KB compressed, up from about 195 KB, plus a 159 KB compressed script. Each whole state adds more, because every entry is written into the one page. Decide how to split or load it before adding more whole states.
+- **A very large state's directory page (2027.01.01).** The directory now has one page per state, so its front door no longer grows. North Carolina (690 entries) is 1.5 MB of HTML, about 155 KB gzipped and 133 KB with Brotli. Size grows with entries: one of 1,500 would be about 3.1 MB, roughly 310 KB gzipped and 40,000 elements. Filters should stay quick, but the first load on a slow phone would suffer. `scripts/make-agency-pages.mjs --built` warns past 250 KB gzipped; at that point give the state's cities and towns a page of their own. The search index also writes one small file per agency, so 25,000 agencies add about 25,000 files to each deploy.
+
+## Index, directory and Link and Place work (2027.01.01)
+
+- **No Retrofit Strategy covers safer crossings on an existing street,** so "Hard to walk across" couldn't be a problem filter on `/retrofits/`. Only two answer "Cars go too fast". A crossing retrofit is the clearest next strategy to write; the crossing rules are already in decisions.md.
+- **Link and Place:** the 2007 book and three of its authors' papers (IATSS Research 2008, LTA Journeys 2011, EJTIR 2009) couldn't be read. What was tried: `docs/review/guide-2027/link-and-place-research.md`.
+- **Street Types diagram is out of date** (`static/diagrams/functional-classification-diagram.png`, a picture, so text searches miss it). Two misspellings: "Modal Seperation" and "Seperate roads". Its figures don't match decisions.md: Local 1,000 vehicles a day (now 2,000 for most, up to 6,000 on a Main Street) and under 25 mph (now 20 on most); Collector 5,000 (Downtown Thoroughfare alone is normally up to 6,000); Arterial 30,000 (one lane each way is normal up to about 20,000; two each way is the most). Ask Kevin for the right figures, then redraw it.
+- **Agency link checker** (`scripts/check-agency-links.mjs`, monthly in `.github/workflows/agency-links.yml`): a 404 can be a false alarm (Ohio DOT answers 404 only to scripts). It can't see a hijacked domain that doesn't redirect. The monthly workflow has never run on GitHub; check its first run after publishing.
+- **Ask Kevin:** tag MED-102 (New South Wales, Movement and Place) to the Link and Place page? Recheck its blurb's "four environments" and "22 street types" first.
+- **Default Collector's Design notes** still describe other Collectors as an "override" of a "Typology", wording the indexes dropped.
+- **Not tested:** a screen reader, a real phone, Safari or Firefox; 52 of the 55 state pages weren't scanned with axe (all share one component); the `/references/road-agencies/us/` redirect works only once deployed.
 
 ## Left after the viewer build-out (2026.12.30)
 

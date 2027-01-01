@@ -1,5 +1,5 @@
 import { getSitePages } from '$lib/server/content.js'
-import { lastCommitDate, pageSourcePath } from '$lib/server/git-dates.js'
+import { pageLastModified } from '$lib/server/page-dates.js'
 import { SITE_URL } from '$lib/site.js'
 
 // Prerendered to a plain static file, same as robots.txt and llms.txt (see
@@ -27,8 +27,8 @@ export function GET() {
       // "Last updated" line and JSON-LD dateModified), W3C datetime format
       // (YYYY-MM-DD). Omitted when there's no git date (new uncommitted file,
       // or git unavailable) rather than guessing one.
-      const committed = lastCommitDate(pageSourcePath(page.routePath))
-      const lastmod = committed ? `\n    <lastmod>${committed.slice(0, 10)}</lastmod>` : ''
+      const committed = pageLastModified(page.routePath)
+      const lastmod = committed ? `\n    <lastmod>${committed}</lastmod>` : ''
       return `  <url>\n    <loc>${escapeXml(`${SITE_URL}${page.routePath}`)}</loc>${lastmod}${image}\n  </url>`
     })
     .join('\n')

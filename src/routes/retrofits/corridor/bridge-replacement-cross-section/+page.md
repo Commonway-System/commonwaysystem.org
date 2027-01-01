@@ -29,7 +29,7 @@ Major work on a bridge comes years or decades apart, and a bridge outlasts the t
 <div class="cw-links">
 
 - [Default (Standard Collector)](/patterns/collectors/default/) <IdPill id="COL-DEF-01" /> with [Protected Bike Lane / Cycle Track](/patterns/elements/protected-bike-lane-cycle-track/) <IdPill id="ELM-PBL-37" />
-- [Default (No Parking, No Direct Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> with [Protected Bike Lane / Cycle Track](/patterns/elements/protected-bike-lane-cycle-track/) <IdPill id="ELM-PBL-37" /> (the bridge carries the same pattern as the street on either side)
+- [Default (No Parking, No Direct Property Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> with [Protected Bike Lane / Cycle Track](/patterns/elements/protected-bike-lane-cycle-track/) <IdPill id="ELM-PBL-37" /> (the bridge carries the same pattern as the street on either side)
 
 </div>
 

@@ -1,6 +1,6 @@
 ---
 title: "Bridge deck reallocation"
-description: "Makes room for walking and biking on an existing bridge by repurposing deck space, narrower lanes, a removed median, a converted shoulder or a removed travel lane, without rebuilding the structure."
+description: "Makes room for walking and biking on an existing bridge by narrowing lanes, or by taking over a median, shoulder or travel lane, without rebuilding the bridge."
 patternId: RFT-CDR-12
 date: 2026-10-22
 image: /patterns/rft-cdr-12-bridge-deck-reallocation.png
@@ -12,7 +12,7 @@ llms: "Makes room for walking and biking on an existing bridge by repurposing de
   import viewerData from '$lib/data/street-configs/rft-cdr-12'
 </script>
 
-Makes room for walking and biking on an existing bridge by repurposing deck space, narrower lanes, a removed median, a converted shoulder or a removed travel lane, without rebuilding the structure.
+Makes room for walking and biking on an existing bridge by narrowing lanes, or by taking over a median, shoulder or travel lane, without rebuilding the bridge.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
@@ -29,7 +29,7 @@ A bridge is the one place on a route where a missing sidewalk or bike lane can't
 <div class="cw-links">
 
 - [Default (Standard Collector)](/patterns/collectors/default/) <IdPill id="COL-DEF-01" /> with [Protected Bike Lane / Cycle Track](/patterns/elements/protected-bike-lane-cycle-track/) <IdPill id="ELM-PBL-37" />
-- [Default (No Parking, No Direct Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> with [Protected Bike Lane / Cycle Track](/patterns/elements/protected-bike-lane-cycle-track/) <IdPill id="ELM-PBL-37" /> (the bridge carries the same pattern as the street on either side)
+- [Default (No Parking, No Direct Property Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> with [Protected Bike Lane / Cycle Track](/patterns/elements/protected-bike-lane-cycle-track/) <IdPill id="ELM-PBL-37" /> (the bridge carries the same pattern as the street on either side)
 
 </div>
 

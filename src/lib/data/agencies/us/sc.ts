@@ -1537,9 +1537,9 @@ const agencies: Agency[] = [
     area: 'Town of Estill',
     handles: 'Public Works handles town streets and utilities; state roads are SCDOT\'s.',
     contacts: [
-      { type: 'website', url: 'https://townofestill.sc.gov/page/departments.public.works', label: 'Public Works' },
-      { type: 'meetings', url: 'https://townofestill.sc.gov/page/council.agendas', label: 'Council agendas' },
-      { type: 'contact', url: 'https://townofestill.sc.gov/page/contact' },
+      { type: 'website', url: 'https://www.townofestill.sc.gov/page/departments.public.works', label: 'Public Works', checked: '2027-01-01' },
+      { type: 'meetings', url: 'https://www.townofestill.sc.gov/page/council.agendas', label: 'Council agendas', checked: '2027-01-01' },
+      { type: 'contact', url: 'https://www.townofestill.sc.gov/page/contact', checked: '2027-01-01' },
       { type: 'phone', phone: '803-625-3243', label: 'Town hall' },
     ],
     checked: '2026-10-27',
@@ -4582,8 +4582,8 @@ const agencies: Agency[] = [
     handles: 'Contact Town Hall about town matters; state-numbered roads are SCDOT\'s and Charleston County\'s.',
     contacts: [
       { type: 'website', url: 'https://www.townofhollywood.org/' },
-      { type: 'meetings', url: 'https://www.townofhollywood.org/meetings', label: 'Minutes and agendas' },
-      { type: 'contact', url: 'https://www.townofhollywood.org/contact' },
+      { type: 'meetings', url: 'https://www.townofhollywood.org/agendacenter', label: 'Agendas and minutes', checked: '2027-01-01' },
+      { type: 'contact', url: 'https://www.townofhollywood.org/directory.aspx', label: 'Staff directory', checked: '2027-01-01' },
       { type: 'phone', phone: '843.889.3222' },
     ],
     checked: '2026-10-27',

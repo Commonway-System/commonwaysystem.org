@@ -12,11 +12,12 @@
 //      here from src/lib/data/media/entries/*.ts. A media result links to
 //      /media/?q=<title>, which the Gallery reads into its own search box.
 //   3. Road Agency Directory records, from src/lib/data/agencies/<country>/*.ts
-//      (the directory itself is data-pagefind-ignore, so its hundreds of
-//      entries don't swamp the page's own excerpt). One record per agency, linking to
-//      its #id on /references/road-agencies/, and one per state or territory
-//      that has agencies of its own ("Road agencies in Oregon"), linking to
-//      ?region=US-OR. The per-place records keep a search for a state to a
+//      (the state pages themselves aren't indexed: PageLayout leaves out every
+//      page with `partOf` frontmatter, or each state would be found twice). One
+//      record per agency, linking to its #id on its state's page (a federal
+//      one's on /references/road-agencies/), and one per state or territory
+//      that has agencies of its own ("Road agencies in Oregon"), linking to its
+//      page. The directory's front door searches these same records. The per-place records keep a search for a state to a
 //      single result once counties and cities arrive. Contact labels are left
 //      out on purpose: "ADA" or "Complete Streets" should find the site's
 //      pages on those topics, not 55 state DOTs.
@@ -32,7 +33,6 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const buildDir = join(root, 'build')
 const entriesDir = join(root, 'src/lib/data/media/entries')
 const agenciesDir = join(root, 'src/lib/data/agencies')
-const DIRECTORY = '/references/road-agencies/'
 
 const TYPE_LABELS = { video: 'Video', podcast: 'Podcast', article: 'Article' }
 
@@ -82,7 +82,7 @@ async function main() {
 // Mirrors src/lib/data/agencies/index.ts, which globs the same folders with
 // Vite's import.meta.glob (not available here).
 async function addAgencies(index) {
-  const { countries } = await import(pathToFileURL(join(agenciesDir, 'countries.ts')).href)
+  const { DIRECTORY, countries, regionInText, regionPath } = await import(pathToFileURL(join(agenciesDir, 'countries.ts')).href)
   const agencies = []
   for (const dir of readdirSync(agenciesDir, { withFileTypes: true })) {
     if (!dir.isDirectory() || dir.name === 'maps')
@@ -107,7 +107,7 @@ async function addAgencies(index) {
     const altNames = (a.aka ?? []).map(n => (typeof n === 'string' ? n : n.name))
     const where = [a.area, place].filter(Boolean).join(', ')
     await add(a.id, {
-      url: `${DIRECTORY}#${a.id}`,
+      url: `${a.region ? regionPath(a.region) : DIRECTORY}#${a.id}`,
       // Written as sentences: Pagefind's result excerpt is cut from this text.
       content: [
         `${a.name}${a.abbr || altNames.length ? ` (${[a.abbr, ...altNames].filter(Boolean).join('; ')})` : ''}.`,
@@ -125,12 +125,11 @@ async function addAgencies(index) {
       byRegion.set(a.region, (byRegion.get(a.region) ?? 0) + 1)
   }
   for (const [region, n] of byRegion) {
-    const country = countries[region.slice(0, 2)]
-    const name = country.regions[region]
-    const listed = `${n} ${n === 1 ? 'agency' : 'agencies'}, plus federal`
+    const name = regionInText(region)
+    const listed = `${n} ${n === 1 ? 'agency' : 'agencies'}`
     await add(region, {
-      url: `${DIRECTORY}?region=${region}`,
-      content: `Road agencies in ${name}: ${n} listed, plus the federal agencies that cover every state. Who to contact about a road or street in ${name}.`,
+      url: regionPath(region),
+      content: `Road agencies in ${name}: ${n} listed. Who to contact about a road or street in ${name}.`,
       meta: { title: `Road agencies in ${name}`, section: 'Agencies', detail: `Road Agency Directory · ${listed}` },
     })
   }

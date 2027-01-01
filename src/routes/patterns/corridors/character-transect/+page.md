@@ -49,7 +49,7 @@ The gap needs slowing features too, not only a sign. The slower speed is not a r
 ### Where the idea comes from
 
 - **The transect** sorts places into six zones, from wilderness to city center. It was made for zoning whole towns, not for planning one road.<Citation index={4} /> Florida notes that it has no match for a small rural town, and doesn't cover conventional suburbs.<Citation index={5} />
-- ***Link and Place*,** a British method, rates each piece of a street twice: as a route, and as a place to be.<Citation index={6} />
+- **[*Link and Place*](/guide/link-and-place/),** a British method, rates each piece of a street twice: as a route, and as a place to be.<Citation index={6} />
 
 ### What the evidence shows
 
@@ -73,4 +73,4 @@ No study was found showing that planning a road this way changes crashes, speeds
 3. <span id="ref-3"></span><EvidenceChip tier="legal" /> [Florida DOT, *Context Classification Guide* (2025), page 57, "Target Speeds for Short C1-Natural Segments".](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/webfiles/context-driven-network-design/context-classification-guide-2025a.pdf)
 4. <span id="ref-4"></span><EvidenceChip tier="precedent" /> [Center for Applied Transect Studies, "The Transect," the model behind Duany Plater-Zyberk & Company's SmartCode (2003).](https://transect.org/transect.html)
 5. <span id="ref-5"></span><EvidenceChip tier="legal" /> [Florida DOT, *Context Classification Guide* (2025), page 46 and Table 6.](https://fdotwww.blob.core.windows.net/sitefinity/docs/default-source/roadway/webfiles/context-driven-network-design/context-classification-guide-2025a.pdf)
-6. <span id="ref-6"></span><EvidenceChip tier="precedent" /> [Jones, Boujenko and Marshall, *Link and Place: A Guide to Street Planning and Design* (2007).](https://www.semanticscholar.org/paper/Link-&-Place-A-guide-to-street-planning-and-design-Jones-Boujenko/58fd8fdf31e97674c45fa030d3f3504c2cf3a79e) The book was not read; the method was checked in [University College London's summary of it](https://impact.ref.ac.uk/CaseStudies/CaseStudy.aspx?Id=31109).
+6. <span id="ref-6"></span><EvidenceChip tier="precedent" /> [Jones, Peter, and Natalya Boujenko. "'Link' and 'Place': A New Approach to Street Planning and Design." Australasian Transport Research Forum, 2009, pages 2–3.](https://australasiantransportresearchforum.org.au/wp-content/uploads/2022/03/2009_Jones_Boujenko.pdf) Written by two of the method's authors.

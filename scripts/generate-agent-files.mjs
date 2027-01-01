@@ -104,7 +104,7 @@ for (const file of findPages(buildDir)) {
   const clean = el => el?.text.replace(/\s+/g, ' ').trim()
   const ratings = doc.querySelectorAll('.page-head .status-ratings__one').map(clean)
   const status = ratings.length ? ratings.join('; ') : clean(doc.querySelector('.page-head .status-badge'))
-  pages.push({ route, title, description, nodes, modified: page.dateModified, id: page.identifier, sources, status })
+  pages.push({ route, title, description, nodes, modified: page.dateModified, id: page.identifier, sources, status, part: !!doc.querySelector('main#main-content[data-part-of]') })
 }
 
 // ---- 1. Schemamap ------------------------------------------------------------
@@ -173,6 +173,10 @@ function refFor(src) {
 
 const concepts = []
 for (const p of pages) {
+  // A state's page in the Road Agency Directory (`partOf` frontmatter): its
+  // JSON-LD and markdown are published, but a phone list isn't a concept.
+  if (p.part)
+    continue
   const file = conceptPath(p.route)
   const mdFile = join(buildDir, pathFor(p.route, 'md').slice(1))
   if (!existsSync(mdFile))

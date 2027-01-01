@@ -1,6 +1,6 @@
 ---
 title: "Protected bike lane retrofit via lane removal"
-description: "Installs a physically separated bike lane by removing an entire travel lane, the same underlying mechanism as a road diet, applied specifically to create bike facility space."
+description: "Builds a protected bike lane in the space of a whole travel lane: a road diet done to make room for biking."
 patternId: RFT-CDR-08
 date: 2026-09-03
 image: /patterns/rft-cdr-08-protected-bike-lane-lane-removal.png
@@ -12,7 +12,7 @@ llms: "Installs a physically separated bike lane by removing an entire travel la
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Installs a physically separated bike lane by removing an entire travel lane, the same underlying mechanism as a road diet, applied specifically to create bike facility space.
+Builds a protected bike lane in the space of a whole travel lane: a road diet done to make room for biking.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
@@ -29,7 +29,7 @@ Where narrowing lanes alone doesn't recover enough width for a genuine protected
 <div class="cw-links">
 
 - [Bike Highway](/patterns/collectors/bike-highway/) <IdPill id="COL-BHG-04" />
-- [Default (No Parking, No Direct Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> with [Protected Bike Lane / Cycle Track](/patterns/elements/protected-bike-lane-cycle-track/) <IdPill id="ELM-PBL-37" />
+- [Default (No Parking, No Direct Property Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" /> with [Protected Bike Lane / Cycle Track](/patterns/elements/protected-bike-lane-cycle-track/) <IdPill id="ELM-PBL-37" />
 
 </div>
 

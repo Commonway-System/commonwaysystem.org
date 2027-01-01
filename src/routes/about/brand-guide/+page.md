@@ -300,20 +300,22 @@ Since 2026.10.18 the ID card is the page header itself (`PageHeader.svelte`): a 
     <PatternIndexCard href="/patterns/local-streets/default/" id="LOC-DEF-01" title="Default (Standard Local Street)" classification="local" />
     <PatternIndexCard href="/patterns/arterials/stroad/" id="ART-STD-05" title="Stroad (Commercial Arterial)" classification="arterial" status="avoid" image="/patterns/art-std-05-stroad-commercial-arterial.png" />
     <PatternIndexCard href="/patterns/arterials/one-way-street/" id="ART-OWS-06" title="One-Way Street" classification="arterial" status="situational" />
-    <PatternIndexCard href="/patterns/intersections/roundabout/" id="INT-RAB-01" title="Roundabout (Single/Multi-Lane)" classification="intersections" image="/patterns/int-rab-01-roundabout-2.png" />
+    <PatternIndexCard href="/patterns/intersections/roundabout/" id="INT-RAB-01" title="Roundabout (Single / Multi-Lane)" classification="intersections" image="/patterns/int-rab-01-roundabout-2.png" />
   </div>
 </ExampleCard>
 
-Used on the Pattern Index (`/patterns/`) in place of a plain bulleted list, one card per Street Typology. The image area recolors per classification with a `mix-blend-mode: color` overlay (Suburban tier at rest, Core tier as the hover border, for every one of the ten Scale ramps). Every pattern has its own illustration, set with `image:` in that page's frontmatter (the card looks it up itself); a page without one falls back to a shared placeholder graphic, and the recolor works the same either way. The number circle restarts at 1 for each Functional Classification group and is always ink-fixed/paper-fixed regardless of theme, the same "constant identity mark" reasoning as the Pattern ID text. The status badge only appears for Situational and Avoid, and on a pattern with two ratings, which shows both; Recommended (the unremarkable default) gets no badge here at all, unlike its quiet pill on the full pattern page.
+Used on the Pattern Index (`/patterns/`), one card per pattern, and on the homepage. The index builds its cards from each pattern page, so a title or rating is written in one place. There the card also carries the page's one-line description, cut to three lines. A List view shows the same card as a compact row: a small picture, the title, the ID, the rating and one line of text. The image area recolors per classification with a `mix-blend-mode: color` overlay (Suburban tier at rest, Core tier as the hover border, for every one of the ten Scale ramps). Every pattern has its own illustration, set with `image:` in that page's frontmatter (the card looks it up itself); a page without one falls back to a shared placeholder graphic, and the recolor works the same either way. The number circle restarts at 1 for each Functional Classification group and is always ink-fixed/paper-fixed regardless of theme, the same "constant identity mark" reasoning as the Pattern ID text. The status badge only appears for Situational and Avoid, and on a pattern with two ratings, which shows both; Recommended (the unremarkable default) gets no badge on a card, unlike its quiet pill on the full pattern page and in the List view, where rows are for comparing.
+
+Above the cards, one colored chip per group shows how many patterns it holds and filters the page to that group. A chosen chip has an ink outline and a check mark, never a color change alone.
 
 ### Retrofit Strategy card
 
 <ExampleCard>
-  <PageHeader demo eyebrow="Retrofits · Corridor" title="Four-to-three lane road diet" patternId="RFT-CDR-01" accent="corridor" summary="Converts an existing four-lane undivided roadway into three lanes: one through lane each direction plus a center two-way left-turn lane, reclaiming the freed width for other uses." />
+  <PageHeader demo eyebrow="Retrofits · Corridor" title="Four-to-three lane road diet" patternId="RFT-CDR-01" accent="corridor" summary="Turns a four-lane road with no median into three lanes, one each way plus a center turn lane, and gives the freed width to other uses." />
 </ExampleCard>
 
 <ExampleCard>
-  <PageHeader demo eyebrow="Retrofits · Intersection" title="Median U-Turn (MUT) retrofit" patternId="RFT-INT-02" accent="intersections" summary="Reroutes left-turn and through movements from a minor approach away from the main intersection, requiring drivers to turn right first, then complete a U-turn at a median opening downstream." />
+  <PageHeader demo eyebrow="Retrofits · Intersection" title="Median U-Turn (MUT) retrofit" patternId="RFT-INT-02" accent="intersections" summary="Moves left turns away from the main intersection: drivers go past it or turn right first, then make a U-turn at a median opening downstream." />
 </ExampleCard>
 
 Same header as the pattern one above, minus the status badge: a Retrofit Strategy is never Recommended, Situational, or Avoid, it's either applicable to a given street or it isn't, and that judgment lives in each entry's own Applicability and thresholds section rather than a badge. In place of a Functional Classification, the label shows the strategy's Scale (Corridor, Intersection, or Network, matching the `RFT-SCALE-##` ID's own middle segment), and the band's color follows whichever Pattern classification is that scale's functional peer rather than an invented Retrofit-only palette: Intersection strategies use the real Intersections & Crossings ramp, Corridor and Network strategies use Patterns' own real corridor/network ramps, now that every Scale prefix has one (see the Scale ramps above). The ID text is always ink, same "constant identity mark" reasoning as the Pattern ID card.
@@ -348,7 +350,7 @@ The accent's text color clears 6:1 on its tint in both themes, and colored bars 
   </div>
 </ExampleCard>
 
-Used on the Retrofit Strategy Index (`/retrofits/`), the same card-grid treatment the Pattern Index card gets above, right down to reusing the same `.pattern-index-grid` layout utility. Every Retrofit Strategy has its own illustration, set with `image:` in that page's frontmatter; a page without one falls back to the shared placeholder graphic. No status badge appears here either, for the same reason as the card above. The number circle restarts at 1 within each scale group, following the `RFT-SCALE-##` numbering directly, the same "no separate counter prop needed" mechanism the Pattern Index card uses.
+Used on the Retrofit Strategy Index (`/retrofits/`). It is the Pattern Index card in its scale's color, with the same description line, List view and colored chips. The index also filters by everyday problem, such as "Cars go too fast". Every Retrofit Strategy has its own illustration, set with `image:` in that page's frontmatter; a page without one falls back to the shared placeholder graphic. No status badge appears here either, for the same reason as the card above. The number circle restarts at 1 within each scale group, following the `RFT-SCALE-##` numbering directly, as on the Pattern Index card.
 
 ### Citation badge
 

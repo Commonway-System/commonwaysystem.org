@@ -1,6 +1,6 @@
 ---
 title: "Four-to-three lane road diet"
-description: "Converts an existing four-lane undivided roadway into three lanes: one through lane each direction plus a center two-way left-turn lane, reclaiming the freed width for other uses."
+description: "Turns a four-lane road with no median into three lanes, one each way plus a center turn lane, and gives the freed width to other uses."
 patternId: RFT-CDR-01
 date: 2026-09-03
 image: /patterns/rft-cdr-01-four-to-three-lane-road-diet.png
@@ -12,7 +12,7 @@ llms: "Converts a four-lane undivided roadway into three lanes, one through lane
   import { Citation, EvidenceChip, IdPill, PatternViewer, RelatedMedia } from '$lib/theme/components'
 </script>
 
-Converts an existing four-lane undivided roadway (two through lanes each direction) into three lanes: one through lane each direction plus a center two-way left-turn lane, reclaiming the freed width for other uses.
+Turns a four-lane road with no median into three lanes, one each way plus a center turn lane, and gives the freed width to other uses.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="corridor" retrofit />
 
@@ -27,7 +27,7 @@ This is the classic road diet. A road built with more through capacity than its 
 <div class="cw-links">
 
 - [Default (Standard Collector)](/patterns/collectors/default/) <IdPill id="COL-DEF-01" />
-- [Default (No Parking, No Direct Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" />
+- [Default (No Parking, No Direct Property Access)](/patterns/arterials/default/) <IdPill id="ART-DEF-01" />
 - [Downtown Thoroughfare](/patterns/collectors/downtown-thoroughfare/) <IdPill id="COL-DTH-07" />
 
 </div>

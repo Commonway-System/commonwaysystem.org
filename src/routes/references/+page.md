@@ -2,7 +2,7 @@
 title: Reference
 description: Lookup material that sits beside the guidebook, starting with the Road Agency Directory, plus the technical detail layer beneath each pattern page, organized by Pattern ID.
 date: 2026-08-29
-llms: "Explains the Reference section: lookup material that sits beside the guidebook rather than inside a page. It holds the Road Agency Directory (a searchable, filterable list of road agencies with checked contacts) and, as it's built out, the technical detail layer beneath a pattern page's plain-language description (exact dimensions, formulas, design criteria and specification tables), organized by Pattern ID and distinct from a page's numbered citations."
+llms: "Explains the Reference section: lookup material that sits beside the guidebook rather than inside a page. It holds the Road Agency Directory (road agencies with checked contacts, searchable across every state, with a page for each state and territory) and, as it's built out, the technical detail layer beneath a pattern page's plain-language description (exact dimensions, formulas, design criteria and specification tables), organized by Pattern ID and distinct from a page's numbered citations."
 ---
 
 The Guide explains, and the patterns describe. This section holds what you look up: material that's more useful searched, filtered or scanned than read top to bottom.
@@ -11,7 +11,7 @@ The Guide explains, and the patterns describe. This section holds what you look 
 
 <div class="cw-links">
 
-- [Road Agency Directory](/references/road-agencies/) Find the government office that can change your street, filtered by level and by state or territory.
+- [Road Agency Directory](/references/road-agencies/) Find the government office that can change your street: search every state, or open your state's page.
 
 </div>
 

@@ -1,11 +1,11 @@
 ---
 title: Rural Collector / Farm-to-Market Road
-description: A Collector Typology moving vehicle and freight traffic through low-density agricultural or undeveloped land, the norm at Undeveloped and Rural density.
+description: "A road across farmland or open country that links it to the wider network, where cars and trucks come first because few people walk."
 patternId: COL-FTM-02
 status: recommended
 date: 2026-08-29
 image: /patterns/col-ftm-02-rural-collector-farm-to-market-road.png
-llms: A Collector street typology serving vehicle and freight movement through low-density agricultural or undeveloped land, the norm at Undeveloped and Rural density and effectively absent past Suburban.
+llms: "A Collector road across farmland or open country that links it to the wider network. Cars and trucks come first, because few people walk, bike or ride transit here."
 ---
 
 <script>
@@ -141,7 +141,7 @@ llms: A Collector street typology serving vehicle and freight movement through l
   ]
 </script>
 
-A Collector road connecting low-density or agricultural land to the wider network, prioritizing vehicle and freight movement over pedestrian, bicycle, and transit use, which have little demand at this density.
+A Collector road across farmland or open country that links it to the wider network. Cars and trucks come first, because few people walk, bike or ride transit here.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="collector" />
 

@@ -41,8 +41,8 @@ llms: "Home page for the Commonway System Guidebook, a cross-referenced pattern 
     { claim: 'Design guides are just suggestions', figure: '$1.37', figureUnit: 'billion', title: 'for Los Angeles sidewalks, by court settlement', text: 'Residents with disabilities sued under federal law, not a design guide, and won a 30-year commitment to fix sidewalks and crossings. Knowing which rules bind is power.', tier: 'legal', href: '/guide/how-the-transportation-ecosystem-fits-together/', linkLabel: 'How the Ecosystem Fits Together' },
   ]
 
-  const compareFrom = { data: stroad, config: 'baseline', id: 'ART-STD-05', status: 'avoid', title: 'Stroad', text: 'Through traffic mixed with on-street parking and driveways. Its pattern page exists to help you spot one and replace it.', href: '/patterns/arterials/stroad/' }
-  const compareTo = { data: stroad, config: 'commonway', id: 'ART-BLV-02', status: 'recommended', title: 'Multiway Boulevard', text: 'Through traffic in the center lanes; parking, driveways, and slow local traffic in side lanes behind tree-lined medians.', href: '/patterns/arterials/boulevard/' }
+  const compareFrom = { data: stroad, config: 'baseline', id: 'ART-STD-05', status: 'avoid', title: 'Stroad', text: 'A wide, fast road that carries through traffic past one driveway after another. Its pattern page exists to help you spot one and replace it.', href: '/patterns/arterials/stroad/' }
+  const compareTo = { data: stroad, config: 'commonway', id: 'ART-BLV-02', status: 'recommended', title: 'Boulevard', text: 'Through traffic in the center lanes; parking, driveways, and slow local traffic in side lanes behind tree-lined medians.', href: '/patterns/arterials/boulevard/' }
 
   const featured = [
     { href: '/patterns/local-streets/living-street-woonerf/', id: 'LOC-LSW-06', title: 'Living Street / Woonerf', classification: 'local', ratings: [{ status: 'recommended', where: 'on quiet home streets' }, { status: 'situational', where: 'on busy shopping streets' }] },

@@ -84,7 +84,7 @@ American road agencies sort roads on one scale. Arterials mostly move traffic, l
 | **Order of priority** on a pattern page | Who comes first on this type of street? | Whether this street is the right one for the bus |
 | **Plus networks** | Which streets are the best route for each way of getting around? | What the finished street should look like |
 
-They work together. Amsterdam also sorts its streets by their job for car traffic, under the national road safety approach, and lays the other networks on top.<Citation index={4} />
+They work together. Amsterdam also sorts its streets by their job for car traffic, under the national road safety approach, and lays the other networks on top.<Citation index={4} /> [Link and Place](/guide/link-and-place/), a British method, adds one more question: how much is this street a route, and how much a place to be?
 
 The idea isn't foreign to the US, where planners call it a layered network.<Citation index={10} /> Seattle's 2024 transportation plan laid its networks over each other and compared them with the real width of its streets. Where one street can't hold everything, one of its answers is to spread the jobs over several nearby streets or alleys, with safety first.<Citation index={11} />
 

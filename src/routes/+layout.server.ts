@@ -2,7 +2,7 @@ import { execFileSync } from 'node:child_process'
 import { dev } from '$app/env'
 import { getMediaItemsFor } from '$lib/data/media/index.js'
 import { getSitePages } from '$lib/server/content.js'
-import { lastCommitDate, pageSourcePath } from '$lib/server/git-dates.js'
+import { pageLastModified } from '$lib/server/page-dates.js'
 import { formatCalVer } from '$lib/site.js'
 import type { LayoutServerLoad } from './$types'
 
@@ -87,17 +87,17 @@ export const load: LayoutServerLoad = ({ route }) => {
   // The id the page's Related Media row is given: its Pattern or Retrofit
   // Strategy ID, or else its route path.
   const mediaId = sitePage?.patternId ?? path
-  const output = route.id === null ? null : lastCommitDate(pageSourcePath(route.id))
+  const output = route.id === null ? null : pageLastModified(route.id)
   const version = siteVersion()
 
-  // lastModifiedISO keeps the raw "YYYY-MM-DD" slice (not the full %cI
-  // offset-bearing timestamp) so it's a plain schema.org-valid date, and
-  // reads from the exact same git call as the human-formatted string
+  // lastModifiedISO is a plain "YYYY-MM-DD" (not git's full %cI
+  // offset-bearing timestamp), so it's a schema.org-valid date, and
+  // comes from the exact same call as the human-formatted string
   // above, one source of truth for both the visible "Last updated" text
   // and any JSON-LD dateModified field.
   return {
     lastModified: output ? formatCommitDate(output) : null,
-    lastModifiedISO: output ? output.slice(0, 10) : null,
+    lastModifiedISO: output,
     siteVersion: version,
     relatedMedia: { [mediaId]: getMediaItemsFor(mediaId) },
     hasSections: sitePage?.hasSections ?? false,

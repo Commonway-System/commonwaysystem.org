@@ -1,11 +1,11 @@
 ---
 title: Default (Standard Collector)
-description: The baseline Collector street typology, carrying the base modal hierarchy and 30 mph standard speed with no named override.
+description: "The standard Collector: a 30 mph street that links local streets to bigger roads, where people walking come first, then biking and transit."
 patternId: COL-DEF-01
 status: recommended
 date: 2026-08-29
 image: /patterns/col-def-01-default-collector.png
-llms: The baseline Collector street, applying the base modal hierarchy and 30 mph standard speed with no named override.
+llms: "The standard Collector: a street that links local streets to bigger roads. It has no special land use, freight role or main mode of travel, so it follows the basic Collector rules: 30 mph, with people walking first, then biking, transit, cars and freight."
 ---
 
 <script>
@@ -117,7 +117,7 @@ llms: The baseline Collector street, applying the base modal hierarchy and 30 mp
   ]
 </script>
 
-The baseline Collector street. No special land use, freight function, or dedicated mode gives it a name of its own, so it carries the base Collector modal hierarchy and speed rule unmodified.
+The standard Collector: a street that links local streets to bigger roads. It has no special land use, freight role or main mode of travel, so it follows the basic Collector rules: 30 mph, with people walking first, then biking, transit, cars and freight.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="collector" />
 

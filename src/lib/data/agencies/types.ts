@@ -72,7 +72,7 @@ export interface AgencyAltName {
 }
 
 export interface Agency {
-  /** Permanent, never reused: country, region, then a short name, e.g. "us-or-odot". */
+  /** Permanent, never reused, and the anchor on the entry's page: country, region, then a short name, e.g. "us-or-odot". */
   id: string
   /** Official name, written out. */
   name: string

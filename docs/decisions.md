@@ -241,6 +241,9 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - Lane diet: narrowing lanes frees room for a planted strip, wider sidewalk or buffer. It can help make room for a bike lane only when combined with removing a lane or parking. (2026-12-30)
 - A bus lane against a curb or barrier, or beside an oncoming bus, with no buffer, is 12 ft on every street, not only on Arterial Transit; elsewhere 11 ft is normal. (2027-01-01)
 - The pages from the Transit build-out keep the positions they label as the Commonway System's own; the list is in `docs/engineering/history.md`, "Transit build-out". (2027-01-01)
+- A street that is both a busy through route and a busy place ("high on both" in Link and Place) is a warning, not a type to balance: first try to cut or move the through traffic, on any such street. Where the traffic has to stay, start from a Boulevard, within its lane limits. (2027-01-01)
+- Safety is settled before anything is traded: speed, safe crossings and protected bike lanes are not part of the bargaining over street space. (2027-01-01)
+- The Link and Place page says the Commonway System is the better tool for deciding what to build, and also says the system as a whole has not been independently tested. (2027-01-01)
 
 ## Privacy and analytics
 
@@ -264,6 +267,8 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - The Map view draws real state outlines (Census boundaries, Alaska, Hawaii and territories inset), not a tile grid. (2026-10-26)
 - Exception to the researched-agencies rule: a municipality with no working official website gets a phone-only entry, using the town hall phone, address and link from the Municipal Association of South Carolina's directory, labeled as coming from there. Used for 58 South Carolina towns. Replace the entry with a full one when the town publishes a site. (2026-10-27)
 - The same phone-only exception covers North Carolina, using the North Carolina League of Municipalities' directory. Used for 60 towns. A town with neither a working site nor a confirmed phone is left out, not listed empty. (2027-01-01; follows Kevin's "whole state, like SC")
+- One page per state or territory, under a country folder (`/references/road-agencies/us/ohio/`), with a light front door that holds the search across every state, the map and the federal agencies. Each page carries only its own state's agencies. (2027-01-01)
+- Links are checked by a monthly script that only reports. A person opens each reported link in a browser before changing it. (2027-01-01)
 
 ## Sources
 

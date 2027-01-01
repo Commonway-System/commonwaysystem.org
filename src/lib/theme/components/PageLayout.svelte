@@ -34,9 +34,11 @@
 
   // Search indexing (Pagefind, see scripts/build-search-index.mjs). Only
   // <main> is indexed, via data-pagefind-body below, so navbar/sidebar/footer
-  // text never pollutes results. `utility` pages (currently /search/) are
-  // left out of the index, the text-only/markdown versions, and search engines.
-  const searchable = $derived(!fm.utility)
+  // text never pollutes results. Left out of the index: `utility` pages
+  // (currently /search/), which also get no text-only/markdown versions and
+  // are hidden from search engines, and `partOf` pages (a state in the Road
+  // Agency Directory), whose records build-search-index.mjs writes.
+  const searchable = $derived(!fm.utility && !fm.partOf)
   const searchSection = $derived(searchSectionOf(page.url.pathname))
   const searchClass = $derived(patternClassOf(fm.patternId))
 
@@ -88,6 +90,8 @@
     if (!contentEl)
       return
     const headings = Array.from(contentEl.querySelectorAll('h2[id], h3[id]'))
+      // A group a filter has hidden (the Road Agency Directory) isn't somewhere to jump to.
+      .filter(h => !h.closest('[hidden]'))
     pageAnchors.set(
       headings.map((h) => {
         // h.textContent picks up the hidden "#" from the .svp-heading-anchor
@@ -151,7 +155,7 @@
 
 <!-- tabindex="-1" (not in the tab order) lets the skip link move focus here. -->
 <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
-<main class="page" id="main-content" tabindex="-1" data-accent={accent} data-pagefind-body={searchable ? '' : undefined}>
+<main class="page" id="main-content" tabindex="-1" data-accent={accent} data-pagefind-body={searchable ? '' : undefined} data-part-of={fm.partOf}>
   {#if searchable}
     <!-- Empty marker elements: Pagefind reads one filter/meta pair per attribute. -->
     <span data-pagefind-filter={`section:${searchSection}`}></span>

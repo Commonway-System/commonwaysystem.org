@@ -1,6 +1,6 @@
 ---
 title: "Barrier-crossing / network reconnection retrofit"
-description: "Adds a new pedestrian and bicycle connection, a bridge, tunnel, or path linkage, across a highway, rail line, or disconnected cul-de-sac pattern that currently severs an otherwise walkable or bikeable network."
+description: "Adds a walking and biking link, such as a bridge, tunnel or path, across a highway, rail line or group of dead-end streets that cuts an area in two."
 patternId: RFT-NET-03
 date: 2026-09-03
 image: /patterns/rft-net-03-barrier-crossing-network-reconnection-retrofit.png
@@ -12,7 +12,7 @@ llms: "Adds a new pedestrian and bicycle connection, a bridge, tunnel, or path l
   import viewerData from '$lib/data/street-configs/rft-net-03'
 </script>
 
-Adds a new pedestrian and bicycle connection, a bridge, tunnel, or path linkage, across a highway, rail line, or disconnected cul-de-sac pattern that currently severs an otherwise walkable or bikeable network.
+Adds a walking and biking link, such as a bridge, tunnel or path, across a highway, rail line or group of dead-end streets that cuts an area in two.
 
 <PatternViewer data={viewerData} image={fm.image} title={fm.title} classification="network" retrofit />
 

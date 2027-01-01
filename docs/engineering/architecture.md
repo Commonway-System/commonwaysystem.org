@@ -33,7 +33,7 @@ The publication is a [SveltePress](https://sveltepress.site/) site (SvelteKit pl
 - `/patterns/`: the Pattern Index, then nine collapsible groups in Scale order: Network, Corridors, Local Streets, Collectors, Arterials, Freeways, Intersections and Crossings, Facilities, Elements. Pattern folders are `src/routes/patterns/{network,corridors,local-streets,collectors,arterials,freeways,intersections,facilities,elements}/<slug>/` (`network` is singular on purpose).
 - `/retrofits/`: the Retrofit Strategy Index, then Network, Corridor and Intersection groups. Folders are `src/routes/retrofits/{network,corridor,intersection}/<slug>/`.
 - `/about/`: three non-collapsible groups. **About**: Overview, Site Map, The Commonway System, Brand Guide. **Development**: Release History & Roadmap, Website Audit, Project Governance, Submit a Change, Report a Problem, Acknowledgments. **Terms and Policies**: Terms and Conditions, Privacy Policy, AI Policy, Accessibility Policy. Three titles don't match their folders, on purpose: Project Governance is `/about/governance/`, Submit a Change is `/about/contributing/`, Report a Problem is `/about/reporting/`. Use the titles when a page names them in prose.
-- `/references/`: one non-collapsible group, **Reference**: Overview (`/references/`), Road Agency Directory (`/references/road-agencies/`). Added 2026.10.26.
+- `/references/`: one non-collapsible group, **Reference**: Overview (`/references/`), Road Agency Directory (`/references/road-agencies/`). Added 2026.10.26. The directory's 55 state and territory pages (`/references/road-agencies/us/<state>/`, 2027.01.01) are deliberately not in the sidebar: their `partOf` frontmatter keeps the `Site map:` warning quiet, and breadcrumbs put the directory between Reference and the state.
 
 `/media/`, `/blog/` and `/search/` have no sidebar key. The homepage has no sidebar or outline. `PageNav`'s prev/next links follow sidebar order, so moving a page in the sidebar moves it in prev/next too. On phones, the navbar's own links move into the sidebar drawer above the page tree. `src/lib/pattern-count.ts` counts pattern and Retrofit pages from the route folders; pages import those counts instead of hardcoding numbers.
 
@@ -83,7 +83,7 @@ There is no server at runtime:
 
 ## After the Vite build
 
-`pnpm run build` runs, in order: `scripts/generate-text-pages.mjs` (text-only pages, `.md` copies, `llms-full.txt`), `scripts/generate-agent-files.mjs` (`.jsonld` copies, `schemamap.xml`, the OKF bundle), `scripts/build-search-index.mjs` (Pagefind), `scripts/make-thumbs.mjs --check`. All four read the rendered HTML in `build/`, so anything a component renders reaches them automatically. Details: `search-and-text-pages.md` and `website-audit.md`.
+`pnpm run build` runs, in order: `scripts/generate-text-pages.mjs` (text-only pages, `.md` copies, `llms-full.txt`), `scripts/generate-agent-files.mjs` (`.jsonld` copies, `schemamap.xml`, the OKF bundle), `scripts/build-search-index.mjs` (Pagefind), `scripts/make-agency-pages.mjs --built` (fails if Road Agency Directory data got into a script), `scripts/make-thumbs.mjs --check`. They read the rendered HTML in `build/`, so anything a component renders reaches them automatically. Details: `search-and-text-pages.md` and `website-audit.md`.
 
 ## Analytics and structured data
 
