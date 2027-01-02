@@ -38,7 +38,7 @@ const DROP_SELECTORS = [
   '.cl-more__summary', '.cl-chevron',
   // Homepage: the before/after drawing's switch and its "Showing ..." live
   // line, the decorative "Instead" between the two compared streets.
-  '.sba__live', '.hc__joiner', '.hpo__n',
+  '.sba__live', '.hc__joiner', '.hpo__n', '.mc__ours',
   // Road Agency Directory: the map repeats the list of states under it, and
   // the empty search box's status line.
   '.ram', '.ras',

@@ -30,6 +30,13 @@ export interface MediaItem {
    * shared placeholder graphic.
    */
   image?: string
+  /**
+   * Set this only when `image` is a picture we drew ourselves because the
+   * source has none: one sentence saying what it shows. It becomes the alt
+   * text, and the card adds an "Our illustration" label so nobody takes the
+   * picture for the source's own.
+   */
+  illustrationAlt?: string
   /** 1-2 sentences on how this item relates to Commonway System content, not a neutral summary of the item itself. */
   blurb: string
   endorsementStatus: EndorsementStatus

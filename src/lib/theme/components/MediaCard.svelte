@@ -49,7 +49,7 @@
     article: '<path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
   }
 
-  const alt = $derived(item.image ? item.title : 'No preview image available for this item')
+  const alt = $derived(item.image ? (item.illustrationAlt ?? item.title) : 'No preview image available for this item')
 
   // Self-hosted 480px copy (pnpm run thumbs); falls back to the full image.
   const imageSrc = $derived(item.image ? thumbUrl(item.image, 480) : '/media-assets/media-placeholder.svg')
@@ -76,6 +76,9 @@
       <span class="cw-sr-only">{typeLabels[item.type]}</span>
     </span>
     <span class="mc__endorsement">{endorsementLabels[status]}</span>
+    {#if item.image && item.illustrationAlt}
+      <span class="mc__ours">Our illustration</span>
+    {/if}
   </div>
   <div class="mc__body">
     <svelte:element this={`h${headingLevel}`} class="mc__title">{item.title}</svelte:element>
@@ -191,6 +194,20 @@
        differentiation, per the ticket: this is deliberately the same
        solid, theme-invariant dark pill as .mc__type-icon, not a status
        color, and not translucent for the same guaranteed-contrast reason. */
+    background: var(--cw-ink-fixed);
+    color: var(--cw-paper-fixed);
+  }
+
+  /* Same solid pill as .mc__endorsement, for the same contrast reason. */
+  .mc__ours {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
     background: var(--cw-ink-fixed);
     color: var(--cw-paper-fixed);
   }
