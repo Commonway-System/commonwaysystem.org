@@ -2,6 +2,8 @@
 
 Line drawings for Pattern and Retrofit pages, started 2026.12.31. The 64 drawings made before that have no recorded photo source.
 
+The color scenes for media items are separate: `docs/review/media-illustrations/README.md`.
+
 ## Method
 
 1. Find a real eye-level photo that is CC0, public domain or CC BY. Skip ShareAlike. Wikimedia Commons category listings work well; its search is often too busy. Openverse allows 10 searches a day without an account. Fetch from Wikimedia one request at a time, a few seconds apart, and honor its retry-after. Only one agent should use it at a time: on 2027.01.01 three at once were all refused.

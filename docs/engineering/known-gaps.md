@@ -42,6 +42,16 @@ These surfaced across several sessions and are documented here plus inline (in `
 - **Default Collector's Design notes** still describe other Collectors as an "override" of a "Typology", wording the indexes dropped.
 - **Not tested:** a screen reader, a real phone, Safari or Firefox; 52 of the 55 state pages weren't scanned with axe (all share one component); the `/references/road-agencies/us/` redirect works only once deployed.
 
+## Media pictures (2027.01.01)
+
+For Kevin:
+
+- **MED-086** says about 157,000 miles of roads on Indian lands. Checked in the report (R44359) on 2027.01.01: that is the federal inventory, existing and planned; about 145,500 miles exist and 11,500 are planned or proposed. Not wrong, but "existing and planned" would be clearer on the card and on `/guide/make-it-happen/jurisdiction-variants/`. Wording left for Kevin.
+- **MED-098** (New York parkways): the picture rests on our blurb and our parkway research. The article wasn't read, because its site needs Kevin to confirm the right to open and use it.
+- **MED-153** (guardrail end): the shape of the part wasn't checked against a photo, and the article is about that part.
+
+Small leftovers: MED-119 and MED-146 (cities from above) are hard to read at search size. `media-placeholder.svg` is still the fallback for an item with no picture, and still shows a play symbol.
+
 ## Left after the viewer build-out (2026.12.30)
 
 ## Transportation topics left off the Roadmap (2027.01.01)

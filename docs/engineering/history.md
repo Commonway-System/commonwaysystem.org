@@ -2,6 +2,17 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## Homepage and Media pictures, 2027.01.01
+
+Kevin liked the scenes in the Start Here diagram and asked for them on the homepage's "What brings you here?" cards, then for pictures like them on the 40 media items that showed a gray placeholder.
+
+- **Homepage:** same picture files as the diagram; details in `homepage.md`. Five icons used only by those cards were removed from `Icon.svelte`.
+- **Media:** six were drawn as a trial, Kevin approved them, then the other 34. Briefs, method and what was read: `docs/review/media-illustrations/README.md`. About 54 drawings for 40 pictures, roughly $3 to $5.
+- **The label exists because every other gallery picture is the creator's own.** Without "Our illustration", a reader could take ours for FHWA's or NACTO's. The text-only and markdown copies leave it out, since they drop the picture.
+- **Lessons:** about a third of first drafts had a factual mistake (traffic on the wrong side, a gate across the road instead of the sidewalk, a light behind a crosswalk). Check direction of travel first; flipping the picture often fixes it. A street scene given as a style sample gets its street copied, so give an indoor one.
+- **Google's image API can answer 402, "prepayment credits are depleted".** Only Kevin can add credit; it can take a minute to come through.
+- **Checked:** axe on the homepage and the Media Gallery, light and dark, 1280 and 375, and Simplified view; gallery clicks; build. **Not checked:** screen reader, high contrast, largest text size, and Lighthouse on the homepage since the pictures went in.
+
 ## Guide diagrams, 2027.01.01
 
 60 diagrams on 24 Guide pages, 24 of them with buttons. Kevin asked for diagrams because the pages read as a wall of text, and said not to cut text as they go in. Plan: `docs/review/guide-2027/diagram-plan.md`.
