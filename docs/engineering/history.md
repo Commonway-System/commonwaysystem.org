@@ -2,6 +2,17 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## 40 more Media items (2027.01.01)
+
+Kevin asked for 40 items, mostly videos, for pages with no media. MED-210 to MED-249: 27 videos, 9 articles, 4 podcasts. Four Sonnet helpers each found a best pick and a backup per page; the main session chose, rechecked and wrote the blurbs.
+
+- **Still without media, on purpose:** `/guide/scale-hierarchy/`, `/guide/how-to-read-a-pattern/` and `/guide/find-your-pattern/` explain the Commonway System's own labels, and nothing outside fits.
+- **Our own pictures:** MED-244, MED-245 and MED-246. Briefs: `docs/review/media-illustrations/`.
+- **Context-only:** MED-219 (ferry fare apart from transit), MED-240 (scooter parking at corners), MED-243, MED-244, MED-245.
+- **Not watched or read in full:** the captions of MED-210, 211, 215, 221, 222, 223, 229, 231 and 233 were read in part; MED-232 had no captions, so its blurb rests on the maker's own blog post; MED-244, 245, 246, 248 and 249 were read in part.
+- **Checked:** axe on the 49 pages that show the new items, light and dark, 1280 and 375; sideways scroll and broken images; gallery clicks; build. **Not checked:** screen reader, high contrast, largest text, Simplified view.
+- **May date:** MED-213 (Texas rail plans from 2021), MED-224 (Dallas terminal), MED-225 (a launch-day report; a helper saw a later Streetsblog report that one company wasn't using its hubs), MED-238 (charger rules as of 2024).
+
 ## Homepage and Media pictures, 2027.01.01
 
 Kevin liked the scenes in the Start Here diagram and asked for them on the homepage's "What brings you here?" cards, then for pictures like them on the 40 media items that showed a gray placeholder.

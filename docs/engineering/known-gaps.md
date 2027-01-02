@@ -52,6 +52,16 @@ For Kevin:
 
 Small leftovers: MED-119 and MED-146 (cities from above) are hard to read at search size. `media-placeholder.svg` is still the fallback for an item with no picture, and still shows a play symbol.
 
+## 40 new Media items (2027.01.01)
+
+For Kevin, none of it blocking:
+
+- **Labels Claude chose:** MED-219, 240, 243, 244 and 245 are Context only; the other 35 are Aligned. Change any that read wrong.
+- **May date:** MED-213 (Texas rail stations, 2021), MED-224 (Dallas's Greyhound station), MED-225 (New York's delivery hubs, filmed on launch day) and MED-238 (charger rules as of 2024). Current status wasn't checked.
+- **Partly read:** 15 items, listed in history.md, "40 more Media items". Read one in full before leaning on it elsewhere.
+
+Small leftovers: two YouTube covers (MED-215, MED-227) and one podcast cover (MED-249) are 250 to 320px wide, the largest copy found. Victoria's Movement and Place guide (MED-244) is the 2019 version; a later one exists.
+
 ## Left after the viewer build-out (2026.12.30)
 
 ## Transportation topics left off the Roadmap (2027.01.01)

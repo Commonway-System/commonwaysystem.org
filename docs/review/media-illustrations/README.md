@@ -9,6 +9,8 @@ To draw another:
 3. Resize to 1280 x 720, save as `static/media-assets/med-NNN.jpg`, and run `pnpm run thumbs`.
 4. In the item's file, set `image` and `illustrationAlt` (one sentence on what the picture shows). The card then adds the "Our illustration" label.
 
+**Later the same day, three more** for the next batch (MED-210 to MED-249): MED-244 and MED-246, whose sources had no picture, and MED-245, whose source photo shows a private car's readable license plate. MED-245 needed one fix: the first draft had the stopped car in the travel lane instead of the bike lane.
+
 MED-182, MED-153 and MED-115 were flipped left to right, because the drafts had traffic on the wrong side. MED-084 is cropped. About a third of first drafts needed a fix.
 
 What was read for the first six: the League's rumble strip page, FHWA's rumble strip page, and the summary and opening of the Congressional Research Service report. For the gate skirt, the FRA summary page, and page 1 of its report with the photo of the real gate. Not read: NACTO's page (refused) and the Journal News article (not opened; the site needs Kevin's say-so). Those two rest on our own blurbs, and the parkway one also on `docs/review/patterns/notes/ART-PKY-07.md` (New York's bus bans and low bridges).

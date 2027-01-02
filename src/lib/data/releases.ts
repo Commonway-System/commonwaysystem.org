@@ -35,6 +35,9 @@ export const releases: Release[] = [
   {
     date: "2027.01.01",
     changes: [
+      { type: "new", area: "content",
+        summary: "40 new items in the Media Gallery: 27 videos, 9 articles and 4 podcast episodes.",
+        details: "Nearly all of them go to pages that had no media at all, such as the Transit patterns, ferry terminals, loading zones, wildlife crossings, the bridge strategies and the Guide pages on freight, pricing, traffic calming and emergencies. The gallery now holds 249 items. Three of the new ones have a picture drawn for the Commonway System, labeled \"Our illustration\": two sources had no picture, and one showed a readable license plate." },
       { type: "improved", area: "content",
         summary: "40 articles in the Media Gallery that had no picture now have one, drawn for the Commonway System.",
         details: "They replace a gray box with a play symbol. Each card carries an \"Our illustration\" label, so nobody takes the picture for the source's own. The Media Gallery was scanned with axe in light and dark at 1280 and 375 pixels, with no violations. It was not tested with a screen reader." },
