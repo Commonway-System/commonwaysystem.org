@@ -6,6 +6,8 @@ const item: MediaItem = {
   title: 'Bike Corrals (On-Street Bike Parking)',
   url: 'https://www.sfbetterstreets.org/find-project-types/reclaiming-roadway-space/bike-corrals/',
   sourceName: 'SF Better Streets',
+  image: '/media-assets/med-201.jpg',
+  illustrationAlt: 'Bikes parked side by side on racks in the space of one parked car, with posts on the street side.',
   blurb: 'San Francisco\'s street design guidelines give the municipal version of the corral: twenty feet of parking lane becomes twelve bike spots on six U-racks, racks set perpendicular to the curb. The rules it states are the pattern\'s rules, build on a curb extension where possible, protect the area from errant vehicles at grade, and assign maintenance to a local sponsor.',
   endorsementStatus: 'aligned',
   patternTaxonomyTags: ['Local', 'Collector', 'Arterial'],

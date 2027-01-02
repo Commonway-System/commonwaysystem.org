@@ -36,8 +36,8 @@ export const releases: Release[] = [
     date: "2027.01.01",
     changes: [
       { type: "improved", area: "content",
-        summary: "Six articles in the Media Gallery that had no picture now have one, drawn for the Commonway System.",
-        details: "MED-086, MED-098, MED-123, MED-181, MED-182 and MED-202. Each card carries an \"Our illustration\" label, so nobody takes the picture for the source's own. The Media Gallery was scanned with axe in light and dark at 1280 and 375 pixels, with no violations. It was not tested with a screen reader." },
+        summary: "40 articles in the Media Gallery that had no picture now have one, drawn for the Commonway System.",
+        details: "They replace a gray box with a play symbol. Each card carries an \"Our illustration\" label, so nobody takes the picture for the source's own. The Media Gallery was scanned with axe in light and dark at 1280 and 375 pixels, with no violations. It was not tested with a screen reader." },
       { type: "improved", area: "site",
         summary: "The \"What brings you here?\" cards on the homepage now have pictures instead of icons.",
         details: "They are the same street scenes used in the \"What do you want to do?\" diagram on Start Here. The homepage was scanned with axe in light and dark at 1280 and 375 pixels, with no violations. It was not tested with a screen reader." },
