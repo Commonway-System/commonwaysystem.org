@@ -260,6 +260,8 @@ Decisions Kevin has locked. Don't reopen one without his say-so. When a session 
 - Pattern IDs are permanent. One recorded exception: ART-PKY-07, after an index renumbering.
 - Guide diagrams are added to a page's text, never in place of it. Image tools draw only the scenes, with no words or numbers; the words are real page text, and charts and maps are drawn from data. Interactive ones are welcome where they make an idea easier to understand. In a diagram with buttons, every answer has a picture that shows its point without reading. (2027-01-01)
 
+- The Blog is laid out as a transit map: topics are lines, posts are stops, and a post on two topics is an interchange. Posts carry Kevin's byline, speak to "you", and cite their sources. No personal story goes in unless Kevin supplies it. (2027-01-01)
+
 ## Road Agency Directory
 
 - The directory (`/references/road-agencies/`) lists only researched agencies, each contact checked on the agency's own site; no placeholder rows. (2026-10-26)

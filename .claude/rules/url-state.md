@@ -10,6 +10,7 @@ paths:
   - "src/lib/theme/components/TocMobile.svelte"
   - "src/lib/viewer/state.ts"
   - "src/lib/theme/index-state.svelte.ts"
+  - "src/lib/theme/components/blog/BlogHome.svelte"
   - "src/lib/theme/components/IndexControls.svelte"
 ---
 

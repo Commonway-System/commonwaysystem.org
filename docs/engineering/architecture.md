@@ -35,11 +35,11 @@ The publication is a [SveltePress](https://sveltepress.site/) site (SvelteKit pl
 - `/about/`: three non-collapsible groups. **About**: Overview, Site Map, The Commonway System, Brand Guide. **Development**: Release History & Roadmap, Website Audit, Project Governance, Submit a Change, Report a Problem, Acknowledgments. **Terms and Policies**: Terms and Conditions, Privacy Policy, AI Policy, Accessibility Policy. Three titles don't match their folders, on purpose: Project Governance is `/about/governance/`, Submit a Change is `/about/contributing/`, Report a Problem is `/about/reporting/`. Use the titles when a page names them in prose.
 - `/references/`: one non-collapsible group, **Reference**: Overview (`/references/`), Road Agency Directory (`/references/road-agencies/`). Added 2026.10.26. The directory's 55 state and territory pages (`/references/road-agencies/us/<state>/`, 2027.01.01) are deliberately not in the sidebar: their `partOf` frontmatter keeps the `Site map:` warning quiet, and breadcrumbs put the directory between Reference and the state.
 
-`/media/`, `/blog/` and `/search/` have no sidebar key. The homepage has no sidebar or outline. `PageNav`'s prev/next links follow sidebar order, so moving a page in the sidebar moves it in prev/next too. On phones, the navbar's own links move into the sidebar drawer above the page tree. `src/lib/pattern-count.ts` counts pattern and Retrofit pages from the route folders; pages import those counts instead of hardcoding numbers.
+`/media/`, `/blog/` and `/search/` have no sidebar key. The Blog index uses the homepage's full-width shell, and a post's outline moves to the left column (`shell--post` in `GlobalLayout`). The homepage has no sidebar or outline. `PageNav`'s prev/next links follow sidebar order, so moving a page in the sidebar moves it in prev/next too. On phones, the navbar's own links move into the sidebar drawer above the page tree. `src/lib/pattern-count.ts` counts pattern and Retrofit pages from the route folders; pages import those counts instead of hardcoding numbers.
 
 **A new page is only reachable once it's in the sidebar** (and, for a pattern, on the Pattern Index; for a Retrofit, on the Retrofit index; for a Guide page, in Start Here). The build logs a `Site map:` warning for any page the navbar and sidebar don't reach.
 
-**Moving a route folder** also means checking every `import.meta.glob` path that touches it (`pattern-count.ts`, `blog.ts`, `$lib/server/content.ts`, the Release History page), not just links.
+**Moving a route folder** also means checking every `import.meta.glob` path that touches it (`pattern-count.ts`, `$lib/server/blog.ts`, `$lib/server/content.ts`, the Release History page), not just links.
 
 ## Layouts
 
@@ -58,7 +58,7 @@ Frontmatter fields it reads: `title`, `description`, `date`, `llms`, `image`, `p
 ## Build-time data
 
 - **Root `+layout.server.ts`** runs git once per route at build time: `lastModified` and `lastModifiedISO` come from the last commit that touched that route's `+page.md` (never the file's mtime, which a fresh checkout resets), and `siteVersion` (the navbar's CalVer) from the last commit on `HEAD`, so rebuilding the same commit never changes the version. Under `pnpm run dev` the version is today's date.
-- **`$lib/server/content.ts`** (`getSitePages()`) globs every `+page.md` and parses its frontmatter. It feeds `sitemap.xml`, `llms.txt`, the site map and the index pages' image maps. `$lib/theme/blog.ts` duplicates the glob for the Blog index on purpose, because client-reachable code can't import `$lib/server/*`.
+- **`$lib/server/content.ts`** (`getSitePages()`) globs every `+page.md` and parses its frontmatter. It feeds `sitemap.xml`, `llms.txt`, the site map and the index pages' image maps. `$lib/server/blog.ts` reads the Blog's posts the same way; pages get the list from `blog/+layout.server.ts`.
 - **Data records** (not pages): Media items in `src/lib/data/media/entries/`, changelog in `src/lib/data/releases.ts`, open items in `src/lib/data/roadmap.ts`, Pattern viewer drawings in `src/lib/data/street-configs/`, audit rows in `src/lib/audit.ts`.
 
 ## Endpoints

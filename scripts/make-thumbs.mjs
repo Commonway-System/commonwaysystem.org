@@ -66,12 +66,14 @@ function frontmatterImages(dir, out = []) {
   return out
 }
 
+const featured = new Set(frontmatterImages(join(root, 'src/routes')))
 const sources = new Set([
   ...IMAGE_DIRS.flatMap(d => listRaster(join(staticDir, d))),
-  ...frontmatterImages(join(root, 'src/routes')),
+  ...featured,
 ])
 // Full-width Core Concepts diagrams (GuideDiagram.svelte): 768 and 1280 px WebP
-// for its srcset, in place of the 300-600 KB PNG originals.
+// for its srcset, in place of the 300-600 KB PNG originals. One that is also a
+// page's featured image (a blog post's) gets the card sizes too.
 const diagrams = new Set(listRaster(join(staticDir, 'diagrams')))
 for (const d of diagrams) sources.add(d)
 // Pattern illustrations are also shown full width in the Pattern viewer's
@@ -86,7 +88,7 @@ for (const source of [...sources].sort()) {
     continue
   }
   const publicPath = source.replace(staticDir, '')
-  for (const width of diagrams.has(source) ? DIAGRAM_WIDTHS : patternArt.has(source) ? [...THUMB_WIDTHS, ...PATTERN_VIEWER_WIDTHS] : THUMB_WIDTHS) {
+  for (const width of diagrams.has(source) ? (featured.has(source) ? [...THUMB_WIDTHS, ...DIAGRAM_WIDTHS] : DIAGRAM_WIDTHS) : patternArt.has(source) ? [...THUMB_WIDTHS, ...PATTERN_VIEWER_WIDTHS] : THUMB_WIDTHS) {
     const target = join(staticDir, thumbUrl(publicPath, width))
     const stale = !existsSync(target) || statSync(target).mtimeMs < statSync(source).mtimeMs
     if (!stale && !force)

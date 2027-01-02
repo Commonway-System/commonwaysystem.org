@@ -42,6 +42,10 @@ const DROP_SELECTORS = [
   // Road Agency Directory: the map repeats the list of states under it, and
   // the empty search box's status line.
   '.ram', '.ras',
+  // Blog: the line badges' letters, the map's numbers and line names (its
+  // list of stops stays), and the controls of the posts' tools, each of which
+  // also has its content in plain text.
+  '.lb__letter', '.lm__dot', '.lm__name', '.lm__key', '.so__live', '.st__picks', '.st__result', '.lt__form',
 ]
 
 function findPages(dir, out = []) {

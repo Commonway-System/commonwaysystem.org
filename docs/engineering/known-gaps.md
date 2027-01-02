@@ -62,6 +62,20 @@ For Kevin, none of it blocking:
 
 Small leftovers: two YouTube covers (MED-215, MED-227) and one podcast cover (MED-249) are 250 to 320px wide, the largest copy found. Victoria's Movement and Place guide (MED-244) is the 2019 version; a later one exists.
 
+## Blog (2027.01.01)
+
+For Kevin to look at:
+
+- `/blog/checking-every-source/` says openly that AI did much of the source reading and that Kevin made the decisions. Is that wording right?
+- The names are Claude's choice: the four lines (Safer streets, Traffic and space, Take action, Behind the system) and the headline "Streets, one stop at a time".
+- The stroad test and the letter are the Commonway System's own; the stroad post says so about the test.
+
+Weak spots and what wasn't checked:
+
+- `/blog/one-more-lane/` takes one Los Angeles travel-time figure from Streetsblog, an advocacy site, because the INRIX data behind it wasn't seen.
+- Compared with our own pages only, not reread: Volker and Handy, the Cairns study, the MTA figures, Duranton and Turner, Zegeer, FHWA's road diet report and Strong Towns. The stroad crash study was read only in its abstract and one page.
+- No screen reader test and no Lighthouse run on the Blog. `clicks.mjs` was run for `nav` on the final build and `search` on an earlier one; the other groups were not run.
+
 ## Left after the viewer build-out (2026.12.30)
 
 ## Transportation topics left off the Roadmap (2027.01.01)

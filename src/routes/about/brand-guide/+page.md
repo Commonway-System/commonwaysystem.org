@@ -330,6 +330,7 @@ Added 2026.10.18 to make long pages easier to scan without changing their words.
 - **Callouts**: an icon before the label and a stronger left edge.
 - **Tiles**: a short list whose every item starts in bold.
 - **Side-ruled paragraphs**: a run of paragraphs that each start in bold, such as options or answers to common questions; two of them sit side by side.
+- **Blog lines** (2027.01.01): the Blog's four topics are drawn as transit lines, in teal, red, indigo and a warm gray. Each line always carries its letter and name, so color is never the only sign. These colors are used on the Blog only.
 - **Field panels**: catalog fields like "What it is." and "Who controls it.", in one quiet panel with the labels in the accent color.
 - **Ranked lists**: steps or a ranking, with large numerals.
 - **Link cards**: Related patterns, Target patterns, Related retrofit strategies and Retrofit path options, one card per entry.

@@ -55,7 +55,8 @@ Big feature areas have their own notes: the Pattern viewer (`.claude/rules/patte
 - **`diagrams/`** (same folder): one-off interactive drawings: `BridgeCarry` (Streets on Bridges), `ExceptionsMap` (Jurisdiction Variants; the directory's state outlines), `TownNetworks` (Hoofdnet and Plusnet) and `RidershipCoverage` (What Makes Good Transit). The two towns are invented and say so.
 - **`AuthorPhoto`**: text with a square-cropped photo beside it, used once on `/about/commonway-system/`. Takes `src`, `alt`, optional `caption`, and page content as children (plain markdown inside it, including links, works). Uses the 160/480 thumbnails and a container query to stack.
 - **`ExampleCard`**: a framed "example" box for live samples, on the two How to Read pages and the Brand Guide (`label`, `tone`: `neutral | good | avoid`).
-- **`BlogIndex`** (`/blog/`), **`Changelog`** and **`Roadmap`** (`/about/release-history/`), **`WebsiteAudit`** (`/about/website-audit/`): each renders one page's list from data.
+- **The Blog's components** (`components/blog/`: index, line map, post header and ending, tools) are described in `.claude/rules/blog.md`.
+- **`Changelog`** and **`Roadmap`** (`/about/release-history/`), **`WebsiteAudit`** (`/about/website-audit/`): each renders one page's list from data.
 
 ## Brand Guide only
 

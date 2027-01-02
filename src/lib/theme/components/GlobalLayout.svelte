@@ -55,6 +55,12 @@
   // .shell--media below.
   const isMedia = $derived(page.url.pathname === '/media/')
 
+  // The Blog index has no sidebar and no outline worth listing, so it takes
+  // the homepage's single full-width column. A post has no sidebar either:
+  // its Toc moves to the left as a line of stops (styled in blog/PostHead).
+  const isBlogIndex = $derived(page.url.pathname === '/blog/')
+  const isPost = $derived(page.url.pathname.startsWith('/blog/') && !isBlogIndex)
+
   // Focus moves to <main> too (not just the scroll position), so the next Tab
   // starts inside the content instead of back at the navbar.
   function skipToMain(event: MouseEvent) {
@@ -146,13 +152,13 @@
 <ReadingRuler />
 <SearchDialog />
 
-<div class="shell" class:shell--full={isHome} class:shell--media={isMedia}>
+<div class="shell" class:shell--full={isHome || isBlogIndex} class:shell--media={isMedia} class:shell--post={isPost}>
   <Sidebar />
   <Backdrop show={$sidebarOpen} onclose={() => sidebarOpen.set(false)} />
   {@render children?.()}
   {#if isMedia}
     <MediaFilters variant="desktop" />
-  {:else if !isHome}
+  {:else if !isHome && !isBlogIndex}
     <!-- The homepage's section headings are a landing page's, not an
          article outline, and its single-column shell has no toc track. -->
     <Toc />
@@ -251,8 +257,23 @@
   }
 
   @media (min-width: 940px) {
-    .shell--media :global(.sidebar) {
+    .shell--media :global(.sidebar),
+    .shell--post :global(.sidebar) {
       display: none;
+    }
+  }
+
+  .shell--post {
+    grid-template-columns: 17rem minmax(0, 1fr);
+    grid-template-areas: 'toc content';
+    max-width: 76rem;
+  }
+
+  /* Toc.svelte hides itself here, and TocMobile takes over. */
+  @media (max-width: 1180px) {
+    .shell--post {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: 'content';
     }
   }
 </style>

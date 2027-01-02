@@ -1,14 +1,51 @@
 ---
 title: Welcome to the Commonway System
-description: The first post in an ongoing record of how the Commonway System gets built.
+description: What this publication is, who it’s for and where to begin.
 date: 2026-08-29
-llms: The first blog post, introducing what this blog is for and how it differs from the guide and the changelog.
+stop: 1
+lines: [behind]
+hideTitle: true
+image: /diagrams/blog-welcome.jpg
+imageAlt: A calm town street with a wide sidewalk, a raised bike lane, trees, a bus and people of many ages.
+llms: The first blog post. Says what the Commonway System is, who it is for, where to begin, and how the blog differs from the guidebook and the changelog.
+takeaways:
+  - The Commonway System is a guidebook for designing safer roads and streets, free to read online.
+  - Its claims link to their sources, so you can check them.
+  - The blog is the easy way in. Each post takes one question and answers it in plain language.
+transfers:
+  - title: Start Here
+    href: /guide/
+    text: The front door to the whole publication.
+  - title: Patterns
+    href: /patterns/
+    text: Every kind of street, crossing and street part, with pictures.
 ---
 
-This is the first post on what will be an ongoing record of how the Commonway System gets built: research notes, structural decisions, new patterns as they're added, and the occasional correction when something earlier turns out to be wrong.
+<script>
+  import PostEnd from '$lib/theme/components/blog/PostEnd.svelte'
+  import PostHead from '$lib/theme/components/blog/PostHead.svelte'
+</script>
 
-If you're new here: Commonway System is a pattern language for roads and streets, a reference guidebook organized by Functional Classification and Street Typology, with every prescriptive claim traced back to a cited source wherever one exists. Start with the [Guide](/guide/) if you want to understand how the system is put together, or the [Patterns](/patterns/) section if you want to jump straight to a specific kind of street.
+<PostHead fm={fm} />
 
-This blog isn't part of the guidebook itself, it won't carry prescriptive claims or citations the way a pattern page does. It's the place for everything adjacent to the guidebook: why a decision was made, what changed and when, what's coming next. The [Release History & Roadmap](/about/release-history/) page remains the authoritative changelog; this is more room to explain the reasoning behind it.
+The Commonway System is a guidebook for roads and streets. It names the common kinds, from a quiet alley to a freeway, and says how each one can be built so people get where they’re going alive.
 
-More to come.
+## Who it’s for
+
+Anyone who uses a street, and anyone who designs one. Pages start in plain language, and the technical detail comes after.
+
+If you’re new here, begin with [Start Here](/guide/). If you already know what kind of street you’re looking at, go straight to the [Patterns](/patterns/). If you have a street with a problem, the [Retrofits](/retrofits/) show how to change one that’s already built.
+
+## Why you can check it
+
+Kevin Young, who writes it, is an enthusiast and a compiler, not an engineer. So the guidebook leans on its sources instead of on credentials. Claims link to where they came from, and the ones still missing a source carry a flag that says so.
+
+## What the blog is for
+
+Each post takes one question and answers it in a few minutes. Posts cite their sources too, though the guidebook has the full detail and the final word.
+
+Some posts are about how the guidebook gets made, including what we got wrong. For a list of every change, see the [Release History](/about/release-history/).
+
+## Where to next
+
+<PostEnd fm={fm} />

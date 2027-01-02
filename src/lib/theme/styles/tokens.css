@@ -311,6 +311,17 @@
   --cw-radius-md: 0.5rem;
   --cw-radius-lg: 0.875rem;
   --cw-shadow-drawer: 0 12px 32px rgba(27, 21, 35, 0.18);
+
+  /* ---- Blog lines (2027.01.01) ----------------------------------------
+     The Blog's four topics, drawn as transit lines (src/lib/blog-lines.ts).
+     Site-only. Used as line color, as text on paper and as a fill under
+     --cw-line-on; each line also carries a letter, so color is never the
+     only sign. Every pair is 4.5:1 or better in every theme. */
+  --cw-line-safer: #005f52;
+  --cw-line-traffic: #b62723;
+  --cw-line-action: #3d3aab;
+  --cw-line-behind: #5a5346;
+  --cw-line-on: #ffffff;
 }
 
 [data-theme='dark'] {
@@ -486,6 +497,12 @@
   --cw-map-hatch: #4a463f;
 
   --cw-shadow-drawer: 0 12px 32px rgba(0, 0, 0, 0.45);
+
+  --cw-line-safer: #4ddbc4;
+  --cw-line-traffic: #ff8f84;
+  --cw-line-action: #a79eff;
+  --cw-line-behind: #c9c4b8;
+  --cw-line-on: #141414;
 }
 
 /* ---------------------------------------------------------------------
@@ -522,6 +539,10 @@ html[data-contrast='high'] {
   --cw-map-3: #1f7c6e;
   --cw-map-stroke: #333333;
   --cw-map-hatch: #666666;
+  --cw-line-safer: #003a32;
+  --cw-line-traffic: #7a100d;
+  --cw-line-action: #1f1c73;
+  --cw-line-behind: #333333;
 }
 
 html[data-contrast='high'][data-theme='dark'] {
@@ -547,6 +568,10 @@ html[data-contrast='high'][data-theme='dark'] {
   --cw-map-3: #348c7e;
   --cw-map-stroke: #d9d9d9;
   --cw-map-hatch: #999999;
+  --cw-line-safer: #7ff5e0;
+  --cw-line-traffic: #ffb8b0;
+  --cw-line-action: #c9c6ff;
+  --cw-line-behind: #e6e2d8;
 }
 
 

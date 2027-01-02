@@ -2,6 +2,16 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## The Blog rebuilt, with five posts, 2027.01.01
+
+Kevin asked for a blog index and post template as useful as the ones on Pro-How AI and RdyToGo, and for the first five posts. Kevin chose a mix of topics, the transit line map, a byline that speaks to "you", and a review once all five were done.
+
+- **Kept from the other two blogs:** a reading path (each line, and Plan a trip), browsing by topic, a searchable library, a 30-second version, Skim or Read in full, and a progress rail.
+- **Removed:** `BlogIndex.svelte` and `src/lib/theme/blog.ts`, which sent every post's full text to readers.
+- **Changed:** the welcome post, which had said the blog carries no citations.
+- **Opening cases:** Portland's 20 mph signs, the 60 deadliest stretches of US road for people walking, the 405 in Los Angeles, Kansas City's crosswalk rule, and our own RRFB page. A second reader (Opus) checked about 95 claims and found 19 to fix, among them a federal speed summary quoted one-sidedly and a 2005 baseline given as 2009; all are fixed. The Portland, Seattle, Los Angeles Metro, Beacon and MUTCD texts were read directly; the stroad study's abstract and page 14 only; the Volker and Handy brief through the checked Guide page.
+- **Bug found while testing:** `<PostHead {fm} />` prints as text in markdown. Use `fm={fm}`.
+
 ## 40 more Media items (2027.01.01)
 
 Kevin asked for 40 items, mostly videos, for pages with no media. MED-210 to MED-249: 27 videos, 9 articles, 4 podcasts. Four Sonnet helpers each found a best pick and a backup per page; the main session chose, rechecked and wrote the blurbs.

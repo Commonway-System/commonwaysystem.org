@@ -1,6 +1,5 @@
-import { getSitePages } from '$lib/server/content.js'
+import { getBlogPosts } from '$lib/server/blog.js'
 import { SITE_URL } from '$lib/site.js'
-import { getBlogPosts } from '$lib/theme/blog.js'
 
 // RSS 2.0 feed of the Blog, prerendered to /rss.xml (listed in
 // vite.config.ts's svelteKitOptions prerender entries) and advertised with
@@ -15,17 +14,15 @@ function esc(value: string): string {
 const rfc822 = (iso: string) => new Date(`${iso}T12:00:00Z`).toUTCString()
 
 export function GET() {
-  const posts = getBlogPosts().filter(p => p.date)
-  const llms = new Map(getSitePages().map(p => [p.routePath, p.llms]))
+  const posts = getBlogPosts()
   const items = posts.map((p) => {
     const url = `${SITE_URL}${p.routePath}`
-    const description = p.description ?? llms.get(p.routePath) ?? ''
     return `    <item>
       <title>${esc(p.title)}</title>
       <link>${url}</link>
       <guid isPermaLink="true">${url}</guid>
       <pubDate>${rfc822(p.date)}</pubDate>
-      <description>${esc(description)}</description>
+      <description>${esc(p.description)}</description>
     </item>`
   }).join('\n')
 
@@ -35,7 +32,7 @@ export function GET() {
     <title>Commonway System Blog</title>
     <link>${SITE_URL}/blog/</link>
     <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>How the Commonway System guidebook gets built: research notes, structural decisions, new patterns and corrections.</description>
+    <description>Plain-language posts about streets: why they work the way they do, what you can do about yours, and how the Commonway System guidebook is made.</description>
     <language>en-us</language>
 ${posts[0] ? `    <lastBuildDate>${rfc822(posts[0].date)}</lastBuildDate>\n` : ''}${items}
   </channel>

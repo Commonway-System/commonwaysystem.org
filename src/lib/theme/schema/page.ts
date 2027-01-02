@@ -191,6 +191,7 @@ export function buildPageSchemas({ pathname, fm, dateModifiedISO, sidebar }: Pag
       '@type': 'BlogPosting',
       'headline': fm.title,
       ...(fm.description ? { description: fm.description } : {}),
+      ...(fm.image ? { image: `${SITE_URL}${fm.image}` } : {}),
       ...(fm.date ? { datePublished: fm.date } : {}),
       ...(dateModifiedISO ? { dateModified: dateModifiedISO } : {}),
       'author': author,
