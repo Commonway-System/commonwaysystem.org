@@ -26,13 +26,15 @@ llms: "Home page for the Commonway System Guidebook, a cross-referenced pattern 
     linkLabel: 'See the road diet',
   }
 
+  // Pictures shared with the "What do you want to do?" diagram on /guide/
+  // (src/lib/data/guide-diagrams/start-here.ts).
   const goals = [
-    { href: '/guide/make-it-happen/', icon: 'road', title: 'A street near you needs fixing', text: 'Who controls your road, and how to ask for a change.', cta: 'How road changes happen' },
-    { href: '/patterns/', icon: 'grid', title: 'You want to see what good looks like', text: `${patternPageCount} patterns, from a whole street network down to a single curb.`, cta: 'Browse Patterns' },
-    { href: '/retrofits/', icon: 'retrofit', title: 'You want to fix a street that exists', text: `${retrofitStrategyCount} retrofits, like a road diet or a signal-to-roundabout conversion.`, cta: 'Browse Retrofits' },
-    { href: '/guide/how-the-transportation-ecosystem-fits-together/', icon: 'question', title: 'You want to know why streets work this way', text: "Who sets the rules, why the sign doesn't set the speed, and why added lanes fill up.", cta: 'Core Concepts' },
-    { href: '/media/', icon: 'play', title: "You'd rather watch or listen", text: 'Videos, podcasts, and articles, each tied to the pages it supports.', cta: 'Media Gallery' },
-    { href: '/about/governance/#how-disputes-over-evidence-are-resolved', icon: 'shield-check', title: "You're checking the work", text: 'Evidence tiers, the technical layer, and how disputes over evidence are settled.', cta: 'How evidence is judged' },
+    { href: '/guide/make-it-happen/', image: '/diagrams/tab-goal-ask.jpg', title: 'A street near you needs fixing', text: 'Who controls your road, and how to ask for a change.', cta: 'How road changes happen' },
+    { href: '/patterns/', image: '/diagrams/street-types-collector.jpg', title: 'You want to see what good looks like', text: `${patternPageCount} patterns, from a whole street network down to a single curb.`, cta: 'Browse Patterns' },
+    { href: '/retrofits/', image: '/diagrams/scene-rft-int-01-signal-to-roundabout-conversion.jpg', title: 'You want to fix a street that exists', text: `${retrofitStrategyCount} retrofits, like a road diet or a signal-to-roundabout conversion.`, cta: 'Browse Retrofits' },
+    { href: '/guide/how-the-transportation-ecosystem-fits-together/', image: '/diagrams/tab-cure-widen.jpg', title: 'You want to know why streets work this way', text: "Who sets the rules, why the sign doesn't set the speed, and why added lanes fill up.", cta: 'Core Concepts' },
+    { href: '/media/', image: '/diagrams/tab-goal-watch.jpg', title: "You'd rather watch or listen", text: 'Videos, podcasts, and articles, each tied to the pages it supports.', cta: 'Media Gallery' },
+    { href: '/about/governance/#how-disputes-over-evidence-are-resolved', image: '/diagrams/tab-goal-check.jpg', title: "You're checking the work", text: 'Evidence tiers, the technical layer, and how disputes over evidence are settled.', cta: 'How evidence is judged' },
   ]
 
   const facts = [

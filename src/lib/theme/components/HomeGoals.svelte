@@ -1,12 +1,11 @@
 <script lang="ts">
   import HomeSection from './HomeSection.svelte'
-  import Icon from './Icon.svelte'
-
-  type GoalIcon = 'road' | 'grid' | 'retrofit' | 'question' | 'play' | 'shield-check'
+  import { thumbUrl } from '$lib/thumbs.js'
 
   interface Goal {
     href: string
-    icon: GoalIcon
+    /** A picture from static/diagrams/ (1408x768). Decorative: the card's words say it all. */
+    image: string
     title: string
     text: string
     /** Where the card goes, said plainly (shown under the text). */
@@ -28,7 +27,15 @@
       <li>
         <!-- One link per card: title, text and destination read as one name. -->
         <a class="hg__card" href={goal.href}>
-          <span class="hg__icon" aria-hidden="true"><Icon name={goal.icon} size={22} /></span>
+          <img
+            class="hg__image"
+            src={thumbUrl(goal.image, 768)}
+            alt=""
+            width="1408"
+            height="768"
+            loading="lazy"
+            decoding="async"
+          />
           <div class="hg__body">
             <h3 class="hg__title">{goal.title}</h3>
             <span class="hg__text">{goal.text}</span>
@@ -56,9 +63,9 @@
 
   .hg__card {
     display: flex;
-    gap: 1rem;
+    flex-direction: column;
     height: 100%;
-    padding: 1.4rem;
+    overflow: hidden;
     background: var(--hs-card);
     border: 1px solid var(--cw-hairline);
     border-radius: var(--cw-radius-lg);
@@ -73,21 +80,22 @@
     transform: translateY(-2px);
   }
 
-  .hg__icon {
+  .hg__image {
+    display: block;
     flex: none;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: var(--cw-radius-md);
-    background: var(--cw-primary-soft);
-    color: var(--cw-primary);
+    width: 100%;
+    height: auto;
+    aspect-ratio: 11 / 6;
+    object-fit: cover;
+    border-bottom: 1px solid var(--cw-hairline);
   }
 
   .hg__body {
     display: flex;
+    flex: 1;
     flex-direction: column;
     gap: 0.3rem;
+    padding: 1.1rem 1.4rem 1.3rem;
   }
 
   .hg__title {
@@ -141,5 +149,21 @@
 
   :global(html[data-view='simple']) .hg {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* One wide column: picture beside the words, so six cards stay short. */
+  @media (min-width: 641px) {
+    :global(html[data-view='simple']) .hg__card {
+      flex-direction: row;
+    }
+
+    :global(html[data-view='simple']) .hg__image {
+      width: 40%;
+      height: auto;
+      aspect-ratio: auto;
+      min-height: 9rem;
+      border-bottom: 0;
+      border-right: 1px solid var(--cw-hairline);
+    }
   }
 </style>

@@ -35,6 +35,9 @@ export const releases: Release[] = [
   {
     date: "2027.01.01",
     changes: [
+      { type: "improved", area: "site",
+        summary: "The \"What brings you here?\" cards on the homepage now have pictures instead of icons.",
+        details: "They are the same street scenes used in the \"What do you want to do?\" diagram on Start Here. The homepage was scanned with axe in light and dark at 1280 and 375 pixels, with no violations. It was not tested with a screen reader." },
       { type: "improved", area: "content",
         summary: "The Street Types diagram is redrawn, with current figures and new street scenes.",
         details: "The old picture had two misspellings and out-of-date speeds and traffic volumes. The new one matches the Default pages of each class. Its words are real text, so they can be searched and enlarged, and they fit a phone. The Street Types page was scanned with axe in light and dark at 1280 and 375 pixels, with no violations. It was not tested with a screen reader." },
