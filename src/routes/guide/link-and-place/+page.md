@@ -7,10 +7,13 @@ llms: Explains Link and Place, the British street planning method by Peter Jones
 
 <script>
   import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/link-and-place'
 </script>
 
 _Score a street twice: as a way through, and as a place to be_
+
+<SceneChoices data={diagrams.opening} />
 
 For years, Trafalgar Square in London worked as a large traffic island.<Citation index={1} /> One of the most famous public spaces in the world had traffic on every side.
 

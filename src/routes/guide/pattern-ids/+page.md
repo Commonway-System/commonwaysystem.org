@@ -8,7 +8,10 @@ llms: Explains the Commonway System Pattern ID format (PREFIX-CTXCODE-##), the t
 <script>
   import { Diagram, IdPill, RelatedMedia } from '$lib/theme/components'
   import * as diagrams from '$lib/data/guide-diagrams/pattern-ids'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
 </script>
+
+<SceneChoices data={diagrams.opening} />
 
 Every pattern in this guidebook carries a unique ID, shown in the header at the top of its page (its Pattern ID card) as described on the [How to Read a Pattern](/guide/how-to-read-a-pattern/) page. This page explains what each part of that ID means, why it's structured the way it is, and what the status badge next to it tells you.
 

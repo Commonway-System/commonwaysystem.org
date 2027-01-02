@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-jurisdiction-variants.jpg',
+  alt: 'A one-way parkway winding through a wooded park toward a city, a large suspension bridge over a wide river, and the curving street of a new subdivision.',
+  prompt: 'Who would you call about each of these?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The parkway',
+      tag: 'Federal parkway',
+      pin: [405, 575],
+      tagAt: [455, 638],
+      marks: ['M35 709L100 645L165 580L225 515L270 460L295 420L299 385L285 360L260 340L220 315L175 292L142 268L129 245L135 228L160 210L210 190L260 166L280 166L270 190L220 205L175 225L162 245L190 275L235 292L285 315L320 340L345 365L356 400L345 450L310 515L265 580L210 645L155 709Z', 'M380 551L318 506'],
+      title: 'Maybe a federal agency.',
+      text: 'In Washington, D.C., the National Park Service, not the city, runs the Rock Creek and Potomac Parkway.',
+      href: '#federal-land-inside-cities',
+      link: 'Federal land in cities',
+    },
+    {
+      label: 'The big bridge',
+      tag: 'Shared bridge',
+      pin: [740, 80],
+      tagAt: [892, 80],
+      marks: ['M500 168L560 150L596 110H624L665 162L745 180L835 160L880 113H912L960 180L1015 213V236L918 228L920 280H872L874 222L630 196V234H592V191L500 182Z', 'M740 116V174'],
+      title: 'Maybe an interstate authority.',
+      text: 'At a facility run by the Port Authority of New York and New Jersey, neither state’s DOT nor any city decides alone.',
+      href: '#interstate-compact-authorities',
+      link: 'Compact authorities',
+    },
+    {
+      label: 'The new streets',
+      tag: 'New subdivision',
+      pin: [1225, 146],
+      tagAt: [1230, 72],
+      marks: ['M1203 710L1120 590L1066 508L1047 454L1055 415L1099 383L1159 361L1230 333L1273 301L1263 268L1203 246L1120 232L1122 222L1215 232L1285 248L1326 282L1328 312L1285 344L1213 372L1153 394L1121 421L1115 454L1148 508L1230 596L1312 710Z', 'M1228 182L1238 244'],
+      title: 'Maybe a special district.',
+      text: 'In a newer Colorado subdivision, a metropolitan district may be the one to ask. Check your property tax bill.',
+      href: '#special-and-metropolitan-districts',
+      link: 'Special districts',
+    },
+  ],
+}
 
 export interface ExceptionCase {
   /** The button's words. */

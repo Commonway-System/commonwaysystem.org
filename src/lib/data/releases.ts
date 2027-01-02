@@ -33,14 +33,20 @@ export interface Release {
 
 export const releases: Release[] = [
   {
-    date: "2027.01.01",
+    date: "2027.01.02",
     changes: [
+      { type: "improved", area: "content",
+        summary: "Every finished Guide page now opens with a picture you can explore, 24 in all.",
+        details: "Each picture marks three things to pick, with a short answer and a link for each. Most are drawn scenes. How to Read a Pattern, How to Read a Retrofit Strategy and Pattern IDs use real screenshots of the guidebook instead. Find Your Pattern has no picture, because the page isn't written yet. On Start Here the three things are how wide a street is, how fast it feels and whether a child can cross it alone. The pictures work without JavaScript, and every answer is in the text-only copy. On Start Here, the \"What do you want to do?\" picture picker now comes before the list of starting points instead of after it. No text was removed." },
       { type: "new", area: "content",
         summary: "Five new blog posts on speeding, stroads, road widening, crosswalks and checking sources.",
         details: "Why do drivers speed on your street? Is your road a stroad? Would one more lane fix your traffic? How to ask for a safer crosswalk. What changed when we checked every source. Each has a 30-second version, numbered sources and a picture. Four have something to use: a speed chart, a four-question test, a letter you can fill in and copy, and claims to answer before you open them. The letter stays in your browser, and nothing is saved or sent. The welcome post is rewritten, and no longer says the blog has no citations." },
       { type: "new", area: "site",
         summary: "The Blog now opens on a transit map, where every topic is a line and every post is a stop.",
         details: "Pick a line to see its posts, plan a trip from a question you have, or search every post. Posts have a Skim button that shows the main point of each part, a list of sections drawn as stops, and links to the next stop on the line. The pages work without JavaScript, apart from search and the line filter." },
+      { type: "note",
+        summary: "The 24 Guide pages with opening pictures were scanned with axe in light and dark at 1280 and 375 pixels, with no violations.",
+        details: "The scans were repeated in high contrast and in Simplified view. Start Here was also viewed with text at 150 percent, without JavaScript and with a keyboard. They were not tested with a screen reader." },
       { type: "note",
         summary: "The Blog index and all six posts were scanned with axe in light and dark at 1280 and 375 pixels, with no violations.",
         details: "They were also viewed in high contrast, in Simplified view and with text at 150 percent. They were not tested with a screen reader." },
@@ -143,6 +149,11 @@ export const releases: Release[] = [
       { type: "fixed", area: "content",
         summary: "The Pattern IDs page no longer says that every published pattern is a street or an intersection.",
         details: "That line was out of date: Network, Corridor, Facility and Element patterns have been published for some time." },
+    ],
+  },
+  {
+    date: "2027.01.01",
+    changes: [
       { type: "new", area: "content",
         summary: "All 22 Retrofit Strategies now have featured images, each showing the finished street.",
         details: "Four-to-three lane road diet, Five-plus lane reallocation, Lane diet, One-way to two-way conversion, Parking-lane reallocation, Transit priority lane retrofit, the three Protected bike lane retrofits, Depaving, 2+1 road with cable median barrier, Bridge deck reallocation, Bridge replacement cross-section, the four intersection retrofits, Modal filtering, Superblock, Barrier crossing, Freeway cap, and Freeway removal. Eighteen are drawn from real photos, and 14 of those pages credit the source. Five-plus lane reallocation, Signal-to-roundabout, Restricted Crossing U-Turn and Displaced Left-Turn are drawn from our own 3D models." },

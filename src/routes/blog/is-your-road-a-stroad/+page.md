@@ -1,7 +1,7 @@
 ---
 title: Is your road a stroad? A four-question test
 description: Some roads try to be a highway and a shopping street at once. Four questions tell you if yours is one of them.
-date: 2027-01-01
+date: 2027-01-02
 stop: 3
 lines: [safer, traffic]
 hideTitle: true

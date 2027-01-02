@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-link-and-place.jpg',
+  alt: 'A street with cars and a bus passing through, a square where people sit, eat and play, and a narrow sidewalk where cafe tables beside the traffic leave a person with a stroller no way past.',
+  prompt: 'Which job is each part of the street doing?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'Passing through',
+      tag: 'Link',
+      pin: [892, 235],
+      tagAt: [892, 160],
+      marks: ['M800 692L852 524M832 538L852 524L856 549', 'M890 271L878 348'],
+      title: 'Link: a way through.',
+      text: 'People using it want to save time.',
+      href: '#two-jobs-two-scores',
+      link: 'The two scores',
+    },
+    {
+      label: 'Staying',
+      tag: 'Place',
+      pin: [320, 366],
+      tagAt: [440, 345],
+      marks: ['M7 565a258 134 0 1 0 516 0a258 134 0 1 0 -516 0', 'M308 400L290 431'],
+      title: 'Place: somewhere to be.',
+      text: 'People using it came to spend time. Link and Place scores this separately.',
+      href: '#two-jobs-two-scores',
+      link: 'The two scores',
+    },
+    {
+      label: 'Where they clash',
+      tag: 'Both don’t fit',
+      pin: [1250, 338],
+      tagAt: [1240, 265],
+      marks: ['M1106 522a132 106 0 1 0 264 0a132 106 0 1 0 -264 0', 'M1250 374L1246 416'],
+      title: 'When both don’t fit, choose.',
+      text: 'If even the minimum widths don’t fit, the authors say the best answer is likely to be lowering one score.',
+      href: '#when-both-dont-fit',
+      link: 'Making the choice',
+    },
+  ],
+}
 
 const local = '/diagrams/street-types-local.jpg'
 

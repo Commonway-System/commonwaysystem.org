@@ -1,0 +1,1 @@
+Not a drawn scene: a real screenshot of the ID card on /patterns/local-streets/bicycle-boulevard/ (light theme, 360 px window, cropped tight), made by scripts/opening-part-shots.mjs.

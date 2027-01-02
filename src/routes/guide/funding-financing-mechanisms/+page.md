@@ -8,7 +8,10 @@ llms: Catalogs eight funding and financing mechanisms, special assessment distri
 <script>
   import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
   import * as diagrams from '$lib/data/guide-diagrams/funding-financing-mechanisms'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
 </script>
+
+<SceneChoices data={diagrams.opening} />
 
 [Legal & Planning Mechanisms](/guide/legal-planning-mechanisms/) answers whether a jurisdiction can control the land or commit to a policy. This page answers a different question: how the money for a retrofit actually gets raised. The two are often confused because a single project uses both, but they're handled by different staff, different processes, and different legislative authority.
 

@@ -8,7 +8,10 @@ llms: Explains how to read a Commonway System Retrofit Strategy entry, the RFT I
 <script>
   import { Diagram, EvidenceChip, ExampleCard, PageHeader, RelatedMedia } from '$lib/theme/components'
   import * as diagrams from '$lib/data/guide-diagrams/how-to-read-a-retrofit-strategy'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
 </script>
+
+<SceneChoices data={diagrams.opening} />
 
 Retrofit Strategies answer a different question than Patterns do. A Pattern describes what a street should be. A Retrofit Strategy describes how to move an existing street toward that destination. This page explains how each part of a Retrofit Strategy entry works.
 

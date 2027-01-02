@@ -1,0 +1,1 @@
+Not a drawn scene: real screenshots of /retrofits/corridor/four-to-three-lane-road-diet/ at 420 px (light theme), the ID card and the viewer with Dimensions and Top-down slice off, set side by side by scripts/opening-part-shots.mjs.

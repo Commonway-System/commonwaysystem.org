@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-emergencies-weather.jpg',
+  alt: 'A wet neighborhood after heavy rain: a fire truck on a clear street, rainwater flowing into a planted rain garden, and a person walking a long path out of a dead end to the next street.',
+  prompt: 'What does each one do on a bad day?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The fire truck',
+      tag: 'Clear width',
+      pin: [200, 432],
+      tagAt: [195, 506],
+      marks: ['M350 420H562M374 398L350 420L374 442M538 398L562 420L538 442', 'M234 430L344 421'],
+      title: 'Help has to get in.',
+      text: 'A normal street keeps 20 ft clear for fire trucks. Narrower cases have their own rules.',
+      href: '#getting-fire-and-ambulances-in',
+      link: 'Fire access widths',
+    },
+    {
+      label: 'The rain garden',
+      tag: 'Rain garden',
+      pin: [865, 440],
+      tagAt: [880, 514],
+      marks: ['M690 368L780 385L828 410L760 500L730 570L780 620L750 705H480L505 640L440 555L560 500L595 400Z', 'M830 445L790 460'],
+      title: 'Water needs somewhere to go.',
+      text: 'Planting can soak up or slow some rain. Don’t count on it alone for a major flood.',
+      href: '#floods',
+      link: 'Floods',
+    },
+    {
+      label: 'The walking path',
+      tag: 'Path out',
+      pin: [1005, 305],
+      tagAt: [990, 231],
+      marks: ['M852 250H894L1062 444Q975 432 898 446Z', 'M970 310L953 316'],
+      title: 'A way out on foot.',
+      text: 'A path that gets people out on foot is worth having when cars are stuck.',
+      href: '#more-than-one-way-out',
+      link: 'More than one way out',
+    },
+  ],
+}
 
 export const widths: DiagramData = {
   kind: 'bars',

@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-induced-demand.jpg',
+  alt: 'A freeway at rush hour. A new, darker lane is as full of cars as the older ones, more cars wait on the ramp, and new houses are going up beside it.',
+  prompt: 'Where did all these cars come from?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The new lane',
+      tag: 'New lane, already full',
+      pin: [822, 75],
+      tagAt: [612, 75],
+      marks: ['M905 704L797 290H846L1080 704', 'M822 110V286'],
+      title: 'It was added to end the jam.',
+      text: 'At first, widening can work. After Houston rebuilt its Katy Freeway, one evening drive fell from about 38 minutes to 28. Then travel times rose again.',
+      href: '#what-it-is',
+      link: 'Why the gains fade',
+    },
+    {
+      label: 'The cars joining it',
+      tag: 'New drivers',
+      pin: [1180, 360],
+      tagAt: [1290, 428],
+      marks: ['M923 281L1332 577A72 72 0 0 1 1238 687L877 335A35 35 0 0 1 923 281', 'M1180 395V462'],
+      title: 'Faster drives bring more driving.',
+      text: 'People drive at rush hour instead of before it, and take trips they used to skip. Within a few years, the new space is full again.',
+      href: '#how-it-happens',
+      link: 'How it happens',
+    },
+    {
+      label: 'The homes going up',
+      tag: 'New homes',
+      pin: [1185, 75],
+      tagAt: [1020, 75],
+      marks: ['M1045 220a140 64 0 1 0 280 0a140 64 0 1 0 -280 0', 'M1185 110V154'],
+      title: 'The town spreads out to follow the road.',
+      text: 'People move farther from work and businesses move too, which locks in longer drives.',
+      href: '#why-you-should-care',
+      link: 'What it costs you',
+    },
+  ],
+}
 
 export const cures: DiagramData = {
   kind: 'pick',

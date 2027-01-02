@@ -7,10 +7,13 @@ llms: "What traffic calming is and why speed matters, using the AAA Foundation's
 
 <script>
   import { Citation, EvidenceChip, IdPill, RelatedMedia, Diagram } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/traffic-calming'
 </script>
 
 _Streets that ask drivers to slow down, and mean it_
+
+<SceneChoices data={diagrams.opening} />
 
 A person walking who is hit at 23 mph has about a 1 in 10 chance of dying. At 42 mph it is 1 in 2, and at 58 mph it is 9 in 10.<Citation index={1} />
 

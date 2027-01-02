@@ -1,7 +1,7 @@
 {
   "name": "commonway-site",
   "type": "module",
-  "version": "2027.01.01",
+  "version": "2027.01.02",
   "private": true,
   "description": "Commonway System Guidebook website, built on SveltePress with a fully custom Commonway theme.",
   "scripts": {

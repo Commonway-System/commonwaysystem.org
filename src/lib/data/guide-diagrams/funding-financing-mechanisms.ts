@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-funding-financing-mechanisms.jpg',
+  alt: 'A main street with new sidewalks and young trees, a row of shops on one side, a person paying at a parking meter, and a new building going up with a crane.',
+  prompt: 'Where could the money come from?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The shops',
+      tag: 'Special assessment',
+      pin: [190, 565],
+      tagAt: [190, 640],
+      marks: ['M8 283L325 302L650 318V352L325 390L8 428Z', 'M190 408V530'],
+      title: 'Nearby owners pay a fee.',
+      text: 'A special assessment district charges the owners whose properties gain the most from the improvement.',
+      href: '#special-assessment-district',
+      link: 'Assessment districts',
+    },
+    {
+      label: 'The parking meter',
+      tag: 'Parking money',
+      pin: [1310, 590],
+      tagAt: [1290, 665],
+      marks: ['M1038 525a90 140 0 1 0 180 0a90 140 0 1 0 -180 0', 'M1213 554L1279 578'],
+      title: 'Parking money stays put.',
+      text: 'In a parking benefit district, paid street parking funds local improvements, not the general fund.',
+      href: '#parking-benefit-district',
+      link: 'Parking districts',
+    },
+    {
+      label: 'The new building',
+      tag: 'Impact fee',
+      pin: [770, 190],
+      tagAt: [770, 265],
+      marks: ['M920 82H1058V370H920Z', 'M806 190H916'],
+      title: 'New development pays once.',
+      text: 'An impact fee funds the public infrastructure that the development\u2019s added demand requires.',
+      href: '#development-impact-fee',
+      link: 'Impact fees',
+    },
+  ],
+}
 
 export const whoPays: DiagramData = {
   kind: 'pick',

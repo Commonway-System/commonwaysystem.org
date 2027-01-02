@@ -78,23 +78,19 @@ python3 scripts/qa/check-headers.py                  # after a build: flags any 
 
 ## Work in progress
 
-**Status, end of 2027.01.01:** the live site is v2027.01.01 as pushed that morning. Newer work is committed on `main` but NOT pushed: North Carolina in the Road Agency Directory, the Transit build-out, the new Pattern and Retrofit indexes, the directory split into state pages, the agency link checker, the Link and Place Guide page, the Guide diagrams, the Safer crossing upgrade, pictures on the homepage cards, our own pictures for 40 Media items, 40 new Media items, and the rebuilt Blog. Nothing is half-done. Confirm with `git status` and `git log origin/main..HEAD`. No other branch or worktree has work.
+**Status, 2027.01.02:** everything is published as v2027.01.02. Nothing is half-done, and no other branch or worktree has work. Confirm with `git status` and `git log origin/main..HEAD`. What went out that day, and what was checked: history.md, "Published 2027.01.02".
 
-**Guide diagrams and Safer crossing upgrade (finished and committed, not published):** 60 diagrams on 24 Guide pages, a picture with every button's answer, and the new Retrofit `RFT-INT-05`. Done and checked: history.md, "Guide diagrams". Questions for Kevin: `docs/review/rft-int-05.md`.
+**Where the notes are for what was just published:**
+- **Transit build-out** (23 patterns, six Guide pages): history.md, "Transit build-out". Before editing one of these pages, read its notes in `docs/review/patterns/transit-2027/` (Guide pages: `docs/review/guide-2027/`).
+- **Guide diagrams and the Safer crossing upgrade:** history.md, "Guide diagrams".
+- **Opening pictures on Guide pages:** all 24 written pages have one, and Kevin looked through them and approved them. How to make or change one: `docs/review/guide-2027/openings/BRIEF.md`; what was done: history.md, "Start Here's opening picture". Find Your Pattern gets one when it's written.
+- **Indexes, directory split, Link and Place:** history.md, "Indexes, directory split and Link and Place"; what's left: known-gaps.md, "Index, directory and Link and Place work".
+- **Media:** every item has a picture, 40 of them ours; MED-210 to MED-249 are new. history.md, "Homepage and Media pictures" and "40 more Media items".
+- **Blog:** how it works and how to add a post: `.claude/rules/blog.md`; history.md, "The Blog rebuilt".
 
-**Indexes, directory and Link and Place (finished, not published):** built, tested and approved by Kevin. How it was done: history.md, "Indexes, directory split and Link and Place"; what's left: known-gaps.md, "Index, directory and Link and Place work".
+**Next session:** nothing is scheduled; ask Kevin what's next. Waiting on him, none of it blocking: the choices in `docs/review/rft-int-05.md`, the legal wording changes (`docs/review/guide-2027/legal-citations.md`), and the questions in known-gaps.md under "Media pictures", "40 new Media items" and "Blog". Check the first monthly run of the agency link checker (`.github/workflows/agency-links.yml`). Open items are in `src/lib/data/roadmap.ts`, small leftovers in `docs/engineering/known-gaps.md`.
 
-**Transit build-out (finished, not published):** 23 new pattern pages (seven `TRN`, eleven Facilities, two Intersections, three Elements) and six new Guide pages, all drawn and pictured; Kevin approved the pictures and asked for no changes to the positions. Details, and what wasn't checked: history.md, "Transit build-out". Before editing one of these pages, read its notes in `docs/review/patterns/transit-2027/` (Guide pages: `docs/review/guide-2027/`).
-
-**Before publishing it,** besides the usual steps under Publishing: recheck PROWAG's legal status (pages state it as of a date) and the New York congestion-pricing appeal and figures (`/guide/pricing-managing-traffic/`, `/blog/one-more-lane/`); run Lighthouse on the homepage, `/media/`, `/blog/`, one blog post and two or three Guide pages with button diagrams (`/guide/`, `/guide/what-makes-good-transit/`), not measured since the pictures and the 40 new Media items went in; if the push is after 2027.01.01, move the unpublished changelog entries to that day's block and set the five new posts' `date:` to it (`.claude/rules/releases.md`; compare with `git show origin/main:src/lib/data/releases.ts`). Speed was compared with the published version and matches (history.md, "Indexes, directory split").
-
-**Homepage and Media pictures (finished and committed, not published):** the "What brings you here?" cards show the Start Here diagram's pictures, and every media item now has a picture, 40 of them ours and labeled "Our illustration". How: history.md, "Homepage and Media pictures"; questions for Kevin: known-gaps.md, "Media pictures".
-
-**40 more Media items (finished and committed, not published):** MED-210 to MED-249 (27 videos, 9 articles, 4 podcasts; 249 in all), for pages that had none. Kevin hasn't reviewed them one by one. How, and what wasn't checked: history.md, "40 more Media items"; what to look at: known-gaps.md, "40 new Media items".
-
-**Blog (finished and committed, not published):** a line-map index, a post template, five new posts and a rewritten welcome post. Kevin hasn't said yet whether the posts are approved. How it works and how to add a post: `.claude/rules/blog.md`; what was done: history.md, "The Blog rebuilt"; questions for Kevin: known-gaps.md, "Blog".
-
-**Next session:** Kevin said on 2027.01.01 that he isn't ready to publish; wait for him to say so. Waiting on him, none of it blocking: the choices in `docs/review/rft-int-05.md`, and a look at the legal wording changes (`docs/review/guide-2027/legal-citations.md`), the three in known-gaps.md, "Media pictures", the labels in "40 new Media items", and the questions in "Blog" there. Open items are in `src/lib/data/roadmap.ts`, small leftovers in `docs/engineering/known-gaps.md`.
+**Recheck when editing or republishing:** pages that state PROWAG's legal status or the New York toll appeal (`/guide/pricing-managing-traffic/`) give it as of a date; both were last checked on 2027.01.02.
 
 **Speed:** viewer pages scored 95 to 98 in Lighthouse (mobile) on a local copy. What was done, and what not to undo: history.md, "Faster pattern pages". Before adding an import to a shared component, check what it pulls onto every page.
 

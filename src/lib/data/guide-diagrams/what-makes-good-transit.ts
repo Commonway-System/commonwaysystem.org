@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-what-makes-good-transit.jpg',
+  alt: 'A bus stands at its stop in its own lane beside a long line of stopped cars. One person rolls a wheelchair straight on board, and another walks over on a crosswalk.',
+  prompt: 'Why would people trust this bus?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'It has its own lane',
+      tag: 'Bus lane',
+      pin: [878, 190],
+      tagAt: [745, 190],
+      marks: ['M800 322H958V514L988 562H768L800 500Z', 'M878 225V318'],
+      title: 'It isn\u2019t stuck in traffic.',
+      text: 'The cars beside it are stopped, but the bus has a clear way through. A bus lane makes trips faster and steadier.',
+      href: '/patterns/elements/bus-lane/',
+      link: 'What makes a good bus lane',
+    },
+    {
+      label: 'People can walk to it',
+      tag: 'Crosswalk',
+      pin: [520, 640],
+      tagAt: [385, 640],
+      marks: ['M641 541a62 95 0 1 0 124 0a62 95 0 1 0 -124 0', 'M648 578L552 625'],
+      title: 'Every stop needs a safe crossing.',
+      text: 'Most round trips use stops on both sides of the street, so riders have to cross it at least once.',
+      href: '/patterns/elements/crosswalk/',
+      link: 'What makes a good crosswalk',
+    },
+    {
+      label: 'Everyone can get on',
+      tag: 'Level with the bus floor',
+      pin: [1130, 592],
+      tagAt: [1180, 664],
+      marks: ['M947 458a50 64 0 1 0 100 0a50 64 0 1 0 -100 0', 'M1036 501L1104 568'],
+      title: 'There is no step.',
+      text: 'The platform meets the bus floor, so a person using a wheelchair can roll straight on.',
+      href: '/patterns/facilities/transit-platform/',
+      link: 'What makes a good platform',
+    },
+  ],
+}
 
 export const needs: DiagramData = {
   kind: 'grid',

@@ -39,6 +39,8 @@ const DROP_SELECTORS = [
   // Homepage: the before/after drawing's switch and its "Showing ..." live
   // line, the decorative "Instead" between the two compared streets.
   '.sba__live', '.hc__joiner', '.hpo__n', '.mc__ours',
+  // Start Here: the numbers and short labels drawn over the opening picture.
+  '.sc__pin', '.sc__tag', '.sc__num',
   // Road Agency Directory: the map repeats the list of states under it, and
   // the empty search box's status line.
   '.ram', '.ras',

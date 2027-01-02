@@ -7,10 +7,13 @@ llms: Explains how freight moves from ports and rail yards through truck routes 
 
 <script>
   import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/freight-network'
 </script>
 
 _How goods reach a town, and what they pass on the way_
+
+<SceneChoices data={diagrams.opening} />
 
 From 2017 to 2019, an average of 71 people a year walking, cycling or riding a motorcycle in London were killed or seriously injured in collisions with heavy trucks. In 2024 the number was 35.<Citation index={1} />
 

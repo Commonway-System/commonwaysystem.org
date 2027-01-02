@@ -9,10 +9,13 @@ llms: "Ten documented exceptions to the jurisdiction method in How Road Changes 
   import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
   import { Diagram } from '$lib/theme/components'
   import ExceptionsMap from '$lib/theme/components/diagrams/ExceptionsMap.svelte'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/jurisdiction-variants'
 </script>
 
 _Where the usual city, county and state stack breaks, and what to do about it_
+
+<SceneChoices data={diagrams.opening} />
 
 Every weekday morning, the Rock Creek and Potomac Parkway in Washington, D.C., runs one way: into the city. Every afternoon it flips and runs out. The National Park Service has handled rush hour this way since 1937.<Citation index={1} /> On its busiest stretch, about 55,000 vehicles a day use it.<Citation index={1} />
 

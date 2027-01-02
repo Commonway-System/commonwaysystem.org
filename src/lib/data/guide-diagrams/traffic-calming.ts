@@ -1,4 +1,46 @@
-import type { DiagramBar, DiagramData } from './types'
+import type { DiagramBar, DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-traffic-calming.jpg',
+  alt: 'A neighborhood street with a speed hump in front, curb extensions narrowing a crosswalk, and a planted center circle with a car going around it.',
+  prompt: 'What does each tool do?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The speed hump',
+      tag: 'Speed hump',
+      pin: [700, 540],
+      tagAt: [850, 540],
+      marks: ['M240 596H1188L1270 672H160Z', 'M700 575V592'],
+      title: 'Drivers take it slowly.',
+      text: 'Drivers cross a smooth, 3 in high hump at about 13 to 15 mph.',
+      href: '/patterns/elements/vertical-speed-control/',
+      link: 'Humps and tables',
+    },
+    {
+      label: 'The center circle',
+      tag: 'Center circle',
+      pin: [505, 292],
+      tagAt: [505, 218],
+      marks: ['M574 321a114 38 0 1 0 228 0a114 38 0 1 0 -228 0', 'M540 297L577 310'],
+      title: 'Drivers steer around it.',
+      text: 'Mini-roundabouts are Recommended. Traffic circles are rated Situational / Discouraged.',
+      href: '/patterns/elements/neighborhood-traffic-circle-mini-roundabout/',
+      link: 'Both kinds',
+    },
+    {
+      label: 'The curb extension',
+      tag: 'Curb extension',
+      pin: [1140, 385],
+      tagAt: [1140, 311],
+      marks: ['M465 355L522 385L515 403L498 432L480 455L420 475L345 440L420 405V385Z', 'M945 355L888 385L895 405L915 435L935 458L992 476L1063 445L992 405V385Z', 'M480 463H930M503 441L480 463L503 485M907 441L930 463L907 485', 'M1106 392L1010 420'],
+      title: 'The crossing gets shorter.',
+      text: 'A curb extension narrows the crossing and tightens the corner.',
+      href: '/patterns/elements/curb-extension/',
+      link: 'Curb extensions',
+    },
+  ],
+}
 
 const risk = (mph: number[]): DiagramBar[] =>
   [10, 25, 50, 75, 90].map((chance, i) => ({ label: `Hit at ${mph[i]} mph`, value: chance, display: `${chance}% chance` }))

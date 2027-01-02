@@ -2,6 +2,22 @@
 
 Moved from CLAUDE.md on 2026.10.20 without rewriting. Words like "above" and "below" may now point to another file in `docs/engineering/` or `.claude/rules/`; the index at the end of CLAUDE.md lists them all.
 
+## Published 2027.01.02
+
+Fourteen commits from 2027.01.01 had waited unpublished, plus the opening pictures on 24 Guide pages. All went out together as v2027.01.02: North Carolina in the Road Agency Directory, the Transit build-out, the new Pattern and Retrofit indexes, the directory split into state pages, the agency link checker, Link and Place, the Guide diagrams, the Safer crossing upgrade, pictures on the homepage cards, pictures for 40 Media items, 40 new Media items and the rebuilt Blog. 39 changelog entries moved from 2027.01.01 to 2027.01.02, and the five new posts carry that date.
+
+Rechecked that day: the Access Board's page lists PROWAG adopted only for transit stops and federal property, and the Federal Register shows no newer rule on it; searches found no ruling on the New York toll appeal.
+
+Checked on the publish build: `pnpm run check` clean; axe found nothing on the 24 Guide pages with opening pictures (normal and Simplified views on the build just before it, high contrast on the publish build), nor on the homepage, `/blog/`, `/blog/one-more-lane/` and Release History; the sweep found no problems on the 24 pages; all six `clicks.mjs` groups passed. Lighthouse (mobile, local copy): homepage 90, `/media/` 83, `/blog/` 94, `/blog/one-more-lane/` 91, `/guide/` 92, `/guide/what-makes-good-transit/` 92, `/guide/scale-hierarchy/` 91. `/media/` is the slowest (largest picture at 4.4 s). Not checked: a screen reader, a real phone, Safari or Firefox.
+
+A `qa.mjs` run can hang after its results and ignore a normal stop: use `kill -9` on the process you started, or a script that waits on it never goes on.
+
+## Start Here's opening picture, 2027.01.01
+
+Kevin found the top of `/guide/` "a giant wall of text". He picked a street with three marked choices over a before/after slider and a row of picture cards, then sent the first mockup back: a marker must sit on the thing that shows its point (the width arrow runs curb to curb, the speed marker points at a hump, and the child crosses with no adult). The answers were checked against the pages they link to, which ruled out two drafts: that a wider street makes drivers "speed up" (Default Local gives about 4 mph between the narrowest and widest), and that trees slow drivers (not in those pages).
+
+Kevin then asked for one on every Guide page. The component became `SceneChoices`, and a first batch went on Induced Demand, How Road Changes Actually Happen and What Makes Good Transit. He then said to build the other 20. Four helpers made five pages each from one brief (`docs/review/guide-2027/openings/BRIEF.md`). The main session looked at every picture, checked every answer against its page and sent eight back: lines that floated over rooftops, a curb ramp that didn't look like one, a curb extension that looked like a planter in the road, a driver's view drawn through the truck's own cargo box, a sidewalk line over people biking. Kevin then caught a street lamp on Scale Hierarchy drawn bigger than the buildings: things are drawn at their true size, and the marks do the emphasizing. He also caught a bike lane that stopped at a slab of sidewalk (now it opens onto the street and crosses it), and three screenshots that blended into the page (now inside a drawn browser window on a dark backdrop). Find Your Pattern has none, because it isn't written.
+
 ## The Blog rebuilt, with five posts, 2027.01.01
 
 Kevin asked for a blog index and post template as useful as the ones on Pro-How AI and RdyToGo, and for the first five posts. Kevin chose a mix of topics, the transit line map, a byline that speaks to "you", and a review once all five were done.

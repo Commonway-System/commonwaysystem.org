@@ -8,10 +8,13 @@ llms: Explains Hoofdnet (main network) and Plusnet (plus network), the Dutch pra
 <script>
   import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
   import TownNetworks from '$lib/theme/components/diagrams/TownNetworks.svelte'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/hoofdnet-plusnet'
 </script>
 
 _Draw a best network for each way of getting around, then decide who goes first where they meet_
+
+<SceneChoices data={diagrams.opening} />
 
 In March 2014, Amsterdam explained a problem to the Dutch government. Many of its older streets were too narrow to give every way of getting around the space it needed.<Citation index={1} /> On the busiest bike routes, 1,500 to 3,500 people rode past in the two evening peak hours, often where the space for biking was tightest.<Citation index={1} />
 

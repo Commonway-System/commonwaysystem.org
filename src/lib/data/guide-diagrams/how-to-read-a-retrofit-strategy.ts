@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-how-to-read-a-retrofit-strategy.jpg',
+  alt: 'Screenshot in a browser window: the ID card of the Four-to-three lane road diet, with the ID RFT-CDR-01, beside its viewer, which numbers the changes to the street and has Before and After buttons.',
+  prompt: 'What will you find near the top?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The ID',
+      tag: 'Retrofit ID',
+      pin: [524, 141],
+      tagAt: [356, 141],
+      marks: ['M435 197H613V248H435Z', 'M524 171V196'],
+      title: 'RFT means a retrofit.',
+      text: 'CDR means Corridor. Retrofit Strategies carry no status badge.',
+      href: '#the-id-card',
+      link: 'The ID card',
+    },
+    {
+      label: 'Numbered changes',
+      tag: 'Changes',
+      pin: [1004, 188],
+      tagAt: [1004, 251],
+      marks: ['M795 86H913V407H795Z', 'M1096 86H1214V407H1096Z', 'M975 188H914', 'M1033 188H1095'],
+      title: 'Every change is numbered.',
+      text: 'The page also lists every change in words, with matching numbers.',
+      href: '#before-and-after',
+      link: 'Before and after',
+    },
+    {
+      label: 'Before and after',
+      tag: 'Before and after',
+      pin: [851, 576],
+      tagAt: [1036, 576],
+      marks: ['M720 610H1289V670H720Z', 'M851 607V609'],
+      title: 'It opens on After.',
+      text: 'You can step back to Before, or show the two side by side.',
+      href: '/retrofits/corridor/four-to-three-lane-road-diet/',
+      link: 'Try this one',
+    },
+  ],
+}
 
 export const sections: DiagramData = {
   kind: 'pick',

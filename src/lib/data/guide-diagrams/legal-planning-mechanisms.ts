@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-legal-planning-mechanisms.jpg',
+  alt: 'A country road at the edge of a town, with an empty lot staked at its corners, a building set far back behind a lawn, and a strip of graded land left open through a new housing development.',
+  prompt: 'How can a town keep land open for later?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The staked lot',
+      tag: 'Option to purchase',
+      pin: [230, 575],
+      tagAt: [230, 650],
+      marks: ['M46 481L281 264H521L412 484Z', 'M230 485V541'],
+      title: 'An option to buy it later.',
+      text: 'The agency gets the right, but not the duty, to buy a parcel at a price set now.',
+      href: '#option-to-purchase',
+      link: 'Option to purchase',
+    },
+    {
+      label: 'The deep lawn',
+      tag: 'Building setback',
+      pin: [700, 575],
+      tagAt: [700, 650],
+      marks: ['M490 515L577 336H852L918 515Z', 'M700 517V541'],
+      title: 'Building kept back.',
+      text: 'It leaves room to widen. A 1996 handbook warns courts will likely strike down setbacks used only to save land.',
+      href: '#setback-and-building-line-reservation',
+      link: 'Setbacks',
+    },
+    {
+      label: 'The open strip',
+      tag: 'Developer\u2019s land',
+      pin: [1282, 578],
+      tagAt: [1282, 653],
+      marks: ['M968 214L1030 212L1135 285L1265 405L1392 532H1178L1190 478L1062 312Z', 'M1282 534V544'],
+      title: 'A developer sets it aside.',
+      text: 'It\u2019s voluntary, sometimes in return for a density transfer, a bonus or another incentive.',
+      href: '#voluntary-developer-reservation',
+      link: 'Developer reservation',
+    },
+  ],
+}
 
 export const landTools: DiagramData = {
   kind: 'pick',

@@ -8,6 +8,7 @@ llms: Start Here, a front door to the whole publication. Where to begin by goal,
 <script>
   import { patternPageCount, retrofitStrategyCount } from '$lib/pattern-count'
   import { Diagram } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/start-here'
 </script>
 
@@ -15,9 +16,13 @@ llms: Start Here, a front door to the whole publication. Where to begin by goal,
 
 Your street was designed. How wide it is, how fast it feels, whether a child can cross it alone: someone made each of those choices, usually by following a standard.
 
+<SceneChoices data={diagrams.opening} />
+
 The Commonway System gathers the best evidence on those choices into one system. It shows what good streets look like, from a single crosswalk to a whole street network, and cites a source for every recommendation. It is written for neighbors and engineers alike: plain language on top, technical detail underneath.
 
 ## Where do you want to start?
+
+<Diagram data={diagrams.goals} />
 
 - **You have a street that needs fixing.** Start with [How Road Changes Actually Happen](/guide/make-it-happen/): who controls your road, and how to ask for a change.
 - **You want to see what good looks like.** Browse all {patternPageCount} [Patterns](/patterns/), each describing what a street, intersection, or street element should be.
@@ -26,8 +31,6 @@ The Commonway System gathers the best evidence on those choices into one system.
 - **You want to know how the system is organized.** [Using the System](/guide/how-to-read-a-pattern/) explains pattern pages, IDs, density tiers, and street types.
 - **You'd rather watch or listen.** The [Media](/media/) gallery collects videos, podcasts, and articles, each linked to the pages it supports.
 - **You're checking the work.** [Reference](/references/) holds the technical layer beneath each pattern, and [Project Governance](/about/governance/) explains how disputes over evidence are settled.
-
-<Diagram data={diagrams.goals} />
 
 ## How the publication fits together
 

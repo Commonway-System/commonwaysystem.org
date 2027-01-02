@@ -7,10 +7,13 @@ llms: "How streets work on their worst day: fire and ambulance access on narrow,
 
 <script>
   import { Citation, Diagram, EvidenceChip, IdPill, RelatedMedia } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/emergencies-weather'
 </script>
 
 _What a street is for when everything goes wrong_
+
+<SceneChoices data={diagrams.opening} />
 
 On the morning of November 8, 2018, the Camp Fire reached Paradise, California. More than 40,000 people in Paradise and two neighboring communities were ordered out.<Citation index={1} /> Trips that normally took 25 minutes took several hours, if the road was passable at all. Investigators from the National Institute of Standards and Technology counted more than 230 abandoned vehicles on the main routes out.<Citation index={1} />
 

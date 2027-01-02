@@ -9,9 +9,12 @@ llms: "A beginner's guide to good public transit, opened through Houston's 2015 
   import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
   import * as diagrams from '$lib/data/guide-diagrams/what-makes-good-transit'
   import RidershipCoverage from '$lib/theme/components/diagrams/RidershipCoverage.svelte'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
 </script>
 
 _Why people trust some buses and trains, and skip others_
+
+<SceneChoices data={diagrams.opening} />
 
 In the early hours of August 16, 2015, nearly every bus route in Houston changed.<Citation index={1} /> The old network had run mostly in and out of downtown. The new one was closer to a grid, with far more service on nights and weekends.<Citation index={2} />
 

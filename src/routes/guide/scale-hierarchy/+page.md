@@ -7,10 +7,13 @@ llms: Explains the five-level Commonway System scale hierarchy (Network, Corrido
 
 <script>
   import { Diagram, GuideDiagram, RelatedMedia } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/scale-hierarchy'
 </script>
 
-<GuideDiagram priority src="/diagrams/scale-hierarchy-diagram.png" alt="Commonway System scale hierarchy diagram showing five levels: Network, Corridor, Segment or Intersection, Facility, and Element, arranged from top to bottom with arrows connecting each scale, on a clean white background with the text Commonway System Scale Hierarchy" width={1280} height={720} />
+<SceneChoices data={diagrams.opening} />
+
+<GuideDiagram src="/diagrams/scale-hierarchy-diagram.png" alt="Commonway System scale hierarchy diagram showing five levels: Network, Corridor, Segment or Intersection, Facility, and Element, arranged from top to bottom with arrows connecting each scale, on a clean white background with the text Commonway System Scale Hierarchy" width={1280} height={720} />
 
 Every pattern in the Commonway System exists at one of five scales:
 

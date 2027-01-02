@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-make-it-happen.jpg',
+  alt: 'A town street with a traffic signal, a large pothole in the road, and a sidewalk slab lifted by tree roots, where a person with a stroller has stopped.',
+  prompt: 'Who would you call about each of these?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The traffic signal',
+      tag: 'Traffic signal',
+      pin: [740, 106],
+      tagAt: [740, 180],
+      marks: ['M520 106a58 78 0 1 0 116 0a58 78 0 1 0 -116 0', 'M640 106H704'],
+      title: 'Maybe the state, not the city.',
+      text: 'In Washington State, the state runs the signals on state highways through smaller towns. Larger cities run their own.',
+      href: '#why-requests-stall',
+      link: 'Why requests stall',
+    },
+    {
+      label: 'The pothole',
+      tag: 'Pothole',
+      pin: [250, 573],
+      tagAt: [250, 645],
+      marks: ['M368 573a135 58 0 1 0 270 0a135 58 0 1 0 -270 0', 'M286 573H364'],
+      title: 'Whoever owns the road.',
+      text: 'That isn\u2019t always the city. A road that looks like a city street may belong to the state, which owned 63 percent of South Carolina\u2019s roads in 2012.',
+      href: '/references/road-agencies/',
+      link: 'Find your road agency',
+    },
+    {
+      label: 'The broken sidewalk',
+      tag: 'Lifted sidewalk',
+      pin: [1335, 580],
+      tagAt: [1260, 672],
+      marks: ['M1000 580a125 62 0 1 0 250 0a125 62 0 1 0 -250 0', 'M1254 580H1300'],
+      title: 'Maybe the shop beside it.',
+      text: 'In Los Angeles, the owner of a lot maintains the sidewalk in front of it. Ask what the rule is where you live.',
+      href: '#the-four-questions',
+      link: 'The four questions to ask',
+    },
+  ],
+}
 
 export const fourQuestions: DiagramData = {
   kind: 'steps',

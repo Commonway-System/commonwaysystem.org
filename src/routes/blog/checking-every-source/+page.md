@@ -1,7 +1,7 @@
 ---
 title: What changed when we checked every source
 description: We reread the sources behind 105 pattern pages. Here are the mistakes we found in our own work, and how to spot them anywhere.
-date: 2027-01-01
+date: 2027-01-02
 stop: 6
 lines: [behind]
 hideTitle: true

@@ -1,4 +1,45 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-start-here.jpg',
+  alt: 'A child with a backpack crosses a narrow neighborhood street alone, on a crosswalk level with the sidewalk. A driver waits, and there is a speed hump farther back.',
+  prompt: 'Three choices someone made about this street',
+  choices: [
+    {
+      label: 'How wide it is',
+      tag: '20 ft, curb to curb',
+      pin: [704, 629],
+      tagAt: [957, 675],
+      marks: ['M191 629H1215M224 608L191 629L224 649M1182 608L1215 629L1182 649'],
+      title: 'Someone picked this width.',
+      text: 'This street is drawn 20 ft wide, curb to curb. On a wider one, everyone has farther to walk across, and cars tend to go a little faster.',
+      href: '/patterns/local-streets/default/',
+      link: 'See this kind of street',
+    },
+    {
+      label: 'How fast it feels',
+      tag: 'Speed hump',
+      pin: [705, 213],
+      tagAt: [705, 131],
+      marks: ['M649 392H851L809 361H645', 'M705 224V353'],
+      title: 'Someone picked this speed.',
+      text: 'Drivers follow the road more than the sign. Here, a speed hump and a narrow roadway are built to keep cars near 20 mph.',
+      href: '/guide/design-speed/',
+      link: 'How streets set speed',
+    },
+    {
+      label: 'Whether a child can cross it alone',
+      tag: 'Raised crosswalk',
+      pin: [896, 470],
+      tagAt: [1041, 566],
+      marks: ['M647 478a57 74 0 1 0 114 0a57 74 0 1 0 -114 0', 'M765 470H869'],
+      title: 'Someone decided who can cross here.',
+      text: 'Slow cars, a short walk across and a crosswalk level with the sidewalk give a child a better chance of crossing alone.',
+      href: '/patterns/elements/crosswalk/',
+      link: 'What makes a good crosswalk',
+    },
+  ],
+}
 
 export const goals: DiagramData = {
   kind: 'pick',

@@ -1,0 +1,1 @@
+Not a drawn scene: a real screenshot of the header card on /patterns/collectors/default/ (light theme, 704 px window), made by scripts/opening-part-shots.mjs.

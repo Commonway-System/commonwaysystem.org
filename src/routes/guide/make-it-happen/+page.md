@@ -9,9 +9,12 @@ llms: "A four-question method for getting a street change made, opened through K
   import { Citation, EvidenceChip, RelatedMedia } from '$lib/theme/components'
   import { Diagram } from '$lib/theme/components'
   import * as diagrams from '$lib/data/guide-diagrams/make-it-happen'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
 </script>
 
 _Whose road it is decides who can change it, and how_
+
+<SceneChoices data={diagrams.opening} />
 
 In Kansas City, Missouri, a request for a crosswalk, stop sign or speed hump starts with a call to 311.<Citation index={1} /> Traffic engineers take it from there. A crosswalk in the middle of a block usually gets approved only if at least 10 people cross there every hour for five straight weekday hours, and only where the speed limit is under 45 mph.<Citation index={1} /> The City Council can overrule the engineers, but the engineers decide first.<Citation index={1} />
 

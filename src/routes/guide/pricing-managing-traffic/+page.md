@@ -7,10 +7,13 @@ llms: Explains road and curb pricing and automated enforcement. Opens with Stock
 
 <script>
   import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/pricing-managing-traffic'
 </script>
 
 _Charging for road space, and making the limits real_
+
+<SceneChoices data={diagrams.opening} />
 
 In January 2006, Stockholm started charging cars to drive into its center, on trial for seven months. Support among residents had slid to 36 percent just before the start.<Citation index={1} />
 
@@ -56,7 +59,7 @@ A **congestion charge** is a fee to drive into a busy area at busy times.
 New York's drop has held. From February through November 2026, about 145.2 million vehicles entered the toll zone, against 150.6 million in the same months of 2025: about 3.6 percent fewer.<Citation index={9} /> That is the Commonway System's own sum, not an official result. It adds up every entry in the state's public counts for those ten months. January is left out because the toll began partway through it in 2025. February had the biggest gap; without it, the drop is about 3.0 percent. Nothing is adjusted for weather, holidays or fuel prices.
 
 :::note
-New York's toll was still being fought in court as of January 1, 2027. In March 2026 a federal judge ruled against the US Department of Transportation's attempt to end it. The federal government appealed in May, and a search on January 1, 2027 found no ruling on that appeal. The toll remains in place.<Citation index={10} />
+New York's toll was still being fought in court as of January 2, 2027. In March 2026 a federal judge ruled against the US Department of Transportation's attempt to end it. The federal government appealed in May, and a search on January 2, 2027 found no ruling on that appeal. The toll remains in place.<Citation index={10} />
 :::
 
 ## Toll lanes

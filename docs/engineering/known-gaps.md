@@ -74,7 +74,7 @@ Weak spots and what wasn't checked:
 
 - `/blog/one-more-lane/` takes one Los Angeles travel-time figure from Streetsblog, an advocacy site, because the INRIX data behind it wasn't seen.
 - Compared with our own pages only, not reread: Volker and Handy, the Cairns study, the MTA figures, Duranton and Turner, Zegeer, FHWA's road diet report and Strong Towns. The stroad crash study was read only in its abstract and one page.
-- No screen reader test and no Lighthouse run on the Blog. `clicks.mjs` was run for `nav` on the final build and `search` on an earlier one; the other groups were not run.
+- No screen reader test on the Blog.
 
 ## Left after the viewer build-out (2026.12.30)
 

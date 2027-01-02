@@ -7,8 +7,11 @@ llms: Explains the four-stage build spectrum (demonstration, pilot, quick-build,
 
 <script>
   import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/construction-methodology-spectrum'
 </script>
+
+<SceneChoices data={diagrams.opening} />
 
 A Retrofit Strategy can be built in more than one way. The same road diet can appear overnight as cones and paint, or arrive years later as full curb-to-curb reconstruction. Neither is more legitimate than the other. This page locks the Commonway System's position on how these approaches relate, when each is appropriate, and why the choice matters as much as the design itself.
 

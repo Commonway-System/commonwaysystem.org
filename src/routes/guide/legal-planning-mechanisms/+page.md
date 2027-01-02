@@ -8,7 +8,10 @@ llms: Catalogs the right-of-way control tools (official map, option to purchase,
 <script>
   import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
   import * as diagrams from '$lib/data/guide-diagrams/legal-planning-mechanisms'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
 </script>
+
+<SceneChoices data={diagrams.opening} />
 
 Retrofit Strategies change a street's physical form. That change usually depends on something happening first: land being controlled, a policy being adopted, a classification being changed. This page catalogs the legal and planning tools that make retrofit strategies possible in the first place.
 

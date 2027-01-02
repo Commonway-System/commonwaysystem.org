@@ -8,10 +8,13 @@ llms: Explains the Commonway System's carry-over rule, that a bridge or a rail v
 <script>
   import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
   import BridgeCarry from '$lib/theme/components/diagrams/BridgeCarry.svelte'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/streets-on-bridges'
 </script>
 
 _Why a street's sidewalks and bike lanes should cross the bridge with it_
+
+<SceneChoices data={diagrams.opening} />
 
 Portland's Hawthorne Bridge opened in 1910 and is the oldest working vertical lift bridge in the United States. In 1999, Multnomah County replaced its steel deck. While the deck was out, the county widened the bridge's path from 6 to 10 ft and added sidewalks and ramps at the west end.<Citation index={1} />
 

@@ -9,7 +9,10 @@ llms: Explains how to read a Commonway System pattern entry, Pattern ID cards, c
   import sampleViewer from '$lib/data/street-configs/_demo'
   import { Citation, Diagram, DensityChip, ExampleCard, ModalHierarchySection, PageHeader, PatternViewer, RelatedMedia, SpeedLimitSection, SpeedModalHierarchyCard } from '$lib/theme/components'
   import * as diagrams from '$lib/data/guide-diagrams/how-to-read-a-pattern'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
 </script>
+
+<SceneChoices data={diagrams.opening} />
 
 Every pattern in this guidebook is built from the same handful of parts, repeated consistently: a Pattern ID card, the Pattern viewer, density tier chips, admonition blocks, and citations. This page walks through what each one means, so the rest of the guidebook can be read without re-explaining itself on every page.
 

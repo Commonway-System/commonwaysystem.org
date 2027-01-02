@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-freight-network.jpg',
+  alt: 'A tractor and trailer turns right at a town corner. Its driver looks through a low glass door at a person on the sidewalk, the trailer’s rear wheels run on a raised stone strip at the corner, and a van unloads in a marked space across the street.',
+  prompt: 'How can a truck share this street?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The view from the cab',
+      tag: 'Direct vision',
+      pin: [690, 296],
+      tagAt: [510, 296],
+      marks: ['M686 362L722 374L722 478L688 456Z', 'M578 508a36 84 0 1 0 72 0a36 84 0 1 0 -72 0', 'M686 424L650 462M655 442L650 462L671 460', 'M692 332L702 364'],
+      title: 'Bigger windows help drivers see.',
+      text: 'With lower seats, bigger windows and glass doors, a driver can see a person directly, not only in a mirror or camera.',
+      href: '#safer-trucks-and-safer-corners',
+      link: 'Safer trucks',
+    },
+    {
+      label: 'The corner',
+      tag: 'Truck apron',
+      pin: [560, 648],
+      tagAt: [410, 648],
+      marks: ['M122 393Q380 410 490 445Q590 475 640 518Q682 572 676 625Q672 680 650 708', 'M122 416Q330 428 470 468Q590 505 625 545Q650 590 645 640Q640 680 620 708', 'M594 640L646 622'],
+      title: 'A small corner with a truck apron.',
+      text: 'A trailer can roll over the raised, textured strip, but a car won’t take it at speed.',
+      href: '#safer-trucks-and-safer-corners',
+      link: 'Corners for trucks',
+    },
+    {
+      label: 'The delivery stop',
+      tag: 'Loading space',
+      pin: [1004, 466],
+      tagAt: [1004, 536],
+      marks: ['M1062 250L1140 386L1182 450L1382 506L1232 366V264Z', 'M1038 456L1132 420'],
+      title: 'Deliveries need a legal place to stop.',
+      text: 'A delivery truck with nowhere to stop uses the bike lane, the crosswalk or the travel lane.',
+      href: '/patterns/facilities/loading-zone/',
+      link: 'Loading Zone',
+    },
+  ],
+}
 
 export const chain: DiagramData = {
   kind: 'steps',

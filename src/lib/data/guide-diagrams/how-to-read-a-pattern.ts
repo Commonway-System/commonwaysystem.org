@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-how-to-read-a-pattern.jpg',
+  alt: 'Screenshot in a browser window: the top of the Default Collector pattern page, with its ID COL-DEF-01, a Recommended badge and a short summary.',
+  prompt: 'What does the top of a pattern page tell you?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The Pattern ID',
+      tag: 'Pattern ID',
+      pin: [630, 141],
+      tagAt: [440, 141],
+      marks: ['M534 184H727V236H534Z', 'M630 171V182'],
+      title: 'Each pattern has an ID.',
+      text: 'It follows a fixed format: a prefix, a short code for the street type and a number.',
+      href: '/guide/pattern-ids/',
+      link: 'Pattern IDs',
+    },
+    {
+      label: 'The status badge',
+      tag: 'Status badge',
+      pin: [998, 209],
+      tagAt: [1154, 209],
+      marks: ['M741 184H918V234H741Z', 'M919 209H968'],
+      title: 'Most patterns show a status.',
+      text: 'Recommended is the normal case. Others are Situational / Discouraged, Avoid or Descriptive.',
+      href: '/guide/pattern-ids/#status-badges',
+      link: 'Status badges',
+    },
+    {
+      label: 'The summary',
+      tag: 'Summary',
+      pin: [1120, 381],
+      tagAt: [986, 381],
+      marks: ['M164 451H1196V655H164Z', 'M1120 412V449'],
+      title: 'A short summary comes first.',
+      text: 'It says what the pattern is. The drawings you can change come right after.',
+      href: '#the-pattern-viewer',
+      link: 'The Pattern viewer',
+    },
+  ],
+}
 
 export const parts: DiagramData = {
   kind: 'pick',

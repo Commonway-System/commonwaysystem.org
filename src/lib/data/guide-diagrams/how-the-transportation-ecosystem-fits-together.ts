@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-how-the-transportation-ecosystem-fits-together.jpg',
+  alt: 'A town street corner: a person in a wheelchair rolls down a curb ramp to a crosswalk, a raised bike lane opens onto the street beside it, and a wide sidewalk runs past the shops.',
+  prompt: 'How much say does your city have?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The curb ramp',
+      tag: 'Curb ramp',
+      pin: [1325, 572],
+      tagAt: [1290, 472],
+      marks: ['M936 466H1068L1268 531H872Z', 'M1296 556L1236 521'],
+      title: 'A law can require this.',
+      text: 'Los Angeles residents sued under federal disability law. The settlement pays for curb ramps and sidewalk repairs.',
+      href: '#how-guidance-becomes-law',
+      link: 'How guidance becomes law',
+    },
+    {
+      label: 'The wider sidewalk',
+      tag: 'Wider sidewalk',
+      pin: [920, 245],
+      tagAt: [1075, 245],
+      marks: ['M760 363H980M784 343L760 363L784 383M956 343L980 363L956 383', 'M920 280V361'],
+      title: 'A design guide can recommend it.',
+      text: 'Only a law can make a city build one.',
+      href: '#three-kinds-of-documents',
+      link: 'Three kinds of documents',
+    },
+    {
+      label: 'The bike lane',
+      tag: 'Bike lane',
+      pin: [700, 592],
+      tagAt: [700, 664],
+      marks: ['M690 268H714L800 528H602Z', 'M700 557V528'],
+      title: 'An idea a city can adopt.',
+      text: 'Advocates champion Complete Streets, for everyone who uses them. By the end of 2020, almost 1,600 communities had adopted policies.',
+      href: '#how-guidance-becomes-law',
+      link: 'Adopting a policy',
+    },
+  ],
+}
 
 export const documents: DiagramData = {
   kind: 'scale',

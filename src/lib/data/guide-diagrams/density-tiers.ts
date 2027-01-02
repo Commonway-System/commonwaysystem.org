@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-density-tiers.jpg',
+  alt: 'One road runs past farm fields with a barn, then houses set back on lawns, then a downtown of apartment buildings over shops.',
+  prompt: 'One road. What tier is the land beside it?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'Farm fields',
+      tag: 'Rural',
+      pin: [110, 80],
+      tagAt: [250, 80],
+      marks: ['M10 192L530 188L440 325L350 526L10 526Z', 'M110 116V188'],
+      title: 'Rural: farms or scattered buildings.',
+      text: 'About 0 to 2 housing units per acre. The numbers help place a street; they are not zoning limits.',
+      href: '#how-the-numbers-work',
+      link: 'How the numbers work',
+    },
+    {
+      label: 'Houses with yards',
+      tag: 'Suburban',
+      pin: [620, 80],
+      tagAt: [780, 80],
+      marks: ['M562 184L862 182L975 506L448 506Z', 'M620 116V183'],
+      title: 'Suburban: mostly single-family homes.',
+      text: 'Landscape sets the tone, at about 2 to 8 housing units per acre. Ranges overlap, so some streets are borderline.',
+      href: '#the-six-tiers',
+      link: 'All six tiers',
+    },
+    {
+      label: 'A busy downtown',
+      tag: 'Urban',
+      pin: [1080, 78],
+      tagAt: [1230, 78],
+      marks: ['M905 140L1398 150V524H1052L962 322L910 235Z', 'M1080 114V142'],
+      title: 'Urban: an active mixed-use core.',
+      text: 'Higher density and taller buildings, about 15 to 40 housing units per acre. Compact sits between this and Suburban.',
+      href: '#the-six-tiers',
+      link: 'All six tiers',
+    },
+  ],
+}
 
 export const tiers: DiagramData = {
   kind: 'pick',

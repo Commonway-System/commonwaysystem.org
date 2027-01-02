@@ -9,9 +9,12 @@ llms: Explains induced demand, the finding that added road capacity brings more 
 <script>
   import { Citation, Diagram, EvidenceChip, GuideDiagram, RelatedMedia } from '$lib/theme/components'
   import * as diagrams from '$lib/data/guide-diagrams/induced-demand'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
 </script>
 
 _Why wider roads don't fix traffic_
+
+<SceneChoices data={diagrams.opening} />
 
 In 2008, Texas finished a $2.8 billion rebuild of Houston's Katy Freeway: six through lanes each way, plus toll lanes down the middle. The goal was to end congestion that lasted up to 11 hours a day.<Citation index={1} />
 

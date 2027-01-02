@@ -7,12 +7,15 @@ llms: Explains the six Commonway System density tiers (Undeveloped, Rural, Subur
 
 <script>
   import { Citation, Diagram, DensityChip, EvidenceChip, GuideDiagram, RelatedMedia } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/density-tiers'
 </script>
 
+<SceneChoices data={diagrams.opening} />
+
 Every pattern page in this guidebook notes which density tiers it's typical for, using chips like <DensityChip tier="Suburban" /> shown on the [How to Read a Pattern](/guide/how-to-read-a-pattern/) page. This page explains what those six tiers mean, where the names and numbers come from, and how to read them.
 
-<GuideDiagram priority src="/diagrams/density-tier-diagram.png" alt="Commonway System density tiers diagram showing six levels of development from Undeveloped to Core." width={1280} height={720} />
+<GuideDiagram src="/diagrams/density-tier-diagram.png" alt="Commonway System density tiers diagram showing six levels of development from Undeveloped to Core." width={1280} height={720} />
 
 Density here means how much housing and activity sit on the land around a given street, not the street itself. ([Link and Place](/guide/link-and-place/) is one way to score the street itself as a place.) The same Street Typology can look different at different densities, and the tier system exists so the guidebook can say precisely which context it's describing without a paragraph of throat-clearing every time.
 

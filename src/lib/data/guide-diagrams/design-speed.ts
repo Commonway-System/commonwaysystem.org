@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-design-speed.jpg',
+  alt: 'A wide, straight town road with a blank speed limit sign on a post, broad lanes and one car driving away.',
+  prompt: 'Who sets each of these?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The speed limit',
+      tag: 'Speed limit',
+      pin: [1040, 100],
+      tagAt: [1040, 174],
+      marks: ['M1146 47H1301V237H1146Z', 'M1077 100H1140'],
+      title: 'An agency posts it.',
+      text: 'Federal guidance says the limit should fall within 5 mph of the speed that 85% of drivers go at or below.',
+      href: '#three-speeds-three-deciders',
+      link: 'Three speeds',
+    },
+    {
+      label: 'The road’s shape',
+      tag: 'Lane width',
+      pin: [855, 560],
+      tagAt: [1000, 560],
+      marks: ['M625 625H1085M650 603L625 625L650 647M1060 603L1085 625L1060 647', 'M855 595V618'],
+      title: 'Engineers choose a design speed.',
+      text: 'It sizes the road’s curves, sight lines and lane widths. It appears on the plans, not on a sign.',
+      href: '#how-it-happens',
+      link: 'How it happens',
+    },
+    {
+      label: 'The driver',
+      tag: 'Driver',
+      pin: [610, 456],
+      tagAt: [610, 530],
+      marks: ['M713 455a85 68 0 1 0 170 0a85 68 0 1 0 -170 0', 'M645 456H707'],
+      title: 'Drivers set the speed they go.',
+      text: 'People pick a speed from what they see: lane width, curves, driveways, parked cars, people walking.',
+      href: '#what-works',
+      link: 'What works',
+    },
+  ],
+}
 
 export const ratchet: DiagramData = {
   kind: 'steps',

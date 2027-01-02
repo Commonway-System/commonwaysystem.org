@@ -1,4 +1,46 @@
-import type { DiagramData } from './types'
+import type { DiagramData, SceneData } from './types'
+
+export const opening: SceneData = {
+  image: '/diagrams/opening-streets-on-bridges.jpg',
+  alt: 'A bridge over a wide river with no other bridge in sight. The sidewalks and bike lanes carry on across it, with people walking and people biking in the same direction as the cars beside them.',
+  prompt: 'Why does room on a bridge matter?',
+  showPrompt: true,
+  choices: [
+    {
+      label: 'The sidewalk',
+      tag: 'Sidewalk carries on',
+      pin: [872, 232],
+      tagAt: [1090, 232],
+      marks: ['M796 264L824 262L1000 362L1200 478L1408 600V682L1340 656L1150 525L1000 418Z', 'M876 268L904 312'],
+      title: 'Sidewalks carry across.',
+      text: 'FHWA says that where the street leading to a bridge has sidewalks, carrying them across is important.',
+      href: '#how-it-works',
+      link: 'How it works',
+    },
+    {
+      label: 'The bike lanes',
+      tag: 'Bike lanes carry on',
+      pin: [580, 222],
+      tagAt: [400, 222],
+      marks: ['M598 262L624 262L560 340L460 450L340 600L262 708H110L225 590L330 490L450 390Z', 'M584 258L608 278'],
+      title: 'So do the bike lanes.',
+      text: 'If a bridge must be narrower, Commonway takes the width from travel lanes and shoulders, not from people walking or biking.',
+      href: '#what-the-commonway-system-does',
+      link: 'The rule',
+    },
+    {
+      label: 'No way around',
+      tag: 'No other crossing',
+      pin: [190, 268],
+      tagAt: [190, 196],
+      marks: ['M30 378L390 378M372 366L390 378L372 390M48 390L30 378L48 366', 'M1052 388L1384 388M1366 376L1384 388L1366 400M1070 400L1052 388L1070 376', 'M190 304L190 368'],
+      title: 'Often the only way over.',
+      text: 'Without room on a bridge, a walking or biking route ends or detours.',
+      href: '#why-you-should-care',
+      link: 'Why bridges matter',
+    },
+  ],
+}
 
 export const hawthorne: DiagramData = {
   kind: 'bars',

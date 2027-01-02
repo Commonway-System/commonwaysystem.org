@@ -7,8 +7,11 @@ llms: Covers Intersection Control Evaluation (ICE) and the Road Safety Audit (RS
 
 <script>
   import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/decision-evaluation-processes'
 </script>
+
+<SceneChoices data={diagrams.opening} />
 
 Not every tool in this publication is a design or a piece of legislation. Some are procedures, formal, staged processes a jurisdiction follows to decide which design to build in the first place, or to check a design's safety before or after it's built. This page catalogs two of the most established: Intersection Control Evaluation and the Road Safety Audit.
 

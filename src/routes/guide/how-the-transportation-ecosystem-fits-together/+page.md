@@ -7,10 +7,13 @@ llms: "Explains the three kinds of documents that shape streets (binding rules, 
 
 <script>
   import { Citation, Diagram, EvidenceChip, RelatedMedia } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/how-the-transportation-ecosystem-fits-together'
 </script>
 
 _Which rules your city must follow, and which it can choose to ignore_
+
+<SceneChoices data={diagrams.opening} />
 
 In 2010, a group of Los Angeles residents with mobility disabilities sued their city over its broken sidewalks, missing curb ramps, and blocked crosswalks.<Citation index={1} /> They didn't cite a design guide. They cited federal disability law.<Citation index={1} />
 

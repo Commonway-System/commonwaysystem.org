@@ -7,7 +7,11 @@ llms: Explains what a Functional Classification and a Street Typology are, why t
 
 <script>
   import { Citation, EvidenceChip, RelatedMedia, StreetTypesDiagram } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
+  import * as diagrams from '$lib/data/guide-diagrams/street-types'
 </script>
+
+<SceneChoices data={diagrams.opening} />
 
 Every pattern page in this guidebook is sorted two ways: by its Functional Classification and by its Street Typology. Those aren't everyday words, so this page explains what they mean, in plain language, before you run into them everywhere else in the guidebook.
 

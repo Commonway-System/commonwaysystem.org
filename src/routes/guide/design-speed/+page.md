@@ -7,10 +7,13 @@ llms: "Explains design speed, operating speed and posted speed limit and why the
 
 <script>
   import { Citation, EvidenceChip, GuideDiagram, RelatedMedia, Diagram } from '$lib/theme/components'
+  import SceneChoices from '$lib/theme/components/diagrams/SceneChoices.svelte'
   import * as diagrams from '$lib/data/guide-diagrams/design-speed'
 </script>
 
 _Why the sign doesn't set the speed_
+
+<SceneChoices data={diagrams.opening} />
 
 In 2009, Los Angeles moved to raise the speed limit on Zelzah Avenue between Chatsworth and Nordhoff streets from 35 to 40 mph. A city survey had found most drivers already going faster. California tied radar enforcement to that kind of survey, so the transportation department said the limit had to rise.<Citation index={1} /><Citation index={2} />
 
@@ -24,7 +27,7 @@ The sign kept chasing the drivers. The drivers were following the street. This p
 
 Every street has three speeds, and different people set each one.<Citation index={5} />
 
-<GuideDiagram priority src="/diagrams/design-speed-diagram.png" alt="Commonway System design speed diagram showing the relationship between design speed, operating speed, and posted speed limit." width={1280} height={720} />
+<GuideDiagram src="/diagrams/design-speed-diagram.png" alt="Commonway System design speed diagram showing the relationship between design speed, operating speed, and posted speed limit." width={1280} height={720} />
 
 <div class="cw-tiles">
 

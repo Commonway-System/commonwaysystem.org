@@ -54,3 +54,34 @@ export type DiagramData = Base & (
    */
   | { kind: 'pick', prompt: string, options: DiagramOption[], start?: number, max?: number, matrix?: { across: string, cols: string[], rows: string[] } }
 )
+
+/** One thing to pick in a page's opening picture. */
+export interface SceneChoice {
+  /** The button's words. */
+  label: string
+  /** Two to four words on the picture itself, hidden on phones. */
+  tag: string
+  /** Where the number sits. Keep it off the thing it points at. */
+  pin: [number, number]
+  tagAt: [number, number]
+  /** SVG paths that outline, span or circle the thing that shows the point. */
+  marks: string[]
+  /** One short bold sentence. */
+  title: string
+  /** One or two sentences the linked page or section already supports. */
+  text: string
+  href: string
+  link: string
+}
+
+/** The picture that opens a Guide page, drawn by diagrams/SceneChoices.svelte. */
+export interface SceneData {
+  /** A 1408 x 710 scene in static/diagrams/, named opening-*. Positions above are in its pixels. */
+  image: string
+  alt: string
+  /** The question the three choices answer. */
+  prompt: string
+  /** Show the prompt; leave it out when the sentence above the picture already asks it. */
+  showPrompt?: boolean
+  choices: [SceneChoice, SceneChoice, SceneChoice]
+}
